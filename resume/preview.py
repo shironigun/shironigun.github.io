@@ -5,7 +5,7 @@
 # Usage: python resume/preview.py   (needs PyMuPDF: pip install pymupdf)
 import pymupdf
 
-SRC, OUT = 'public/resumes/Mahmood_Ahmad_Resume.pdf', 'public/resumes/resume-preview.png'
+SRC, OUT = 'public/resumes/Mahmood_Ahmad.pdf', 'public/resumes/resume-preview.png'
 W, H, PAD, GAP = 1200, 627, 32, 28
 
 src = pymupdf.open(SRC)

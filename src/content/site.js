@@ -17,8 +17,8 @@ export const contact = {
   linkedin: 'https://www.linkedin.com/in/shironigun',
   github: 'https://github.com/shironigun',
   pluginRepo: 'https://github.com/shironigun/marketplace',
-  resumeLight: '/resumes/Mahmood_Ahmad_Resume_Light.pdf',
-  resumeDark: '/resumes/Mahmood_Ahmad_Resume_Dark.pdf',
+  resumeLight: '/resumes/Mahmood_Ahmad.pdf',
+  resumeDark: '/resumes/dark/Mahmood_Ahmad.pdf',
 };
 
 export const nav = [
