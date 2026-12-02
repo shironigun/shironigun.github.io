@@ -404,3 +404,7 @@ Mirrors his LinkedIn skills (cleaned up on 20 Nov 2026), in the site's sentence 
 *Worked on the same team*
 
 > I've had the privilege of working with Mahmood, a highly skilled and detail-oriented QA professional. He approaches every task with precision and a deep commitment to quality, ensuring our application meets the highest standards before every release. Mahmood's keen eye for identifying edge cases and potential issues has consistently saved us from production bugs. He collaborates seamlessly with the development team, providing clear and constructive feedback. His dedication, proactive mindset, and passion for continuous improvement make him an invaluable asset to any team. I strongly recommend Mahmood for any role where quality and reliability are a priority.
+
+## Figures on the resume (his approval, 2 Dec 2026)
+
+The resume the site serves states: product revenue up 28% alongside the revamp, meeting annual goals; about 10 dealers entered the AI trial at once; 10% of Dealer Information Systems dealers moved over so far; 137 assertions over 10 AI functions in the release gate. The About page and LinkedIn bullets do not carry them.
