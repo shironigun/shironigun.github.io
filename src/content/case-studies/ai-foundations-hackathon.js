@@ -248,7 +248,7 @@ export default {
     { quote: 'People learn to direct AI by building something they need.' },
     { p: 'A clear brief is the most useful thing an organiser can hand over. It tells a participant what done looks like before they start.' },
     { p: 'And the rules I hold AI features to belong in learning projects too.' },
-    { link: { to: '/case-studies/ai-qa-workbench', text: 'The AI QA Workbench, and the program that led to this hackathon' } },
+    { link: { to: '/case-studies/ai-qa-workbench', text: 'Redline (the AI QA Workbench), and the program that led to this hackathon' } },
     { link: { to: '/case-studies/hackathon-2025', text: 'The 2025 hackathon, where we placed 1st of 11 teams' } },
   ],
 };

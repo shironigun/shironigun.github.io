@@ -70,7 +70,7 @@ export function AuditSplit() {
   );
 }
 
-// The AI QA workbench's agents, lit in sequence once when seen.
+// Redline's agents (first called the AI QA workbench), lit in sequence once when seen.
 const AGENTS = [
   { name: 'Analyst', job: 'Reads the story and its context' },
   { name: 'Tester', job: 'Writes test cases in house style' },
@@ -86,7 +86,7 @@ export function AgentPipeline() {
   const done = inView || reduced;
   return (
     <figure className={styles.pipeline} ref={ref}>
-      <ol className={`${styles.pipelineList} ${done ? styles.pipelineDone : ''}`} aria-label="Agents in the workbench">
+      <ol className={`${styles.pipelineList} ${done ? styles.pipelineDone : ''}`} aria-label="Agents in Redline">
         {AGENTS.map((a, i) => (
           <li key={a.name} style={{ '--i': i }}>
             <span className={styles.pipelineName}>{a.name}</span>

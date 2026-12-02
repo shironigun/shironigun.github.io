@@ -20,21 +20,22 @@ His role on each project, exactly as the site records it. Promise Tracker (led; 
 
 | Project | His role | Status |
 |---|---|---|
-| Promise Tracker | Led product definition | Heading to production (2026) |
+| Promise Tracker | Led product definition | Live beta pilot; first dealer live Dec 2026, more onboarding |
 | AI campaign planning (part of AI product prototyping) | Prototyper; assisted | Ongoing (2026) |
 | Design phase and UI revamp | Introduced and led | Part of how the team works (2024–2026) |
 | Quality Gates and the QA team | Designed it; leads the QA team | Part of how the team works (2024–2026) |
 | Domain training and knowledge transfer | Self-initiated; designed and delivered | Completed (2024–2025) |
-| Claude Code marketplace, the parent of eight plugins (QA Engineering is the flagship) | Creator and owner | Public (2026) |
+| Claude Code marketplace, the parent of eleven plugins (QA Engineering is the flagship) | Creator and owner | Public (2026) |
 | Division-wide AI hackathon | Product Owner, Scrum Master and QA lead; 1st of 11 teams | Completed (2025) |
 | AI Foundations: Powering Work with AI Orchestration | Organised and led | Completed (Aug 2026) |
-| AI QA Workbench | Creator, during the DIS AI Foundations cohort, a five-day cross-division build | Completed (Jul 2026) |
+| Redline (first called the AI QA Workbench) | Creator, during the DIS AI Foundations cohort, a five-day cross-division build | Completed (Jul 2026) |
 | Postman API testing evaluation | Researched, wrote and presented | Completed (2025) |
 | AI test suite audit | Built by directing AI agents | Ongoing (2026) |
 | Product decisions | Business analyst | Ongoing (2026) |
 | UI standards | Initiated and wrote | Completed (2023–2024) |
 | Promo films | Designed and produced | Completed (2026) |
 | Delivery dashboards | Creator | Completed (2026) |
+| Beacon, a delivery performance dashboard (views for each dealer management system, cross-team dependencies, drill-downs by feature area) | Creator, at the initiative manager's request | Handed over for team-wide use (2026); public demo with fictional data at beacon-demo-2f8e.onrender.com |
 
 ## Not on the site, worth keeping
 
@@ -63,7 +64,7 @@ The sections below mirror the site's content files (`src/content/*.js`) as of No
 
 ### Contact and links
 
-- Email: mehmood4129@gmail.com
+- Email: shironigun@gmail.com (changed from mehmood4129@gmail.com on 2 Dec 2026, to match GitHub)
 - LinkedIn: https://www.linkedin.com/in/shironigun
 - GitHub: https://github.com/shironigun
 - Public plugin marketplace: https://github.com/shironigun/marketplace
@@ -95,16 +96,18 @@ The sections below mirror the site's content files (`src/content/*.js`) as of No
 
 On our enterprise dealership CRM I do the team’s business analysis and shape the roadmap with the Product Owner, collaborate on design, run the sprint as Scrum Master, prototype AI features and lead the QA team.
 
-- Headed product definition for Promise Tracker, an AI feature that surfaces outstanding dealership commitments to customers, from discovery to pilot.
+- Headed product definition for conversation-intelligence AI that reads customer conversations to surface what a dealership still owes, reframed from sentiment scoring by a real-data check; first pilot dealer live Dec 2026.
+- Assembled the dealer pilot launch: a feature guide written with the support team, a walkthrough video, a kickoff deck, a legal and data-disclosure briefing and a weekly feedback tracker.
+- Set the release gate for the CRM’s LLM features, from conversation analysis to campaign planning and copywriting, auditing every AI rule against live answers and comparing 3 model endpoints on speed and rule-keeping.
 - Defined AI feature requirements in 70 user stories with acceptance criteria.
-- Redesigned 7 CRM product areas by directing AI coding agents, reviewing each against the component library and business rules.
+- Spearheaded the design and review of a whole web frontend revamp in 3 languages, rebuilding 7+ areas with AI coding agents and shaping new features such as live widget and survey previews; 100% of dealers now use it.
+- Steered the mobile app redesign across 7 areas, from Messenger and Deals to Payments, plus a dark theme: planned, directed and reviewed the designer’s work, then handed it to development.
+- Helped win partnerships with Dealer Information Systems and a second sister business unit by leading the revamp that made the CRM the choice for their client dealers, opening new integrations.
+- Directed product promo films for the web, mobile and AI features; shown at an industry dealer expo, they drew new and existing dealers straight into the sign-up queue.
 - Influenced roadmap priorities with the Product Owner and Initiative Manager through trend analysis, break-even analysis and AI cost modelling.
-- Formulated a repeatable AI evaluation method using rule-based tests, written grading criteria and 3 runs per case to check consistency.
-- Oversaw the QA team from Oct 2026, coaching analysts in AI-assisted testing, LLM evaluation and test automation.
-- Organised the AI Foundations hackathon, writing 9 real-world project briefs and mentoring all 10 participants to working demos.
-- Prepared a 183-page Claude handbook to support AI knowledge-sharing across the division.
-- Managed release readiness and introduced API test automation built by AI agents, auditing it for false positives.
-- Evaluated QA candidates and onboarded 3 analysts, gaining promotion from Junior SQA Analyst in under two years.
+- Formulated a repeatable AI evaluation method (rule-based tests, written grading criteria, 3 runs per case) that scored a QA plugin at 83.3% across 9 evaluations.
+- Took on leadership of the QA team in Oct 2026 alongside product work, managing 3 direct reports: evaluated candidates, onboarded the analysts and coached them in AI-assisted testing and LLM evaluation.
+- Organised the AI Foundations hackathon, mentoring all 10 QA and design participants to working demos from 9 real-world briefs and a 183-page Claude handbook; every QA analyst on the initiative now runs an AI project for their own product.
 
 ### Junior SQA Analyst, Perseus Group (Constellation Software)
 
@@ -112,9 +115,8 @@ On our enterprise dealership CRM I do the team’s business analysis and shape t
 
 Owned QA for an enterprise dealership CRM and grew into business analysis and design.
 
-- Identified gaps in acceptance criteria behind 68% of escaped defects and designed the Quality Gates framework to close them.
-- Secured adoption of the Quality Gates framework by 3 other teams through 4 facilitated sessions.
-- Quantified about 40% lower defect leakage and zero critical defects across 6 consecutive sprints after adoption.
+- Identified acceptance-criteria gaps behind 68% of escaped defects and designed the Quality Gates framework, adopted by 3 other teams through 4 facilitated sessions.
+- Quantified about 40% lower defect leakage within two quarters, tracked weekly, and zero critical defects across 6 consecutive sprints after adoption.
 - Launched a domain training programme of 120+ live sessions for development, QA, operations and business analysts.
 - Trained 2 new hires to handle sprint work independently within their first quarter, using 60+ SOPs and guides written for the programme.
 - Originated a pre-development design phase, aligning business rules with the UX designer before mobile app development.
@@ -191,7 +193,7 @@ Typed nodes, oldest first. Types: role (Role), promotion (Promotion), project (P
 - **2026** · Achievement · Onboarded new analysts. Ran the QA hiring evaluation and brought the new analysts up to speed.
 - **Apr 2026** · Project · Full UI and UX revamp. Seven product areas redesigned and rebuilt through agentic coding, each reviewed against the component library.
 - **Jul 2026** · Project · AI product prototyping. Working prototypes that let the team evaluate AI ideas before committing to build.
-- **Jul 2026** · Participated · DIS AI Foundations program. Completed a five-day, cross-division AI hackathon and built the AI QA Workbench in the cohort.
+- **Jul 2026** · Participated · DIS AI Foundations program. Completed a five-day, cross-division AI hackathon and built Redline, first called the AI QA Workbench in the cohort.
 - **Aug 2026** · Event organised · Organised the AI Foundations hackathon. Briefed nine real-world AI projects for ten people across QA and design, taught the foundations and mentored each team through the build; all ten reached a working demonstration.
 - **Jun 2026** · Talk · The Lift: Why AI isn’t about 10x, AI Pulse, Perseus Group. Perseus Group’s AI Pulse session (Jun 2026), alongside the division’s R&D director and another presenter, for two divisions: AI isn’t a multiplier, it’s a lift; context and clarity limit it, not coding ability, so domain knowledge is what turns AI into working solutions. Source: his LinkedIn post of 15 Jun 2026 (slide: “The Lift. Why AI isn’t about 10×”, AI Pulse 2026). Co-presenters and division names stay off the site.
 - **Aug 2026** · Talk · AI Foundations: From Doing to Directing. Opening session of the AI Foundations hackathon, from Claude Projects and Skills to MCP servers, agents and workflows.
@@ -218,7 +220,8 @@ Ownership words are exact: led, built, introduced, assisted. Status words are ex
 - **Postman API testing evaluation** (2025; Researched, wrote and presented; status: Completed; Quality) → /case-studies/postman-evaluation. A proof of concept whose recommendation 5+ teams adopted as their standard API testing tool, updated against Postman’s current documentation. *Question:* How a Postman proof of concept standardised API testing across 5+ teams
 - **AI Promise Tracker** (2026; Led product definition; status: Heading to production; AI, Product, Design) → /case-studies/promise-tracker. An AI feature that finds what a dealership still owes its customers and puts the most urgent items in front of a manager. *Question:* How do you stop a dealership forgetting what it promised a customer?
 - **API test automation and the audit** (2026; Built by directing AI agents; status: Ongoing; Quality, AI) → /case-studies/ai-test-suite-audit. API test automation built by directing AI agents, then audited to find tests that passed with nothing behind them. *Question:* Would this test fail if the feature broke?
-- **AI QA workbench** (2026; Creator; status: Completed; AI, Quality) → /case-studies/ai-qa-workbench. Built in the DIS AI Foundations cohort, a cross-division AI hackathon: a workbench that takes a user story to test cases, automation, pipeline runs and structured bug reports. *Question:* If developers are becoming AI reviewers and orchestrators, why shouldn’t QA?
+- **Redline**, first called the AI QA workbench (2026; Creator; status: Completed; AI, Quality) → /case-studies/ai-qa-workbench. Built in the DIS AI Foundations cohort, a cross-division AI hackathon: a workbench that takes a user story to test cases, automation, pipeline runs and structured bug reports. *Question:* If developers are becoming AI reviewers and orchestrators, why shouldn’t QA?
+- **Beacon** (2026; Creator, at the initiative manager's request; status: Public demo; Product, AI) → https://beacon-demo-2f8e.onrender.com. A performance dashboard and report generator for a support board in Azure DevOps: every number recomputes from the filters, and any view downloads as an offline HTML report. Handed over for team-wide use; the public demo and repository use fictional data.
 - **Product decisions and research** (2026; Business analysis; status: Ongoing; Product). Decision workshops with the Product Owner, research briefs, packaging rules and AI cost modelling.
 - **Feature guides for dealers** (Nov 2026 to now; Wrote the standard and the first guide; status: Ongoing; Product, Design, Quality) → /case-studies/feature-guides. Company work, so only what he did and the problem it solved. Problem: dealers had short help articles and high-level sales material, but no single guide to a whole feature, and every PDF was formatted by hand. What he did (17 to 18 Nov 2026): directed research into global documentation practice (task topics, the Microsoft and Google style guides, Diátaxis, minimalism) and wrote an 8-page how-to standard in the house voice (required sections, a three-part step: action, “You’ll see”, why; rules for AI features and for features that differ by dealer-management system; a screenshot policy; words to use; a publishing checklist); specified a build tool that Claude Code built, which prints every guide as a branded PDF and flags missing sections, tasks over 10 steps, uncaptioned figures and banned words, with a catalog of 22 cover designs; wrote the first complete guide, for Promise Tracker, with demo-data screens only; asked the support team who write the knowledge base to review it, answered three of their product questions from the code, and cut the guide from 18 pages to 12 (target about 10 after the cover). Status: the guide is a draft in review, not published; Product decides the open questions; no cover chosen yet. Not on the site: the reviewer's name and quotes, product behaviour, the gaps found, version numbers. It is a parent project with three parts on the board, each with no case study of its own (their popups lead to this story):
   - **How-to guide standard** (Nov 2026; Wrote it; directed the research; status: Completed; Product, Quality). 8 pages. Proof: a public copy at `public/documents/how-to-guide-standard.pdf` (8 pages), on the case study and the card's popup. Built 18 Nov 2026 from the current revision with the brand theme, logo and help line removed; the product name, the dealer management systems, feature names, the knowledge base domain and internal source names replaced with general wording; the rules unchanged. Source and build in `docs/private/working-notes/how-to-standard-public/`.
@@ -240,9 +243,9 @@ Ownership words are exact: led, built, introduced, assisted. Status words are ex
 - **Promoted to Product Quality Analyst** (2026): From Junior SQA Analyst in under two years, into a product-analyst role.
 - **Trained and onboarded QA analysts**: Trained two QA hires to independent sprint work, and onboarded new analysts in 2026.
 - **AI Innovator of the Month** (Jun 2026): For the UI and UX revamp and new features, delivered through agentic development and product thinking.
-- **Published a Claude Code marketplace** (2026): 10 plugins and 38 skills, each built for one real job.
+- **Published a Claude Code marketplace** (2026): 11 plugins and 41 skills, each built for one real job.
 - **Organised the AI Foundations hackathon** (2026): Briefed, taught and mentored the QA and design team to working demonstrations, and was recognised with a certificate of appreciation.
-- **Completed the DIS AI Foundations program** (2026): Built the AI QA Workbench in the cohort of a five-day, cross-division AI hackathon.
+- **Completed the DIS AI Foundations program** (2026): Built Redline, first called the AI QA Workbench, in the cohort of a five-day, cross-division AI hackathon.
 - **Certified ScrumMaster® at 24** (2024): Alongside ISTQB® CTFL and Microsoft Business Analysis Fundamentals.
 
 ## Recognition
@@ -267,7 +270,7 @@ Dates from his LinkedIn Honors section (20 Nov 2026). His LinkedIn credits the A
 
 ### Participated
 
-- **DIS AI Foundations program: From Developer to Orchestrator** (Jul 2026): A five-day AI hackathon run jointly by our division and other Perseus Group divisions: a day of sessions, then four days to frame a problem, design a solution and build a working prototype. I built the AI QA Workbench. [View certificate]
+- **DIS AI Foundations program: From Developer to Orchestrator** (Jul 2026): A five-day AI hackathon run jointly by our division and other Perseus Group divisions: a day of sessions, then four days to frame a problem, design a solution and build a working prototype. I built Redline, first called the AI QA Workbench. [View certificate]
 
 ### Talks
 
@@ -301,7 +304,7 @@ Dates from his LinkedIn Honors section (20 Nov 2026). His LinkedIn credits the A
 - **Oct:** Published a Claude Code marketplace on GitHub.
 - **Aug:** Organised and led the AI Foundations hackathon, opened it with “AI Foundations: From Doing to Directing”, and wrote a 183-page Claude handbook for the division.
 - **Jun:** Presented “The Lift: Why AI isn’t about 10x” at Perseus Group’s AI Pulse session.
-- **Jul:** Completed the DIS AI Foundations program and built the AI QA Workbench in the cohort.
+- **Jul:** Completed the DIS AI Foundations program and built Redline, first called the AI QA Workbench in the cohort.
 - **Apr:** Started a full UI and UX revamp of our dealership CRM through agentic coding.
 - **Jan:** Promoted to Product Quality Analyst.
 
@@ -347,7 +350,7 @@ Mirrors his LinkedIn skills (cleaned up on 20 Nov 2026), in the site's sentence 
 ### Skills and AI behaviour he has written
 
 - **Test-case drafting skill:** Drafts test cases in my house style, learned from hundreds of test cases I had written.
-- **Claude Code marketplace:** 38 skills across ten plugins, each built alone for one job; the QA Engineering plugin is the flagship.
+- **Claude Code marketplace:** 41 skills across eleven plugins, each built alone for one job; the QA Engineering plugin is the flagship.
 - **AI feature behaviour:** The rules an AI feature follows: what it detects, when it acts and what it must never say.
 - **Skills Evals Lab:** A 17-lesson beginner course on evaluating AI skills.
 - **Working with Claude handbook:** A 183-page practical guide to the eleven building blocks of Claude, written for the division.

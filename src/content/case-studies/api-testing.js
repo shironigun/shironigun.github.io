@@ -234,7 +234,7 @@ export default {
     }, caption: 'From a red run to a draft bug. Triage comes first, and the only thing written is a local draft until you approve it.' },
 
     { h2: 'A bug a developer can reproduce' },
-    { p: 'The draft has a fixed shape, and every field has a rule. Its format was learned from the bug writer in my AI QA workbench, though the skill never touches that tool.' },
+    { p: 'The draft has a fixed shape, and every field has a rule. Its format was learned from the bug writer in Redline, my AI QA tool, though the skill never touches that tool.' },
     { table: {
       columns: ['Field', 'Rule'],
       rows: [
@@ -416,6 +416,6 @@ export default {
     { p: 'And a style guide is not a guardrail. The house style made the tests readable; it took an audit to show they also needed rules an agent can’t talk its way around.' },
     { link: { to: '/case-studies/ai-test-suite-audit', text: 'The audit of the suite these skills wrote' } },
     { link: { to: '/case-studies/qa-plugin', text: 'The QA Engineering Plugin, where the stricter rules went' } },
-    { link: { to: '/case-studies/ai-qa-workbench', text: 'The AI QA workbench and its bug writer' } },
+    { link: { to: '/case-studies/ai-qa-workbench', text: 'Redline and its bug writer' } },
   ],
 };

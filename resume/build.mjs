@@ -31,10 +31,10 @@ const { person, contact, recognition, tools } = await vite.ssrLoadModule('/src/c
 // The resume lists a focused set of skills, each backed by the experience below (the site keeps the
 // full LinkedIn list); then the tool groups, named "Product tools" and so on.
 const resumeSkills = [
-  { group: 'Product', items: ['Product discovery', 'Requirements elicitation', 'Functional requirements', 'User stories', 'Acceptance criteria', 'Prioritisation', 'Product roadmapping', 'Business analysis', 'Stakeholder management'] },
-  { group: 'AI product work', items: ['AI feature definition', 'AI agent workflows', 'LLM evaluation', 'Evaluation methodology', 'Grading criteria', 'Prompt engineering', 'Agent-led prototyping', 'AI cost modelling'] },
+  { group: 'Product', items: ['Product discovery', 'Requirements elicitation', 'Acceptance criteria', 'Prioritisation', 'Product roadmapping', 'Pilot and launch planning', 'Business analysis', 'Data analysis (SQL)', 'Stakeholder management'] },
+  { group: 'AI product work', items: ['AI feature definition', 'Conversation intelligence', 'Generative AI', 'LLM evaluation', 'Evaluation methodology', 'Model comparison', 'Prompt engineering', 'Agent-led prototyping', 'AI cost modelling'] },
   { group: 'Design', items: ['Product design', 'User experience (UX)', 'User interface prototyping', 'Design direction', 'Design review'] },
-  { group: 'Quality', items: ['Release readiness', 'Quality gates', 'Test strategy', 'Test automation', 'API testing', 'Regression testing', 'User acceptance testing', 'Defect triage'] },
+  { group: 'Quality', items: ['Release readiness', 'Quality gates', 'Test strategy', 'Test automation', 'API testing'] },
   { group: 'Leadership and delivery', items: ['Team coaching', 'Mentoring', 'Cross-functional collaboration', 'Scrum (CSM®)', 'Sprint planning', 'Workshop facilitation'] },
 ];
 // Tool names as a recruiter would search for them.
@@ -54,8 +54,48 @@ await vite.close();
 //   - Nothing repeats across sections: a fact lives in Experience, Projects or Awards, not two.
 // The bullets live in src/content/profile.js (`bullets`), shared with the About page and LinkedIn.
 // The resume starts at SQA Trainee (Dec 2023): only the Perseus Group roles. The site's Journey and
-// About still show the earlier design roles.
-const resumeRoles = experience.filter((r) => r.start >= '2023-12');
+// About still show the earlier design roles. The two-month trainee stint is folded into the Junior SQA
+// role (2 Dec 2026, after an external review flagged a role under a year): one QA role, Dec 2023 to Dec 2025,
+// keeping the trainee's style-guide bullet and leaving its two testing bullets to the site.
+const RESUME_PICK = {
+  // AI work is described by its kind (conversation intelligence, generative campaign AI, evaluation), never by feature name (his call, 2 Dec 2026).
+  // Evaluation reads as owning the release decision, never as testing: "API tests" and "regression suites" pulled Relevance
+  // down to 55 to 65 ("framed through a QA lens"). Keep the whole resume under about 920 words; ~950 drew "about 3 pages".
+  'Product Quality Analyst': ['Headed product definition', 'Set the release gate', 'Spearheaded the design', 'Helped win partnerships', 'Assembled the dealer pilot', 'Steered the mobile app redesign', 'Took on leadership of the QA team', 'Organised the AI Foundations'],
+  'Junior SQA Analyst': ['Identified acceptance', 'Quantified about 40%', 'Originated a pre-development', 'Ranked first'],
+};
+// The private resume (2 Dec 2026, his call): the copy he sends with applications carries business figures the public
+// site never shows (revenue, onboarding share, pilot sign-ups). RESUME_PRIVATE=1 reads them from the git-ignored
+// docs/private/resume-private.json ({ summary, bullets: { "<opening words>": "<full bullet>" } }) and writes every
+// output to docs/private/resume/, so no private figure reaches public/ or the committed .tex.
+const PRIVATE = process.env.RESUME_PRIVATE === '1';
+const priv = PRIVATE ? JSON.parse(fs.readFileSync('docs/private/resume-private.json', 'utf8')) : null;
+const OUT = PRIVATE ? 'docs/private/resume' : 'public/resumes';
+const swap = (b) => {
+  const key = priv && Object.keys(priv.bullets || {}).find((k) => b.startsWith(k));
+  return key ? priv.bullets[key] : b;
+};
+// Resume-only links inside bullets, so a recruiter can open the work.
+const BULLET_LINKS = { '183-page Claude handbook': 'https://shironigun.github.io/documents/working-with-claude-eleven-building-blocks.pdf' };
+const perseusRoles = experience.filter((r) => r.start >= '2023-12');
+const trainee = perseusRoles.find((r) => r.role === 'SQA Trainee');
+const resumeRoles = perseusRoles
+  .filter((r) => r !== trainee)
+  .map((r) => (r.role === 'Junior SQA Analyst' && trainee
+    ? { ...r, role: 'Junior SQA Analyst (joined as SQA Trainee)', period: trainee.period.replace(/ to .*/, '') + r.period.replace(/^.* to /, ' to ') }
+    : r))
+  // Three to seven bullets per role, product work first (2 Dec 2026, after the underpaid.cv review: recruiters read 3 to 5
+  // bullets a role). The wording is the shared set in profile.js; the resume only picks and orders it. The rest stay on the site.
+  .map((r) => ({ ...r, company: `${r.company}, CRM for automotive, agricultural and equipment dealerships`, bullets: pick(r) }));
+function pick(r) {
+  const order = RESUME_PICK[r.role.replace(/ \(.*\)$/, '')];
+  if (!order) return r.bullets;
+  return order.map((start) => {
+    const b = r.bullets.find((x) => x.startsWith(start));
+    if (!b) throw new Error(`Resume pick not found in profile.js: ${start}`);
+    return swap(b);
+  });
+}
 
 // Certifications: the professional ones, newest first, each with its month. The introductory courses
 // stay on the site, and the organiser's certificate of appreciation is listed under Awards.
@@ -63,13 +103,15 @@ const CERT_DATES = { 'Manager Essentials Training': 'Nov 2026', 'AI Foundations:
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const sortKey = (d) => `${d.slice(-4)}-${String(MONTHS.indexOf(d.slice(0, 3)) + 1).padStart(2, '0')}`;
 const newestFirst = (a, b) => sortKey(b.when).localeCompare(sortKey(a.when));
+// Issuers a recruiter recognises (the review flagged in-house certificates as having no issuer).
+const CERT_ISSUERS = { 'Manager Essentials Training': 'Perseus Group (DDI frontline-leader curriculum)' };
 const resumeCerts = certifications
   .filter((c) => CERT_DATES[c.title])
-  .map((c) => ({ ...c, when: CERT_DATES[c.title] }))
+  .map((c) => ({ ...c, issuer: CERT_ISSUERS[c.title] || c.issuer, when: CERT_DATES[c.title] }))
   .sort(newestFirst);
 // Awards with their dates, newest first. The hackathon win is in Experience, so it is not repeated here.
 const AWARD_DATES = { 'VP Award': 'Jan 2025', 'AI Innovator of the Month': 'Jun 2026', 'Division All-Hands Recognition': 'Jan 2025', 'Annual Special Thanks': 'Jun 2025' };
-const AWARD_DETAILS = { 'VP Award': 'Contributions to multimillion-dollar business goals', 'AI Innovator of the Month': 'UI redesign delivered with AI agents', 'Division All-Hands Recognition': 'Quality and process improvement', 'Annual Special Thanks': 'Second consecutive year' };
+const AWARD_DETAILS = { 'VP Award': 'Contributions to multimillion-dollar business goals', 'AI Innovator of the Month': 'Web platform revamp delivered with AI agents', 'Division All-Hands Recognition': 'Quality and process improvement', 'Annual Special Thanks': 'Second consecutive year' };
 const awards = [
   ...recognition.filter((r) => AWARD_DATES[r.title]).map((r) => ({ title: r.title, detail: AWARD_DETAILS[r.title] || r.detail, when: AWARD_DATES[r.title] })),
   { title: 'Certificate of Appreciation', detail: 'AI Foundations hackathon leadership', when: 'Aug 2026' },
@@ -81,20 +123,24 @@ const links = [
   { text: 'github.com/shironigun', href: contact.github },
   { text: 'shironigun.github.io', href: 'https://shironigun.github.io' },
 ];
-// The headline matches his LinkedIn headline.
-const headline = 'AI Product Analyst | AI product definition, design direction, agent-led prototyping, evaluation and QA leadership';
+// The headline is the searchable title only (2 Dec 2026, after an external review flagged a list of duties
+// recruiters can't search). Update the LinkedIn headline to match.
+const headline = person.title;
 // The summary sells results (his call, 22 Nov 2026): implied first person in the past tense ("Earned", not
 // "Consistently delivers"), opening with the most eye-catching result of his work (no awards or competitions). It never
 // names a title, years of experience, the sector, the company, certifications or "I".
-const summary = `Delivered AI features from first business problem to pilot, pairing clear requirements and agent-built prototypes with a repeatable test for release readiness. Spearheaded the redesign of 7 product areas by directing AI agents, keeping each one true to the component library and business rules. Strengthened release quality with a Quality Gates framework that 3 other teams adopted, followed by about 40% less defect leakage and zero critical defects over 6 sprints. Unified API testing across 5+ teams and stepped up to lead the QA team into AI-assisted testing.`;
+// Two to three lines with the strongest numbers first (2 Dec 2026, after the underpaid.cv review).
+const summary = priv?.summary ?? `Led the design and review of a web frontend revamp, now used by 100% of dealers, that helped win partnerships with two sister business units. Brought conversation-intelligence AI from first business problem to a live dealer pilot, and set the release gate for the CRM’s LLM features. Strengthened release quality with a Quality Gates framework that 3 other teams adopted, followed by about 40% less defect leakage.`;
 // Projects, newest first by start date; each one sentence or two, a verb first. No product name.
+// Five projects, each with a link a recruiter can open (2 Dec 2026, after an external review flagged unverifiable
+// work and length). Subsystem documentation and the feature guides (now in the pilot bullet) stay on the site.
+// Redline was first called the AI QA Workbench (renamed by him, Dec 2026).
 const projects = [
-  { name: 'Feature Guides for Dealers', note: 'Customer Documentation', when: 'Nov 2026 - Present', text: 'Structured an 8-page documentation standard and the first complete AI feature guide with the support team; specified a tool that checks each guide against it.' },
-  { name: 'Product Promo Films', note: 'Product Marketing', when: 'Nov 2026', text: 'Planned 3 product films for sales and marketing, scripting and art-directing each; 2 released, including a version for an industry expo.' },
-  { name: 'Skills Evals Lab', note: 'AI Evaluation Course', when: 'Sep 2026 - Present', text: 'Taught AI evaluation through a 17-lesson course with 6 practical labs; its method scored a QA plugin at 83.3% across 9 evaluations.' },
-  { name: 'Subsystem Documentation', note: 'Business Analysis', when: 'Aug 2026 - Present', text: 'Gathered subsystem knowledge into reference manuals and a support runbook, classifying each claim as verified, not yet built or inferred.' },
-  { name: 'Claude Code Marketplace', note: 'AI Product and QA Workflows', when: 'Jul 2026 - Present', text: 'Published 10 plugins and 38 skills for QA and product workflows, with approval controls before every write; introduced them to QA analysts in a hands-on workshop.' },
-  { name: 'AI QA Workbench', note: 'Cross-Division AI Hackathon', when: 'Jul 2026', text: 'Coordinated 16 specialised AI agents that turn user stories into test cases, automation, pipeline runs and bug reports, in a five-day hackathon.' },
+  { name: 'Product Promo Films', note: 'Product Marketing', when: 'Nov 2026', href: 'https://shironigun.github.io/case-studies/promo-films', text: 'Planned 3 product films for sales and marketing, scripting and art-directing each; 2 released and shown at an industry dealer expo, where dealers joined the sign-up queue.' },
+  { name: 'Claude Code Marketplace', note: 'github.com/shironigun/marketplace', when: 'Oct 2026', href: 'https://github.com/shironigun/marketplace', text: 'Published 11 plugins and 41 skills for QA and product workflows, with approval before every write; QA analysts ran them on their own products in a hands-on workshop.' },
+  { name: 'Skills Evals Lab', note: 'AI Evaluation Course', when: 'Oct 2026', href: 'https://shironigun.github.io/case-studies/ai-evaluation', text: 'Taught a repeatable LLM evaluation method (one test per rule, 3 runs per case), which scored a QA plugin at 83.3% across 9 evaluations, through a 17-lesson course with 6 practical labs.' },
+  { name: 'Beacon', note: 'github.com/shironigun/beacon', when: '2026', href: 'https://beacon-demo-2f8e.onrender.com', text: 'Created a performance dashboard at the initiative manager\'s request, with per-system views, cross-team dependencies and feature drill-downs, then handed it over for team-wide use.' },
+  { name: 'Redline', note: 'AI QA Tool', when: 'Jul 2026', href: 'https://shironigun.github.io/case-studies/ai-qa-workbench', text: 'Directed a QA tool with 16 specialised AI agents that turns user stories into house-style test cases, automation, pipeline runs and bug drafts; started in a cross-division AI hackathon.' },
 ];
 // No two bullets, projects or summary sentences may open with the same word.
 {
@@ -103,14 +149,18 @@ const projects = [
   if (repeats.length) throw new Error(`Repeated opening words: ${[...new Set(repeats)].join(', ')}`);
 }
 const dates = (period) => period.replace(' to present', ' - Present').replace(' to ', ' - ');
+const linkify = (s, wrap) => Object.entries(BULLET_LINKS).reduce((acc, [t, u]) => acc.replace(t, wrap(t, u)), s);
 // Talks and events from the site, newest first, with his role in each. Participation, and the sessions
 // already in Experience (domain training, Quality Gates), are left off.
 const ROLE = { Talk: 'Speaker', Workshop: 'Presenter', Organised: 'Organiser' };
 const TALK_DATES = { 'Postman API testing: proof of concept': 'May 2025' };
-const TALK_TITLES = { 'AI workshop on Claude skills': 'AI Workshop on Claude Skills', 'The Lift: Why AI isn’t about 10x': 'The Lift: Why AI Isn’t About 10x', 'Postman API testing: proof of concept': 'Postman API Testing: Proof of Concept' };
+// His role in a talk, where "Speaker" alone undersells it (2 Dec 2026).
+const TALK_ROLES = { 'The Lift: Why AI isn’t about 10x': 'Speaker, with the R&D Director and Initiative Manager, on AI impact' };
+const TALK_TITLES = { 'AI Foundations: Powering Work with AI Orchestration': 'AI Foundations Hackathon: 9 Briefs, 10 Participants, 10 Working Demos', 'AI workshop on Claude skills': 'AI Workshop on Claude Skills', 'The Lift: Why AI isn’t about 10x': 'The Lift: Why AI Isn’t About 10x', 'Postman API testing: proof of concept': 'Postman API Testing: Proof of Concept' };
+// The organised hackathon and the Postman proof of concept are already in Experience, so they are left off here.
 const talks = recentEvents
-  .filter((e) => ROLE[e.label] && !/Domain training|Quality Gates sessions/.test(e.title))
-  .map((e) => ({ title: TALK_TITLES[e.title] || e.title, role: ROLE[e.label], when: TALK_DATES[e.title] || e.when }));
+  .filter((e) => ROLE[e.label] && !/Domain training|Quality Gates sessions|Postman API testing|AI Foundations: Powering Work/.test(e.title))
+  .map((e) => ({ title: TALK_TITLES[e.title] || e.title, role: TALK_ROLES[e.title] || ROLE[e.label], when: TALK_DATES[e.title] || e.when }));
 for (const t of talks) if (!/^[A-Z][a-z]{2} \d{4}$/.test(t.when)) throw new Error(`Talk date not "Mon YYYY": ${t.title} (${t.when})`);
 
 // ── The PDFs ──
@@ -130,7 +180,7 @@ function html(theme) {
         <span class="period">${esc(dates(r.period))}</span>
       </div>
       <p class="company">${esc(r.company)}</p>
-      <ul class="points">${r.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
+      <ul class="points">${r.bullets.map((b) => `<li>${linkify(esc(b), (t, u) => `<a href="${u}">${t}</a>`)}</li>`).join('')}</ul>
     </article>`;
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -190,7 +240,6 @@ h3 { font-size: 10.6pt; font-weight: 650; }
   <div>
     <h1>${esc(person.name)}</h1>
     <p class="title">${esc(person.title)}</p>
-    <p class="where">${esc(headline.split(' | ')[1])}</p>
   </div>
   <ul class="links">${links.map((l) => `<li><a href="${esc(l.href)}">${esc(l.text)}</a></li>`).join('')}</ul>
 </header>
@@ -199,7 +248,7 @@ h3 { font-size: 10.6pt; font-weight: 650; }
 <section><h2>Experience</h2>${resumeRoles.map(role).join('')}</section>
 
 <section><h2>Projects</h2>
-  ${projects.map((p) => `<div class="proj"><div class="roleHead"><span><b>${esc(p.name)}</b> | <em>${esc(p.note)}</em></span><span class="period">${esc(p.when)}</span></div><p>${esc(p.text)}</p></div>`).join('')}
+  ${projects.map((p) => `<div class="proj"><div class="roleHead"><span><b><a href="${esc(p.href)}">${esc(p.name)}</a></b> | <em>${esc(p.note)}</em></span><span class="period">${esc(p.when)}</span></div><p>${esc(p.text)}</p></div>`).join('')}
 </section>
 
 <section><h2>Skills</h2>
@@ -241,12 +290,12 @@ function findBrowser() {
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'resume-'));
 const browser = findBrowser();
-fs.mkdirSync('public/resumes', { recursive: true });
+fs.mkdirSync(OUT, { recursive: true });
 // The light resume is compiled from the LaTeX further down; only the dark one is printed here.
 for (const theme of ['dark']) {
   const page = path.join(tmp, `${theme}.html`);
   fs.writeFileSync(page, html(theme));
-  const out = path.resolve('public/resumes/Mahmood_Ahmad_Resume_Dark.pdf');
+  const out = path.resolve(OUT, 'Mahmood_Ahmad_Resume_Dark.pdf');
   execFileSync(browser, [
     '--headless=new', '--disable-gpu', '--disable-extensions', '--no-first-run', '--no-pdf-header-footer',
     `--user-data-dir=${path.join(tmp, 'profile')}`, '--virtual-time-budget=10000',
@@ -367,7 +416,7 @@ ${resumeRoles.map((r) => `
       {${tex(r.role)}}{${range(r.period)}}
       {${tex(r.company)}}{}
       \\resumeItemListStart
-${r.bullets.map((b) => `        \\resumeItem{${tex(b)}}`).join('\n')}
+${r.bullets.map((b) => `        \\resumeItem{${linkify(tex(b), (t, u) => `\\href{${u}}{\\underline{${t}}}`)}}`).join('\n')}
       \\resumeItemListEnd`).join('\n')}
   \resumeSubHeadingListEnd
 
@@ -375,7 +424,7 @@ ${r.bullets.map((b) => `        \\resumeItem{${tex(b)}}`).join('\n')}
 \section{Projects}
     \resumeSubHeadingListStart
 ${projects.map((p) => `      \\resumeProjectHeading
-          {\\textbf{${tex(p.name)}} $|$ \\emph{${tex(p.note)}}}{${tex(p.when)}}
+          {\\textbf{\\href{${p.href}}{\\underline{${tex(p.name)}}}} $|$ \\emph{${tex(p.note)}}}{${tex(p.when)}}
           \\resumeItemListStart
             \\resumeItem{${tex(p.text)}}
           \\resumeItemListEnd`).join('\n')}
@@ -426,14 +475,15 @@ ${talks.map((e) => `      \\resumeItem{\\textbf{${tex(e.title)}} (${tex(e.role)}
 
 \end{document}
 `;
-fs.writeFileSync('resume/Mahmood_Ahmad_Resume.tex', latex);
-console.log('✓ resume/Mahmood_Ahmad_Resume.tex');
+const texFile = PRIVATE ? path.join(OUT, 'Mahmood_Ahmad_Resume.tex') : 'resume/Mahmood_Ahmad_Resume.tex';
+fs.writeFileSync(texFile, latex);
+console.log(`✓ ${texFile}`);
 
 // ── The main resume: that .tex compiled with Tectonic, so the site serves Jake's template ──
 const texOut = path.join(tmp, 'tex');
 fs.mkdirSync(texOut, { recursive: true });
-execFileSync('tectonic', ['-X', 'compile', '--outdir', texOut, 'resume/Mahmood_Ahmad_Resume.tex'], { stdio: 'inherit' });
-fs.copyFileSync(path.join(texOut, 'Mahmood_Ahmad_Resume.pdf'), 'public/resumes/Mahmood_Ahmad_Resume_Light.pdf');
-fs.copyFileSync(path.join(texOut, 'Mahmood_Ahmad_Resume.pdf'), 'public/resumes/Mahmood_Ahmad_Resume.pdf');
-console.log('✓ public/resumes/Mahmood_Ahmad_Resume_Light.pdf and Mahmood_Ahmad_Resume.pdf (Jake\'s template)');
+execFileSync('tectonic', ['-X', 'compile', '--outdir', texOut, texFile], { stdio: 'inherit' });
+fs.copyFileSync(path.join(texOut, 'Mahmood_Ahmad_Resume.pdf'), path.join(OUT, 'Mahmood_Ahmad_Resume_Light.pdf'));
+fs.copyFileSync(path.join(texOut, 'Mahmood_Ahmad_Resume.pdf'), path.join(OUT, 'Mahmood_Ahmad_Resume.pdf'));
+console.log(`✓ ${OUT}/Mahmood_Ahmad_Resume_Light.pdf and Mahmood_Ahmad_Resume.pdf (Jake's template)`);
 fs.rmSync(tmp, { recursive: true, force: true });
