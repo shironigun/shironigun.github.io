@@ -31,7 +31,7 @@ export const experience = [
     'Specified subscription entitlements as nested layers, plan then role, and commissioned research on rating rep performance without a composite metric.',
     'Formulated a repeatable AI evaluation method (rule-based tests, written grading criteria, 3 runs per case) that scored a QA plugin at 83.3% across 9 evaluations.',
     'Took charge of QA in Oct 2026 while staying on product, line-managing 3 analysts after interviewing candidates, and coached them in AI-assisted QA.',
-    'Organised the AI Foundations hackathon, mentoring all 10 QA and design participants to working demos from 9 practical specs and a 183-page Claude handbook; every QA on our initiative now has an AI project underway.',
+    'Organised the AI Foundations hackathon, mentoring all 10 QA and design participants to working demos from 9 practical specs; every QA on our initiative now has an AI project underway.',
     ],
   },
   {
