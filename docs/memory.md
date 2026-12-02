@@ -48,7 +48,7 @@ Drafts are in `docs/private/linkedin/` (not in git), including `profile-update.m
 
 Built by `node resume/build.mjs` from `src/content`; never edit the PDFs or the `.tex` by hand. The [site guide](design/site-guide.md) has the details.
 
-- **Template:** Jake's Resume (Overleaf), generated as `resume/Mahmood_Ahmad_Resume.tex` and compiled with Tectonic. Every Resume button opens that PDF. The dark PDF is still printed from HTML.
+- **Template:** Jake's Resume (Overleaf), generated as `resume/Mahmood_Ahmad.tex` and compiled with Tectonic. Every Resume button opens that PDF. The dark PDF is still printed from HTML.
 - **ATS first:** one column; standard headings in this order: Summary, Experience, Projects, Skills, Certifications, Awards, Talks and Events, Education. Contact details go in the body. No tables for alignment, no small caps, no icons. Keep ligatures off so words like "official" extract letter by letter.
 - **Summary uses the public title only:** "AI Product Analyst", never the official title in brackets (his call, 20 Nov 2026, repeated 22 Nov). The official title, Product Quality Analyst, is the role name in Experience.
 - **The summary sells him** (22 Nov 2026): why a company should hire him, covering everything he can do. Never the current company, never "I"; action words and adverbs. It sells results in implied first person, past tense ("Delivered AI features…", never "Consistently delivers"), opening with the most eye-catching result of his own work; no awards or competition wins in the summary, and never says "SaaS", years of experience, "AI Product Analyst" or certifications.
@@ -63,7 +63,7 @@ Built by `node resume/build.mjs` from `src/content`; never edit the PDFs or the 
 - **Experience starts at SQA Trainee.** The resume leaves out the UX internship and the WordPress role. The portfolio keeps the whole journey.
 - **Never a phone number or a location.** Keep Power BI, Visio, SQL and Python off the tool lists.
 - **Bullets lead with an action and an outcome**, backed by a real number where there is one.
-- **Check what a parser sees** after every change, with `pdftotext -enc UTF-8 -layout public/resumes/Mahmood_Ahmad_Resume.pdf -`.
+- **Check what a parser sees** after every change, with `pdftotext -enc UTF-8 -layout public/resumes/Mahmood_Ahmad.pdf -`.
 
 ## Design taste
 
