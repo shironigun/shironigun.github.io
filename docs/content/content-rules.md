@@ -5,7 +5,7 @@ What may and may not appear on the site and in this repository. The repository i
 ## Never publish
 
 - Where he is based: no city, country, region, time zone or local-time clock. (The university name stays as a credential.)
-- Employer internals: partner and integration names (one exception, his approval on 2 Dec 2026: Dealer Information Systems, named as the sister business unit whose partnership the revamp helped win), internal hostnames or environments, version numbers, ticket or work-item IDs, dealer or customer data, pricing tiers, security findings.
+- Employer internals: partner and integration names (one exception, his approval on 2 Dec 2026: Dealer Information Systems, named as the sister business unit whose partnership the revamp helped win); and, his approval on 2 Dec 2026 against advice, the resume's business figures: product revenue up 28% alongside the revamp, 10% of Dealer Information Systems dealers moved over, about 10 dealers in the AI trial and 137 assertions over 10 AI functions, internal hostnames or environments, version numbers, ticket or work-item IDs, dealer or customer data, pricing tiers, security findings.
 - Colleagues’ names, except the three people whose testimonials appear verbatim.
 - Hackathon participants’ names, internal team names and internal project codenames.
 - Programming languages or frameworks presented as his skills. He builds by directing AI agents.

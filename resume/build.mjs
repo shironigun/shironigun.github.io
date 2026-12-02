@@ -74,6 +74,8 @@ const OUT = PRIVATE ? 'docs/private/resume' : 'public/resumes';
 // Resume-only wording for a site bullet whose words the summary already uses (the 40% result moved into the summary).
 // Resume-only wording: the 40% result moved into the summary, and the earlier role's bullets fit on one line each.
 const RESUME_WORDING = {
+  'Helped win partnerships': 'Helped win partnerships with multiple sister units; the revamp made the CRM their client dealers’ choice, with 10% of Dealer Information Systems’ dealers moved over so far and further integrations opening.',
+  'Set the release gate': 'Set the release gate for LLM features, from commitment extraction to campaign copywriting: 137 assertions over 10 AI functions audit each instruction against observed outputs and benchmark 3 model endpoints on speed and compliance.',
   'Quantified about 40%': 'Kept critical escapes at zero for 6 straight iterations after rollout.',
   'Identified acceptance': 'Traced 68% of production bugs to acceptance-criteria gaps and designed Quality Gates, adopted by 3 other teams.',
   'Founded a product-knowledge': 'Founded a product-knowledge programme of 120+ classes for developers, QA and BA staff, with 60+ SOPs.',
@@ -143,7 +145,9 @@ const headline = person.title;
 // "Consistently delivers"), opening with the most eye-catching result of his work (no awards or competitions). It never
 // names a title, years of experience, the sector, the company, certifications or "I".
 // Two to three lines with the strongest numbers first (2 Dec 2026, after the underpaid.cv review).
-const summary = priv?.summary ?? `Led a UI overhaul serving 100% of dealers. Brought AI from idea to a dealer trial, accountable for requirements and the launch kit. Strengthened delivery with Quality Gates: about 40% less defect leakage within 6 months.`;
+// His call (2 Dec 2026): the resume the site serves carries his business figures (28% product revenue rise, about 10 dealers in
+// the AI trial, 10% of Dealer Information Systems dealers moved over, 137 assertions over 10 AI functions), as the application copy did.
+const summary = priv?.summary ?? `Led a UI overhaul serving 100% of dealers, part of a 28% rise in product revenue that met annual goals. Brought AI from idea to a trial about 10 dealers entered at once, accountable for requirements and the launch kit. Strengthened delivery with Quality Gates: about 40% less defect leakage within 6 months.`;
 // Projects, newest first by start date; one line each (under about 18 words), a verb first. No product name.
 // Eight projects, each linking to the work itself (2 Dec 2026: an external review flagged unverifiable work, and he asked
 // for more of the portfolio, product work first). Subsystem documentation and the plugin pages stay on the site.
