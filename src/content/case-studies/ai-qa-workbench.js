@@ -1,5 +1,5 @@
 // The AI QA workbench, rewritten 11 Nov 2026 in the round-2 voice. It is ADO_Tester, his own tool (his
-// decision, 11 Nov 2026): a June 2026 Python FastAPI prototype re-platformed to .NET 8; the workbench itself
+// decision, 11 Nov 2026): a June 2026 Python FastAPI prototype re-platformed to .NET 8; Redline itself
 // Built in the DIS AI Foundations cohort (July 2026), his wording of 20 Nov 2026. Never "four days" or "started a month earlier".
 // Sources, all read-only: the ADO_Tester repo (README, backend/README phase log B0 to B5+, CLAUDE.md,
 // docs/tool-concept-and-blueprint.md, the migration spec in git history at fcceba2, golden_capture.py,
@@ -15,7 +15,7 @@ export default {
   updated: 'November 2026',
   body: [
     { p: 'A new story lands in the sprint. Dana reads it, types two dozen test cases in the team’s format, runs them by hand, and copies two failures into two bug reports. Next sprint the story changes, and she does it all again.' },
-    { p: 'In the DIS AI Foundations cohort I built a tool so that Dana could spend that time reviewing and deciding instead. The AI QA workbench is that tool, and it is my own; in its repository it is called ADO_Tester. Working against Azure DevOps, sixteen specialised AI agents analyse a story, write test cases and automation, run the tests, sort the failures and draft the bugs, while a person reviews and approves the drafts before they are pushed.' },
+    { p: 'In the DIS AI Foundations cohort I built a tool so that Dana could spend that time reviewing and deciding instead. Redline is that tool, and it is my own. It began as the AI QA workbench, and in its repository it is called ADO_Tester. Working against Azure DevOps, sixteen specialised AI agents analyse a story, write test cases and automation, run the tests, sort the failures and draft the bugs, while a person reviews and approves the drafts before they are pushed.' },
     { p: 'I built it in the DIS AI Foundations cohort in July 2026, on a Python prototype I had moved to .NET with byte-for-byte parity tests. Below: the loop, the agents, the rewrite nobody was meant to notice, and the one place the yes was missing.' },
 
     { h2: 'At a glance' },
@@ -33,7 +33,7 @@ export default {
     { quote: 'Make automation the byproduct of testing a story, and the loop takes care of itself.' },
 
     { h2: 'Nine pages, one loop' },
-    { p: 'The workbench is a locally hosted web app with nine pages. Each page is one stage of the QA lifecycle, and together they form a loop: a story becomes test cases, the test cases become automation, the automation runs, and the failures become bug drafts.' },
+    { p: 'Redline is a locally hosted web app with nine pages. Each page is one stage of the QA lifecycle, and together they form a loop: a story becomes test cases, the test cases become automation, the automation runs, and the failures become bug drafts.' },
     { table: {
       columns: ['Page', 'What it does'],
       rows: [
@@ -103,7 +103,7 @@ export default {
         ['Check and run', 'Code verifier, Impact analyser, Failure triage, Failure explainer', 'Test steps checked against the code; the tests a build affects; each failure sorted as a real bug, flaky, a test issue or a stale test; a likely cause and fix in the run report'],
       ],
     }, caption: 'All sixteen agents, counted in the code in November 2026, grouped by the job they serve.' },
-    { p: 'The house style is written down as a spec the agents must follow. Titles follow one grammar (module, feature, then “Verify that…”), step one is always logging in, each step holds one action, and claims are tagged as taken from the code, taken from the ticket, assumed or unclear. A test case filed by the workbench looks exactly like one I would have typed.' },
+    { p: 'The house style is written down as a spec the agents must follow. Titles follow one grammar (module, feature, then “Verify that…”), step one is always logging in, each step holds one action, and claims are tagged as taken from the code, taken from the ticket, assumed or unclear. A test case filed by Redline looks exactly like one I would have typed.' },
 
     { h2: 'Seven rules it stands on' },
     { p: 'Before any code, I wrote down what the tool must never stop being. Every feature since has been checked against these.' },
@@ -144,7 +144,7 @@ export default {
     { lead: 'A Python prototype.', p: 'The first version authored tests, found bugs, kept a knowledge base and wrote a weekly board report. It proved the idea: an Analyst reads the story, a Tester writes house-style cases, and a person approves before anything is pushed.' },
     { lead: 'The plan, audited first.', p: 'Within weeks the prototype was worth keeping, so I decided to move it onto the stack our engineering teams already run and host. I had its plan audited against the live prototype before the rewrite began.' },
     { lead: 'Proving the rewrite.', p: 'The live prototype was the source of truth, and nothing was to be “improved” on the way. The next section tells it in full.' },
-    { lead: 'In the cohort.', p: 'I built the workbench into the QA loop: scan, generate, run, triage, file, and rerun only what a build affects.' },
+    { lead: 'In the cohort.', p: 'I built Redline into the QA loop: scan, generate, run, triage, file, and rerun only what a build affects.' },
     { lead: 'After the program.', p: 'Test authoring learned to check the existing test plan, so it stops proposing cases the team already has, and a UI phase added manual screen cases and browser scripts. Each feature followed one method: a design, a blueprint, a task list with acceptance criteria, then a build loop that takes one task at a time and commits only verified work.' },
     { timeline: [
       { when: '3 Jun 2026', title: 'First commit', detail: 'A Python prototype: author tests, find bugs, a knowledge base, a weekly report.' },
@@ -238,8 +238,8 @@ export default {
     },
 
     { h2: 'Bringing QA to the hackathon' },
-    { p: 'The DIS AI Foundations program was a five-day AI hackathon run jointly by our division and other Perseus Group divisions: a day of AI sessions, then four days to build. I joined the program with the QA team and built the workbench in that cohort.' },
-    { p: 'I extended the workbench for the people testing the product, with the QA loop: scan a module of the product’s API, mark each surface covered or gap, generate tests at three levels with their test cases, run them, record the run in the tracker, sort each failure, draft bugs for the real ones and post a summary to the team’s chat.' },
+    { p: 'The DIS AI Foundations program was a five-day AI hackathon run jointly by our division and other Perseus Group divisions: a day of AI sessions, then four days to build. I joined the program with the QA team and built Redline in that cohort.' },
+    { p: 'I extended Redline for the people testing the product, with the QA loop: scan a module of the product’s API, mark each surface covered or gap, generate tests at three levels with their test cases, run them, record the run in the tracker, sort each failure, draft bugs for the real ones and post a summary to the team’s chat.' },
     { p: 'The watcher closes the loop. On every new build it asks an agent which tests the changed files affect, runs only those, and says why.' },
     { photo: '/certifications/dis-ai-foundations-certificate.jpg', width: 1600, height: 1131, alt: 'Certificate of completion from Dealer Information Systems certifying that Mahmood Ahmad completed AI Foundations: From Developer to Orchestrator, dated 3 July 2026.', caption: 'Certificate of completion, AI Foundations: From Developer to Orchestrator, July 2026.' },
 
@@ -275,7 +275,7 @@ export default {
         chose: 'Only the tests the change affects',
         why: 'An agent matches the changed files to the tests and explains its choice. If the analysis keeps failing, the watcher runs the whole module, so speed never costs coverage.',
       },
-    ], caption: 'The product and architecture decisions behind the workbench, in my words.' },
+    ], caption: 'The product and architecture decisions behind Redline, in my words.' },
     { call: {
       saw: 'The Python prototype proved the idea, but it sat outside the stack our engineering teams already run and host.',
       decided: 'I rewrote it in .NET with the live prototype as the source of truth, proved the new version byte for byte against it, and only then retired the Python.',
@@ -287,9 +287,9 @@ export default {
     { p: 'Watch the amber gates, then the last road. On the pages, new test cases and bugs wait for a person. Run results and the chat summary are recorded without asking. And a results endpoint built for scripts files bugs on its own.' },
     {
       graph: {
-        lanes: [{ name: 'You' }, { name: 'The workbench' }, { name: 'Azure DevOps' }, { name: 'Team chat' }],
+        lanes: [{ name: 'You' }, { name: 'Redline' }, { name: 'Azure DevOps' }, { name: 'Team chat' }],
         nodes: [
-          { id: 'drafts', name: 'Drafts are ready', sub: 'test cases and bugs', lane: 1, row: 0, kind: 'ai', detail: 'On the pages, new test cases and bugs land as editable drafts in the workbench first.' },
+          { id: 'drafts', name: 'Drafts are ready', sub: 'test cases and bugs', lane: 1, row: 0, kind: 'ai', detail: 'On the pages, new test cases and bugs land as editable drafts in Redline first.' },
           { id: 'approve', name: 'Edit and approve', sub: 'every draft editable', lane: 0, row: 1, kind: 'gate', detail: 'You can change any draft. The bulk push sends only the ones you approved.' },
           { id: 'push', name: 'Approved drafts pushed', sub: 'pushing twice adds nothing', lane: 2, row: 2, kind: 'output', detail: 'Test cases and bugs from the pages are created and linked to their story, once.' },
           { id: 'run', name: 'A test run finishes', sub: 'QA Runs or the watcher', lane: 1, row: 3, kind: 'check', detail: 'The picked tests run and each failure is triaged.' },
@@ -333,9 +333,9 @@ export default {
     ] },
 
     { h2: 'Where it is now' },
-    { p: 'The workbench is a working tool that runs locally against Azure DevOps, and it can move into containers or onto a cloud database with a configuration change. Its last features landed at the end of July 2026.' },
+    { p: 'Redline is a working tool that runs locally against Azure DevOps, and it can move into containers or onto a cloud database with a configuration change. Its last features landed at the end of July 2026.' },
     { p: 'It has one known limit I keep in view: the local AI command line hits usage limits on very large stories, so a paid API is the better provider for the biggest jobs.' },
-    { p: 'A few weeks after the program I proposed an AI hackathon for our own QA and design team, which I organised and led. Several of the workbench’s ideas reappear in the QA Engineering Plugin I later published: the house style, triage before filing, and a person approving every write.' },
+    { p: 'A few weeks after the program I proposed an AI hackathon for our own QA and design team, which I organised and led. Several of Redline’s ideas reappear in the QA Engineering Plugin I later published: the house style, triage before filing, and a person approving every write.' },
 
     { h2: 'What I learned' },
     { quote: 'Make automation the byproduct of testing a story, and the loop takes care of itself.' },

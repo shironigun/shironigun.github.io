@@ -16,9 +16,9 @@ export const achievements = [
   { icon: 'trend', title: 'Promoted to Product Quality Analyst', detail: 'From Junior SQA Analyst in under two years, into a product-analyst role.', year: '2026' },
   { icon: 'users', title: 'Trained and onboarded QA analysts', detail: 'Trained two QA hires to independent sprint work, and onboarded new analysts in 2026.' },
   { icon: 'spark', title: 'AI Innovator of the Month', detail: 'For the UI and UX revamp and new features, delivered through agentic development and product thinking.', year: '2026', to: '/case-studies/design-phase' },
-  { icon: 'plug', title: 'Published a Claude Code marketplace', detail: '10 plugins and 38 skills, each built for one real job.', year: '2026', to: '/case-studies/claude-marketplace' },
+  { icon: 'plug', title: 'Published a Claude Code marketplace', detail: '11 plugins and 41 skills, each built for one real job.', year: '2026', to: '/case-studies/claude-marketplace' },
   { icon: 'calendar', title: 'Organised the AI Foundations hackathon', detail: 'Briefed, taught and mentored the QA and design team to working demonstrations, and was recognised with a certificate of appreciation.', year: '2026', to: '/case-studies/ai-foundations-hackathon' },
-  { icon: 'badge', title: 'Completed the DIS AI Foundations program', detail: 'Built the AI QA Workbench in the cohort of a five-day, cross-division AI hackathon.', year: '2026', to: '/case-studies/ai-qa-workbench' },
+  { icon: 'badge', title: 'Completed the DIS AI Foundations program', detail: 'Built Redline, first called the AI QA Workbench, in the cohort of a five-day, cross-division AI hackathon.', year: '2026', to: '/case-studies/ai-qa-workbench' },
   { icon: 'badge', title: 'Certified ScrumMaster® at 24', detail: 'Alongside ISTQB® CTFL and Microsoft Business Analysis Fundamentals.', year: '2024' },
 ];
 
@@ -55,7 +55,7 @@ export const events = [
     icon: 'mic',
     items: [
       { title: 'Postman API testing: proof of concept', when: '2025', date: '2025-04', detail: 'Presented a 35-slide evaluation of Postman to the entire division: the capabilities, plan limits, strengths and limitations, and a recommendation adopted by 5+ teams.', to: '/case-studies/postman-evaluation', links: [{ text: 'Present the slides', href: '/documents/postman-poc-presentation.pdf' }, { text: 'Read the evaluation', href: '/documents/postman-api-testing-evaluation.pdf' }] },
-      { title: 'The Lift: Why AI isn’t about 10x', when: 'Jun 2026', date: '2026-06', detail: 'Perseus Group’s AI Pulse session, alongside our R&D director: AI is a lift, not a multiplier. Context and clarity limit it, not coding ability, so domain knowledge is what turns AI into working solutions.' },
+      { title: 'The Lift: Why AI isn’t about 10x', when: 'Jun 2026', date: '2026-06', detail: 'Perseus Group’s AI Pulse session, presented with our R&D director and initiative manager on AI’s impact and the key takeaways: AI is a lift, not a multiplier. Context and clarity limit it, not coding ability, so domain knowledge is what turns AI into working solutions.' },
       { title: 'AI Foundations: From Doing to Directing', when: 'Aug 2026', date: '2026-08', detail: 'Opening session of the AI Foundations hackathon: Claude Projects, Skills, MCP servers, connectors, agents and workflows, with activities for each role and a live example on Azure DevOps MCP servers.', to: '/case-studies/ai-foundations-hackathon' },
     ],
   },

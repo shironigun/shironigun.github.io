@@ -13,7 +13,7 @@ export const person = {
 };
 
 export const contact = {
-  email: 'mehmood4129@gmail.com',
+  email: 'shironigun@gmail.com',
   linkedin: 'https://www.linkedin.com/in/shironigun',
   github: 'https://github.com/shironigun',
   pluginRepo: 'https://github.com/shironigun/marketplace',
@@ -73,7 +73,7 @@ export const roleMap = [
   { role: 'Business analyst', area: 'Product', icon: 'layers', proof: '70 user stories', to: '/how-i-work#requirements' },
   { role: 'Operator and strategist', area: 'Product', icon: 'trend', proof: '2026 roadmap structure', to: '/projects#product-decisions' },
   { role: 'Design collaborator', area: 'Design', icon: 'pen', proof: '7 product areas revamped', to: '/case-studies/design-phase' },
-  { role: 'AI prototyper', area: 'AI', icon: 'chip', proof: '38 skills published', to: '/case-studies/ai-prototyping' },
+  { role: 'AI prototyper', area: 'AI', icon: 'chip', proof: '41 skills published', to: '/case-studies/ai-prototyping' },
   { role: 'QA lead', area: 'Quality', icon: 'shield', proof: '~40% less defect leakage', to: '/case-studies/quality-gates' },
   { role: 'Scrum master', area: 'Delivery', icon: 'users', proof: 'Certified ScrumMaster', to: '/how-i-work' },
 ];
@@ -107,7 +107,7 @@ export const pillars = [
     metricLabel: 'skills in a public marketplace',
     roles: ['AI prototyper'],
     body: 'I design AI features, write the AI skills behind them, and build working software by directing AI agents with Claude Code.',
-    proof: 'AI prototypes such as Promise Tracker; a public Claude Code marketplace with 38 skills.',
+    proof: 'AI prototypes such as Promise Tracker; a public Claude Code marketplace with 41 skills.',
     link: { to: '/case-studies/ai-prototyping', text: 'AI product prototyping' },
   },
   {
@@ -127,7 +127,7 @@ export const log2026 = [
   { date: 'Nov', text: 'Led an AI feature’s product definition from concept to pilot. Wrote a how-to standard and the first complete feature guide for dealers, revised with the support team.' },
   { date: 'Oct', text: 'Published a Claude Code marketplace on GitHub.' },
   { date: 'Aug', text: 'Organised and led the AI Foundations hackathon, opened it with “AI Foundations: From Doing to Directing”, and wrote a 183-page Claude handbook for the division.' },
-  { date: 'Jul', text: 'Completed the DIS AI Foundations program and built the AI QA Workbench in the cohort.' },
+  { date: 'Jul', text: 'Completed the DIS AI Foundations program and built Redline, first called the AI QA Workbench, in the cohort.' },
   { date: 'Apr', text: 'Started a full UI and UX revamp of our dealership CRM through agentic coding.' },
   { date: 'Jan', text: 'Promoted to Product Quality Analyst.' },
 ];
