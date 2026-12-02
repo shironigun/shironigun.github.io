@@ -31,16 +31,13 @@ process.chdir(root);
 const vite = await createServer({ root, server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error' });
 const { experience, education, certifications } = await vite.ssrLoadModule('/src/content/profile.js');
 const { person, contact, recognition, tools } = await vite.ssrLoadModule('/src/content/site.js');
-// The resume lists a focused set of skills that the experience above does not already show in words (2 Dec 2026, his rule:
-// no word repeated across the resume), then one line of tools. The site keeps the full LinkedIn list.
+// The resume lists only the keywords product-manager and AI product roles search for (his call, 2 Dec 2026), none repeating a
+// word from the experience above, then one line of tools. The site keeps the full LinkedIn list.
 const resumeSkills = [
-  { group: 'Product', items: ['Discovery', 'Prioritisation', 'Business analysis', 'SQL', 'Stakeholder alignment'] },
+  { group: 'Product', items: ['Discovery', 'Go-to-market', 'Business analysis', 'Product analytics (SQL)', 'Stakeholder alignment', 'UX'] },
   { group: 'AI', items: ['Generative AI', 'Prompt design', 'LLM workflows'] },
-  { group: 'Design', items: ['UX', 'Visual hierarchy', 'Interaction patterns'] },
-  { group: 'Quality', items: ['QA strategy', 'API contracts'] },
-  { group: 'Agile', items: ['Scrum (CSM®)', 'Backlog refinement', 'Workshops'] },
 ];
-const resumeToolLine = ['Claude Code, Design and Motion', 'MCP', 'Figma Make', 'Azure DevOps', 'Jira', 'Aha!', 'Playwright', 'Selenium', 'Postman', 'TestRail'];
+const resumeToolLine = ['Jira', 'Azure DevOps', 'Figma Make', 'Claude Code', 'MCP', 'Postman'];
 const skillGroups = [...resumeSkills, { group: 'Tools', items: resumeToolLine }];
 const { recentEvents } = await vite.ssrLoadModule('/src/content/achievements.js');
 await vite.close();
@@ -89,7 +86,7 @@ const swap = (b) => {
   return own ? RESUME_WORDING[own] : b;
 };
 // Resume-only links inside bullets, so a recruiter can open the work.
-const BULLET_LINKS = { '183-page Claude handbook': 'https://shironigun.github.io/documents/working-with-claude-eleven-building-blocks.pdf', 'Selenium WebDriver cheat sheet': 'https://shironigun.github.io/documents/selenium-csharp-notes.pdf' };
+const BULLET_LINKS = { 'Selenium WebDriver cheat sheet': 'https://shironigun.github.io/documents/selenium-csharp-notes.pdf' };
 const perseusRoles = experience.filter((r) => r.start >= '2023-12');
 const trainee = perseusRoles.find((r) => r.role === 'SQA Trainee');
 const resumeRoles = perseusRoles
