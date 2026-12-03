@@ -15,7 +15,7 @@ export default {
   updated: 'November 2026',
   body: [
     { p: 'A new story lands in the sprint. Dana reads it, types two dozen test cases in the team’s format, runs them by hand, and copies two failures into two bug reports. Next sprint the story changes, and she does it all again.' },
-    { p: 'In the DIS AI Foundations cohort I built a tool so that Dana could spend that time reviewing and deciding instead. Redline is that tool, and it is my own. It began as the AI QA workbench, and in its repository it is called ADO_Tester. Working against Azure DevOps, sixteen specialised AI agents analyse a story, write test cases and automation, run the tests, sort the failures and draft the bugs, while a person reviews and approves the drafts before they are pushed.' },
+    { p: 'In the DIS AI Foundations cohort I built a tool so that Dana could spend that time reviewing and deciding instead. Redline is that tool, and it is my own. It began as the AI QA workbench, and in its repository it is called ADO_Tester. Working against Azure DevOps, nineteen specialised AI agents analyse a story, write test cases and automation, run the tests, sort the failures and draft the bugs, while a person reviews and approves the drafts before they are pushed.' },
     { p: 'I built it in the DIS AI Foundations cohort in July 2026, on a Python prototype I had moved to .NET with byte-for-byte parity tests. Below: the loop, the agents, the rewrite nobody was meant to notice, and the one place the yes was missing.' },
 
     { h2: 'At a glance' },
@@ -25,7 +25,7 @@ export default {
       'I re-platformed it from Python to .NET, and proved the rewrite with golden-file tests and adversarial audits before retiring the original.',
       'In the DIS AI Foundations cohort I built it into a full loop: scan, generate, run, triage, and rerun only what a change affects.',
     ] },
-    { numbers: [['16', 'specialised AI agents, counted in the code'], ['9', 'pages, from a story to a weekly report'], ['3', 'levels of API test, each paired with its test case'], ['367', 'behaviours checked before the rewrite began']] },
+    { numbers: [['19', 'specialised AI agents, counted in the code'], ['9', 'pages, from a story to a weekly report'], ['3', 'levels of API test, each paired with its test case'], ['367', 'behaviours checked before the rewrite began']] },
 
     { h2: 'The repetitive-work loop' },
     { p: 'Much of Dana’s week is repetitive work. Repetitive steps take time that could go into judgement and automation, so the next regression is run by hand too. Automation, when it happens at all, is written separately, so it drifts away from the test cases it was meant to match.' },
@@ -92,17 +92,17 @@ export default {
       caption: 'The agent map as a data flow: from a module scan to filed bugs and the weekly report. The amber gates are you.',
     },
 
-    { h2: 'Sixteen agents, one job each' },
+    { h2: 'Nineteen agents, one job each' },
     { p: 'Each agent wraps one swappable AI client, streams its output live, and does exactly one job. They group by the stage of the loop they serve.' },
     { table: {
       columns: ['Job', 'Agents', 'What they produce'],
       rows: [
-        ['Understand', 'Analyst, Code behaviour, Module analyser, Knowledge extractor, Schema mapper', 'A structured reading of the story; what the code really does, in plain words; a module’s API marked covered or gap; knowledge-base pages written from the code; the database mapped to what a tester looks up'],
-        ['Write', 'Tester, UI case author, Bug writer', 'House-style test cases for the API and the screen, and bug drafts that set the expected result against the actual one and the code'],
+        ['Understand', 'Analyst, UI analyst, Code behaviour, Module analyser, Knowledge extractor, Schema mapper', 'A structured reading of the story; a module’s screens read from its brief and its front-end code; what the code really does, in plain words; a module’s API marked covered or gap; knowledge-base pages written from the code; the database mapped to what a tester looks up'],
+        ['Write', 'Tester, two UI case authors, Bug writer', 'House-style test cases for the API and the screen, and bug drafts that set the expected result against the actual one and the code'],
         ['Automate', 'Contract, Endpoint and Workflow generators; End-to-end generator', 'Playwright tests at three API levels (response shape; status, sign-in and validation; chained business flows), and browser tests from a documented flow'],
-        ['Check and run', 'Code verifier, Impact analyser, Failure triage, Failure explainer', 'Test steps checked against the code; the tests a build affects; each failure sorted as a real bug, flaky, a test issue or a stale test; a likely cause and fix in the run report'],
+        ['Check and run', 'Code verifier, Impact analyser, Failure triage, Failure explainer, Failure analyst', 'Test steps checked against the code; the tests a build affects; each failure sorted as a real bug, flaky, a test issue or a stale test; a likely cause and fix in the run report; a plain-English account of why a screen test failed'],
       ],
-    }, caption: 'All sixteen agents, counted in the code in November 2026, grouped by the job they serve.' },
+    }, caption: 'All nineteen agents, counted in the code in December 2026, grouped by the job they serve.' },
     { p: 'The house style is written down as a spec the agents must follow. Titles follow one grammar (module, feature, then “Verify that…”), step one is always logging in, each step holds one action, and claims are tagged as taken from the code, taken from the ticket, assumed or unclear. A test case filed by Redline looks exactly like one I would have typed.' },
 
     { h2: 'Seven rules it stands on' },

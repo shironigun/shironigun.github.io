@@ -85,7 +85,7 @@ The sections below mirror the site's content files (`src/content/*.js`) as of No
 
 - **Product** (Business analyst, Operator and strategist): I run discovery, turn the product vision into a roadmap, epics and user stories, and work through product decisions with the Product Owner. *Proof:* 70 user stories and the 2026 roadmap structure this year.
 - **Design** (Design collaborator): I brief the designer on the business rules, review each design against the component library before development, and prototype ideas that people can click. *Proof:* Introduced a structured design phase into delivery; revamped seven product areas.
-- **AI** (AI prototyper): I design AI features, write the AI skills behind them, and build working software by directing AI agents with Claude Code. *Proof:* AI prototypes such as Promise Tracker; a public Claude Code marketplace with 38 skills.
+- **AI** (AI prototyper): I design AI features, write the AI skills behind them, and build working software by directing AI agents with Claude Code. *Proof:* AI prototypes such as Promise Tracker; a public Claude Code marketplace with 41 skills.
 - **Quality and delivery** (QA lead, Scrum master): I lead the QA team, run the sprint board and ceremonies, and set the quality bar features ship against. *Proof:* Quality Gates adopted by 3 teams: about 40% less defect leakage (by his own tracking), zero critical defects across 6 sprints.
 
 ## Experience
