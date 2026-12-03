@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="256" viewBox="0 0 1280 256" role="img" aria-label="Career journey: 2021 to 2023, UX and web design; 2023 to 2025, Software quality; 2026 to now, AI product analysis" font-family="Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title>Career journey: 2021 to 2023, UX and web design; 2023 to 2025, Software quality; 2026 to now, AI product analysis</title>
+<defs><pattern id="journey-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.06)"/></pattern></defs>
+<rect width="1280" height="256" rx="18" fill="#0F1115"/>
+<rect width="1280" height="256" rx="18" fill="url(#journey-dots)"/>
+<rect x=".5" y=".5" width="1279" height="255" rx="18" fill="none" stroke="#262A32"/>
+<text x="40" y="34" text-anchor="start" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#8E939C">CAREER JOURNEY</text>
+<rect x="40" y="52" width="44" height="44" rx="12.32" fill="#C3A2FF" fill-opacity="0.22400000000000003" stroke="#C3A2FF" stroke-opacity=".35"/>
+<g transform="translate(48.8 60.8) scale(1.0999999999999999)" fill="#C3A2FF"><path d="M7 14c-1.66 0-3 1.34-3 3 0 1.31-1.16 2-2 2 .92 1.22 2.49 2 4 2 2.21 0 4-1.79 4-4 0-1.66-1.34-3-3-3m13.71-9.37-1.34-1.34a.996.996 0 0 0-1.41 0L9 12.25 11.75 15l8.96-8.96c.39-.39.39-1.02 0-1.41"/></g>
+<text x="98" y="70" font-size="13" font-weight="600" fill="#8E939C">2021 to 2023</text>
+<text x="98" y="92" font-size="19" font-weight="700" fill="#ECEDEF" font-family="'Schibsted Grotesk', Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">UX and web design</text>
+<rect x="44" y="144" width="384" height="4" rx="2" fill="#C3A2FF" fill-opacity=".45"/>
+<circle cx="74" cy="146" r="7" fill="#0F1115" stroke="#C3A2FF" stroke-width="3"/>
+<text x="66" y="182" font-size="13" fill="#8E939C">Oct 2021</text>
+<text x="66" y="204" font-size="15.5" font-weight="700" fill="#ECEDEF" font-family="'Schibsted Grotesk', Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">UX Designer, intern</text>
+<circle cx="274" cy="146" r="7" fill="#0F1115" stroke="#C3A2FF" stroke-width="3"/>
+<text x="266" y="182" font-size="13" fill="#8E939C">Sep 2022</text>
+<text x="266" y="204" font-size="15.5" font-weight="700" fill="#ECEDEF" font-family="'Schibsted Grotesk', Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">WordPress Designer</text>
+<rect x="440" y="52" width="44" height="44" rx="12.32" fill="#E8A84E" fill-opacity="0.22400000000000003" stroke="#E8A84E" stroke-opacity=".35"/>
+<g transform="translate(448.8 60.8) scale(1.0999999999999999)" fill="#E8A84E"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/></g>
+<text x="498" y="70" font-size="13" font-weight="600" fill="#8E939C">2023 to 2025</text>
+<text x="498" y="92" font-size="19" font-weight="700" fill="#ECEDEF" font-family="'Schibsted Grotesk', Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">Software quality</text>
+<rect x="444" y="144" width="384" height="4" rx="2" fill="#E8A84E" fill-opacity=".45"/>
+<circle cx="474" cy="146" r="7" fill="#0F1115" stroke="#E8A84E" stroke-width="3"/>
+<text x="466" y="182" font-size="13" fill="#8E939C">Dec 2023</text>
+<text x="466" y="204" font-size="15.5" font-weight="700" fill="#ECEDEF" font-family="'Schibsted Grotesk', Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">SQA Trainee</text>
+<circle cx="674" cy="146" r="7" fill="#0F1115" stroke="#E8A84E" stroke-width="3"/>
+<text x="666" y="182" font-size="13" fill="#8E939C">Feb 2024</text>
+<text x="666" y="204" font-size="15.5" font-weight="700" fill="#ECEDEF" font-family="'Schibsted Grotesk', Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">Junior SQA Analyst</text>
+<rect x="840" y="52" width="44" height="44" rx="12.32" fill="#8FA3FF" fill-opacity="0.22400000000000003" stroke="#8FA3FF" stroke-opacity=".35"/>
+<g transform="translate(848.8 60.8) scale(1.0999999999999999)" fill="#8FA3FF"><path d="m19 9 1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25z"/></g>
+<text x="898" y="70" font-size="13" font-weight="600" fill="#8E939C">2026 to now</text>
+<text x="898" y="92" font-size="19" font-weight="700" fill="#ECEDEF" font-family="'Schibsted Grotesk', Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">AI product analysis</text>
+<rect x="844" y="144" width="384" height="4" rx="2" fill="#8FA3FF" fill-opacity=".45"/>
+<circle cx="874" cy="146" r="9" fill="#8FA3FF" stroke="#8FA3FF" stroke-width="3"/>
+<text x="866" y="182" font-size="13" fill="#8E939C">Jan 2026</text>
+<text x="866" y="204" font-size="15.5" font-weight="700" fill="#ECEDEF" font-family="'Schibsted Grotesk', Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">Product Quality</text>
+<text x="866" y="223" font-size="15.5" font-weight="700" fill="#ECEDEF" font-family="'Schibsted Grotesk', Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">Analyst</text>
+</svg>

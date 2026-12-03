@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="252" viewBox="0 0 600 252" role="img" aria-label="Claude Code marketplace: 41 skills across 11 published plugins. Public" font-family="Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title>Claude Code marketplace: 41 skills across 11 published plugins. Public</title>
+<defs><pattern id="claude-marketplace-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="rgba(20,22,27,0.06)"/></pattern></defs>
+<rect width="600" height="252" rx="18" fill="#FAFAF7"/>
+<rect width="600" height="252" rx="18" fill="url(#claude-marketplace-dots)"/>
+<rect x=".5" y=".5" width="599" height="251" rx="18" fill="none" stroke="#E3E3DD"/>
+<rect x="0" y="0" width="600" height="252" rx="18" fill="none"/>
+<rect x="32" y="30" width="56" height="56" rx="15.680000000000001" fill="#0B7A6E" fill-opacity="0.128" stroke="#0B7A6E" stroke-opacity=".35"/>
+<g transform="translate(43.2 41.2) scale(1.4000000000000001)" fill="#0B7A6E"><path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7s2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11"/></g>
+<rect x="486.4" y="40" width="81.6" height="28" rx="14" fill="#0B7A55" fill-opacity="0.11199999999999999" stroke="#0B7A55" stroke-opacity=".4"/>
+<circle cx="501.4" cy="54" r="3.5" fill="#0B7A55"/>
+<text x="511.4" y="58.5" font-size="12.5" font-weight="600" fill="#0B7A55">Public</text>
+<text x="32" y="122" font-size="25" font-weight="700" fill="#14161B" font-family="'Schibsted Grotesk', Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">Claude Code marketplace</text>
+<text x="32" y="218"><tspan font-size="38" font-weight="700" fill="#0B7A6E" font-family="'Schibsted Grotesk', Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">41</tspan><tspan dx="12" font-size="14.5" fill="#63676F">skills across 11 published plugins</tspan></text>
+</svg>

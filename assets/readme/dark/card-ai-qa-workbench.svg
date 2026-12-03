@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="252" viewBox="0 0 600 252" role="img" aria-label="Redline: 16 specialised AI agents. Completed" font-family="Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title>Redline: 16 specialised AI agents. Completed</title>
+<defs><pattern id="ai-qa-workbench-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.06)"/></pattern></defs>
+<rect width="600" height="252" rx="18" fill="#0F1115"/>
+<rect width="600" height="252" rx="18" fill="url(#ai-qa-workbench-dots)"/>
+<rect x=".5" y=".5" width="599" height="251" rx="18" fill="none" stroke="#262A32"/>
+<rect x="0" y="0" width="600" height="252" rx="18" fill="none"/>
+<g transform="translate(32 30) scale(0.875)">
+<rect x="1" y="1" width="62" height="62" rx="13" fill="#0b0e16" stroke="#3a4670" stroke-width="2"/>
+<rect x="12" y="14" width="30" height="6" rx="3" fill="#e7e9f0"/><rect x="12" y="29" width="34" height="6" rx="3" fill="#ff3b4e"/>
+<circle cx="53" cy="32" r="4" fill="#ff3b4e"/><rect x="12" y="44" width="22" height="6" rx="3" fill="#e7e9f0"/></g>
+<rect x="463.6" y="40" width="104.39999999999999" height="28" rx="14" fill="#8E939C" fill-opacity="0.196" stroke="#8E939C" stroke-opacity=".4"/>
+<circle cx="478.6" cy="54" r="3.5" fill="#8E939C"/>
+<text x="488.6" y="58.5" font-size="12.5" font-weight="600" fill="#8E939C">Completed</text>
+<text x="32" y="122" font-size="25" font-weight="700" fill="#ECEDEF" font-family="'Schibsted Grotesk', Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">Redline</text>
+<text x="32" y="218"><tspan font-size="38" font-weight="700" fill="#4FD1C0" font-family="'Schibsted Grotesk', Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">16</tspan><tspan dx="12" font-size="14.5" fill="#8E939C">specialised AI agents</tspan></text>
+</svg>

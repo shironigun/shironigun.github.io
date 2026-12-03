@@ -191,6 +191,13 @@ Head clicks:
 
 Rebuild after changing the experience, and never add a phone number or a location.
 
+## README
+
+The repository's README is the portfolio's front page on GitHub. Its pictures live in `assets/readme/`, in a `light/` and a `dark/` version that the README swaps with the reader's theme (`<picture>`). Neither folder is part of the site build.
+
+- `node assets/readme/generate.mjs` draws the six roles (`roleMap` in `site.js`), the ten project cards (name, status and headline number from `projects.js`; the list is `CARDS` in the script), the career journey (`journey.js`) and how the site is built. Re-run it after changing any of those, so the README says what the site says.
+- `node assets/readme/screens.mjs [url]` retakes the hero: Home's first screen in each theme, framed as a browser window. It defaults to the live site and needs Chrome or Edge (`CHROME_PATH`). Re-run it after a visible change to Home's first screen.
+
 ## Quality checks
 
 `scripts/qa-sweep.browser.js` checks every route at five widths (360, 768, 1100, 1440 and 1920 px). With the dev server running, open the site, paste the script into the browser console, and wait for `QA sweep` to print. It reports page overflow, h1 count, heading order, duplicate ids, missing alt text, unnamed controls, text under 12 px, raw document links, and any word listed in `docs/private/blocked-words.txt` (kept out of the public repo, one per line).

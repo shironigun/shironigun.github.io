@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="252" viewBox="0 0 600 252" role="img" aria-label="AI Promise Tracker: 0 replies sent without a manager’s click. In pilot" font-family="Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title>AI Promise Tracker: 0 replies sent without a manager’s click. In pilot</title>
+<defs><pattern id="promise-tracker-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.06)"/></pattern></defs>
+<rect width="600" height="252" rx="18" fill="#0F1115"/>
+<rect width="600" height="252" rx="18" fill="url(#promise-tracker-dots)"/>
+<rect x=".5" y=".5" width="599" height="251" rx="18" fill="none" stroke="#262A32"/>
+<rect x="0" y="0" width="600" height="252" rx="18" fill="none"/>
+<rect x="32" y="30" width="56" height="56" rx="15.680000000000001" fill="#4FD1C0" fill-opacity="0.22400000000000003" stroke="#4FD1C0" stroke-opacity=".35"/>
+<g transform="translate(43.2 41.2) scale(1.4000000000000001)" fill="#4FD1C0"><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1m-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1"/></g>
+<rect x="471.2" y="40" width="96.8" height="28" rx="14" fill="#8FA3FF" fill-opacity="0.196" stroke="#8FA3FF" stroke-opacity=".4"/>
+<circle cx="486.2" cy="54" r="3.5" fill="#8FA3FF"/>
+<text x="496.2" y="58.5" font-size="12.5" font-weight="600" fill="#8FA3FF">In pilot</text>
+<text x="32" y="122" font-size="25" font-weight="700" fill="#ECEDEF" font-family="'Schibsted Grotesk', Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">AI Promise Tracker</text>
+<text x="32" y="218"><tspan font-size="38" font-weight="700" fill="#4FD1C0" font-family="'Schibsted Grotesk', Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">0</tspan><tspan dx="12" font-size="14.5" fill="#8E939C">replies sent without a manager’s click</tspan></text>
+</svg>
