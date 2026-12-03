@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="252" viewBox="0 0 600 252" role="img" aria-label="Beacon: 1 file offline report, filters still working. Public" font-family="Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title>Beacon: 1 file offline report, filters still working. Public</title>
+<defs><pattern id="beacon-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.06)"/></pattern></defs>
+<rect width="600" height="252" rx="18" fill="#0F1115"/>
+<rect width="600" height="252" rx="18" fill="url(#beacon-dots)"/>
+<rect x=".5" y=".5" width="599" height="251" rx="18" fill="none" stroke="#262A32"/>
+<rect x="0" y="0" width="600" height="252" rx="18" fill="none"/>
+<rect x="32" y="30" width="56" height="56" rx="15.680000000000001" fill="#0D151B" stroke="#262A32"/>
+<g transform="translate(42.08 40.08) scale(1.4933333333333334)" fill="#4c9be8"><path d="M21 8c-1.45 0-2.26 1.44-1.93 2.51l-3.55 3.56c-.3-.09-.74-.09-1.04 0l-2.55-2.55C12.27 10.45 11.46 9 10 9c-1.45 0-2.27 1.44-1.93 2.52l-4.56 4.55C2.44 15.74 1 16.55 1 18c0 1.1.9 2 2 2 1.45 0 2.26-1.44 1.93-2.51l4.55-4.56c.3.09.74.09 1.04 0l2.55 2.55C12.73 16.55 13.54 18 15 18c1.45 0 2.27-1.44 1.93-2.52l3.56-3.55c1.07.33 2.51-.48 2.51-1.93 0-1.1-.9-2-2-2"/><path d="m15 9 .94-2.07L18 6l-2.06-.93L15 3l-.92 2.07L12 6l2.08.93zM3.5 11 4 9l2-.5L4 8l-.5-2L3 8l-2 .5L3 9z"/></g>
+<rect x="486.4" y="40" width="81.6" height="28" rx="14" fill="#43C48E" fill-opacity="0.196" stroke="#43C48E" stroke-opacity=".4"/>
+<circle cx="501.4" cy="54" r="3.5" fill="#43C48E"/>
+<text x="511.4" y="58.5" font-size="12.5" font-weight="600" fill="#43C48E">Public</text>
+<text x="32" y="122" font-size="25" font-weight="700" fill="#ECEDEF" font-family="'Schibsted Grotesk', Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">Beacon</text>
+<text x="32" y="218"><tspan font-size="38" font-weight="700" fill="#8FA3FF" font-family="'Schibsted Grotesk', Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">1 file</tspan><tspan dx="12" font-size="14.5" fill="#8E939C">offline report, filters still working</tspan></text>
+</svg>

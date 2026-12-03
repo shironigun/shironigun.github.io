@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="252" viewBox="0 0 600 252" role="img" aria-label="AI product prototyping: 3 AI prototypes so far. Ongoing" font-family="Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title>AI product prototyping: 3 AI prototypes so far. Ongoing</title>
+<defs><pattern id="ai-prototyping-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.06)"/></pattern></defs>
+<rect width="600" height="252" rx="18" fill="#0F1115"/>
+<rect width="600" height="252" rx="18" fill="url(#ai-prototyping-dots)"/>
+<rect x=".5" y=".5" width="599" height="251" rx="18" fill="none" stroke="#262A32"/>
+<rect x="0" y="0" width="600" height="252" rx="18" fill="none"/>
+<rect x="32" y="30" width="56" height="56" rx="15.680000000000001" fill="#4FD1C0" fill-opacity="0.22400000000000003" stroke="#4FD1C0" stroke-opacity=".35"/>
+<g transform="translate(43.2 41.2) scale(1.4000000000000001)" fill="#4FD1C0"><path d="M11.71 17.99C8.53 17.84 6 15.22 6 12c0-3.31 2.69-6 6-6 3.22 0 5.84 2.53 5.99 5.71l-2.1-.63C15.48 9.31 13.89 8 12 8c-2.21 0-4 1.79-4 4 0 1.89 1.31 3.48 3.08 3.89zM22 12c0 .3-.01.6-.04.9l-1.97-.59c.01-.1.01-.21.01-.31 0-4.42-3.58-8-8-8s-8 3.58-8 8 3.58 8 8 8c.1 0 .21 0 .31-.01l.59 1.97c-.3.03-.6.04-.9.04-5.52 0-10-4.48-10-10S6.48 2 12 2s10 4.48 10 10m-3.77 4.26L22 15l-10-3 3 10 1.26-3.77 4.27 4.27 1.98-1.98z"/></g>
+<rect x="478.8" y="40" width="89.19999999999999" height="28" rx="14" fill="#8FA3FF" fill-opacity="0.196" stroke="#8FA3FF" stroke-opacity=".4"/>
+<circle cx="493.8" cy="54" r="3.5" fill="#8FA3FF"/>
+<text x="503.8" y="58.5" font-size="12.5" font-weight="600" fill="#8FA3FF">Ongoing</text>
+<text x="32" y="122" font-size="25" font-weight="700" fill="#ECEDEF" font-family="'Schibsted Grotesk', Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">AI product prototyping</text>
+<text x="32" y="218"><tspan font-size="38" font-weight="700" fill="#4FD1C0" font-family="'Schibsted Grotesk', Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">3</tspan><tspan dx="12" font-size="14.5" fill="#8E939C">AI prototypes so far</tspan></text>
+</svg>

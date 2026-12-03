@@ -80,6 +80,7 @@ Built by `node resume/build.mjs` from `src/content`; never edit the PDFs or the 
 - Check changes in the browser (desktop, phone, light and dark) before calling them done.
 - Prefers action to questions, except for genuine taste decisions.
 - Keep the docs current: [decisions.md](decisions.md), [content/about-mahmood.md](content/about-mahmood.md) and the [site guide](design/site-guide.md).
+- **READMEs** (3 Dec 2026): open with a hero picture; pictures are real art (generated SVG or screenshots) with short labels, never Mermaid; How it works is always shown expanded, never folded. This repository's README pictures come from `src/content` (`node assets/readme/generate.mjs`); retake the hero (`node assets/readme/screens.mjs`) after a visible change to Home's first screen.
 
 ## Open items
 

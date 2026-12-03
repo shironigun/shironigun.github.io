@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="252" viewBox="0 0 600 252" role="img" aria-label="Design phase and UI revamp: 7 product areas revamped. Part of how we work" font-family="Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title>Design phase and UI revamp: 7 product areas revamped. Part of how we work</title>
+<defs><pattern id="design-phase-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.06)"/></pattern></defs>
+<rect width="600" height="252" rx="18" fill="#0F1115"/>
+<rect width="600" height="252" rx="18" fill="url(#design-phase-dots)"/>
+<rect x=".5" y=".5" width="599" height="251" rx="18" fill="none" stroke="#262A32"/>
+<rect x="0" y="0" width="600" height="252" rx="18" fill="none"/>
+<rect x="32" y="30" width="56" height="56" rx="15.680000000000001" fill="#C3A2FF" fill-opacity="0.22400000000000003" stroke="#C3A2FF" stroke-opacity=".35"/>
+<g transform="translate(43.2 41.2) scale(1.4000000000000001)" fill="#C3A2FF"><path d="m16.24 11.51 1.57-1.57-3.75-3.75-1.57 1.57-4.14-4.13c-.78-.78-2.05-.78-2.83 0l-1.9 1.9c-.78.78-.78 2.05 0 2.83l4.13 4.13L3 17.25V21h3.75l4.76-4.76 4.13 4.13c.95.95 2.23.6 2.83 0l1.9-1.9c.78-.78.78-2.05 0-2.83zm-7.06-.44L5.04 6.94l1.89-1.9L8.2 6.31 7.02 7.5l1.41 1.41 1.19-1.19 1.45 1.45zm7.88 7.89-4.13-4.13 1.9-1.9 1.45 1.45-1.19 1.19 1.41 1.41 1.19-1.19 1.27 1.27zm3.65-11.92c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.47-.47-1.12-.29-1.41 0l-1.83 1.83 3.75 3.75z"/></g>
+<rect x="387.6" y="40" width="180.4" height="28" rx="14" fill="#43C48E" fill-opacity="0.196" stroke="#43C48E" stroke-opacity=".4"/>
+<circle cx="402.6" cy="54" r="3.5" fill="#43C48E"/>
+<text x="412.6" y="58.5" font-size="12.5" font-weight="600" fill="#43C48E">Part of how we work</text>
+<text x="32" y="122" font-size="25" font-weight="700" fill="#ECEDEF" font-family="'Schibsted Grotesk', Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">Design phase and UI revamp</text>
+<text x="32" y="218"><tspan font-size="38" font-weight="700" fill="#C3A2FF" font-family="'Schibsted Grotesk', Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">7</tspan><tspan dx="12" font-size="14.5" fill="#8E939C">product areas revamped</tspan></text>
+</svg>
