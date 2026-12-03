@@ -37,9 +37,9 @@ export const hero = {
   now: 'Leading AI feature definition, prototyping and evaluation, alongside the QA team.',
 };
 
-// Time since joining on 12 December 2023, worked out when the page loads: whole tenths of a
+// Time since joining on 14 December 2023, worked out when the page loads: whole tenths of a
 // year, rounded down, so the figure never overstates.
-export const joined = new Date(2023, 11, 12);
+export const joined = new Date(2023, 11, 14);
 export const tenureYears = Math.floor(((Date.now() - joined.getTime()) / (365.2425 * 86400000)) * 10) / 10;
 export const tenure = `${tenureYears}+`;
 
@@ -103,7 +103,7 @@ export const pillars = [
   {
     name: 'AI',
     icon: 'chip',
-    metric: '30',
+    metric: '41',
     metricLabel: 'skills in a public marketplace',
     roles: ['AI prototyper'],
     body: 'I design AI features, write the AI skills behind them, and build working software by directing AI agents with Claude Code.',

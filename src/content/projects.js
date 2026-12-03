@@ -430,7 +430,7 @@ const allProjects = [
     status: 'completed',
     year: '2026',
     quarters: ['2026-Q3', '2026-Q3'],
-    kpi: ['16', 'specialised AI agents'],
+    kpi: ['19', 'specialised AI agents'],
     delivered: [
       'Designed the system and specified every agent and flow',
       'Took a user story through to test cases, automation, runs and bug reports',
