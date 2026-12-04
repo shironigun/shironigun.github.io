@@ -179,6 +179,14 @@ export default function ProjectDialog({ item, position, total, onClose, onPrev, 
                       </DocButton>
                     </li>
                   ))}
+                  {item.demo && (
+                    <li>
+                      <a href={item.demo} target="_blank" rel="noopener" className={styles.relatedLink}>
+                        <span className={styles.relatedIcon}><ExternalIcon width="16" height="16" /></span>
+                        <span><strong>Live demo</strong><span>Sample data, no sign-in</span></span>
+                      </a>
+                    </li>
+                  )}
                   {item.href && (
                     <li>
                       <a href={item.href} target="_blank" rel="noopener" className={styles.relatedLink}>
@@ -187,7 +195,7 @@ export default function ProjectDialog({ item, position, total, onClose, onPrev, 
                       </a>
                     </li>
                   )}
-                  {!story && !documents.length && !item.href && (
+                  {!story && !documents.length && !item.href && !item.demo && (
                     <li className={styles.none}>No write-up yet. The description covers it.</li>
                   )}
                 </ul>
