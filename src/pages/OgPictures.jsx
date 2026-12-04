@@ -315,11 +315,15 @@ const PICKED = {
   'ai-qa-workbench': 222, // blue
   'claude-marketplace': 140, // green
   'ai-foundations-hackathon': 268, // violet
-  beacon: 0, // red
   'hackathon-2025': 192, // cyan
+};
+// Products with a brand of their own keep its exact colours (Beacon's lighthouse is drawn in Beacon blue).
+const BRAND = {
+  beacon: ['#4c9be8', 'hsl(210 70% 96%)', '#1e4f86', 'hsl(210 70% 84%)'],
 };
 function colourFor(slug) {
   if (slug === 'postman-evaluation') return PALETTE.postman;
+  if (slug in BRAND) return BRAND[slug];
   const i = Math.max(0, SLUGS.indexOf(slug));
   const hue = slug in PICKED ? PICKED[slug] : Math.round(((i * 13) % SLUGS.length) * (360 / SLUGS.length) + 210) % 360;
   const light = hue >= 40 && hue <= 100 ? 31 : 40; // yellows need more depth to read as text

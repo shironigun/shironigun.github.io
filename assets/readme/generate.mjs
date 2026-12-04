@@ -62,8 +62,14 @@ const redline = (x, y, d) => `<g transform="translate(${x} ${y}) scale(${d / 64}
 <rect x="1" y="1" width="62" height="62" rx="13" fill="#0b0e16" stroke="#3a4670" stroke-width="2"/>
 <rect x="12" y="14" width="30" height="6" rx="3" fill="#e7e9f0"/><rect x="12" y="29" width="34" height="6" rx="3" fill="#ff3b4e"/>
 <circle cx="53" cy="32" r="4" fill="#ff3b4e"/><rect x="12" y="44" width="22" height="6" rx="3" fill="#e7e9f0"/></g>`;
-const beacon = (t, x, y, d) => `<rect x="${x}" y="${y}" width="${d}" height="${d}" rx="${d * 0.28}" fill="#0D151B" stroke="${t.hairline}"/>
-${icon('Insights', x + d * 0.18, y + d * 0.18, d * 0.64, '#4c9be8')}`;
+// Beacon's lighthouse in Beacon blue on a white tile (the app's own mark, frontend/src/components/BeaconMark.tsx).
+const beacon = (t, x, y, d) => `<g transform="translate(${x} ${y}) scale(${d / 200})">
+<rect width="200" height="200" rx="48" fill="#ffffff" stroke="${t.hairline}" stroke-width="${200 / d}"/><g transform="translate(12 12) scale(0.88)">
+<circle cx="100" cy="66" r="46" fill="#4c9be8" opacity="0.12"/>
+<path d="M100 66 L24 40 M100 66 L20 86 M100 66 L176 40 M100 66 L180 86" fill="none" stroke="#4c9be8" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
+<path d="M82 178 L89 86 H111 L118 178 Z" fill="#4c9be8"/><path d="M86 118 H114 M84 150 H116" fill="none" stroke="#ffffff" stroke-width="9"/>
+<rect x="84" y="56" width="32" height="30" rx="5" fill="#1e4f86"/><rect x="91" y="62" width="18" height="18" rx="3" fill="#ffe8a3"/>
+<path d="M80 56 L100 36 L120 56 Z" fill="#1e4f86"/><rect x="66" y="174" width="68" height="10" rx="5" fill="#1e4f86"/></g></g>`;
 
 // ---- One title, six roles: each role with its area and its proof (roleMap in site.js) ----
 const ROLE_ICON = { layers: 'Layers', trend: 'TrendingUp', pen: 'Draw', chip: 'Memory', shield: 'Shield', users: 'Groups' };
