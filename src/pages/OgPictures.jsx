@@ -87,6 +87,18 @@ const P = {
     </>
   ),
 
+  // Redline's own mark (as in its app, README and films): a dark tile with three code lines,
+  // the middle one red with a red dot. Fixed brand colours, not the card's palette.
+  redline: () => (
+    <g transform="translate(20 20) scale(2.5)">
+      <rect x="1" y="1" width="62" height="62" rx="13" fill="#0b0e16" stroke="#3a4670" strokeWidth="2" />
+      <rect x="12" y="14" width="30" height="6" rx="3" fill="#e7e9f0" />
+      <rect x="12" y="29" width="34" height="6" rx="3" fill="#ff3b4e" />
+      <circle cx="53" cy="32" r="4" fill="#ff3b4e" />
+      <rect x="12" y="44" width="22" height="6" rx="3" fill="#e7e9f0" />
+    </g>
+  ),
+
   // AI agents: a friendly robot with a passing check.
   robot: ({ c, w, d }) => (
     <>
@@ -285,7 +297,7 @@ const MAP = {
   'feature-intelligence': ['network', 'ai'],
   'quality-gates': ['shield', 'quality'],
   'ai-test-suite-audit': ['audit', 'quality'],
-  'ai-qa-workbench': ['robot', 'ai'],
+  'ai-qa-workbench': ['redline', 'ai'],
   'ai-prototyping': ['prototype', 'design'],
   'domain-knowledge-base': ['cap', 'product'],
   'ai-foundations-hackathon': ['book', 'ai'],
