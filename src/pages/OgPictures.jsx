@@ -312,13 +312,14 @@ const SLUGS = Object.keys(MAP);
 const PICKED = {
   'feature-guides': 320, // magenta
   'ai-evaluation': 172, // teal
-  'ai-qa-workbench': 222, // blue
   'claude-marketplace': 140, // green
   'ai-foundations-hackathon': 268, // violet
   'hackathon-2025': 192, // cyan
 };
-// Products with a brand of their own keep its exact colours (Beacon's lighthouse is drawn in Beacon blue).
+// Products with a brand of their own keep its exact colours (Beacon's lighthouse in Beacon blue,
+// Redline's robot in Redline red).
 const BRAND = {
+  'ai-qa-workbench': ['#ff3b4e', 'hsl(354 100% 97%)', '#b81d2e', 'hsl(354 90% 88%)'],
   beacon: ['#4c9be8', 'hsl(210 70% 96%)', '#1e4f86', 'hsl(210 70% 84%)'],
 };
 function colourFor(slug) {
