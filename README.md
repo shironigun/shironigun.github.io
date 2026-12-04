@@ -71,7 +71,7 @@ directed AI agents to build it: I decide, specify and review, and Claude Code wr
   </tr>
   <tr>
     <td width="50%"><a href="https://shironigun.github.io/case-studies/ai-qa-workbench"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/card-ai-qa-workbench.svg"><img src="assets/readme/light/card-ai-qa-workbench.svg" alt="Redline, completed: 16 specialised AI agents" width="100%"></picture></a><br><sub><b>Creator.</b> Redline, first called the AI QA workbench: a user story to test cases, automation, runs and bug reports.</sub></td>
-    <td width="50%"><a href="https://beacon-demo-2f8e.onrender.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/card-beacon.svg"><img src="assets/readme/light/card-beacon.svg" alt="Beacon, public: 1 file, offline report, filters still working" width="100%"></picture></a><br><sub><b>Creator, at the initiative manager's request.</b> A board dashboard where every number follows the filters; the demo uses fictional data.</sub></td>
+    <td width="50%"><a href="https://beacon-demo-2f8e.onrender.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/card-beacon.svg"><img src="assets/readme/light/card-beacon.svg" alt="Beacon, public: 1 file, offline report, filters still working" width="100%"></picture></a><br><sub><b>Creator: spotted the gap and built the fix.</b> A board dashboard where every number follows the filters; the demo uses fictional data.</sub></td>
   </tr>
 </table>
 

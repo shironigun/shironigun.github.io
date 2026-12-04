@@ -754,7 +754,7 @@ const allProjects = [
   {
     slug: 'beacon',
     name: 'Beacon',
-    summary: 'A performance dashboard and report generator for a support board in Azure DevOps, built at the initiative manager’s request: every number recomputes from the filters, and any view downloads as an offline report.',
+    summary: 'A performance dashboard and report generator for a support board in Azure DevOps. I spotted that the team’s report could not be trusted, because its filters changed nothing, and built the fix: every number recomputes from the filters, and any view downloads as an offline report.',
     role: 'Creator',
     status: 'live',
     year: '2026',
@@ -770,7 +770,7 @@ const allProjects = [
     tags: ['Product', 'AI'],
     thumb: 'dashboards',
     demo: 'https://beacon-demo-2f8e.onrender.com',
-    details: ['Built at the initiative manager’s request for a support board, then handed over for the team to run. Every figure follows the filters, the median sits beside the mean so a few old items can’t skew time to close, and an optional AI summary covers themes, risks and wins. The public demo and repository use fictional data.'],
+    details: ['I noticed the report the team relied on added its numbers up on the server, so its Type filter changed nothing. I built Beacon to fix that, then handed it over for the team to run. Every figure follows the filters, the median sits beside the mean so a few old items can’t skew time to close, and an optional AI summary covers themes, risks and wins. The public demo and repository use fictional data.'],
   },
   {
     slug: 'delivery-dashboards',
