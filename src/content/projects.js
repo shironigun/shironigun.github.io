@@ -441,13 +441,14 @@ const allProjects = [
     tags: ['AI', 'Quality'],
     thumb: 'pipeline',
     href: 'https://github.com/shironigun/Redline',
+    demo: 'https://redline-demo.onrender.com',
     page: {
       lead: 'I built it in the DIS AI Foundations cohort, a five-day AI hackathon run jointly by our division and other Perseus Group divisions, as a tool for the people who test our product.',
       facts: [
         { label: 'My role', value: 'Creator' },
         { label: 'When', value: 'July 2026' },
         { label: 'Event', value: 'DIS AI Foundations program, a cross-division AI hackathon' },
-        { label: 'Status', value: 'Working tool that runs locally; certificate of completion from the program' },
+        { label: 'Status', value: 'Working tool that runs locally, with a public demo on fictional data; certificate of completion from the program' },
         { label: 'Tools', value: 'Claude Code, Azure DevOps, Playwright' },
       ],
     },
