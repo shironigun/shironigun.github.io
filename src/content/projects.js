@@ -440,6 +440,7 @@ const allProjects = [
     when: 'Jul 2026',
     tags: ['AI', 'Quality'],
     thumb: 'pipeline',
+    href: 'https://github.com/shironigun/Redline',
     page: {
       lead: 'I built it in the DIS AI Foundations cohort, a five-day AI hackathon run jointly by our division and other Perseus Group divisions, as a tool for the people who test our product.',
       facts: [
@@ -767,7 +768,7 @@ const allProjects = [
     when: '2026',
     tags: ['Product', 'AI'],
     thumb: 'dashboards',
-    href: 'https://beacon-demo-2f8e.onrender.com',
+    demo: 'https://beacon-demo-2f8e.onrender.com',
     details: ['Built at the initiative manager’s request for a support board, then handed over for the team to run. Every figure follows the filters, the median sits beside the mean so a few old items can’t skew time to close, and an optional AI summary covers themes, risks and wins. The public demo and repository use fictional data.'],
   },
   {
