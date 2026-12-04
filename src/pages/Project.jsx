@@ -7,7 +7,7 @@ import ArticleBody, { chapters, wordCount } from '../components/ArticleBody';
 import { DocButton } from '../components/DocumentViewer';
 import Status from '../components/Status';
 import Family from '../components/Family';
-import { BookIcon, ChevronIcon } from '../components/Icons';
+import { BookIcon, ChevronIcon, ExternalIcon } from '../components/Icons';
 import NotFound from './NotFound';
 import styles from './CaseStudy.module.css';
 
@@ -153,9 +153,14 @@ export default function Project({ slug }) {
             </dl>
           )}
 
-          {project.href && (
+          {(project.demo || project.href) && (
             <p className={styles.headerLink}>
-              <a href={project.href} target="_blank" rel="noopener" className="btn btn-secondary">View on GitHub<ChevronIcon width="16" height="16" /></a>
+              {project.demo && (
+                <a href={project.demo} target="_blank" rel="noopener" className="btn btn-primary">Live demo<ExternalIcon width="16" height="16" /></a>
+              )}
+              {project.href && (
+                <a href={project.href} target="_blank" rel="noopener" className="btn btn-secondary">View on GitHub<ChevronIcon width="16" height="16" /></a>
+              )}
             </p>
           )}
         </header>

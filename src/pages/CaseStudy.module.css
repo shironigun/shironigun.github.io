@@ -91,7 +91,7 @@
 .docButton { white-space: nowrap; }
 .docsNote { margin-top: var(--s-4); font-size: var(--text-sm); line-height: 1.55; color: var(--quiet); }
 
-.headerLink { margin-top: var(--s-5); }
+.headerLink { margin-top: var(--s-5); display: flex; flex-wrap: wrap; gap: var(--s-3); }
 
 .side { padding-top: clamp(40px, 5vw, 72px); }
 .side:not(:has(.toc)) { display: none; }
