@@ -1,5 +1,6 @@
 import { Link } from '../lib/router';
 import PromisePanel from './PromisePanel';
+import Film from './Film';
 import QaLoop from './visuals/QaLoop';
 import { AgentPipeline, AuditSplit, DesignReview, Journey } from './visuals/Explainers';
 import { BroadcastDashboard, ReleaseGate, TestLevels } from './Visuals';
@@ -102,15 +103,7 @@ function Photo({ block, n }) {
 function Video({ block, n }) {
   return (
     <figure className={`${styles.figure} ${styles.wide}`}>
-      <video
-        className={block.square ? `${styles.video} ${styles.videoSquare}` : styles.video}
-        src={block.video}
-        poster={block.poster}
-        aria-label={block.title}
-        controls
-        playsInline
-        preload="none"
-      />
+      <Film src={block.video} poster={block.poster} title={block.title} square={block.square} />
       <Caption text={block.caption} n={n} />
     </figure>
   );

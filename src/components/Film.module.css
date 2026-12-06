@@ -1,0 +1,138 @@
+/* The site's own video player. Accent and surface come from the theme tokens (base.css), so it follows
+   light and dark mode. The control bar sits over the film on a dark scrim, so its text stays legible in
+   both. Widths are fluid; the bar tightens on phones. */
+.film {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.film.square {
+  aspect-ratio: 1 / 1;
+  max-width: 480px;
+  margin-inline: auto;
+}
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+  cursor: pointer;
+}
+
+/* The play button over the poster, before the film has started */
+.bigPlay {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 74px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 999px;
+  background: var(--cobalt);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s var(--ease, ease), background 0.15s ease;
+}
+.bigPlay svg { margin-left: 3px; }
+.bigPlay:hover { transform: scale(1.06); background: var(--cobalt-deep); }
+.bigPlay:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* The control bar */
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0));
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+/* Show the bar once the film has started, and whenever the player is hovered, focused or touched. */
+.film.started .bar,
+.film:hover .bar,
+.film:focus-within .bar {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.ctrl {
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  border: none;
+  border-radius: 7px;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  transition: color 0.12s ease, background 0.12s ease;
+}
+.ctrl:hover { background: rgba(255, 255, 255, 0.16); }
+.ctrl:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+
+.time {
+  flex: none;
+  min-width: 36px;
+  color: #fff;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.track {
+  flex: 1;
+  height: 7px;
+  min-width: 40px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+  position: relative;
+}
+.track:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+.fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--cobalt);
+  position: relative;
+}
+.fill::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #fff;
+  transform: translateY(-50%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.track:hover .fill::after,
+.track:focus-visible .fill::after { opacity: 1; }
+
+@media (max-width: 640px) {
+  .bar { gap: 6px; padding: 8px 9px; }
+  .time { min-width: 30px; font-size: 11px; }
+  .time.dur { display: none; }
+  .bigPlay { width: 60px; height: 60px; }
+}
+@media (hover: none) {
+  .film.started .bar { opacity: 1; transform: none; pointer-events: auto; }
+}
