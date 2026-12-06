@@ -182,7 +182,7 @@ export default function HowIWork() {
         <div className="container">
           <div className="section-head">
             <h2 id="perspectives-title">Perspectives</h2>
-            <p>Longer pieces on quality, requirements and product thinking.</p>
+            <p>Longer pieces on quality, requirements and product thinking. The talks, courses and documents are in <Link to="/writing">writing and talks</Link>.</p>
           </div>
           <ul className={styles.articles}>
             {articles.map((a) => (

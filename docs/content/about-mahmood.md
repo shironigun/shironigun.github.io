@@ -88,6 +88,17 @@ The sections below mirror the site's content files (`src/content/*.js`) as of No
 - **AI** (AI prototyper): I design AI features, write the AI skills behind them, and build working software by directing AI agents with Claude Code. *Proof:* AI prototypes such as Promise Tracker; a public Claude Code marketplace with 41 skills.
 - **Quality and delivery** (QA lead, Scrum master): I lead the QA team, run the sprint board and ceremonies, and set the quality bar features ship against. *Proof:* Quality Gates adopted by 3 teams: about 40% less defect leakage (by his own tracking), zero critical defects across 6 sprints.
 
+## Areas of practice (site pages since 6 Dec 2026)
+
+Four pages gather the evidence for one kind of work each. They are **topics, not titles**: his title is AI Product Analyst on every page, in the structured data and in `llms.txt`. No new facts: every line on them comes from the project records and the method content.
+
+- **AI product management** (`/ai-product-management`): discovery on real use, requirements that include the AI's limits, clickable prototypes, a release gate. Evidence: Promise Tracker, AI prototyping, design phase, product decisions, the 2025 hackathon, feature guides.
+- **AI evaluation** (`/ai-evaluation`): one test per rule, three runs that must all pass, results from real runs, the Skills Evals Lab. Evidence: AI evaluation, Promise Tracker, the test-suite audit, the QA Engineering plugin, Feature Intelligence, Redline.
+- **AI agents and MCP** (`/ai-agents`): he decides, specifies and reviews; Claude Code writes the code; every write needs a yes; MCP servers pinned and run under the user's sign-in. Evidence: the marketplace, the QA Engineering plugin, Redline, Feature Intelligence, the AI Foundations hackathon, Feature Explainer.
+- **AI quality engineering** (`/ai-quality-engineering`): Quality Gates, tests at three levels, audits of AI-built tests, tools chosen on evidence. Evidence: Quality Gates, the test-suite audit, API and UI testing, Bug Suite, the Postman evaluation.
+
+The About page's quick answers say who he is ("known online as shironigun"), what he does, what he has made and where to find him.
+
 ## Experience
 
 ### Product Quality Analyst, Perseus Group (Constellation Software)

@@ -5,6 +5,7 @@ import { recentEvents } from '../content/achievements';
 import { certifications } from '../content/profile';
 import { projectPages } from '../content/projects';
 import { operatingModel } from '../content/method';
+import { areas } from '../content/expertise';
 import { DocButton } from './DocumentViewer';
 import { ChevronIcon, GitHubIcon, LinkedInIcon, MailIcon } from './Icons';
 import styles from './Footer.module.css';
@@ -71,6 +72,13 @@ export default function Footer() {
             <ul>
               {ABOUT.map((l) => <li key={l.to}><Link to={l.to}>{l.label}</Link></li>)}
               <li><DocButton src={contact.resumeLight} title="Resume" download className={styles.linkButton}>Resume</DocButton></li>
+            </ul>
+          </div>
+          <div className={styles.areas}>
+            <h2 className={styles.colTitle}>Areas of practice</h2>
+            <ul>
+              {areas.map((a) => <li key={a.slug}><Link to={`/${a.slug}`}>{a.name}</Link></li>)}
+              <li><Link to="/writing">Writing and talks</Link></li>
             </ul>
           </div>
           <div className={styles.featured}>

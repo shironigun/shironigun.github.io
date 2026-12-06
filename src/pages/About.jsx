@@ -11,6 +11,8 @@ import { achievements } from '../content/achievements';
 import { formatHours } from '../lib/workHours';
 import pageStyles from './Pages.module.css';
 import styles from './About.module.css';
+import answerStyles from './Expertise.module.css';
+import { areas, quickAnswers } from '../content/expertise';
 
 // About is a profile record, like a contact record in a product tool: a sticky panel with the key
 // fields on the left, and tabs on the right for the overview and activity, experience, roles and
@@ -343,6 +345,25 @@ export default function About() {
               </section>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="answers" className="section" aria-labelledby="answers-title">
+        <div className={`container ${answerStyles.answersWrap}`}>
+          <h2 id="answers-title" className={answerStyles.subhead}>Quick answers</h2>
+          <dl className={answerStyles.answers}>
+            {quickAnswers.map((x) => (
+              <div key={x.q}>
+                <dt>{x.q}</dt>
+                <dd>{x.a}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className={answerStyles.more}>
+            Areas of practice: {areas.map((a, i) => (
+              <span key={a.slug}>{i > 0 && ' · '}<Link to={`/${a.slug}`}>{a.name}</Link></span>
+            ))}.
+          </p>
         </div>
       </section>
 

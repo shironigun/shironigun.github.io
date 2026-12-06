@@ -6,3 +6,4 @@ dist
 
 # Personal notes and private lists, never pushed (the repo is public)
 docs/private/
+.cache/

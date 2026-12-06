@@ -36,6 +36,8 @@ export default defineConfig({
     open: true,
   },
   build: {
+    // route-pages.mjs reads the manifest to preload each case study's story chunk, then deletes it.
+    manifest: true,
     target: 'es2020',
     minify: 'esbuild',
     // The PDF viewer chunk (react-pdf and pdf.js) is large but only loads when a PDF opens.

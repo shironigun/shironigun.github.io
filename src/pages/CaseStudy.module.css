@@ -92,6 +92,11 @@
 .docsNote { margin-top: var(--s-4); font-size: var(--text-sm); line-height: 1.55; color: var(--quiet); }
 
 .headerLink { margin-top: var(--s-5); display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.areas { margin-top: var(--s-4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); font-size: var(--text-sm); color: var(--graphite); }
+.areas > span { margin-right: var(--s-1); }
+.areas a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--s-3); border: 1px solid var(--hairline-strong); border-left: 3px solid var(--area, var(--cobalt)); border-radius: var(--radius-sm); color: var(--ink); text-decoration: none; font-weight: 500; }
+.areas a:hover { border-color: var(--area, var(--cobalt)); }
+.areas a:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
 
 .side { padding-top: clamp(40px, 5vw, 72px); }
 .side:not(:has(.toc)) { display: none; }

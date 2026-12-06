@@ -1,0 +1,11 @@
+# shironigun.github.io: Mahmood Ahmad's portfolio.
+# Every public page is open to every crawler: search engines (Googlebot, Bingbot, Brave, Applebot,
+# DuckDuckBot), AI search (OAI-SearchBot, Claude-SearchBot, PerplexityBot) and AI assistants.
+# Why there are no crawler-specific rules: docs/seo/crawlers.md.
+
+User-agent: *
+Allow: /
+# Internal pages that only render link-preview cards for the build.
+Disallow: /og/
+
+Sitemap: https://shironigun.github.io/sitemap.xml

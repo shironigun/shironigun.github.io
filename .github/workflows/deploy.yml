@@ -17,8 +17,14 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      indexnow: ${{ steps.indexnow.outputs.payload }}
     steps:
+      # Full history without file contents: the sitemap's lastmod dates come from git log.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
 
       - uses: actions/setup-node@v4
         with:
@@ -27,7 +33,16 @@ jobs:
 
       - run: npm install --legacy-peer-deps
 
+      # Builds, writes every route's page, prerenders it in the runner's Chrome and runs the SEO
+      # check (scripts/seo-check.mjs); any failure stops the deploy.
       - run: npm run build
+        env:
+          PRERENDER_REQUIRED: '1'
+          CHROME_PATH: /usr/bin/google-chrome
+
+      # Which pages changed since the published sitemap, for IndexNow once this version is live.
+      - id: indexnow
+        run: node scripts/indexnow.mjs
 
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -42,3 +57,19 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Tells Bing and the other IndexNow engines about the changed pages. A failure here never
+  # affects the site; the sitemap still carries the same news.
+  indexnow:
+    needs: [build, deploy]
+    if: needs.build.outputs.indexnow != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Submit changed pages
+        env:
+          PAYLOAD: ${{ needs.build.outputs.indexnow }}
+        run: |
+          code=$(curl -sS -o response.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data "$PAYLOAD")
+          echo "IndexNow answered $code"; cat response.txt || true
+          case "$code" in 200|202) ;; *) echo "::warning::IndexNow returned $code" ;; esac

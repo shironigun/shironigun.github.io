@@ -1,0 +1,86 @@
+/* Area of practice pages. Same tokens and shapes as the rest of the site; the area's own
+   colour (--area, set on the page) marks the accents. */
+
+.facts {
+  margin: var(--s-7) 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.facts > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--s-2); padding: var(--s-4) var(--s-5); background: var(--surface); }
+.facts dt { color: var(--graphite); font-size: var(--text-sm); }
+.facts dd { margin: 0; font-family: var(--font-display); font-size: var(--text-md); font-weight: 600; color: var(--ink); }
+
+.subhead { font-size: var(--text-h3); margin-bottom: var(--s-5); }
+.subhead::before { content: ''; display: block; width: 40px; height: 3px; margin-bottom: var(--s-4); border-radius: 2px; background: var(--area, var(--cobalt)); transform-origin: left center; }
+:global(.rv) .subhead::before, :global(.rv).subhead::before { transform: scaleX(0); }
+:global(.is-in) .subhead::before, :global(.is-in).subhead::before { transform: scaleX(1); transition: transform 500ms var(--ease-out) 150ms; }
+.sublead { margin: calc(-1 * var(--s-3)) 0 var(--s-5); color: var(--graphite); max-width: var(--prose); }
+
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: var(--s-8); align-items: start; }
+.prose { display: grid; gap: var(--s-4); font-size: var(--text-lead); line-height: 1.6; color: var(--ink); max-width: var(--prose); position: sticky; top: calc(var(--s-10) + var(--s-4)); }
+.prose p:first-child { padding-left: var(--s-4); border-left: 3px solid var(--area, var(--cobalt)); }
+
+.practices { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+.practices li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+  padding: var(--s-5);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+.practices li::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: var(--area, var(--cobalt)); transform-origin: left center; }
+.practices li:global(.rv)::before { transform: scaleX(0); }
+.practices li:global(.is-in)::before { transform: scaleX(1); transition: transform 500ms var(--ease-out) 150ms; }
+.num { font-family: var(--font-display); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.04em; color: var(--area, var(--cobalt-text)); }
+.practices h3 { font-family: var(--font-body); font-size: var(--text-base); font-weight: 600; letter-spacing: 0; line-height: 1.35; }
+.practices p { color: var(--graphite); font-size: var(--text-md); }
+
+.answersWrap .answers { max-width: 64rem; }
+.answers { display: grid; gap: 0; border-top: 1px solid var(--hairline); }
+.answers > div { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); gap: var(--s-5); padding: var(--s-5) 0; border-bottom: 1px solid var(--hairline); }
+.answers dt { font-family: var(--font-display); font-weight: 600; font-size: var(--text-md); color: var(--ink); line-height: 1.4; }
+.answers dd { margin: 0; color: var(--graphite); font-size: var(--text-md); line-height: 1.6; }
+
+.related { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+.related a {
+  display: grid;
+  gap: var(--s-2);
+  height: 100%;
+  padding: var(--s-5);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--area, var(--cobalt));
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.related a:hover { border-color: var(--area, var(--cobalt)); transform: translateY(-2px); }
+.related a:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.relName { font-family: var(--font-display); font-weight: 600; font-size: var(--text-md); color: var(--ink); }
+.relLead { color: var(--graphite); font-size: var(--text-sm); line-height: 1.5; }
+.more { margin-top: var(--s-6); color: var(--graphite); }
+
+@media (max-width: 960px) {
+  .intro { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  .prose { position: static; }
+  .related { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .practices { grid-template-columns: minmax(0, 1fr); }
+  .answers > div { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .related a { transition: none; }
+  .related a:hover { transform: none; }
+}

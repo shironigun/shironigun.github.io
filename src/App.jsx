@@ -14,6 +14,9 @@ import HowIWork from './pages/HowIWork';
 import CaseStudies from './pages/CaseStudies';
 import Article from './pages/Article';
 import Contact from './pages/Contact';
+import Expertise from './pages/Expertise';
+import Writing from './pages/Writing';
+import { areaBySlug } from './content/expertise';
 import NotFound from './pages/NotFound';
 import OgCard from './pages/OgCard';
 
@@ -25,8 +28,11 @@ function Routes() {
   if (path === '/about') return <About />;
   if (path === '/journey') return <Journey />;
   if (path === '/how-i-work') return <HowIWork />;
-  if (path === '/case-studies' || path === '/writing') return <CaseStudies />;
+  if (path === '/case-studies') return <CaseStudies />;
+  if (path === '/writing') return <Writing />;
   if (path === '/contact') return <Contact />;
+  // Areas of practice: /ai-product-management, /ai-evaluation, /ai-agents, /ai-quality-engineering.
+  if (areaBySlug[path.slice(1)]) return <Expertise key={path} slug={path.slice(1)} />;
 
   // Case studies moved from /work/:slug; the old links still open them.
   const study = path.match(/^\/(?:case-studies|work)\/([\w-]+)$/);

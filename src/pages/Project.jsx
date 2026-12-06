@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useDocumentTitle } from '../lib/router';
 import { parentOf, projectPages } from '../content/projects';
 import { useStudy } from '../content/caseStudies';
+import { areasFor } from '../content/expertise';
 import HeaderArt, { artForTags } from '../components/HeaderArt';
 import ArticleBody, { chapters, wordCount } from '../components/ArticleBody';
 import { DocButton } from '../components/DocumentViewer';
@@ -72,7 +73,7 @@ export default function Project({ slug }) {
         <div className={`container ${styles.layout}`}>
           <header className={styles.header}>
             <p className={styles.kicker}><span className={styles.kickerName}>{project.name}</span></p>
-            <h1 className={styles.title}>{project.question}</h1>
+            <h1 className={styles.title}><span className="visually-hidden">{project.name}: </span>{project.question}</h1>
             <p className={styles.standfirst}>{project.page.lead}</p>
           </header>
           <div className={styles.main}>
@@ -96,6 +97,7 @@ export default function Project({ slug }) {
   const toc = chapters(study.body);
   // A plugin belongs to the marketplace: the breadcrumb and kicker say so, and its siblings follow the story.
   const parent = parentOf(project);
+  const areas = areasFor(slug);
   const hasToc = toc.length >= 4;
 
   return (
@@ -115,7 +117,7 @@ export default function Project({ slug }) {
             <Status status={project.status} />
             {parent && <Link to={`/case-studies/${parent.slug}`} className={styles.partOf}>Part of the {parent.name}</Link>}
           </p>
-          <h1 className={styles.title}>{project.question}</h1>
+          <h1 className={styles.title}><span className="visually-hidden">{project.name}: </span>{project.question}</h1>
           <p className={styles.standfirst}>{page.lead}</p>
 
           {study.documents && (
@@ -151,6 +153,13 @@ export default function Project({ slug }) {
             <dl className={styles.facts}>
               {facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
             </dl>
+          )}
+
+          {areas.length > 0 && (
+            <p className={styles.areas}>
+              <span>Area of practice</span>
+              {areas.map((a) => <Link key={a.slug} to={`/${a.slug}`} style={{ '--area': a.colour }}>{a.name}</Link>)}
+            </p>
           )}
 
           {(project.demo || project.href) && (

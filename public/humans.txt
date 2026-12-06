@@ -1,0 +1,14 @@
+/* PERSON */
+Name: Mahmood Ahmad (shironigun)
+Role: AI Product Analyst
+Site: https://shironigun.github.io
+GitHub: https://github.com/shironigun
+LinkedIn: https://www.linkedin.com/in/shironigun
+Contact: shironigun [at] gmail.com
+
+/* SITE */
+Made by: Mahmood Ahmad, directing AI agents (Claude Code); he decides, specifies and reviews
+Components: React, Vite, CSS Modules
+Fonts: Schibsted Grotesk, Inter
+Language: English (British spelling)
+Map for AI assistants: https://shironigun.github.io/llms.txt

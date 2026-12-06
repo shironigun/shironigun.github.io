@@ -7,8 +7,10 @@ How the portfolio is built and how to change it. For why things are the way they
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # dist/, plus dist/404.html for GitHub Pages
+npm run build    # dist/, 404.html, a page per route, prerendered, then the SEO check
 ```
+
+The build also writes `sitemap.xml`, `feed.xml` and `llms.txt`, prerenders every route in headless Chrome (set `CHROME_PATH` if Chrome isn't in a standard place) and runs `scripts/seo-check.mjs`, which fails the build on a missing or duplicate title, a broken internal link and similar. How it all fits: [docs/seo/](../seo/README.md).
 
 GitHub Pages serves the `main` branch: every push to `main` runs the **Deploy to GitHub Pages** workflow, and the site is live a minute or two later. Work locally on any branch and push it to `main` to publish.
 
@@ -48,9 +50,11 @@ Layout: `.container` is 1240 px wide plus gutters (`clamp(20px, 3vw, 40px)`). In
 | `/case-studies` | Case files under a magnifier | Long-form case studies, filterable |
 | `/case-studies/:slug` | By first tag: AI neural network, Quality gates, Design wireframe, Product roadmap | An article: headline, standfirst, the documents it produced (first thing a reader can open), byline with role, period and reading time, then prose sections with figures, photos (open full size), tables and pull quotes. From 1,200 px the chapter list sticks beside the story; from 1,500 px it reads in three columns: every case study, the story, and the illustration with its chapters |
 | `/journey` (old `/achievements` links redirect) | Winding path with milestones | Recognition (undated awards), then every typed node since 2021, filterable: roles, projects, achievements, certifications, talks, workshops, events and courses |
-| `/about` | Skills radar | A profile record: a sticky panel (avatar, title, key fields, open-to-roles status, discipline tags, email, LinkedIn, resume) and tabs: Overview (summary, headline numbers, product, activity from the journey highlights), Experience (career bar, expandable role records), Roles and skills (four pillars, skill and tool chips), Recognition (awards, certifications, education). The tab is kept in the hash (`/about#experience`). Testimonials follow below |
+| `/about` | Skills radar | Quick answers (who he is, what he does, what he has made, where to find him) sit below the record. A profile record: a sticky panel (avatar, title, key fields, open-to-roles status, discipline tags, email, LinkedIn, resume) and tabs: Overview (summary, headline numbers, product, activity from the journey highlights), Experience (career bar, expandable role records), Roles and skills (four pillars, skill and tool chips), Recognition (awards, certifications, education). The tab is kept in the hash (`/about#experience`). Testimonials follow below |
 | `/how-i-work` | Pipeline lighting stage by stage | Operating model, requirements example, design review, AI practice, principles, articles |
 | `/contact` | Signal ripples | Contact options and a hiring-manager panel |
+| `/ai-product-management`, `/ai-evaluation`, `/ai-agents`, `/ai-quality-engineering` | Per area (radar, pipeline, board, path) | Areas of practice: what he does in the area, the case studies that prove it, quick answers, links to the other areas. Copy in `src/content/expertise.js`; topics, never titles |
+| `/writing` | Case files | Writing and talks: articles, talks and workshops, courses and handbooks, public documents (open in the viewer) |
 | `/writing/:slug` | Lines of text | Articles |
 | anything else | Disconnected nodes | Not found |
 

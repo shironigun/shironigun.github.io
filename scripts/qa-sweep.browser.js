@@ -5,8 +5,10 @@
 (async () => {
   const projects = await import('/src/content/projects.js');
   const writing = await import('/src/content/writing.js');
+  const expertise = await import('/src/content/expertise.js');
   const routes = [
-    '/', '/projects', '/case-studies', '/journey', '/about', '/how-i-work', '/contact', '/not-a-page',
+    '/', '/projects', '/case-studies', '/journey', '/about', '/how-i-work', '/contact', '/writing', '/not-a-page',
+    ...expertise.areas.map((a) => `/${a.slug}`),
     ...projects.projectPages.map((p) => `/case-studies/${p.slug}`),
     ...writing.articles.map((a) => `/writing/${a.slug}`),
   ];
