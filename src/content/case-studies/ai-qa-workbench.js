@@ -1,4 +1,4 @@
-// The AI QA workbench, rewritten 11 Nov 2026 in the round-2 voice. It is ADO_Tester, his own tool (his
+// Redline, rewritten 11 Nov 2026 in the round-2 voice. It is ADO_Tester, his own tool (his
 // decision, 11 Nov 2026): a June 2026 Python FastAPI prototype re-platformed to .NET 8; Redline itself
 // Built in the DIS AI Foundations cohort (July 2026), his wording of 20 Nov 2026. Never "four days" or "started a month earlier".
 // Sources, all read-only: the ADO_Tester repo (README, backend/README phase log B0 to B5+, CLAUDE.md,
@@ -15,8 +15,10 @@ export default {
   updated: 'November 2026',
   body: [
     { p: 'A new story lands in the sprint. Dana reads it, types two dozen test cases in the team’s format, runs them by hand, and copies two failures into two bug reports. Next sprint the story changes, and she does it all again.' },
-    { p: 'In the DIS AI Foundations cohort I built a tool so that Dana could spend that time reviewing and deciding instead. Redline is that tool, and it is my own. It began as the AI QA workbench, and in its repository it is called ADO_Tester. Working against Azure DevOps, nineteen specialised AI agents analyse a story, write test cases and automation, run the tests, sort the failures and draft the bugs, while a person reviews and approves the drafts before they are pushed.' },
+    { p: 'In the DIS AI Foundations cohort I built a tool so that Dana could spend that time reviewing and deciding instead. Redline is that tool, and it is my own; in its repository it is called ADO_Tester. Working against Azure DevOps, nineteen specialised AI agents analyse a story, write test cases and automation, run the tests, sort the failures and draft the bugs, while a person reviews and approves the drafts before they are pushed.' },
     { p: 'I built it in the DIS AI Foundations cohort in July 2026, on a Python prototype I had moved to .NET with byte-for-byte parity tests. Below: the loop, the agents, the rewrite nobody was meant to notice, and the one place the yes was missing.' },
+
+    { video: '/videos/redline-trailer.mp4', title: 'Redline trailer', poster: '/videos/redline-trailer-poster.jpg', square: true, caption: 'The one that got through: a bug reaches production, then the replay rewinds it to the test that should have caught it. 56 seconds, a dramatisation with demo data.' },
 
     { h2: 'At a glance' },
     { ol: [
@@ -334,6 +336,8 @@ export default {
 
     { h2: 'Where it is now' },
     { p: 'Redline is a working tool that runs locally against Azure DevOps, and it can move into containers or onto a cloud database with a configuration change. Its last features landed at the end of July 2026.' },
+
+    { video: '/videos/redline-promo.mp4', title: 'Redline walkthrough', poster: '/videos/redline-promo-poster.jpg', caption: 'A full walkthrough: a user story becomes reviewed test cases, bug reports and API automation, with a person approving every push. 3 min 24 s, demo data.' },
     { p: 'It has one known limit I keep in view: the local AI command line hits usage limits on very large stories, so a paid API is the better provider for the biggest jobs.' },
     { p: 'A few weeks after the program I proposed an AI hackathon for our own QA and design team, which I organised and led. Several of Redline’s ideas reappear in the QA Engineering Plugin I later published: the house style, triage before filing, and a person approving every write.' },
 

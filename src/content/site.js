@@ -127,7 +127,7 @@ export const log2026 = [
   { date: 'Nov', text: 'Led an AI feature’s product definition from concept to pilot. Wrote a how-to standard and the first complete feature guide for dealers, revised with the support team.' },
   { date: 'Oct', text: 'Published a Claude Code marketplace on GitHub.' },
   { date: 'Aug', text: 'Organised and led the AI Foundations hackathon, opened it with “AI Foundations: From Doing to Directing”, and wrote a 183-page Claude handbook for the division.' },
-  { date: 'Jul', text: 'Completed the DIS AI Foundations program and built Redline, first called the AI QA Workbench, in the cohort.' },
+  { date: 'Jul', text: 'Completed the DIS AI Foundations program and built Redline in the cohort.' },
   { date: 'Apr', text: 'Started a full UI and UX revamp of our dealership CRM through agentic coding.' },
   { date: 'Jan', text: 'Promoted to Product Quality Analyst.' },
 ];

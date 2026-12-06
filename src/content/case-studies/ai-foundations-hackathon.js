@@ -32,7 +32,7 @@ export default {
     { p: 'A talk about AI doesn’t change Sam’s week. Building something for that exact chore, with help close by, does. So every participant would direct AI agents to build a tool for a problem they actually have, with no hand-coding.' },
 
     { h2: 'Where it came from' },
-    { p: 'The idea grew out of a cross-division AI Foundations program that July, where people learned to build by directing AI agents. I joined that program with the QA team, and built the AI QA Workbench in its cohort.' },
+    { p: 'The idea grew out of a cross-division AI Foundations program that July, where people learned to build by directing AI agents. I joined that program with the QA team, and built Redline in its cohort.' },
     { p: 'It showed what one QA could build by directing AI. The next question was whether every QA in the division could, and that became my proposal in late July.' },
 
     { h2: 'Four days, end to end' },
@@ -248,7 +248,7 @@ export default {
     { quote: 'People learn to direct AI by building something they need.' },
     { p: 'A clear brief is the most useful thing an organiser can hand over. It tells a participant what done looks like before they start.' },
     { p: 'And the rules I hold AI features to belong in learning projects too.' },
-    { link: { to: '/case-studies/ai-qa-workbench', text: 'Redline (the AI QA Workbench), and the program that led to this hackathon' } },
+    { link: { to: '/case-studies/ai-qa-workbench', text: 'Redline, and the program that led to this hackathon' } },
     { link: { to: '/case-studies/hackathon-2025', text: 'The 2025 hackathon, where we placed 1st of 11 teams' } },
   ],
 };

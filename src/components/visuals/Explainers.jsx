@@ -70,7 +70,7 @@ export function AuditSplit() {
   );
 }
 
-// Redline's agents (first called the AI QA workbench), lit in sequence once when seen.
+// Redline's agents, lit in sequence once when seen.
 const AGENTS = [
   { name: 'Analyst', job: 'Reads the story and its context' },
   { name: 'Tester', job: 'Writes test cases in house style' },

@@ -103,7 +103,7 @@ function Video({ block, n }) {
   return (
     <figure className={`${styles.figure} ${styles.wide}`}>
       <video
-        className={styles.video}
+        className={block.square ? `${styles.video} ${styles.videoSquare}` : styles.video}
         src={block.video}
         poster={block.poster}
         aria-label={block.title}

@@ -424,7 +424,7 @@ const allProjects = [
   {
     slug: 'ai-qa-workbench',
     name: 'Redline',
-    summary: 'Redline, first called the AI QA workbench: a QA tool I built with AI agents that takes a user story to test cases, automation, pipeline runs and structured bug reports, started in the DIS AI Foundations cohort, a cross-division AI hackathon.',
+    summary: 'Redline: a QA tool I built with AI agents that takes a user story to test cases, automation, pipeline runs and structured bug reports, started in the DIS AI Foundations cohort, a cross-division AI hackathon.',
     question: 'If developers are becoming AI reviewers and orchestrators, why shouldn’t QA?',
     role: 'Creator',
     status: 'completed',
@@ -755,6 +755,7 @@ const allProjects = [
     slug: 'beacon',
     name: 'Beacon',
     summary: 'A performance dashboard and report generator for a support board in Azure DevOps. I spotted that the team’s report could not be trusted, because its filters changed nothing, and built the fix: every number recomputes from the filters, and any view downloads as an offline report.',
+    question: 'How do you make a board report you can actually question?',
     role: 'Creator',
     status: 'live',
     year: '2026',
@@ -770,6 +771,17 @@ const allProjects = [
     tags: ['Product', 'AI'],
     thumb: 'dashboards',
     demo: 'https://beacon-demo-2f8e.onrender.com',
+    href: 'https://github.com/shironigun/beacon',
+    page: {
+      lead: 'I built Beacon for a support board in Azure DevOps after the team’s weekly report turned out untrustworthy: it aggregated on the server, so its filters changed nothing. I moved the counting to the filtered data and handed it over for the team to run.',
+      facts: [
+        { label: 'My role', value: 'Creator' },
+        { label: 'When', value: '2026' },
+        { label: 'Status', value: 'Live and running for the team; public demo and repository on fictional data' },
+        { label: 'Stack', value: 'Python, FastAPI, React; Azure DevOps (Work Items, Read)' },
+        { label: 'Tools', value: 'Claude Code, Azure DevOps' },
+      ],
+    },
     details: ['I noticed the report the team relied on added its numbers up on the server, so its Type filter changed nothing. I built Beacon to fix that, then handed it over for the team to run. Every figure follows the filters, the median sits beside the mean so a few old items can’t skew time to close, and an optional AI summary covers themes, risks and wins. The public demo and repository use fictional data.'],
   },
   {

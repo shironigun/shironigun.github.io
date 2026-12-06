@@ -18,7 +18,7 @@ export const achievements = [
   { icon: 'spark', title: 'AI Innovator of the Month', detail: 'For the UI and UX revamp and new features, delivered through agentic development and product thinking.', year: '2026', to: '/case-studies/design-phase' },
   { icon: 'plug', title: 'Published a Claude Code marketplace', detail: '11 plugins and 41 skills, each built for one real job.', year: '2026', to: '/case-studies/claude-marketplace' },
   { icon: 'calendar', title: 'Organised the AI Foundations hackathon', detail: 'Briefed, taught and mentored the QA and design team to working demonstrations, and was recognised with a certificate of appreciation.', year: '2026', to: '/case-studies/ai-foundations-hackathon' },
-  { icon: 'badge', title: 'Completed the DIS AI Foundations program', detail: 'Built Redline, first called the AI QA Workbench, in the cohort of a five-day, cross-division AI hackathon.', year: '2026', to: '/case-studies/ai-qa-workbench' },
+  { icon: 'badge', title: 'Completed the DIS AI Foundations program', detail: 'Built Redline in the cohort of a five-day, cross-division AI hackathon.', year: '2026', to: '/case-studies/ai-qa-workbench' },
   { icon: 'badge', title: 'Certified ScrumMaster® at 24', detail: 'Alongside ISTQB® CTFL and Microsoft Business Analysis Fundamentals.', year: '2024' },
 ];
 
@@ -46,7 +46,7 @@ export const events = [
     label: 'Participated',
     icon: 'badge',
     items: [
-      { title: 'DIS AI Foundations program: From Developer to Orchestrator', when: 'Jul 2026', date: '2026-07', detail: 'A five-day AI hackathon run jointly by our division and other Perseus Group divisions: a day of sessions, then four days to frame a problem, design a solution and build a working prototype. I built the AI QA Workbench in the cohort.', to: '/case-studies/ai-qa-workbench', links: [{ text: 'View certificate', href: '/certifications/dis-ai-foundations-certificate.jpg' }] },
+      { title: 'DIS AI Foundations program: From Developer to Orchestrator', when: 'Jul 2026', date: '2026-07', detail: 'A five-day AI hackathon run jointly by our division and other Perseus Group divisions: a day of sessions, then four days to frame a problem, design a solution and build a working prototype. I built Redline in the cohort.', to: '/case-studies/ai-qa-workbench', links: [{ text: 'View certificate', href: '/certifications/dis-ai-foundations-certificate.jpg' }] },
     ],
   },
   {
