@@ -1,0 +1,87 @@
+/* The "Watch" header control and its full-screen film overlay. The overlay sits over the whole page
+   on a dark scrim and centres the film; the player follows the theme through Film's own tokens. */
+/* Frosted glass tinted in the product's own colour (Redline red, Beacon blue): a translucent brand fill
+   over a backdrop blur, with a light glass rim. It reads as the project's second call to action after
+   the solid cobalt Live demo, while the blur sets it apart. Falls back to cobalt with no brand colour.
+   Only the background colour animates, so hover and focus stay clean. */
+.trigger {
+  gap: 7px;
+  color: #fff;
+  background-color: color-mix(in srgb, var(--promo-accent, var(--cobalt)) 82%, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(10px) saturate(1.4);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+}
+.trigger:hover {
+  color: #fff;
+  background-color: color-mix(in srgb, var(--promo-deep, var(--cobalt-deep)) 90%, transparent);
+  border-color: rgba(255, 255, 255, 0.46);
+}
+.trigger:focus-visible {
+  outline: 2px solid var(--promo-accent, var(--cobalt));
+  outline-offset: 2px;
+}
+.trigger svg {
+  margin-left: -1px;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 4vw, 48px);
+  background: rgba(8, 10, 16, 0.86);
+  backdrop-filter: blur(4px);
+  animation: watchFade 0.18s ease;
+}
+@keyframes watchFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.frame {
+  position: relative;
+  width: min(1040px, 100%);
+}
+
+.player {
+  width: 100%;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.close {
+  position: absolute;
+  top: -46px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+.close:hover { background: rgba(255, 255, 255, 0.24); }
+.close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* On short or narrow screens the close button sits inside the top-right of the frame. */
+@media (max-width: 640px), (max-height: 520px) {
+  .close {
+    top: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay { animation: none; }
+}

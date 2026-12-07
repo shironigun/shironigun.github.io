@@ -422,7 +422,7 @@ const allProjects = [
     },
   },
   {
-    slug: 'ai-qa-workbench',
+    slug: 'redline',
     name: 'Redline',
     summary: 'Redline: a QA tool I built with AI agents that takes a user story to test cases, automation, pipeline runs and structured bug reports, started in the DIS AI Foundations cohort, a cross-division AI hackathon.',
     question: 'If developers are becoming AI reviewers and orchestrators, why shouldn’t QA?',
@@ -442,6 +442,7 @@ const allProjects = [
     thumb: 'pipeline',
     href: 'https://github.com/shironigun/Redline',
     demo: 'https://redline-demo.onrender.com',
+    promo: { src: '/videos/redline-promo.mp4', poster: '/videos/redline-promo-poster.jpg', title: 'Redline walkthrough', label: 'Watch Redline in action', accent: '#d81f35', deep: '#b3122a' },
     page: {
       lead: 'I built it in the DIS AI Foundations cohort, a five-day AI hackathon run jointly by our division and other Perseus Group divisions, as a tool for the people who test our product.',
       facts: [
@@ -772,6 +773,7 @@ const allProjects = [
     thumb: 'dashboards',
     demo: 'https://beacon-demo-2f8e.onrender.com',
     href: 'https://github.com/shironigun/beacon',
+    promo: { src: '/videos/beacon-promo.mp4', poster: '/videos/beacon-promo-poster.jpg', title: 'Beacon walkthrough', label: 'Watch Beacon in action', accent: '#1f6fbf', deep: '#17568f' },
     page: {
       lead: 'I built Beacon for a support board in Azure DevOps after the team’s weekly report turned out untrustworthy: it aggregated on the server, so its filters changed nothing. I moved the counting to the filtered data and handed it over for the team to run.',
       facts: [
@@ -936,7 +938,7 @@ const ORDER = [
   'postman-evaluation',
   'promise-tracker',
   'ai-test-suite-audit',
-  'ai-qa-workbench',
+  'redline',
   'product-decisions',
   'promo-films',
   'beacon',

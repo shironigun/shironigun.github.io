@@ -65,6 +65,11 @@ export const ExternalIcon = (p) => (
   <Svg {...p}><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></Svg>
 );
 
+// A filled play triangle, for the "Watch" control.
+export const PlayIcon = (p) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...p}><path d="M8 5v14l11-7z" /></svg>
+);
+
 // Subject icons for roles, recognition, achievements and events. Looked up by name from content.
 export const AwardIcon = (p) => (
   <Svg {...p}><circle cx="12" cy="9" r="5.5" /><path d="M8.5 13.3 7 21l5-2.6 5 2.6-1.5-7.7" /></Svg>

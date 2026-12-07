@@ -1,4 +1,4 @@
-import { useRef, useState, useCallback } from 'react';
+import { useRef, useState, useCallback, useEffect } from 'react';
 import styles from './Film.module.css';
 
 // A film with the site's own controls instead of the browser's: a themed play button over the poster,
@@ -12,7 +12,7 @@ function fmt(t) {
   return `${m}:${s}`;
 }
 
-export default function Film({ src, poster, title, square }) {
+export default function Film({ src, poster, title, square, autoPlay }) {
   const ref = useRef(null);
   const wrapRef = useRef(null);
   const [playing, setPlaying] = useState(false);
@@ -26,6 +26,12 @@ export default function Film({ src, poster, title, square }) {
     if (!v) return;
     if (v.paused) v.play(); else v.pause();
   }, []);
+
+  // In an overlay the film opens straight into playback; the user's click to open it is the gesture
+  // browsers need, so the sound plays. If the browser blocks it, the poster and play button remain.
+  useEffect(() => {
+    if (autoPlay) ref.current?.play?.().catch(() => {});
+  }, [autoPlay]);
 
   const seek = (e) => {
     const v = ref.current;

@@ -416,6 +416,6 @@ export default {
     { p: 'And a style guide is not a guardrail. The house style made the tests readable; it took an audit to show they also needed rules an agent can’t talk its way around.' },
     { link: { to: '/case-studies/ai-test-suite-audit', text: 'The audit of the suite these skills wrote' } },
     { link: { to: '/case-studies/qa-plugin', text: 'The QA Engineering Plugin, where the stricter rules went' } },
-    { link: { to: '/case-studies/ai-qa-workbench', text: 'Redline and its bug writer' } },
+    { link: { to: '/case-studies/redline', text: 'Redline and its bug writer' } },
   ],
 };

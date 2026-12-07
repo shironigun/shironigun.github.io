@@ -8,6 +8,7 @@ import ArticleBody, { chapters, wordCount } from '../components/ArticleBody';
 import { DocButton } from '../components/DocumentViewer';
 import Status from '../components/Status';
 import Family from '../components/Family';
+import WatchButton from '../components/WatchButton';
 import { BookIcon, ChevronIcon, ExternalIcon } from '../components/Icons';
 import NotFound from './NotFound';
 import styles from './CaseStudy.module.css';
@@ -162,11 +163,12 @@ export default function Project({ slug }) {
             </p>
           )}
 
-          {(project.demo || project.href) && (
+          {(project.demo || project.href || project.promo) && (
             <p className={styles.headerLink}>
               {project.demo && (
                 <a href={project.demo} target="_blank" rel="noopener" className="btn btn-primary">Live demo<ExternalIcon width="16" height="16" /></a>
               )}
+              {project.promo && <WatchButton promo={project.promo} />}
               {project.href && (
                 <a href={project.href} target="_blank" rel="noopener" className="btn btn-secondary">View on GitHub<ChevronIcon width="16" height="16" /></a>
               )}

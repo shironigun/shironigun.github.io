@@ -52,7 +52,7 @@ export const areas = [
       { title: 'Results from real runs', body: 'A result counts only when a real run produced it, never because an agent reported success.' },
       { title: 'Teach the method', body: 'I wrote the Skills Evals Lab, a 17-lesson beginner course with six hands-on labs, so the team can evaluate AI skills the same way.' },
     ],
-    evidence: ['ai-evaluation', 'promise-tracker', 'ai-test-suite-audit', 'qa-plugin', 'feature-intelligence', 'ai-qa-workbench'],
+    evidence: ['ai-evaluation', 'promise-tracker', 'ai-test-suite-audit', 'qa-plugin', 'feature-intelligence', 'redline'],
     questions: [
       { q: 'How does Mahmood Ahmad evaluate AI features?', a: 'With one test for every rule the model can get wrong, each case run three times and counted only when all three runs pass, and a release gate every change must pass before it ships.' },
       { q: 'What is the Skills Evals Lab?', a: 'A 17-lesson beginner course with six hands-on labs that he wrote so his team can evaluate AI skills the way he does. It opens from his AI evaluation case study.' },
@@ -78,7 +78,7 @@ export const areas = [
       { title: 'MCP where the work lives', body: 'Plugins reach Azure DevOps, Figma, Playwright and MUI through MCP servers pinned to exact versions, under the user’s own sign-in.' },
       { title: 'Teach it to the team', body: 'I organised an AI hackathon on Claude Projects, Skills, MCP servers, agents and workflows, and created a 183-page handbook so the learning continues.' },
     ],
-    evidence: ['claude-marketplace', 'qa-plugin', 'ai-qa-workbench', 'feature-intelligence', 'ai-foundations-hackathon', 'feature-explainer'],
+    evidence: ['claude-marketplace', 'qa-plugin', 'redline', 'feature-intelligence', 'ai-foundations-hackathon', 'feature-explainer'],
     questions: [
       { q: 'What AI agent projects has Mahmood Ahmad made?', a: 'A public Claude Code marketplace of 11 plugins and 41 skills; Redline, a QA tool of 19 specialised agents; and Feature Intelligence, a plugin in development. He specifies and reviews them; AI agents write the code.' },
       { q: 'Does Mahmood Ahmad write the code himself?', a: 'No. He decides, specifies and reviews, and Claude Code writes the code. His part is the problem, the requirements, the architecture trade-offs and the review of every result.' },

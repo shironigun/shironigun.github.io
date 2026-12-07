@@ -297,7 +297,7 @@ const MAP = {
   'feature-intelligence': ['network', 'ai'],
   'quality-gates': ['shield', 'quality'],
   'ai-test-suite-audit': ['audit', 'quality'],
-  'ai-qa-workbench': ['redline', 'ai'],
+  'redline': ['redline', 'ai'],
   'ai-prototyping': ['prototype', 'design'],
   'domain-knowledge-base': ['cap', 'product'],
   'ai-foundations-hackathon': ['book', 'ai'],
@@ -331,7 +331,7 @@ const PICKED = {
 // Products with a brand of their own keep its exact colours (Beacon's lighthouse in Beacon blue,
 // Redline's robot in Redline red).
 const BRAND = {
-  'ai-qa-workbench': ['#ff3b4e', 'hsl(354 100% 97%)', '#b81d2e', 'hsl(354 90% 88%)'],
+  'redline': ['#ff3b4e', 'hsl(354 100% 97%)', '#b81d2e', 'hsl(354 90% 88%)'],
   beacon: ['#4c9be8', 'hsl(210 70% 96%)', '#1e4f86', 'hsl(210 70% 84%)'],
 };
 function colourFor(slug) {

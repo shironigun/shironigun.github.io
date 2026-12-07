@@ -6,7 +6,11 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 const RouterContext = createContext({ path: '/', hash: '', navigate: () => {} });
 
 // Pages that moved. An old address is replaced with the new one, keeping its hash.
-const MOVED = { '/work': '/projects', '/achievements': '/journey' };
+const MOVED = {
+  '/work': '/projects',
+  '/achievements': '/journey',
+  '/case-studies/ai-qa-workbench': '/case-studies/redline',
+};
 
 function readLocation() {
   let path = window.location.pathname.replace(/\/+$/, '') || '/';

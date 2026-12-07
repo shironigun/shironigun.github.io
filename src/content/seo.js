@@ -44,7 +44,7 @@ export const pageMeta = {
 
 // Case-study descriptions where the on-site summary runs past 160 characters.
 export const caseStudyDescriptions = {
-  'ai-qa-workbench': 'Redline: a QA tool of 19 AI agents, specified by Mahmood Ahmad, that takes a user story to test cases, automation, pipeline runs and bug reports.',
+  'redline': 'Redline: a QA tool of 19 AI agents, specified by Mahmood Ahmad, that takes a user story to test cases, automation, pipeline runs and bug reports.',
   'beacon': 'Beacon: a board analytics dashboard for Azure DevOps by Mahmood Ahmad. Every number recomputes from your filters, and any view exports as one offline file.',
   'ai-foundations-hackathon': 'An AI hackathon Mahmood Ahmad organised and led: foundations sessions, nine project briefs for ten participants, working demos and a 183-page handbook.',
   'claude-marketplace': 'Mahmood Ahmad’s public Claude Code marketplace: 11 plugins and 41 skills, each made for one real job and installed with a single command.',

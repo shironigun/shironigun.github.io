@@ -541,6 +541,6 @@ export default {
     { p: 'And lessons belong in the tool, as rules it enforces, not advice someone has to remember. Every rule in this plugin started as something that went wrong once.' },
     { link: { to: '/case-studies/ai-test-suite-audit', text: 'The audit that specified the plugin' } },
     { link: { to: '/case-studies/ai-evaluation', text: 'How I evaluate AI features' } },
-    { link: { to: '/case-studies/ai-qa-workbench', text: 'Redline, the QA workbench' } },
+    { link: { to: '/case-studies/redline', text: 'Redline, the QA workbench' } },
   ],
 };

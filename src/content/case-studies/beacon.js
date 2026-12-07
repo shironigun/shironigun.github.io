@@ -44,6 +44,6 @@ export default {
     { quote: 'Put the arithmetic where the filters are, and every view answers a question instead of posing one.' },
     { p: 'The failure of the old report was not its charts; it was where it did the counting. Moving the arithmetic to the filtered data turned a static weekly deck into something you can interrogate.' },
     { p: 'And the same build serving the live app and the offline file is what keeps them honest: there is no second code path to drift.' },
-    { link: { to: '/case-studies/ai-qa-workbench', text: 'Redline, the QA workbench I built' } },
+    { link: { to: '/case-studies/redline', text: 'Redline, the QA workbench I built' } },
   ],
 };
