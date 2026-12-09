@@ -61,7 +61,7 @@ export default function Drawer({ ctx, open, onClose, docked, back }) {
       data-inspector
       tabIndex={-1}
     >
-      <button type="button" className={v.close} onClick={onClose} aria-label="Close details"><CloseIcon /></button>
+      <div className={v.closeBar}><button type="button" className={v.close} onClick={onClose} aria-label="Close details"><CloseIcon /></button></div>
       {open.kind === 'c' && <CompetencyDetail ctx={ctx} id={open.id} back={back} />}
       {open.kind === 'p' && <ProjectDetail ctx={ctx} id={open.id} back={back} />}
       {open.kind === 'r' && <ResourceDetail ctx={ctx} id={open.id} back={back} />}

@@ -48352,9 +48352,9 @@
    "status": "current",
    "source": "https://martin.kleppmann.com/2026/03/24/designing-data-intensive-applications-2e.html",
    "verified": "2026-12-09",
-   "note": "Second edition published in early 2026 (author's post says March, O'Reilly says February). A list price of about USD 69.99 was seen in retailer search results only. dataintensive.net still describes the first edition.",
+   "note": "Second edition, Martin Kleppmann and Chris Riccomini, O'Reilly, March 2026, 670 pages (author page read 9 Dec 2026). O'Reilly lists chapters 1 to 9: trade-offs in data systems architecture, nonfunctional requirements, data models and query languages, storage and retrieval, encoding and evolution, replication, sharding, transactions, the trouble with distributed systems.",
    "full": {
-    "whole": "About 670 pages in three parts: foundations, distributed data, derived data",
+    "whole": "About 670 pages (2nd edition, 2026); chapters 1 to 9 confirmed on O'Reilly",
     "adds": [
      "Trade-offs in data systems architecture, and encoding and schema evolution.",
      "Replication, sharding and transactions, and what each costs in consistency and latency.",
@@ -48364,8 +48364,8 @@
     "extraHours": 40,
     "verdict": "optional",
     "verdictText": "Read the whole book only if you will own data platform decisions; for an AI product role the data model and storage chapters are enough.",
-    "source": "https://martin.kleppmann.com/2026/03/24/designing-data-intensive-applications-2e.html",
-    "unverified": true
+    "source": "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/",
+    "verified": "2026-12-09"
    }
   },
   {
@@ -48410,16 +48410,15 @@
    "full": {
     "whole": "Full book on the product operating model with detailed transformation case studies",
     "adds": [
-     "The product model competencies: what product managers, designers, engineers and leaders each need to be good at.",
-     "The product model concepts in depth, from empowered teams to product discovery and delivery.",
-     "A full transformation story told from start to finish, with the obstacles and how they were handled.",
-     "How to judge where an organisation sits today and plan the move step by step."
+     "A deep explanation of the product operating model and what it means to work that way.",
+     "Detailed case studies of companies that transformed to the product operating model, including the hard parts.",
+     "Case studies of product innovation that show what a transformed organisation can achieve."
     ],
     "extraHours": 8,
     "verdict": "worth",
     "verdictText": "Read the whole book if you aim for a Lead role, because leading means helping an organisation work in the product model, not just knowing the terms.",
     "source": "https://www.svpg.com/books/",
-    "unverified": true
+    "verified": "2026-12-09"
    }
   },
   {
@@ -48501,7 +48500,7 @@
    "status": "current",
    "source": "https://leg.colorado.gov/bills/sb26-189",
    "verified": "2026-12-09",
-   "note": "Legislation, binding in Colorado only. Signed 14 May 2026 (session-law effective date 14 May 2026). Developer documentation duties start 1 Jan 2027, Attorney General rules on adverse-outcome disclosures are due by then, and a 60-day cure period applies to AG actions before 1 Jan 2030. SB 24-205's original duties never took effect as written. A federal challenge (xAI, with DOJ intervention in April 2026 per search) is pending; whether any enforcement is paused is unverified."
+   "note": "Signed 14 May 2026. The enacted bill summary (read 9 Dec 2026) repeals and re-enacts SB 24-205 around automated decision-making technology in consequential decisions: developer documentation for deployers from 1 Jan 2027, consumer notices, three-year record keeping, a plain-language explanation within 30 days of an adverse outcome, data correction and human review on request, Attorney General enforcement with a 60-day cure period before 2030. The summary no longer lists the impact assessments SB 24-205 required. Binding in Colorado only."
   },
   {
    "id": "comet-multimodal-eval",
@@ -48596,7 +48595,7 @@
    "status": "current",
    "source": "https://cs50.harvard.edu/cybersecurity/",
    "verified": "2026-12-09",
-   "note": "Year not shown on the page; hours not stated.",
+   "note": "Free OpenCourseWare: five weeks of material, each with a lecture (page read 9 Dec 2026).",
    "full": {
     "whole": "5 lectures, each with an assignment, plus a required final project",
     "adds": [
@@ -49176,7 +49175,7 @@
    "duration": "1h 58m",
    "why": "A guided first build of an MCP server, client, prompts and resources, and a remote server.",
    "gaps": "No authorisation lessons (only listed as future roadmap); SDK currency against the 2026-07-28 specification not checked.",
-   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro. research/audit-named.md lists it as free.",
+   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro. research/audit-named.md lists it as free. Course page (9 Dec 2026) covers FastMCP servers, clients, Claude Desktop and remote deployment; it lists authorisation only as future roadmap, so use the official MCP docs (2026-07-28 revision) for authorisation.",
    "full": {
     "whole": "11 lessons and a quiz, about 2 h, 6 code examples",
     "adds": [],
@@ -49532,7 +49531,7 @@
    "status": "current",
    "source": "https://digital-strategy.ec.europa.eu/en/node/13629",
    "verified": "2026-12-09",
-   "note": "Legislation, binding in the EU. The number and link come from the Commission page; EUR-Lex returned no readable text to automated fetching on 9 Dec 2026, so the text was not read. Secondary sources give OJ publication 24 Jul 2026 and entry into force 27 Jul 2026. The AI Act Service Desk timeline already shows the adjusted dates; its FAQ still words the Omnibus as a proposal."
+   "note": "Regulation (EU) 2026/1744 of 8 July 2026 amending Regulations (EU) 2024/1689, 2018/1139 and 2023/1230 (Digital Omnibus on AI); OJ L 24.7.2026. Read on EUR-Lex 9 Dec 2026. Binding in the EU."
   },
   {
    "id": "eugeneyan-llm-evaluators",
@@ -50132,7 +50131,7 @@
    "status": "current",
    "source": "https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/factsheets/2026/updated-model-ai-governance-framework-for-agentic-ai",
    "verified": "2026-12-09",
-   "note": "Voluntary government framework. The factsheet page (opened 9 Dec 2026) is dated 20 May 2026 and links no PDF. Version 1.0 launched 22 Jan 2026; the v1.5 PDF (20 May 2026, adds systemic and multi-agent risks) is at https://www.imda.gov.sg/assets/63438074-73f6-4dcc-a281-030f42642cf4.pdf, found by search and not opened. The four dimensions come from the AI Verify page read by the audit research."
+   "note": "IMDA factsheet dated 20 May 2026 (read 9 Dec 2026): the Model AI Governance Framework for Agentic AI, launched January 2026, updated with real-world case studies and practices for multi-agent systems, third-party agents and automation bias, from feedback by over 60 organisations. Voluntary."
   },
   {
    "id": "inspect-docs",
@@ -50172,7 +50171,7 @@
    "status": "current",
    "source": "https://www.iso.org/standard/77304.html",
    "verified": "2026-12-09",
-   "note": "Voluntary guidance standard, not certifiable. Search only (iso.org blocked fetching); snippets show CHF 155 and CHF 132. Free alternative: NIST AI RMF."
+   "note": "ISO/IEC 23894:2023, Edition 1 (February 2023), published; CHF 155 on iso.org (checked 9 Dec 2026). Voluntary guidance, not certifiable. Free alternative: NIST AI RMF."
   },
   {
    "id": "iso-42001",
@@ -50185,7 +50184,7 @@
    "status": "current",
    "source": "https://www.iso.org/standard/42001",
    "verified": "2026-12-09",
-   "note": "Voluntary, certifiable standard; required only where a contract or customer demands it. Search only: iso.org blocked automated fetching. Search snippets show conflicting prices (CHF 225 and CHF 199), so confirm at checkout. Free route: the CSA AI Controls Matrix mapping."
+   "note": "ISO/IEC 42001:2023, Edition 1 (December 2023), published; CHF 225 on iso.org (checked in a real browser 9 Dec 2026). Voluntary and certifiable; required only where a contract or customer demands it."
   },
   {
    "id": "iso-42005",
@@ -50198,7 +50197,7 @@
    "status": "current",
    "source": "https://www.iso.org/standard/44545.html",
    "verified": "2026-12-09",
-   "note": "Voluntary guidance standard. Search only (iso.org blocked fetching); published May 2025 per search; snippets show CHF 181 and CHF 177. Free ANSI preview pages exist and may be enough."
+   "note": "ISO/IEC 42005:2025, Edition 1 (May 2025), published; CHF 181 on iso.org (checked 9 Dec 2026). Voluntary guidance on AI system impact assessment."
   },
   {
    "id": "istqb-ct-ai",
@@ -50308,9 +50307,9 @@
    "status": "current",
    "source": "https://www.cambridge.org/9781108724265",
    "verified": "2026-12-09",
-   "note": "Search only: the publisher page returned 403. About USD 45 paperback per search, not confirmed. A free Chapter 1 excerpt is reported but was not opened.",
+   "note": "Table of contents read from Cambridge on 9 Dec 2026: 23 chapters in five parts (introductory, selected topics, complementary techniques, building a platform, analysing experiments), references from page 246.",
    "full": {
-    "whole": "23 chapters in 5 parts, about 245 pages",
+    "whole": "23 chapters in 5 parts, about 245 pages of text",
     "adds": [
      "Chapters 2 to 4: running and analysing an experiment end to end, Twyman's law and building an experimentation culture.",
      "Chapters 7 to 9: the overall evaluation criterion, institutional memory and meta-analysis, and ethics.",
@@ -50321,8 +50320,8 @@
     "extraHours": 15,
     "verdict": "worth",
     "verdictText": "Read the whole book if you aim to lead evaluation: it is the reference you will be expected to know when judging any online test of an AI feature.",
-    "source": "https://www.cambridge.org/core/books/trustworthy-online-controlled-experiments/D97B26382EB0EB2DC2019A7A7B518F59",
-    "unverified": true
+    "source": "https://assets.cambridge.org/97811087/24265/toc/9781108724265_toc.pdf",
+    "verified": "2026-12-09"
    }
   },
   {
@@ -51319,7 +51318,7 @@
    "status": "current",
    "source": "https://genai.owasp.org/resource/genai-red-teaming-guide/",
    "verified": "2026-12-09",
-   "note": "Version 1.0, 22 Jan 2025, downloaded from the resource page. Only the four areas were verified on the page; the chapter list was not read. No newer red-teaming guide or manual is listed on the page."
+   "note": "Version 1.0, 22 Jan 2025 (resource page read 9 Dec 2026): a holistic approach in four areas, model evaluation, implementation testing, infrastructure assessment and runtime behaviour analysis. OWASP also published Securing Agentic Applications V2 (10 Nov 2026)."
   },
   {
    "id": "owasp-llm-top10-2025",
@@ -51670,7 +51669,7 @@
    "status": "current",
    "source": "https://arxiv.org/abs/2507.09089",
    "verified": "2026-12-09",
-   "note": "Search results (2026-12-09) say METR now treats the July 2025 result as historical and is redesigning the study because of selection effects (https://metr.org/blog/2026-02-24-uplift-update/, fetch failed, not verified). Use it as a study-design and measurement-validity lesson, not as current evidence of the effect."
+   "note": "Context (METR research page, read 9 Dec 2026): on 24 Feb 2026 METR said its second developer productivity study faced selection effects from wider AI adoption and it is redesigning the experiment. Treat the July 2025 slowdown as a point-in-time finding, not a settled effect size."
   },
   {
    "id": "paper-model-cards",
@@ -52369,7 +52368,7 @@
    "provider": "Stanford Online (YouTube)",
    "url": "https://www.youtube.com/playlist?list=PLaqpC4kq8Gpw",
    "why": "University lectures on the theory behind classical ML, for depth beyond the scikit-learn MOOC.",
-   "note": "Playlist title checked 2026-12-09; 17 videos per research/audit-named.md. Lecturer not confirmed. The Autumn 2018 Andrew Ng run (https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU) is an alternative."
+   "note": "Stanford CS229 Machine Learning, Spring 2026 playlist: 17 lectures by Stanford Online (read 9 Dec 2026); the lecturer is not named on the playlist. The Autumn 2018 Andrew Ng run (https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU) is an alternative."
   },
   {
    "type": "lecture-series",
@@ -52396,20 +52395,20 @@
    "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV",
    "why": "How language models are built end to end (tokenisation, architectures, training, data, alignment), as a stretch for depth.",
    "gaps": "Model building is out of scope for this destination; watch, do not build.",
-   "note": "Playlist title checked 2026-12-09; 18 videos per research/audit-named.md. The complete Spring 2025 run is https://www.youtube.com/playlist?list=PLoROMvodv4rOY23Y0BoGoBGgQ1zmU_MT_ (17 videos).",
+   "note": "Spring 2026 playlist: 17 lectures plus a guest lecture (read 9 Dec 2026). The complete Spring 2025 run is https://www.youtube.com/playlist?list=PLoROMvodv4rOY23Y0BoGoBGgQ1zmU_MT_.",
    "full": {
-    "whole": "17 lectures (Spring 2026) and five build-from-scratch assignments",
+    "whole": "18 videos (Spring 2026): 17 lectures and a guest lecture, plus build-from-scratch assignments",
     "adds": [
-     "Assignment 1 builds a tokenizer, transformer and training loop from scratch in PyTorch.",
-     "Systems lectures and Assignment 2 cover GPU kernels, profiling and multi-GPU parallelism.",
-     "Scaling laws (Assignment 3): fitting compute-optimal model and data sizes from small runs.",
-     "Data (Assignment 4) and alignment (Assignment 5): filtering web data, then SFT and RL-based post-training."
+     "Lectures 1 to 4: tokenisation, transformer architectures and attention alternatives, built in PyTorch.",
+     "Lectures 5 to 8: GPUs and TPUs, kernels (Triton, XLA) and multi-device parallelism.",
+     "Lectures 9 to 11: scaling laws and inference.",
+     "Lectures 12 to 17: evaluation, training data, mid and post-training (RLVR), alignment and multimodality."
     ],
     "extraHours": 20,
     "verdict": "skip",
     "verdictText": "Skip the rest: it trains you to build and scale models yourself, which is research engineering, not product decisions.",
-    "source": "https://github.com/stanford-cs336/lectures",
-    "unverified": true
+    "source": "https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV",
+    "verified": "2026-12-09"
    }
   },
   {

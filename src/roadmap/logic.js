@@ -51,7 +51,7 @@ export function indexCurriculum(cur) {
       for (const n of list) {
         const res = n.res?.length ? n.res : inherited;
         topicById.set(n.id, { ...n, comp: c.id, depth, parent, resolvedRes: res, own: Boolean(n.res?.length) });
-        for (const r of n.res || []) resTopics.get(r.id)?.push(n.id);
+        for (const r of n.res || []) { const l = resTopics.get(r.id); if (l && !l.includes(n.id)) l.push(n.id); }
         if (n.kids?.length) walk(n.kids, depth + 1, n.id, res);
       }
     };

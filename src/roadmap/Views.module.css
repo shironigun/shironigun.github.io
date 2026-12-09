@@ -67,14 +67,15 @@
 .sheetWrap { position: fixed; inset: 0; z-index: 50; }
 .scrim { position: absolute; inset: 0; background: rgba(10, 12, 16, 0.45); }
 .sheet { position: absolute; top: 0; right: 0; bottom: 0; width: min(560px, 100%); overflow-y: auto; overflow-x: hidden; background: var(--surface); box-shadow: var(--shadow-panel); outline: none; }
-.close { position: sticky; top: 12px; float: right; margin: 12px 12px 0 0; z-index: 3; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; border: 0; background: var(--sunken); color: var(--ink); cursor: pointer; }
+.closeBar { position: sticky; top: 0; height: 0; z-index: 4; }
+.close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; border: 0; background: var(--sunken); color: var(--ink); cursor: pointer; }
 .close svg { width: 16px; height: 16px; }
 .close:hover { background: var(--hairline); }
 .close:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
 
 /* ─── Detail ─── */
 .detail { padding: 0 0 48px; }
-.detailHead { position: sticky; top: 0; z-index: 2; display: grid; gap: 10px; padding: 18px 56px 16px 24px; background: var(--surface); border-bottom: 1px solid var(--hairline); }
+.detailHead { position: sticky; top: 0; z-index: 3; display: grid; gap: 10px; width: 100%; box-sizing: border-box; padding: 18px 60px 16px 24px; background: var(--surface); border-bottom: 1px solid var(--hairline); box-shadow: 0 8px 16px -14px rgba(0, 0, 0, 0.45); }
 .backLink { justify-self: start; border: 0; background: none; padding: 0; font: inherit; font-size: 13px; font-weight: 600; color: var(--cobalt-text); cursor: pointer; }
 .crumb { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 600; color: var(--graphite); }
 .pillarDot { width: 8px; height: 8px; border-radius: 2px; background: var(--pc); }
@@ -417,3 +418,14 @@
 @media (max-width: 520px) { .brandLong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .brandShort { display: inline; } }
 .shortLabel { display: none; }
 @media (max-width: 640px) { .matrix .longLabel { display: none; } .matrix .shortLabel { display: inline; } .matrix col.matrixLabel { width: 30%; } }
+
+/* Scrollbars themed to the roadmap: thin, rounded, quiet until hovered. */
+.app ::-webkit-scrollbar { width: 10px; height: 10px; }
+.app ::-webkit-scrollbar-track { background: transparent; }
+.app ::-webkit-scrollbar-thumb { background-color: color-mix(in srgb, var(--graphite) 32%, transparent); border-radius: 99px; border: 3px solid transparent; background-clip: padding-box; }
+.app ::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--graphite) 58%, transparent); }
+.app ::-webkit-scrollbar-thumb:active { background-color: color-mix(in srgb, var(--cobalt) 70%, transparent); }
+.app ::-webkit-scrollbar-corner, .app ::-webkit-scrollbar-button { display: none; background: transparent; }
+@supports (-moz-appearance: none) {
+  .app, .app * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--graphite) 40%, transparent) transparent; }
+}

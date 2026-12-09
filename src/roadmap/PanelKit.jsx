@@ -141,13 +141,13 @@ let descPromise = null;
 export function useDescription(id) {
   const [map, setMap] = useState(descCache);
   useEffect(() => {
-    if (descCache) return undefined;
     let live = true;
     descPromise ||= import('../content/roadmap/descriptions.json').then((m) => { descCache = m.default || m; return descCache; });
-    descPromise.then((d) => { if (live) setMap(d); });
+    descPromise.then((d) => { if (live) setMap(d); }).catch(() => { if (live) setMap({}); });
     return () => { live = false; };
   }, []);
-  return map ? map[id] || '' : null;
+  const ready = map || descCache;
+  return ready ? ready[id] || '' : null;
 }
 
 // "Take the whole course": what the parts the roadmap skips would add, with a verdict for this goal.
