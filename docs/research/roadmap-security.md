@@ -127,13 +127,15 @@ SOC 2 and ISO 27001 did not appear by name in the postings I read. **[Inference]
    - At APM to Senior: security is a differentiator in AI-platform or agent teams.
    - At Staff/Principal and above: a dedicated AI Security / Agent Security / Trust & Guardrails PM track exists through Director, so security can be a *specialization* inside the governance pillar rather than a separate career.
 
-## 6. WEF Future of Jobs Report 2027 (added by the main session)
+## 6. WEF Future of Jobs Report 2027 (verified against the report PDF, 10 Dec 2026)
 
-Published 2-3 December 2026; based on the Future of Jobs Survey 2026 (1,500+ employers, 55 economies, outlook 2027-2032). weforum.org refuses automated fetches from the research environment, so the figures below come from secondary coverage that agrees across sources, not from the report itself. Verify against the report before quoting.
+Published December 2026; based on the Future of Jobs Survey 2026 (1,500+ employers, 28 industries, 55 economies, outlook 2027-2032). Page numbers are the report's own.
 
-- Fastest-growing jobs by percentage: security management specialists about +44% by 2032, process automation specialists about +43%, AI and machine learning specialists about +38%; information security analysts about +34%.
-- Fastest-growing skills: AI literacy first; networks and cybersecurity third of 34.
-- Declining jobs include web developers (about -22%) and software testers.
-- AI drives the most job churn of any trend but adds only about 400,000 net jobs by 2032 (one analysis).
-
-Sources (accessed 2026-12-09): https://www.weforum.org/publications/the-future-of-jobs-report-2027 ; https://www.weforum.org/media/future-of-jobs-report-2027-89-million-net-new-jobs-2032 ; https://qz.com/wef-future-jobs-report-89-million-net-jobs-training-gap-120326 ; https://www.forbes.com/sites/rachelwells/2026/12/06/7-fastest-growing-skills-to-put-on-your-resume-in-2027/ ; https://c4ir.vn/en/wef-future-of-jobs-report-2027-net-growth-of-89-million-jobs-and-a-widening/ ; https://www.metaintro.com/blog/cashiers-and-web-developers-top-wef-declining-jobs-list ; https://chipdispatch.com/articles/wef-forecasts-89m-net-new-jobs-but-ai-adds-only-400-000
+- **Fastest-growing jobs (p. 22, Figure 2.1):** security management specialists lead (+44% by 2032), then process automation specialists (43%) and AI and machine learning specialists (38%). Information security analysts +34%. "Job growth by 2032 is expected to be most pronounced in digital, data and cybersecurity related roles."
+- **Declining (p. 22):** web developers (-22%) and software testers (-16%), "suggesting that employers also anticipate disruption within technology occupations themselves". Generative and agentic AI drives the largest share of decline for all top 15 declining roles.
+- **Fastest-growing skills (p. 43, Figure 3.6):** AI literacy (82% of employers expect rising use, net +77), AI, automation and data application (80%, +75), then **cybersecurity and networks (68%, +63)**, then technological literacy.
+- **Hard to hire (p. 50, Figure 3.10):** AI skills 33%, creative thinking 23%, cybersecurity and networks 22%.
+- **Security complements AI (p. 14):** 37% of employers expect cybersecurity and digital trust technologies to transform their business, and 46% of employers who name generative and agentic AI as a growth driver also name cybersecurity and digital trust.
+- **Net jobs by trend (p. 29, Figure 2.6):** cybersecurity and digital trust technologies add the most net jobs of any technology trend (6.0 million).
+- **New AI work (p. 93):** "As of mid-2026, employers already hire for this category, from agent product managers to evaluation writers and human-in-the-loop validators."
+- **Product managers** sit in the middle of Figure 2.2 (p. 23): modest growth, not among the fastest.
