@@ -83,11 +83,18 @@ export function applyOverrides(cur, ov) {
     const tree = [...(c.tree || []), ...incoming.filter((x) => !x.to).map((x) => x.t)].map((t) => {
       const under = nested.filter((n) => n.to === t.t).map((n) => n.t);
       if (!under.length) return t;
-      // A topic folded into one of the same name gives up its own node: its children and resources join the target's.
-      const same = under.filter((u) => u.t === t.t);
-      const kids = [...(t.kids || []), ...under.flatMap((u) => (u.t === t.t ? u.kids || [] : [u]))];
-      const res = same.length ? [...(t.res || []), ...same.flatMap((u) => u.res || [])].filter((r, i, a) => a.findIndex((x) => x.id === r.id) === i) : t.res;
-      return { ...t, kids, ...(res ? { res } : {}) };
+      // A folded topic gives up its own node: its children and resources join the target's, so the same idea is never listed twice.
+      // A folded topic with no children of its own stays as one child. Children with the same title merge.
+      const byId = (list) => list.filter((r, i, a) => a.findIndex((x) => (x.id || x) === (r.id || r)) === i);
+      const kids = [];
+      for (const k of [...(t.kids || []), ...under.flatMap((u) => (u.kids?.length ? u.kids : u.t === t.t ? [] : [u]))]) {
+        const twin = kids.find((x) => x.t === k.t);
+        if (!twin) { kids.push(k); continue; }
+        const merged = { ...twin, kids: [...(twin.kids || []), ...(k.kids || [])], res: byId([...(twin.res || []), ...(k.res || [])]) };
+        kids[kids.indexOf(twin)] = merged;
+      }
+      const res = byId([...(t.res || []), ...under.filter((u) => u.kids?.length || u.t === t.t).flatMap((u) => u.res || [])]);
+      return { ...t, kids, ...(res.length ? { res } : {}) };
     });
     return { ...c, tree, topics: [...(c.topics || []), ...moved.flatMap((m) => m.topics || [])] };
   });
