@@ -1,9 +1,12 @@
 // Checks the /roadmap curriculum before every build: one source of truth, no broken links in it.
 // The curriculum is generated from private working files; this guards the published copy.
 import fs from 'node:fs';
+import { mergeLadder, ladderErrors } from '../src/roadmap/ladder.js';
 
-const cur = JSON.parse(fs.readFileSync('src/content/roadmap/curriculum.json', 'utf8'));
-const errors = [];
+// The generated curriculum plus the hand-edited ladder (its leadership competencies and resources).
+const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+const { curriculum: cur, ladder } = mergeLadder(read('src/content/roadmap/curriculum.json'), read('src/content/roadmap/ladder.json'));
+const errors = [...ladderErrors(cur, ladder)];
 const comp = new Map();
 const res = new Map();
 const proj = new Map();
@@ -52,4 +55,4 @@ if (errors.length) {
   console.error(`✗ roadmap curriculum has ${errors.length} problem(s):\n  ${errors.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`✓ roadmap curriculum v${cur.meta.version}: ${comp.size} competencies, ${res.size} resources, ${proj.size} projects, no broken references or cycles`);
+console.log(`✓ roadmap curriculum v${cur.meta.version}: ${comp.size} competencies, ${res.size} resources, ${proj.size} projects, ${ladder.rungs.length} ladder rungs, no broken references or cycles`);

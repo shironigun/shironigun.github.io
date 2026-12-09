@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import curriculum from '../content/roadmap/curriculum.json';
+import { curriculum, ladder } from './data';
 import { currentPhase, indexCurriculum } from './logic';
 import { initStore, useProgress } from './store';
 import Toolbar from './Toolbar';
@@ -9,6 +9,7 @@ import { useMapData } from './mapData';
 import TodayView from './TodayView';
 import ProjectsView from './ProjectsView';
 import ResourcesView from './ResourcesView';
+import LadderView from './LadderView';
 import Drawer, { ToastHost } from './Drawer';
 import SearchPalette from './SearchPalette';
 import Onboarding from './Onboarding';
@@ -24,6 +25,7 @@ initStore(curriculum);
 const VIEWS = [
   { id: 'today', name: 'Today' },
   { id: 'map', name: 'Map' },
+  { id: 'ladder', name: 'Ladder' },
   { id: 'projects', name: 'Projects' },
   { id: 'resources', name: 'Resources' },
 ];
@@ -34,12 +36,14 @@ function readUrl() {
   const view = VIEWS.some((x) => x.id === q.get('view')) ? q.get('view') : q.get('c') ? 'map' : 'today';
   const open = q.get('c') ? { kind: 'c', id: q.get('c') } : q.get('p') ? { kind: 'p', id: q.get('p') } : q.get('r') ? { kind: 'r', id: q.get('r') } : q.get('t') ? { kind: 't', id: q.get('t') } : null;
   const valid = open && ((open.kind === 'c' && idx.byId.has(open.id)) || (open.kind === 'p' && idx.projById.has(open.id)) || (open.kind === 'r' && idx.resById.has(open.id)) || (open.kind === 't' && idx.topicById.has(open.id)));
-  return { view, open: valid ? open : null };
+  const rung = ladder.rungs.some((r) => r.id === q.get('rung')) ? q.get('rung') : null;
+  return { view, open: valid ? open : null, rung };
 }
 
-function writeUrl({ view, open }, push) {
+function writeUrl({ view, open, rung }, push) {
   const q = new URLSearchParams();
   if (view !== 'today') q.set('view', view);
+  if (view === 'ladder' && rung) q.set('rung', rung);
   if (open) q.set(open.kind, open.id);
   const url = `/roadmap${q.toString() ? `?${q}` : ''}`;
   if (url === window.location.pathname + window.location.search) return;
@@ -92,7 +96,7 @@ export default function RoadmapRoute() {
   const prev = trail.current[trail.current.length - 1];
   const back = loc.open && prev ? { label: `Back to ${titleOf(prev)}`, go: () => { trail.current = trail.current.slice(0, -1); go({ open: prev }); } } : null;
 
-  const ctx = useMemo(() => ({ idx, progress, openItem, filters, setFilters, go, openSearch: () => setSearch(true) }), [progress, openItem, filters, go]);
+  const ctx = useMemo(() => ({ idx, ladder, progress, openItem, filters, setFilters, go, openSearch: () => setSearch(true) }), [progress, openItem, filters, go]);
   const { states, visible } = useMapData(idx, progress, filters);
   const phase = currentPhase(idx, progress);
   const canvas = loc.view === 'map' && progress.prefs.layout !== 'grid';
@@ -100,13 +104,13 @@ export default function RoadmapRoute() {
   const selectedTopic = loc.open?.kind === 't' ? loc.open.id : null;
   const docked = wide && Boolean(loc.open);
 
-  // Keyboard shortcuts: / or Ctrl K search; T M P R switch views (not while typing).
+  // Keyboard shortcuts: / or Ctrl K search; T M L P R switch views (not while typing).
   useEffect(() => {
     const onKey = (e) => {
       const typing = e.target.closest?.('input, textarea, select, [contenteditable="true"], [role="combobox"]');
       if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !typing)) { e.preventDefault(); setSearch(true); return; }
       if (typing || e.ctrlKey || e.metaKey || e.altKey || search || help) return;
-      const map = { t: 'today', m: 'map', p: 'projects', r: 'resources' };
+      const map = { t: 'today', m: 'map', l: 'ladder', p: 'projects', r: 'resources' };
       if (map[e.key]) go({ view: map[e.key] }, false);
     };
     document.addEventListener('keydown', onKey);
@@ -129,6 +133,7 @@ export default function RoadmapRoute() {
             {loc.view === 'today' && <TodayView ctx={ctx} />}
             {canvas && <CanvasView ctx={ctx} selected={selected} selectedTopic={selectedTopic} states={states} visible={visible} currentPhase={phase} inspectorWidth={0} />}
             {loc.view === 'map' && !canvas && <MapView ctx={ctx} selected={selected} />}
+            {loc.view === 'ladder' && <LadderView ctx={ctx} rungId={loc.rung} />}
             {loc.view === 'projects' && <ProjectsView ctx={ctx} />}
             {loc.view === 'resources' && <ResourcesView ctx={ctx} states={states} />}
           </main>

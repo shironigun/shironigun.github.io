@@ -59,6 +59,7 @@ export default function Onboarding({ ctx, onDone }) {
             <li>You progress by <strong>demonstrating</strong>: learn, do the exercise, meet every criterion, record evidence.</li>
             <li>Finishing a course never counts on its own.</li>
             <li>Keep up to three competencies in focus. Today shows the next step for each.</li>
+            <li>The <strong>Ladder</strong> maps it to real job levels, Associate PM to VP: what each rung asks you to learn here and to show at work.</li>
           </ul>
         </>
       ),

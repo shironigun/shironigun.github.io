@@ -1,0 +1,162 @@
+{
+ "meta": {
+  "version": "1.0.0",
+  "researched": "2026-12-09",
+  "title": "Career ladder",
+  "statement": "From Associate PM to VP or Head of AI Product. Each rung is a real job level: what tech giants and AI companies ask for, the titles they use for it, the part of this roadmap it needs, and what you have to show at work.",
+  "caveats": [
+    "No company publishes an official PM level map. Level codes come from levels.fyi, job postings, practitioner write-ups and anonymous forums, and they disagree at Senior and above, so they are shown as commonly mapped, not as fact.",
+    "Years overlap between rungs: postings ask 4 to 10 years for the same Group PM title. Scope and evidence separate the rungs; years are a range.",
+    "From Senior up, promotion is decided on the show half: scope, track record and the people you lead. Finishing the roadmap covers the learn half up to Staff or Group PM.",
+    "Evaluation and responsible AI are specialisms within these rungs, not ladders of their own: they appear as title variants."
+  ],
+  "counting": "A competency counts once it is Demonstrated at its roadmap target, which is at or above what each rung asks. The roadmap tracks one target per competency, so an early rung may count it later than you actually reach the level.",
+  "sources": [
+   { "label": "Google PM career ladder (careerclimb)", "url": "https://www.careerclimb.app/career-ladder/google-pm" },
+   { "label": "Meta PM career ladder (careerclimb)", "url": "https://www.careerclimb.app/career-ladder/meta-pm" },
+   { "label": "Amazon PM career ladder (careerclimb)", "url": "https://www.careerclimb.app/career-ladder/amazon-pm" },
+   { "label": "Meta PM levels and pairings (Aakash Gupta)", "url": "https://www.news.aakashg.com/p/meta-pm-job" },
+   { "label": "GitLab product manager job family", "url": "https://handbook.gitlab.com/job-families/product/product-manager/" },
+   { "label": "What makes a senior PM (Lenny Rachitsky)", "url": "https://www.lennysnewsletter.com/p/senior-product-manager" },
+   { "label": "Microsoft PM levels (levels.fyi)", "url": "https://www.levels.fyi/companies/microsoft/salaries/product-manager" },
+   { "label": "Product competency one-pager (Ravi Mehta)", "url": "https://intelligentpeople.co.uk/wp-content/uploads/2024/07/Product-Competency-One-Pager.pdf" }
+  ]
+ },
+ "tracks": [
+  { "id": "spine", "name": "Shared rungs", "text": "Everyone climbs these." },
+  { "id": "mgmt", "name": "Management track", "text": "You lead product managers, then managers." },
+  { "id": "ic", "name": "Individual contributor track", "text": "Director-level scope and pay without reports. Forks after Senior." }
+ ],
+ "rungs": [
+  {
+   "id": "apm", "short": "APM", "n": 1, "track": "spine",
+   "title": "Associate Product Manager",
+   "also": ["Associate AI Product Manager", "Rotational Product Manager", "APM"],
+   "codes": { "Google": "L3", "Meta": "IC3", "Microsoft": "59", "Amazon": "L4", "Apple": "ICT2" },
+   "yoe": "0-2 years",
+   "owns": "Features, with close guidance from a senior PM.",
+   "show": [
+    "Features shipped with a senior PM's guidance",
+    "Clear specs and written documents others act on",
+    "One AI feature or project with an evaluation you designed"
+   ],
+   "gate": "You set the roadmap for an area instead of executing someone else's, and make product decisions on your own.",
+   "learn": { "upToPhase": 2, "cap": 2, "pillarCap": { "GV": 0 }, "set": { "GV-01": 1 } },
+   "note": "Only the AI product family hires at this rung: no evaluation or governance APM postings were found. Some Google APM variants list AI/ML project work as a minimum."
+  },
+  {
+   "id": "pm", "short": "AI PM", "n": 2, "track": "spine",
+   "title": "AI Product Manager",
+   "also": ["Product Manager II", "Product Manager, Generative AI", "Product Manager, AI Quality / Evaluations", "Product Manager, Responsible AI / Safeguards"],
+   "codes": { "Google": "L4", "Meta": "IC4", "Microsoft": "59-62", "Amazon": "L5", "Apple": "ICT3" },
+   "yoe": "2-5 years, with 1-2 in AI or ML",
+   "owns": "A feature area, end to end.",
+   "show": [
+    "A launch with your name on it",
+    "Offline and online metrics that decided an AI feature's fate",
+    "Leading across functions beyond engineering: design, data, legal, support"
+   ],
+   "gate": "Impact across several features, and a promotion case your manager can write from your results.",
+   "learn": { "upToPhase": 3, "cap": 3, "phaseCap": { "4": 1 }, "pillarCap": { "GV": 0 }, "set": { "GV-01": 1, "GV-02": 1, "GV-05": 1, "GV-10": 1 } },
+   "note": "Frontier labs use the flat title Product Manager at every level, so the title alone does not show the rung there."
+  },
+  {
+   "id": "senior", "short": "Senior AI PM", "n": 3, "track": "spine",
+   "title": "Senior AI Product Manager",
+   "also": ["Senior PM, Generative AI", "Senior PM, AI Evals / Eval Quality", "Senior PM, Responsible AI / Model Safety"],
+   "codes": { "Google": "L5 or L6", "Meta": "IC5 or IC6", "Microsoft": "63-64", "Amazon": "L6", "Apple": "ICT4" },
+   "yoe": "5-8 years",
+   "owns": "A whole product or framework, with a multi-quarter roadmap.",
+   "show": [
+    "A whole product or framework you own, for example the AI evaluation framework",
+    "A strategy executives funded",
+    "Impact across teams, and junior PMs you mentored"
+   ],
+   "gate": "Impact across teams rather than within one area, and new bets pitched to executives that won resources.",
+   "learn": { "upToPhase": 5, "cap": 3, "pillarCap": { "GV": 2 }, "set": { "PM-02": 4, "PM-08": 4, "PM-12": 4, "EV-03": 4, "EV-16": 4, "GV-05": 3 } },
+   "note": "Sources disagree on where Google and Meta put this rung. Many PMs spend the rest of their careers here, and that is a normal outcome."
+  },
+  {
+   "id": "group", "short": "Group PM", "n": 4, "track": "mgmt",
+   "title": "Group Product Manager, AI",
+   "also": ["Lead Product Manager", "Product Lead", "Principal Group PM (Microsoft)", "Senior Manager, Product (Amazon)"],
+   "codes": { "Google": "L6-L7", "Meta": "M1-M2", "Microsoft": "66-67", "Amazon": "L7" },
+   "yoe": "8-12 years",
+   "owns": "A product area and a team of product managers.",
+   "show": [
+    "Product managers who report to you, hired and grown by you",
+    "A product area's outcomes, not one product's",
+    "The planning cadence for the area"
+   ],
+   "gate": "You manage managers.",
+   "learn": { "all": true },
+   "note": "Postings judge breadth here (launches from zero, owning an area) more than tenure. No governance Group PM postings were found."
+  },
+  {
+   "id": "staff", "short": "Staff AI PM", "n": 4, "track": "ic",
+   "title": "Staff AI Product Manager",
+   "also": ["Staff PM, AI Evaluation", "Staff PM, AI Quality", "Principal PM (Microsoft, Amazon)"],
+   "codes": { "Google": "L6", "Meta": "IC6", "Microsoft": "65-66", "Amazon": "L7" },
+   "yoe": "7-10 years",
+   "owns": "A domain across three to five teams, with no reports.",
+   "show": [
+    "A standard adopted across teams, for example evaluation-driven development",
+    "A two- to three-year vision for your domain",
+    "Other PMs grown through recruiting and mentoring"
+   ],
+   "gate": "Company-level strategy and a multi-year vision, with a business case for the promotion.",
+   "learn": { "all": true },
+   "note": "Same level as Group PM. Microsoft and Amazon call this rung Principal. Evaluation postings run all the way up this track."
+  },
+  {
+   "id": "director", "short": "Director", "n": 5, "track": "mgmt",
+   "title": "Director, AI Product",
+   "also": ["Director of Product Management, Generative AI", "Director of Product, AI", "Director, Product Management, Responsible AI"],
+   "codes": { "Google": "L8", "Meta": "D1", "Microsoft": "66-67 (sources conflict)", "Amazon": "L8" },
+   "yoe": "10+ years, several of them managing managers",
+   "owns": "A portfolio of products and its business result.",
+   "show": [
+    "Managers who report to you",
+    "A portfolio result you own: revenue, adoption or cost",
+    "Years managing product managers (postings ask 5+)"
+   ],
+   "gate": "Company AI product strategy and a P&L.",
+   "learn": { "all": true, "set": { "LD-01": 4, "LD-02": 4, "LD-03": 3 } },
+   "note": "Responsible AI directorships exist (Salesforce Agentforce and governance-software companies). No evaluation-titled directorships were found; that work sits inside AI platform directorships."
+  },
+  {
+   "id": "principal", "short": "Principal AI PM", "n": 5, "track": "ic",
+   "title": "Principal AI Product Manager",
+   "also": ["Senior Staff PM, AI Evaluation & Quality", "Principal PM, Responsible AI", "Principal PM, AI Safety"],
+   "codes": { "Google": "L7", "Meta": "IC7", "Microsoft": "67", "Amazon": "L7 (top IC level)" },
+   "yoe": "10-12+ years",
+   "owns": "Company-level problems: multi-product platforms and new lines of business.",
+   "show": [
+    "A platform or standard the whole company runs on",
+    "A strategy executives adopted, on an 18- to 36-month horizon",
+    "Technical depth the research and engineering leads trust"
+   ],
+   "gate": "Above this, only Microsoft documents an individual PM rung (Partner, 68-69).",
+   "learn": { "all": true, "set": { "LD-02": 3, "LD-03": 3 } },
+   "note": "Meta pairs this level with a manager of managers, one step short of Director."
+  },
+  {
+   "id": "vp", "short": "VP / Head", "n": 6, "track": "mgmt",
+   "title": "VP / Head of AI Product",
+   "also": ["Head of AI Product", "Head of Product, AI", "VP, Product Management, AI", "Senior Director, Product (Generative AI)"],
+   "codes": { "Google": "L9 (one source)", "Meta": "VP", "Microsoft": "CVP", "Amazon": "VP" },
+   "yoe": "12+ years, 5+ of them managing people",
+   "owns": "The company's AI product strategy and its P&L.",
+   "show": [
+    "The company's AI product strategy, written and adopted",
+    "A P&L you answered for",
+    "A product organisation you built"
+   ],
+   "gate": "The top of this ladder.",
+   "learn": { "all": true, "set": { "LD-01": 4, "LD-02": 4, "LD-03": 4 } },
+   "note": "The learn half is thin here: the gate is track record. Governance heads appear mainly at governance-software companies; at big tech, governance leadership usually sits in legal or policy."
+  }
+ ],
+ "competencies": [],
+ "resources": []
+}

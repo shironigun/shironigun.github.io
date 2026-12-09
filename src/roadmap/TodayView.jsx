@@ -4,6 +4,7 @@ import { PILLAR_ORDER, pillarName, PRIORITY_NAME } from './ui';
 import { Glyph } from './canvas/nodes';
 import { StepTracker } from './CompetencyDetail';
 import { fmtMinutes } from './SessionLog';
+import { readiness } from './LadderView';
 import v from './Views.module.css';
 
 const fmtDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
@@ -11,7 +12,9 @@ const fmtDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric',
 const SHORT_PILLAR = { SF: 'Foundations', PM: 'Product', AI: 'Applied AI', EV: 'Evaluation', GV: 'Governance' };
 
 export default function TodayView({ ctx }) {
-  const { idx, progress, openItem, go } = ctx;
+  const { idx, progress, openItem, go, ladder } = ctx;
+  const targetRung = ladder?.rungs.find((r) => r.id === progress.ladder?.target);
+  const rr = targetRung && readiness(idx, progress, ladder, targetRung);
   const phase = currentPhase(idx, progress);
   const ph = idx.phases.find((p) => p.id === phase);
   const all = pillarProgress(idx, progress);
@@ -58,6 +61,12 @@ export default function TodayView({ ctx }) {
         <div className={v.kpi}><p className={v.kpiLabel}>Next checkpoint</p><p className={v.kpiValueSm}>{nextProject ? nextProject.name : 'All delivered'}</p>
           {nextProject && <button type="button" className={v.linkBtn} onClick={() => openItem('p', nextProject.id)}>{missingPrereqs(idx, progress, nextProject.id).length ? `${missingPrereqs(idx, progress, nextProject.id).length} prerequisites to go` : 'Ready to start'}</button>}</div>
       </section>
+
+      <p className={v.ladderLine}>
+        {targetRung
+          ? <>Career target: <strong>{targetRung.title}</strong> · learn {rr.met} of {rr.reqs.length} demonstrated · show {rr.shown} of {targetRung.show.length}. <button type="button" className={v.linkBtn} onClick={() => go({ view: 'ladder', rung: targetRung.id })}>Open the ladder</button></>
+          : <>No career target yet. <button type="button" className={v.linkBtn} onClick={() => go({ view: 'ladder' })}>Pick a rung on the ladder</button> to see what it asks of you.</>}
+      </p>
 
       <div className={v.twoCol}>
         <section className={v.section} aria-labelledby="t-focus">

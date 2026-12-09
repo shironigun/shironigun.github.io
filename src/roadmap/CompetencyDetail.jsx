@@ -8,6 +8,7 @@ import pk from './Panel.module.css';
 import { Checkbox } from './controls';
 import { Glyph } from './canvas/nodes';
 import SessionLog from './SessionLog';
+import { rungsFor } from './ladder';
 import v from './Views.module.css';
 
 const now = () => new Date().toISOString();
@@ -51,7 +52,8 @@ function TreeList({ list, progress, openItem, depth = 1 }) {
 }
 
 export default function CompetencyDetail({ ctx, id, back }) {
-  const { idx, progress, openItem } = ctx;
+  const { idx, progress, openItem, ladder, go } = ctx;
+  const rungs = ladder ? rungsFor(ladder, idx.byId.get(id)) : [];
   const c = idx.byId.get(id);
   const entry = progress.comps[id] || {};
   const steps = stepsOf(idx, progress, id);
@@ -153,6 +155,17 @@ export default function CompetencyDetail({ ctx, id, back }) {
               <div><dt>Phase</dt><dd>{c.phase}. {idx.phases.find((p) => p.id === c.phase)?.name}</dd></div>
               <div><dt>Estimate</dt><dd>About {c.hours} h</dd></div>
             </dl>
+            {rungs.length > 0 && (
+              <div className={v.rungLine}>
+                <p className={v.calloutLabel}>Career ladder</p>
+                <p className={v.muted}>Needed from {rungs[0].r.title}{c.leadership ? ', a leadership competency added for the rungs above Senior' : ''}.</p>
+                <div className={v.chips}>
+                  {rungs.map(({ r, level }) => (
+                    <button key={r.id} type="button" className={v.idChipBtn} title={`${r.title}: level ${level}, ${LEVEL_NAME[level]}`} onClick={() => go({ view: 'ladder', rung: r.id, open: null })}>{r.short} L{level}</button>
+                  ))}
+                </div>
+              </div>
+            )}
             <h3 className={v.h3}>What it is</h3>
             <p>{c.summary}</p>
             <h3 className={v.h3}>Why it matters</h3>

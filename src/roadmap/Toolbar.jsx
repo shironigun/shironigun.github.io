@@ -9,6 +9,7 @@ import v from './Views.module.css';
 const ICONS = {
   today: <path d="M4 5h16v15H4zM4 9h16M9 3v4M15 3v4" />,
   map: <path d="M12 3v18M12 7H6M12 12h6M12 17H7" />,
+  ladder: <path d="M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10" />,
   projects: <path d="M12 3l3 3-3 3-3-3zM12 15l3 3-3 3-3-3zM12 9v6" />,
   resources: <path d="M5 4h10l4 4v12H5zM15 4v4h4M8 12h8M8 16h6" />,
 };

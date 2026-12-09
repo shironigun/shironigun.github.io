@@ -21,6 +21,7 @@ const empty = () => ({
   prefs: { dls: 'selective', layout: 'canvas', deps: true, topicMode: 'branches', helpSeen: false, path: 'all', detail: {} },
   meta: { onboarded: false, weeklyHours: 15, lastExported: null },
   archived: {},
+  ladder: { target: null, show: {} },
   updated: null,
 });
 
@@ -94,6 +95,14 @@ export function sanitize(raw, cur) {
   out.meta.onboarded = raw.meta?.onboarded === true;
   out.meta.weeklyHours = Number.isFinite(raw.meta?.weeklyHours) ? Math.min(40, Math.max(2, Math.round(raw.meta.weeklyHours))) : 15;
   out.meta.lastExported = iso(raw.meta?.lastExported);
+  // Career ladder: the rung he is aiming for, and the show items he has ticked per rung.
+  const rungIds = new Set((cur.rungIds || []));
+  out.ladder.target = rungIds.has(raw.ladder?.target) ? raw.ladder.target : null;
+  for (const [id, checks] of Object.entries(raw.ladder?.show || {})) {
+    if (!rungIds.has(id) || !checks || typeof checks !== 'object') continue;
+    const kept = Object.fromEntries(Object.entries(checks).filter(([k, v]) => v === true && /^[a-z0-9]{1,16}$/.test(k)));
+    if (Object.keys(kept).length) out.ladder.show[id] = kept;
+  }
   out.curriculum = cur.meta.version;
   out.updated = iso(raw.updated);
   return out;

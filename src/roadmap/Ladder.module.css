@@ -1,0 +1,86 @@
+/* /roadmap career ladder: rungs on the left (highest first, tracks forking after Senior), the chosen rung on the right. */
+
+.layout { display: grid; grid-template-columns: minmax(340px, 440px) minmax(0, 1fr); gap: 24px; align-items: start; }
+
+.ladder {
+  display: grid; gap: 10px; grid-template-columns: 1fr 1fr;
+  grid-template-areas: 'vp .' 'director principal' 'group staff' 'fork fork' 'senior senior' 'pm pm' 'apm apm';
+}
+.fork { grid-area: fork; justify-self: center; font-size: 12px; font-weight: 600; color: var(--graphite); padding: 2px 10px; border: 1px dashed var(--hairline-strong); border-radius: 999px; }
+
+.rung {
+  --tc: var(--cobalt);
+  display: grid; gap: 4px; text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--hairline);
+  border-left: 4px solid var(--tc); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; min-width: 0;
+}
+.t_spine { --tc: var(--quiet); }
+.t_mgmt { --tc: var(--c-product); }
+.t_ic { --tc: var(--c-quality); }
+.rung:hover { border-color: var(--hairline-strong); border-left-color: var(--tc); }
+.rung:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.rungOn { box-shadow: 0 0 0 2px var(--cobalt); border-color: var(--cobalt); border-left-color: var(--tc); }
+.rungTop { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.rungN { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--sunken); color: var(--ink); flex: none; font-variant-numeric: tabular-nums; }
+.rungTrack { font-size: 11.5px; font-weight: 600; color: var(--graphite); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.targetTag { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--cobalt-text); background: var(--cobalt-wash); border: 1px solid var(--cobalt-line); border-radius: 999px; padding: 0 8px; white-space: nowrap; }
+.rungTitle { font-family: var(--font-display); font-size: 15px; font-weight: 700; line-height: 1.25; }
+.rungAlso { font-size: 12.5px; color: var(--graphite); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rungMeta { font-size: 12.5px; color: var(--graphite); }
+.meter { height: 5px; border-radius: 3px; background: var(--sunken); overflow: hidden; margin-top: 4px; }
+.meter span { display: block; height: 100%; background: var(--rm-ok); border-radius: 3px; }
+.rungStat { font-size: 12px; font-weight: 600; color: var(--graphite); font-variant-numeric: tabular-nums; }
+
+.detail { display: grid; gap: 16px; min-width: 0; padding: 20px 24px 24px; border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface); }
+.detailHead { display: grid; gap: 8px; }
+.detailTitle { font-family: var(--font-display); font-size: 24px; line-height: 1.2; }
+.alsoLabel { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--graphite); }
+.also { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; }
+.also li { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--sunken); }
+.headActions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+
+.facts { display: grid; grid-template-columns: 1fr 1.4fr 1.6fr; gap: 16px; margin: 0; }
+.facts div { display: grid; gap: 4px; align-content: start; }
+.facts dt { font-size: 12px; font-weight: 600; color: var(--graphite); }
+.facts dd { margin: 0; font-size: 14px; line-height: 1.5; }
+
+.codes { display: grid; gap: 8px; }
+.codes ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.codes li { display: grid; gap: 2px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--hairline); background: var(--paper); min-width: 96px; }
+.codes li span { font-size: 12px; color: var(--graphite); }
+.codes li strong { font-size: 14px; font-variant-numeric: tabular-nums; }
+
+.halves { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 24px; align-items: start; border-top: 1px solid var(--hairline); padding-top: 16px; }
+.half { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.showList { list-style: none; padding: 0; display: grid; gap: 8px; }
+.showList li { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--hairline); background: var(--paper); font-size: 14px; line-height: 1.45; }
+
+.reqGroups { display: grid; gap: 14px; }
+.reqGroup { display: grid; gap: 6px; }
+.reqPillar { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+.reqList { list-style: none; padding: 0; display: grid; gap: 2px; }
+.reqItem { width: 100%; display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 6px 8px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: 13.5px; color: var(--ink); text-align: left; cursor: pointer; }
+.reqItem:hover { background: var(--sunken); }
+.reqItem:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 1px; }
+.reqTitle { min-width: 0; line-height: 1.35; }
+.newTag { margin-left: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cobalt-text); background: var(--cobalt-wash); border-radius: 4px; padding: 1px 5px; vertical-align: 1px; }
+.lvl { font-size: 12px; font-weight: 700; color: var(--pc); border: 1px solid color-mix(in srgb, var(--pc) 35%, var(--hairline)); border-radius: 5px; padding: 0 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.more { border-top: 1px solid var(--hairline); padding-top: 12px; display: grid; gap: 10px; }
+.more summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+.more[open] summary { margin-bottom: 10px; }
+.sources { list-style: none; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+.sources a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--hairline-strong); text-underline-offset: 3px; }
+
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: 1fr; }
+  .halves { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .ladder { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 8px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+  .rung { flex: 0 0 168px; scroll-snap-align: start; padding: 10px 12px; }
+  .rungAlso, .rungTrack, .fork { display: none; }
+  .rungTitle { font-size: 14px; }
+  .detail { padding: 16px; }
+  .facts { grid-template-columns: 1fr; }
+  .detailTitle { font-size: 21px; }
+}

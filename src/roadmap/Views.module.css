@@ -353,7 +353,7 @@
   .viewNav { display: none; }
   .searchHint, .iconLabel, .miniStat { display: none; }
   .bottomNav {
-    display: grid; grid-template-columns: repeat(4, 1fr); position: sticky; bottom: 0; z-index: 30; height: 56px; flex: none;
+    display: grid; grid-template-columns: repeat(5, 1fr); position: sticky; bottom: 0; z-index: 30; height: 56px; flex: none;
     background: var(--surface); border-top: 1px solid var(--hairline); padding-bottom: env(safe-area-inset-bottom);
   }
   .bottomNav button { border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; color: var(--graphite); cursor: pointer; }
@@ -429,3 +429,6 @@
 @supports (-moz-appearance: none) {
   .app, .app * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--graphite) 40%, transparent) transparent; }
 }
+.rungLine { display: grid; gap: 6px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--hairline); background: var(--paper); }
+.ladderLine { font-size: 14px; line-height: 1.5; color: var(--graphite); }
+.ladderLine strong { color: var(--ink); }
