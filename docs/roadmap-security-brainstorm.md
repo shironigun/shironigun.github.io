@@ -1,6 +1,6 @@
 # /roadmap: security brainstorm (open, 10 Dec 2026)
 
-Hand-off note. Nothing built. His question: should governance focus on security too, given the Hack The Box Academy paths he has, and is security useful for his future? He asked for research and direction before any implementation. Research: [roadmap-security.md](research/roadmap-security.md).
+Hand-off note. Nothing built. His question: should governance focus on security too, where Hack The Box Academy paths (CPTS) fit, and is security useful for his future? He asked for research and direction before any implementation. Research: [roadmap-security.md](research/roadmap-security.md).
 
 ## What the evidence says
 1. **Security is growing, but as AI security.** WEF 2027 (secondary coverage): security management specialists are the fastest-growing role (+44% by 2032) and networks and cybersecurity the third fastest-growing skill. ISC2 2025: AI is the most pressing skills need in security teams.
