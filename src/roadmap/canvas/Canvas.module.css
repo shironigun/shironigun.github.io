@@ -197,7 +197,7 @@
 .rel_unlocks { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--cobalt) !important; }
 .rel_self { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--cobalt) !important; }
 .dim { opacity: 0.22; }
-.dim .comp, .dim .leaf { pointer-events: none; }
+
 .dimSoft { opacity: 0.45; }
 
 .flag { position: absolute; top: -11px; right: 10px; z-index: 2; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
@@ -280,3 +280,7 @@
   .comp, .compWrap, .leafWrap, .sideToggle svg { transition: none; }
 }
 .focusNext { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* React Flow sets pointer-events: none on nodes that are neither draggable nor selectable.
+   Cards, topic leaves, projects and pillar hubs must stay clickable and hoverable. */
+:global(.react-flow__node-comp), :global(.react-flow__node-leaf), :global(.react-flow__node-project) { pointer-events: all !important; cursor: pointer; }
