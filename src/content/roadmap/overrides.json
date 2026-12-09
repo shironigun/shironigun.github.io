@@ -1,0 +1,128 @@
+{
+ "meta": {
+  "decided": "2026-12-10",
+  "why": "Changes from the audit against the WEF Future of Jobs Report 2027 and the security research (docs/research/roadmap-wef-audit.md, docs/research/roadmap-security.md). Kept here, edited by hand, so a regenerated curriculum never loses them. Fold them into the private fragments when convenient; scripts/roadmap-check.mjs fails if a patched text no longer matches."
+ },
+ "competencies": {
+  "AI-01": {
+   "set": { "hours": 65 },
+   "replace": {
+    "criteria": [["Every CS50P problem set from weeks 0 to 9 passes check50", "The CS50P problem sets for weeks 0 to 6 and week 8 (object-oriented programming) pass check50; weeks 7 and 9 are optional"]]
+   },
+   "learnUse": {
+    "cs50p": "Lectures 0-9 (Functions and Variables, Conditionals, Loops, Exceptions, Libraries, Unit Tests, File I/O, Regular Expressions, Object-Oriented Programming, Et Cetera). Problem sets for weeks 0 to 6 and 8, submitted with check50 and written without AI help; weeks 7 and 9 optional. Unaided skill is kept for reading and debugging, not for volume."
+   }
+  },
+  "AI-31": {
+   "set": { "hours": 40, "target": 4, "levels": { "2": 2, "5": 3, "6": 4 } },
+   "add": {
+    "outcomes": ["Set a team standard for agent-written work: spec template, context files, review rules by risk, and how agent output is evaluated before merge"],
+    "criteria": ["A one-page team standard for agent-written work exists, and at least one other person used it on a real change and you recorded what they changed in it"],
+    "topics": ["Team standards for agentic work"],
+    "tree": [{ "t": "Team standards for agentic work", "type": "practice", "id": "AI-31/team-standards-for-agentic-work", "res": [{ "id": "claude-code-best-practices", "s": "Whole page, as the base for a team's spec, context-file and review rules" }] }]
+   }
+  },
+  "GV-09": {
+   "set": { "hours": 36, "target": 4, "levels": { "3": 2, "4": 3, "6": 4 } },
+   "add": {
+    "outcomes": ["Lead threat modelling of AI and agent features across teams, and turn red-team findings into requirements, evaluation cases and release gates"],
+    "criteria": ["You led one threat-modelling session for an AI or agent feature with at least two other people, and each finding became a requirement, an evaluation case or a release gate with an owner"],
+    "topics": ["Hands-on AI red teaming"],
+    "learn": [{ "res": "htb-ai-red-teamer", "tier": "recommended", "use": "Modules 3 to 7 and 11 to 12 (Introduction to Red Teaming AI, Prompt Injection Attacks, LLM Output Attacks, AI Data Attacks, Attacking AI - Application and System, AI Privacy, AI Defense) as hands-on practice; the evasion modules 8 to 10 are optional depth. The OWASP GenAI Red Teaming Guide is the free route.", "free": "owasp-genai-red-teaming-guide" }],
+    "tree": [{ "t": "Hands-on AI red teaming", "type": "practice", "id": "GV-09/hands-on-ai-red-teaming", "res": [{ "id": "htb-ai-red-teamer", "s": "Prompt Injection Attacks; LLM Output Attacks; Attacking AI - Application and System; AI Defense" }, { "id": "owasp-genai-red-teaming-guide", "s": "Free route: the red-teaming method and its four areas" }] }]
+   }
+  },
+  "EV-11": {
+   "add": {
+    "learn": [{ "res": "htb-ai-red-teamer", "tier": "optional", "use": "Prompt Injection Attacks and LLM Output Attacks as hands-on labs beside promptfoo; GV-09 uses the same path for the security side." }]
+   }
+  },
+  "SF-03": {
+   "add": {
+    "learn": [{ "res": "htb-penetration-tester", "tier": "optional", "use": "Only the web modules, as hands-on practice of the OWASP Top 10: Using Web Proxies, SQL Injection Fundamentals, Cross-Site Scripting (XSS) and Web Attacks. The full path is a pentester's training, not part of this roadmap." }]
+   }
+  },
+  "PM-06": {
+   "set": { "hours": 27 },
+   "add": {
+    "outcomes": ["Generate at least three different solutions for one target opportunity and compare them, instead of judging a single idea"],
+    "topics": ["Several solutions per opportunity"],
+    "learn": [{ "res": "producttalk-compare-contrast", "tier": "reference", "use": "We Don't Consider Enough Ideas; Focus Ideation on a Target Opportunity; Use Dot Voting to Go from Lots to Some; Use Experiments to Compare and Contrast Your Smaller Set." }],
+    "tree": [{ "t": "Several solutions per opportunity", "type": "skill", "id": "PM-06/several-solutions-per-opportunity", "res": [{ "id": "producttalk-compare-contrast", "s": "Focus Ideation on a Target Opportunity; Use Experiments to Compare and Contrast Your Smaller Set" }] }]
+   }
+  },
+  "PM-07": {
+   "set": { "hours": 35 },
+   "add": {
+    "outcomes": ["Map the feedback loops an AI feature creates (usage, data, model behaviour, trust) and name one second-order effect to monitor"],
+    "topics": ["Systems effects of AI features"],
+    "learn": [{ "res": "meadows-leverage-points", "tier": "reference", "use": "The twelve leverage points, especially feedback loops (7 and 8), information flows (6) and goals (3), applied to an AI feature." }],
+    "tree": [{ "t": "Systems effects of AI features", "type": "concept", "id": "PM-07/systems-effects-of-ai-features", "res": [{ "id": "meadows-leverage-points", "s": "Leverage points 8 to 3: feedback loops, information flows, rules and goals" }] }]
+   }
+  }
+ },
+ "resources": [
+  {
+   "id": "htb-ai-red-teamer",
+   "title": "AI Red Teamer Job Role Path",
+   "provider": "Hack The Box Academy, in collaboration with Google",
+   "url": "https://academy.hackthebox.com/path/preview/ai-red-teamer",
+   "type": "course",
+   "cost": "paid",
+   "why": "Hands-on labs for attacking and defending AI systems, aligned with Google's Secure AI Framework (SAIF): prompt injection, LLM output attacks, data attacks, privacy and defence.",
+   "gaps": "Rated Hard and built for security practitioners; the evasion modules go deeper than a product manager needs.",
+   "status": "current",
+   "source": "https://academy.hackthebox.com/path/preview/ai-red-teamer",
+   "verified": "2026-12-09",
+   "note": "12 modules, from Fundamentals of AI to AI Defense. Hack The Box says the path and its COAE exam voucher come with the Silver Annual plan (https://www.hackthebox.com/blog/htb-coae-announcement)."
+  },
+  {
+   "id": "htb-penetration-tester",
+   "title": "Penetration Tester Job Role Path (CPTS)",
+   "provider": "Hack The Box Academy",
+   "url": "https://academy.hackthebox.com/path/preview/penetration-tester",
+   "type": "course",
+   "cost": "paid",
+   "why": "The web modules give hands-on practice of the attacks behind the OWASP Top 10.",
+   "gaps": "28 modules aimed at junior penetration testers, heavy on Active Directory and networks; no AI product posting asks for this.",
+   "status": "current",
+   "source": "https://academy.hackthebox.com/path/preview/penetration-tester",
+   "verified": "2026-12-09",
+   "note": "Rated Medium. The CPTS exam is a 10-day practical test with a written report."
+  },
+  {
+   "id": "producttalk-compare-contrast",
+   "title": "How Compare and Contrast Decisions Lead to Better Product Outcomes",
+   "provider": "Teresa Torres (Product Talk)",
+   "url": "https://www.producttalk.org/compare-and-contrast-decisions/",
+   "type": "article",
+   "cost": "free",
+   "why": "Why teams should go deep on one opportunity and generate several options, then compare them, instead of judging one idea.",
+   "gaps": "A talk transcript from 2017; the method is the same one her opportunity solution tree pages teach.",
+   "status": "current",
+   "source": "https://www.producttalk.org/compare-and-contrast-decisions/",
+   "verified": "2026-12-09",
+   "note": "Published 13 Sep 2017, from a Mind the Product London talk. Read in full."
+  },
+  {
+   "id": "meadows-leverage-points",
+   "title": "Leverage Points: Places to Intervene in a System",
+   "provider": "Donella Meadows (The Donella Meadows Project)",
+   "url": "https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/",
+   "type": "article",
+   "cost": "free",
+   "why": "The classic short text on systems thinking: twelve places to intervene in a system, from parameters to goals and paradigms.",
+   "gaps": "Written about economies and ecosystems; applying it to AI features is your work.",
+   "status": "current",
+   "source": "https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/",
+   "verified": "2026-12-09",
+   "note": "Free full text on the Donella Meadows Project site. Publication year not shown on the page."
+  }
+ ],
+ "descriptions": {
+  "AI-31/team-standards-for-agentic-work": "A short shared standard for work done by coding agents: the spec template, context files, which changes get line-by-line review, and how agent output is checked before it merges.",
+  "GV-09/hands-on-ai-red-teaming": "Attacking a real AI application in a lab, prompt injection, output attacks and data attacks, so threat models and requirements rest on what attacks actually look like.",
+  "PM-06/several-solutions-per-opportunity": "Generating several different solutions for one target opportunity and comparing them, which beats asking whether a single idea is good.",
+  "PM-07/systems-effects-of-ai-features": "An AI feature changes the system around it: usage feeds data, data shapes the model, the model shapes trust and behaviour. Map those loops and watch for second-order effects."
+ }
+}

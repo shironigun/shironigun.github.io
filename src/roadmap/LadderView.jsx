@@ -63,6 +63,7 @@ function RungCard({ ctx, ladder, rung, selected, onSelect }) {
       <span className={l.rungTop}>
         <span className={l.rungN} aria-hidden="true">{rung.n}</span>
         <span className={l.rungTrack}>{ladder.tracks.find((t) => t.id === rung.track).name}</span>
+        {rung.outlook && <span className={l.outlookTag}>{rung.outlook.tag}</span>}
         {target && <span className={l.targetTag}>Your target</span>}
       </span>
       <span className={l.rungTitle}>{rung.title}</span>
@@ -136,6 +137,7 @@ export default function LadderView({ ctx, rungId }) {
             <p className={l.alsoLabel}>Commonly mapped levels</p>
             <ul>{Object.entries(rung.codes).map(([co, code]) => <li key={co}><span>{co}</span><strong>{code}</strong></li>)}</ul>
           </div>
+          {rung.outlook && <p className={l.outlook}><strong>{rung.outlook.tag}.</strong> {rung.outlook.text}</p>}
           {rung.note && <p className={v.muted}>{rung.note}</p>}
 
           <div className={l.halves}>

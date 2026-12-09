@@ -1,14 +1,45 @@
 // The career ladder: rungs from Associate PM to VP, and the rule that turns each rung's
 // learn spec into a required level per competency. Pure functions, shared with the build check.
 
-export function mergeLadder(cur, lad) {
+// Hand-edited patches to generated competencies (overrides.json). Each text replacement must still
+// find its original, so a regenerated curriculum that drifted is caught by the build check.
+export function applyOverrides(competencies, ov) {
+  const errors = [];
+  const byId = new Map(competencies.map((c) => [c.id, c]));
+  const out = competencies.map((c) => {
+    const o = ov?.competencies?.[c.id];
+    if (!o) return c;
+    const n = { ...c, ...(o.set || {}), overridden: true };
+    for (const [field, pairs] of Object.entries(o.replace || {})) {
+      n[field] = [...n[field]];
+      for (const [from, to] of pairs) {
+        const i = n[field].indexOf(from);
+        if (i < 0) errors.push(`overrides ${c.id}: ${field} text not found: "${from.slice(0, 60)}"`);
+        else n[field][i] = to;
+      }
+    }
+    if (o.learnUse) {
+      n.learn = n.learn.map((l) => (o.learnUse[l.res] ? { ...l, use: o.learnUse[l.res] } : l));
+      for (const r of Object.keys(o.learnUse)) if (!c.learn.some((l) => l.res === r)) errors.push(`overrides ${c.id}: learn ${r} not found`);
+    }
+    for (const [field, items] of Object.entries(o.add || {})) n[field] = [...(n[field] || []), ...items];
+    return n;
+  });
+  for (const id of Object.keys(ov?.competencies || {})) if (!byId.has(id)) errors.push(`overrides: competency ${id} does not exist`);
+  return { competencies: out, errors };
+}
+
+export function mergeLadder(cur, lad, ov) {
   const comps = lad.competencies.map((c) => ({ ...c, leadership: true }));
+  const patched = applyOverrides(cur.competencies, ov);
+  const all = [...patched.competencies, ...comps];
   const curriculum = {
     ...cur,
-    meta: { ...cur.meta, hours: cur.meta.hours + comps.reduce((a, c) => a + c.hours, 0) },
-    competencies: [...cur.competencies, ...comps],
-    resources: [...cur.resources, ...lad.resources],
+    meta: { ...cur.meta, hours: cur.meta.hours + all.reduce((a, c) => a + c.hours, 0) - cur.competencies.reduce((a, c) => a + c.hours, 0) },
+    competencies: all,
+    resources: [...cur.resources, ...lad.resources, ...(ov?.resources || [])],
     rungIds: lad.rungs.map((r) => r.id),
+    overrideErrors: patched.errors,
   };
   return { curriculum, ladder: lad };
 }

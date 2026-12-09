@@ -3,10 +3,10 @@
 import fs from 'node:fs';
 import { mergeLadder, ladderErrors } from '../src/roadmap/ladder.js';
 
-// The generated curriculum plus the hand-edited ladder (its leadership competencies and resources).
+// The generated curriculum plus the hand-edited ladder (its leadership competencies and resources) and overrides.
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
-const { curriculum: cur, ladder } = mergeLadder(read('src/content/roadmap/curriculum.json'), read('src/content/roadmap/ladder.json'));
-const errors = [...ladderErrors(cur, ladder)];
+const { curriculum: cur, ladder } = mergeLadder(read('src/content/roadmap/curriculum.json'), read('src/content/roadmap/ladder.json'), read('src/content/roadmap/overrides.json'));
+const errors = [...cur.overrideErrors, ...ladderErrors(cur, ladder)];
 const comp = new Map();
 const res = new Map();
 const proj = new Map();

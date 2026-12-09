@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "researched": "2026-12-09",
   "title": "Career ladder",
   "statement": "From Associate PM to VP or Head of AI Product. Each rung is a real job level: what tech giants and AI companies ask for, the titles they use for it, the part of this roadmap it needs, and what you have to show at work.",
@@ -43,6 +43,10 @@
    {
     "label": "Product competency one-pager (Ravi Mehta)",
     "url": "https://intelligentpeople.co.uk/wp-content/uploads/2024/07/Product-Competency-One-Pager.pdf"
+   },
+   {
+    "label": "Future of Jobs Report 2027 (World Economic Forum)",
+    "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027/"
    }
   ]
  },
@@ -100,7 +104,11 @@
      "GV-01": 1
     }
    },
-   "note": "Only the AI product family hires at this rung: no evaluation or governance APM postings were found. Some Google APM variants list AI/ML project work as a minimum."
+   "note": "Only the AI product family hires at this rung: no evaluation or governance APM postings were found. Some Google APM variants list AI/ML project work as a minimum.",
+   "outlook": {
+    "tag": "Near term",
+    "text": "The World Economic Forum expects software tester roles to shrink 16% by 2030, and testers to have fewer close pathways into growing roles by 2032 than today (Future of Jobs Report 2027, pp. 22 and 70-75). This rung and the next are easier to reach now than later."
+   }
   },
   {
    "id": "pm",
@@ -112,7 +120,8 @@
     "Product Manager II",
     "Product Manager, Generative AI",
     "Product Manager, AI Quality / Evaluations",
-    "Product Manager, Responsible AI / Safeguards"
+    "Product Manager, Responsible AI / Safeguards",
+    "Product Manager, AI Security"
    ],
    "codes": {
     "Google": "L4",
@@ -145,7 +154,11 @@
      "GV-10": 1
     }
    },
-   "note": "Frontier labs use the flat title Product Manager at every level, so the title alone does not show the rung there."
+   "note": "Frontier labs use the flat title Product Manager at every level, so the title alone does not show the rung there.",
+   "outlook": {
+    "tag": "Near term",
+    "text": "The World Economic Forum expects software tester roles to shrink 16% by 2030, and testers to have fewer close pathways into growing roles by 2032 than today (Future of Jobs Report 2027, pp. 22 and 70-75). This rung and the next are easier to reach now than later."
+   }
   },
   {
    "id": "senior",
@@ -156,7 +169,8 @@
    "also": [
     "Senior PM, Generative AI",
     "Senior PM, AI Evals / Eval Quality",
-    "Senior PM, Responsible AI / Model Safety"
+    "Senior PM, Responsible AI / Model Safety",
+    "Senior PM, AI Security"
    ],
    "codes": {
     "Google": "L5 or L6",
@@ -185,7 +199,8 @@
      "PM-12": 4,
      "EV-03": 4,
      "EV-16": 4,
-     "GV-05": 3
+     "GV-05": 3,
+     "GV-09": 3
     }
    },
    "note": "Sources disagree on where Google and Meta put this rung. Many PMs spend the rest of their careers here, and that is a normal outcome."
@@ -230,7 +245,8 @@
    "also": [
     "Staff PM, AI Evaluation",
     "Staff PM, AI Quality",
-    "Principal PM (Microsoft, Amazon)"
+    "Principal PM (Microsoft, Amazon)",
+    "Staff PM, AI Security / Agent Security"
    ],
    "codes": {
     "Google": "L6",
@@ -260,7 +276,8 @@
    "also": [
     "Director of Product Management, Generative AI",
     "Director of Product, AI",
-    "Director, Product Management, Responsible AI"
+    "Director, Product Management, Responsible AI",
+    "Director, Product Management, Trust & Guardrails"
    ],
    "codes": {
     "Google": "L8",
@@ -295,7 +312,8 @@
    "also": [
     "Senior Staff PM, AI Evaluation & Quality",
     "Principal PM, Responsible AI",
-    "Principal PM, AI Safety"
+    "Principal PM, AI Safety",
+    "Principal PM, AI Security"
    ],
    "codes": {
     "Google": "L7",

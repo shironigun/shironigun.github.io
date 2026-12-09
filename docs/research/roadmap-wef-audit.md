@@ -1,6 +1,6 @@
 # /roadmap audit against the WEF Future of Jobs Report 2027 (10 Dec 2026)
 
-The whole roadmap and ladder, checked against the report (read from the PDF; page numbers are the report's own). Nothing here is built yet: it lists findings and proposed changes for his decision.
+The whole roadmap and ladder, checked against the report (read from the PDF; page numbers are the report's own). **Status: built 10 Dec** (see the last section). It lists the findings and the changes made.
 
 **Caveat first.** The report surveys employers across all jobs and 28 industries. It says which skills grow in general, not what an AI product manager needs. It can confirm or challenge the direction; it cannot replace the job-posting research behind the ladder ([levels](roadmap-ladder-levels.md), [postings](roadmap-ladder-postings.md)).
 
@@ -32,3 +32,9 @@ The whole roadmap and ladder, checked against the report (read from the PDF; pag
 - Make security a thread across pillars (EV-11, GV-09, SF-03 practice), per the security brainstorm.
 - Add creative and systems thinking as topics and criteria inside existing competencies (PM-06 problem framing, PM-07 opportunity assessment, EV-14 failure analysis), not as new competencies.
 - On the ladder: mark Associate PM and AI PM as the near-term targets, and note the WEF tester pathway finding on those rungs.
+
+## What was built (10 Dec)
+- Python fundamentals 91 h to 65 h, not 40 h: the Applied AI pillar promises work without a coding agent, so the course stays and the problem-set load drops. AI-31 25 h to 40 h, up to Lead.
+- Security thread: GV-09 to Lead (36 h) with HTB AI Red Teamer; HTB AI Red Teamer optional in EV-11; CPTS web modules optional in SF-03.
+- Creative and systems thinking in PM-06 and PM-07. EV-14 was left alone: failure analysis already asks for root causes across a pipeline.
+- Ladder: Near term tag and WEF note on Associate PM and AI PM; AI security title variants; the report added to the sources.
