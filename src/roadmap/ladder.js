@@ -129,7 +129,7 @@ export function mergeLadder(cur, lad, ov) {
     }),
     projects: patched.projects,
     competencies: all,
-    resources: [...cur.resources, ...lad.resources, ...(ov?.resources || [])].map((r) => (ov?.resourcePatch?.[r.id] ? { ...r, ...ov.resourcePatch[r.id] } : r)),
+    resources: [...cur.resources, ...lad.resources, ...(ov?.resources || [])].map((r) => (ov?.resourcePatch?.[r.id] ? { ...r, ...ov.resourcePatch[r.id] } : r)).filter((r) => !r.retired), // retired: dropped from a generated layer
     rungIds: lad.rungs.map((r) => r.id),
     overrideErrors: patched.errors,
     merged: patched.merged,

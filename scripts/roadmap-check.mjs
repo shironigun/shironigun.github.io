@@ -41,6 +41,30 @@ for (const r of cur.resources) {
 for (const p of cur.projects) for (const id of [...p.prereqs, ...p.recommended, ...p.competencies]) if (!node(id)) errors.push(`${p.id}: ${id} does not exist`);
 for (const path of cur.paths) if (!res.has(path.resource)) errors.push(`path ${path.id}: resource missing`);
 
+// Content rules that earlier audits kept catching by eye.
+const ID = /\b(SF|PM|AI|EV|GV|LD)-\d\d\b/g;
+const HOLDOUTS = new Set(['AI-03', 'AI-04', 'AI-08']); // the three skills he deliberately practises without an agent
+const used = new Set(cur.paths.map((p) => p.resource));
+const walk = (c, nodes) => { for (const n of nodes || []) { for (const x of n.res || []) { const id = typeof x === 'string' ? x : x.id; used.add(id); if (!res.has(id)) errors.push(`${c.id}: topic "${n.t}" links missing resource ${id}`); } walk(c, n.kids); } };
+for (const c of cur.competencies) {
+  for (const l of c.learn) { used.add(l.res); if (l.free) used.add(l.free); }
+  walk(c, c.tree);
+  const keys = Object.keys(c.levels || {}).map(Number);
+  if (keys.some((k) => k < c.phase)) errors.push(`${c.id}: asks for a level in phase ${Math.min(...keys)}, before its own phase ${c.phase}`);
+  const top = Math.max(0, ...Object.values(c.levels || {}));
+  if (c.levels && (top > c.target || (top < c.target && !c.id.startsWith('LD-')))) errors.push(`${c.id}: highest level ${top} does not match target ${c.target}`);
+  for (const id of c.recommended || []) if (comp.get(id)?.phase > c.phase) errors.push(`${c.id}: recommends ${id}, which comes later`);
+  const text = JSON.stringify({ ...c, id: undefined, prereqs: undefined, recommended: undefined, related: undefined, tree: undefined });
+  for (const id of new Set(text.match(ID) || [])) if (!comp.has(id)) errors.push(`${c.id}: text mentions ${id}, which does not exist (merged or renamed?)`);
+  if (!HOLDOUTS.has(c.id) && /without (AI|an agent)/i.test(text)) errors.push(`${c.id}: says "without AI"; only ${[...HOLDOUTS].join(', ')} are hand-written holdouts`);
+}
+for (const id of new Set(JSON.stringify([cur.projects, ladder.rungs, cur.phases]).match(ID) || [])) if (!comp.has(id)) errors.push(`projects, rungs or phases mention ${id}, which does not exist`);
+const shown = JSON.stringify([ladder.rungs, cur.projects]);
+for (const r of cur.resources) if (!used.has(r.id) && !shown.includes(`"${r.id}"`)) errors.push(`${r.id}: resource is not used anywhere`);
+// Copy rules from CLAUDE.md: never the product name on the roadmap, never the word "SaaS".
+const all = JSON.stringify(cur) + JSON.stringify(ladder);
+for (const w of ['SaaS', 'TargetCRM', 'Notify360']) if (all.includes(w)) errors.push(`the roadmap contains "${w}", which the copy rules forbid`);
+
 // No cycles through prerequisites or recommendations.
 const state = new Map();
 const visit = (id, trail) => {

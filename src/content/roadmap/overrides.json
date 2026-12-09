@@ -5219,21 +5219,6 @@
    "note": "Visual source (interactive), quality rated good."
   },
   {
-   "id": "probability-distribution-explorer",
-   "title": "Probability Distribution Explorer",
-   "provider": "Justin Bois, Caltech",
-   "url": "https://distribution-explorer.github.io/",
-   "type": "interactive",
-   "cost": "free",
-   "visual": true,
-   "why": "For each common distribution (binomial, Poisson, normal, log-normal, beta and so on), read the 'story' of when it arises and move parameter sliders on live PMF/PDF and CDF plots.",
-   "gaps": "Reference-style, a bit academic; the stories are the PM-friendly part. Code snippets for NumPy/SciPy can be skipped.",
-   "status": "current",
-   "source": "https://distribution-explorer.github.io/",
-   "verified": "2026-12-10",
-   "note": "Visual source (interactive), quality rated good."
-  },
-  {
    "id": "dagitty-simpson-machine",
    "title": "DAGitty — Simpson Machine",
    "provider": "DAGitty (Johannes Textor)",
@@ -5842,7 +5827,7 @@
    "cost": "free",
    "visual": true,
    "why": "Set monthly acquisition and short, medium and long-term retention segments with sliders, or paste real retention data to fit, and watch single-cohort decay and stacked cohort growth toward a ceiling.",
-   "gaps": "Hobby project on GitHub Pages; may vanish. Presets for SaaS, e-commerce, mobile and B2B.",
+   "gaps": "Hobby project on GitHub Pages; may vanish. Presets for subscription software, e-commerce, mobile and B2B.",
    "status": "current",
    "source": "https://roenbaeck.github.io/sim-loyalty/",
    "verified": "2026-12-10",
@@ -6015,17 +6000,17 @@
   },
   {
    "id": "anthropic-pm-ai-exponential",
-   "title": "Product management on the AI exponential",
+   "title": "Product development in the agentic era",
    "provider": "Anthropic",
-   "url": "https://claude.com/resources/articles/product-management-on-the-ai-exponential",
+   "url": "https://claude.com/resources/articles/product-development-in-the-agentic-era",
    "type": "article",
    "cost": "free",
    "why": "How an Anthropic PM works when prototypes are cheap: build against the idea before the spec hardens.",
    "gaps": "One team's practice, not a method.",
    "status": "current",
-   "source": "https://claude.com/resources/articles/product-management-on-the-ai-exponential",
+   "source": "https://claude.com/resources/articles/product-development-in-the-agentic-era",
    "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
+   "note": "Added in the 10 Dec re-audit. Retitled by Anthropic from \"Product management on the AI exponential\"; same article (Jess Yan, 29 Apr 2026)."
   },
   {
    "id": "lenny-jules-walter-product-sense",
@@ -6325,13 +6310,13 @@
    "id": "owasp-api-security-top10-2023",
    "title": "OWASP Top 10 API Security Risks – 2023",
    "provider": "OWASP API Security Project",
-   "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/",
+   "url": "https://api-security.owasp.org/editions/2023/en/0x11-t10/",
    "type": "standard",
    "cost": "free",
    "why": "Still the current API edition. The owasp.org URL now redirects to https://api-security.owasp.org/editions/2023/en/0x11-t10/ (either works).",
    "gaps": "2023 edition; no newer API list found.",
    "status": "current",
-   "source": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/",
+   "source": "https://api-security.owasp.org/editions/2023/en/0x11-t10/",
    "verified": "2026-12-10",
    "note": "Added in the 10 Dec re-audit."
   },
@@ -7095,6 +7080,53 @@
    "url": "https://learn.deeplearning.ai/courses/transformers-in-practice/",
    "cost": "free",
    "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+  },
+  "docker-get-started": {
+   "url": "https://docs.docker.com/learn/paths/get-started-with-docker-containers/",
+   "source": "https://docs.docker.com/learn/paths/get-started-with-docker-containers/"
+  },
+  "edpb-opinion-28-2024": {
+   "url": "https://www.edpb.europa.eu/documents/opinion-of-the-board-art-64/opinion-282024-on-certain-data-protection-aspects-related-to_en",
+   "source": "https://www.edpb.europa.eu/documents/opinion-of-the-board-art-64/opinion-282024-on-certain-data-protection-aspects-related-to_en"
+  },
+  "edpb-consent-guidelines": {
+   "url": "https://www.edpb.europa.eu/documents/guideline/guidelines-052020-on-consent-under-regulation-2016679_en",
+   "source": "https://www.edpb.europa.eu/documents/guideline/guidelines-052020-on-consent-under-regulation-2016679_en"
+  },
+  "edpb-spe-llm-privacy": {
+   "url": "https://www.edpb.europa.eu/documents/support-pool-of-experts/ai-privacy-risks-mitigations-large-language-models-llms_en",
+   "source": "https://www.edpb.europa.eu/documents/support-pool-of-experts/ai-privacy-risks-mitigations-large-language-models-llms_en"
+  },
+  "google-adversarial-testing-genai": {
+   "url": "https://developers.google.com/machine-learning/guides/adv-testing",
+   "source": "https://developers.google.com/machine-learning/guides/adv-testing"
+  },
+  "nvidia-llm-metrics": {
+   "url": "https://docs.nvidia.com/nim/benchmarking/llm/metrics",
+   "source": "https://docs.nvidia.com/nim/benchmarking/llm/metrics"
+  },
+  "owasp-ai-testing-guide": {
+   "url": "https://owasp.org/projects/ai-testing-guide",
+   "source": "https://owasp.org/projects/ai-testing-guide"
+  },
+  "owasp-top10-2025": {
+   "url": "https://owasp.org/projects/top-ten",
+   "source": "https://owasp.org/projects/top-ten"
+  },
+  "pinecone-multitenancy": {
+   "url": "https://docs.pinecone.io/guides/data/implement-multitenancy",
+   "source": "https://docs.pinecone.io/guides/data/implement-multitenancy"
+  },
+  "svpg-ai-product-management": {
+   "url": "https://www.svpg.com/ai-product-management/",
+   "source": "https://www.svpg.com/ai-product-management/"
+  },
+  "eu-digital-omnibus-ai": {
+   "url": "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers",
+   "source": "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers"
+  },
+  "pip-audit": {
+   "retired": true
   }
  },
  "newCompetencies": [
