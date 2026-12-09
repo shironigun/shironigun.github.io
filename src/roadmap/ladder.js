@@ -134,23 +134,20 @@ export function mergeLadder(cur, lad, ov) {
     overrideErrors: patched.errors,
     merged: patched.merged,
   };
-  return { curriculum, ladder: lad };
+  return { curriculum, ladder: withMatrix(lad) };
 }
 
-// Required level (0 = not needed) of competency c at a rung. Never above the roadmap target:
-// what the roadmap teaches is the ceiling, and leadership competencies count only where a rung names them.
+// Required level (0 = not needed) of competency c at a rung, from the hand-set matrix in ladder.json
+// (one row per competency, one column per rung, decided from career-ladder research; see
+// docs/research/roadmap-leveling.md). Never above the roadmap target: what the roadmap teaches is the ceiling.
 export function requiredLevel(rung, c) {
-  const L = rung.learn;
-  const named = L.set?.[c.id];
-  if (named !== undefined) return Math.min(named, c.target);
-  if (c.leadership) return 0;
-  if (L.all) return c.target;
-  let lvl = 0;
-  if (c.phase <= L.upToPhase) lvl = Math.min(c.target, L.cap);
-  else if (L.phaseCap?.[c.phase] !== undefined) lvl = Math.min(c.target, L.phaseCap[c.phase]);
-  const pc = L.pillarCap?.[c.pillar];
-  if (pc !== undefined) lvl = Math.min(lvl, pc);
-  return lvl;
+  return Math.min(rung.levels?.[c.id] ?? 0, c.target);
+}
+
+// Spread the matrix onto each rung as rung.levels, so requiredLevel needs only the rung.
+function withMatrix(lad) {
+  const cols = lad.matrixRungs || [];
+  return { ...lad, rungs: lad.rungs.map((r) => ({ ...r, levels: Object.fromEntries(Object.entries(lad.matrix || {}).map(([id, row]) => [id, row[cols.indexOf(r.id)] ?? 0])) })) };
 }
 
 export function rungRequirements(competencies, rung) {
@@ -181,13 +178,24 @@ export function ladderErrors(cur, lad) {
     if (!tracks.has(r.track)) errors.push(`ladder ${r.id}: unknown track ${r.track}`);
     for (const k of ['title', 'short', 'owns', 'yoe', 'gate']) if (!r[k]) errors.push(`ladder ${r.id}: missing ${k}`);
     if (!r.show?.length) errors.push(`ladder ${r.id}: no show items`);
-    for (const [id, lvl] of Object.entries(r.learn.set || {})) {
-      const c = cur.competencies.find((x) => x.id === id);
-      if (!c) errors.push(`ladder ${r.id}: competency ${id} does not exist`);
-      else if (lvl > c.target) errors.push(`ladder ${r.id}: ${id} asks L${lvl} above its target L${c.target}`);
-    }
   }
   for (const c of cur.competencies) if (!lad.rungs.some((r) => requiredLevel(r, c) > 0)) errors.push(`ladder: ${c.id} is not required at any rung`);
+  // The matrix: one row per competency, one column per rung, levels within the target, and no rung
+  // asking for a competency without its prerequisites.
+  const cols = lad.matrixRungs || [];
+  if (cols.join() !== lad.rungs.map((r) => r.id).join()) errors.push('ladder: matrixRungs must list the rungs in order');
+  for (const c of cur.competencies) {
+    const row = lad.matrix?.[c.id];
+    if (!row) { errors.push(`ladder: no matrix row for ${c.id}`); continue; }
+    if (row.length !== cols.length) errors.push(`ladder: matrix row ${c.id} has ${row.length} levels, expected ${cols.length}`);
+    row.forEach((v, i) => { if (v > c.target) errors.push(`ladder: ${c.id} asks L${v} at ${cols[i]}, above its target L${c.target}`); });
+  }
+  for (const id of Object.keys(lad.matrix || {})) if (!ids.has(id)) errors.push(`ladder: matrix row for unknown competency ${id}`);
+  const byId = new Map(cur.competencies.map((c) => [c.id, c]));
+  for (const r of lad.rungs) for (const c of cur.competencies) {
+    if (!requiredLevel(r, c)) continue;
+    for (const p of c.prereqs || []) if (byId.has(p) && !requiredLevel(r, byId.get(p))) errors.push(`ladder ${r.id}: requires ${c.id} but not its prerequisite ${p}`);
+  }
   if (!ids.size) errors.push('ladder: empty curriculum');
   return errors;
 }

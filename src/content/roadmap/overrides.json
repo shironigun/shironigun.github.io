@@ -859,12 +859,12 @@
   },
   "AI-12": {
    "set": {
-    "hours": 6,
+    "hours": 4,
     "criteria": [
      "Every formula in the one-page explanation has a plain-English sentence beside it",
-     "The explanation is checked against 3Blue1Brown's lessons on dot products and the chain rule, and any mismatch is corrected"
+     "The explanation is checked against the 3Blue1Brown and StatQuest lessons on dot products, cosine similarity and gradient descent, and any mismatch is corrected"
     ],
-    "exercise": "Write a one-page plain-English explanation of dot-product and cosine similarity, matrix multiplication as one transformation after another, the chain rule and what a gradient points to. Use a small NumPy demo a coding agent writes (cosine similarity between eight fictional vehicles) to check your intuition.",
+    "exercise": "Write a one-page plain-English explanation of dot-product and cosine similarity, what the shapes in a matrix multiplication mean, and what a gradient points to. Use a small NumPy demo a coding agent writes (cosine similarity between eight fictional vehicles) to check your intuition.",
     "evidence": "The one-page explanation and the demo notebook."
    },
    "add": {
@@ -878,16 +878,15 @@
       "res": "jalammar-nn-basics",
       "tier": "visual",
       "use": "Tune a weight and bias by hand to fit house prices, then press gradient-descent step buttons and watch the error fall; extends to two inputs and classification."
+     },
+     {
+      "res": "sq-cosine-similarity",
+      "tier": "core",
+      "use": "The whole video: the measure vector search uses."
      }
     ]
    },
    "treeRes": {
-    "Derivatives": [
-     {
-      "id": "jalammar-nn-basics",
-      "s": "Tune a weight and bias by hand to fit house prices, then press gradient-descent step buttons and watch the error fall; extends to two inputs and classification."
-     }
-    ],
     "Vectors": [
      {
       "id": "immersive-linear-algebra",
@@ -900,17 +899,70 @@
       "s": "An online linear algebra book where you drag vectors in interactive figures to see dot products, transformations and matrix multiplication."
      }
     ],
-    "Linear transformations": [
-     {
-      "id": "immersive-linear-algebra",
-      "s": "An online linear algebra book where you drag vectors in interactive figures to see dot products, transformations and matrix multiplication."
-     }
-    ],
     "Matrix multiplication": [
      {
       "id": "immersive-linear-algebra",
       "s": "An online linear algebra book where you drag vectors in interactive figures to see dot products, transformations and matrix multiplication."
+     },
+     {
+      "id": "immersive-linear-algebra",
+      "s": "Drag vectors and watch a matrix act on them"
      }
+    ],
+    "Cosine similarity": [
+     {
+      "id": "sq-cosine-similarity",
+      "s": "The measure behind vector search"
+     }
+    ],
+    "Gradient descent": [
+     {
+      "id": "sq-gradient-descent",
+      "s": "One small worked example"
+     },
+     {
+      "id": "jalammar-nn-basics",
+      "s": "Press the gradient-descent step button and watch the error fall"
+     }
+    ]
+   },
+   "learnPatch": {
+    "3b1b-linear-algebra": {
+     "use": "Chapter 1 (Vectors) and the first half of Chapter 9 (Dot products and duality). Chapters 3 and 4 on transformations are optional."
+    },
+    "3b1b-calculus": {
+     "tier": "optional",
+     "use": "Only if you want it: Chapter 2 (The paradox of the derivative). A product manager needs the idea of a slope, which the gradient-descent videos give you."
+    },
+    "dlai-math-for-ml": {
+     "use": "Course 1 week 3 ('The dot product', 'Geometric Dot Product') and Course 2 week 2 ('Gradients and Gradient Descent'). Videos free with a free account."
+    }
+   },
+   "remove": {
+    "tree": [
+     "Span and basis",
+     "Linear transformations",
+     "Derivatives",
+     "Chain rule",
+     "Checking maths in code"
+    ]
+   },
+   "replace": {
+    "summary": [
+     [
+      "Vectors, matrices, dot products, derivatives, the chain rule and gradients",
+      "Vectors, dot products and cosine similarity, matrix shapes, and the idea of a gradient"
+     ]
+    ],
+    "outcomes": [
+     [
+      "Explain matrix multiplication as applying one transformation after another",
+      "Read the shapes in a matrix multiplication well enough to follow an embedding or attention diagram"
+     ],
+     [
+      "Explain what a derivative and the chain rule tell you, and what a gradient points to",
+      "Explain what a gradient points to and why gradient descent follows it downhill"
+     ]
     ]
    }
   },
@@ -928,7 +980,12 @@
    },
    "learnPatch": {
     "scikit-learn-mooc": {
-     "use": "The modules on the predictive modelling pipeline, selecting the best model and evaluating model performance, with their quizzes. The coding exercises and the other modules are optional."
+     "use": "Read the modules on the predictive modelling pipeline, selecting the best model and evaluating model performance for the ideas; skip the coding exercises, which a coding agent does in your exercise.",
+     "tier": "recommended"
+    },
+    "dlai-ml-specialization": {
+     "tier": "core",
+     "use": "Videos only, free with a free account: Course 1 week 3 ('Classification with logistic regression', 'Decision boundary', 'The problem of overfitting'), Course 2 week 3 ('Advice for applying machine learning', 'Error metrics for skewed datasets', 'Trading off precision and recall') and Course 2 week 4 ('Decision tree model', 'Tree ensembles', 'When to use decision trees')."
     }
    },
    "add": {
@@ -1012,12 +1069,80 @@
       "id": "kmeans-viz",
       "s": "Pick a dataset and an initialisation, then click through reassign and update-centroid steps and watch clusters form (and fail)."
      }
+    ],
+    "Confusion matrix": [
+     {
+      "id": "sq-confusion-matrix",
+      "s": "Reading a confusion matrix"
+     },
+     {
+      "id": "google-mlcc-thresholding",
+      "s": "Move the threshold, watch the counts"
+     }
+    ],
+    "Precision and recall": [
+     {
+      "id": "sq-sensitivity-specificity",
+      "s": "True positive and true negative rates"
+     }
+    ],
+    "ROC-AUC and PR curves": [
+     {
+      "id": "sq-roc-auc",
+      "s": "Reading an AUC claim"
+     },
+     {
+      "id": "mlu-roc-auc",
+      "s": "Drag the threshold along the curve"
+     }
+    ],
+    "Logistic regression": [
+     {
+      "id": "sq-logistic-regression",
+      "s": "Scores to probabilities"
+     },
+     {
+      "id": "mlu-logistic-regression",
+      "s": "Scroll through the fitted curve"
+     }
+    ],
+    "Classification trees": [
+     {
+      "id": "sq-decision-trees",
+      "s": "Building a tree"
+     },
+     {
+      "id": "mlu-decision-tree",
+      "s": "A tree splitting step by step"
+     }
+    ],
+    "Random forests": [
+     {
+      "id": "mlu-random-forest",
+      "s": "Many trees voting"
+     }
+    ],
+    "K-fold cross-validation": [
+     {
+      "id": "sq-cross-validation",
+      "s": "Why one split is not enough"
+     },
+     {
+      "id": "mlu-cross-validation",
+      "s": "Folds, animated"
+     }
+    ],
+    "Bias-variance trade-off": [
+     {
+      "id": "sq-bias-variance",
+      "s": "Underfitting and overfitting"
+     }
     ]
    }
   },
   "AI-14": {
    "set": {
-    "hours": 6,
+    "hours": 5,
     "target": 1,
     "levels": {
      "3": 1
@@ -1038,6 +1163,9 @@
     "dlai-deep-learning-specialization": {
      "tier": "optional",
      "use": "Course 1 lectures, weeks 1 to 3, only if you want more depth than 3Blue1Brown. The programming assignments are not needed."
+    },
+    "3b1b-neural-networks": {
+     "use": "Chapters 1, 2 and 3 (But what is a neural network?; Gradient descent, how neural networks learn; Backpropagation, intuitively). Skip chapter 4, which is the calculus."
     }
    },
    "add": {
@@ -1151,6 +1279,11 @@
       "id": "distill-momentum",
       "s": "Drag the step size and momentum sliders and watch gradient descent zig-zag, converge or diverge on a loss surface."
      }
+    ]
+   },
+   "remove": {
+    "tree": [
+     "Initialisation and training stability"
     ]
    }
   },
@@ -1288,6 +1421,22 @@
      {
       "id": "pair-fill-in-the-blank",
       "s": "Edit fill-in-the-blank sentences and see the model's ranked predictions shift, revealing learned associations and bias."
+     }
+    ],
+    "Word2vec and GloVe": [
+     {
+      "id": "sq-word-embedding",
+      "s": "Words as vectors"
+     },
+     {
+      "id": "jalammar-word2vec",
+      "s": "The illustrated version"
+     }
+    ],
+    "Logits and softmax": [
+     {
+      "id": "sq-softmax",
+      "s": "Scores to probabilities"
      }
     ]
    }
@@ -1617,6 +1766,10 @@
      {
       "id": "embedding-projector",
       "s": "Explore word2vec embeddings in 3D with PCA, t-SNE or UMAP; search a word and see its nearest neighbours."
+     },
+     {
+      "id": "pinecone-vector-similarity",
+      "s": "Cosine, dot product and Euclidean compared"
      }
     ],
     "Semantic search": [
@@ -1635,6 +1788,12 @@
      {
       "id": "hnsw-viz",
       "s": "Build a layered HNSW graph, drop a query and step through the greedy descent layer by layer, tuning M, efConstruction and efSearch and checking against exact search."
+     }
+    ],
+    "Cosine similarity": [
+     {
+      "id": "sq-cosine-similarity",
+      "s": "The measure itself"
      }
     ]
    }
@@ -2258,6 +2417,10 @@
      {
       "id": "rpsychologist-confidence-intervals",
       "s": "Watch confidence intervals from repeated samples stream past, coloured by whether they capture the true mean, and change sample size and confidence level to see the capture rate."
+     },
+     {
+      "id": "sq-confidence-intervals",
+      "s": "What an interval says"
      }
     ],
     "Hypothesis tests": [
@@ -2281,6 +2444,114 @@
       "id": "dagitty-simpson-machine",
       "s": "Generate a causal structure, choose which variables to adjust for and watch the estimated effect flip sign, with the causal diagram shown alongside."
      }
+    ],
+    "Shape of a distribution": [
+     {
+      "id": "sq-histograms",
+      "s": "Reading a histogram"
+     }
+    ],
+    "Measures of spread": [
+     {
+      "id": "sq-mean-variance-sd",
+      "s": "Variance and standard deviation"
+     }
+    ],
+    "Conditional probability": [
+     {
+      "id": "sq-conditional-probability",
+      "s": "The idea in ten minutes"
+     },
+     {
+      "id": "setosa-conditional-probability",
+      "s": "Watch balls fall through A and B"
+     }
+    ],
+    "Base rates": [
+     {
+      "id": "3b1b-medical-test-paradox",
+      "s": "Why an accurate test still raises mostly false alarms"
+     }
+    ],
+    "Expected value": [
+     {
+      "id": "sq-expected-values",
+      "s": "Cost of each outcome times its probability"
+     }
+    ],
+    "Central limit theorem": [
+     {
+      "id": "sq-clt",
+      "s": "Why averages behave"
+     }
+    ],
+    "Standard error": [
+     {
+      "id": "sq-sd-vs-se",
+      "s": "Standard deviation versus standard error"
+     }
+    ],
+    "Bootstrap and simulation": [
+     {
+      "id": "sq-bootstrapping",
+      "s": "Resampling to get an interval"
+     }
+    ],
+    "P-values": [
+     {
+      "id": "sq-p-values",
+      "s": "Interpreting a p-value"
+     },
+     {
+      "id": "rpsychologist-pvalue",
+      "s": "How p-values spread with and without an effect"
+     }
+    ],
+    "Null and alternative hypotheses": [
+     {
+      "id": "sq-hypothesis-testing",
+      "s": "The logic of a test"
+     }
+    ],
+    "Statistical power": [
+     {
+      "id": "sq-statistical-power",
+      "s": "Why small tests miss real effects"
+     },
+     {
+      "id": "sq-power-analysis",
+      "s": "Effect size, sample size and power together"
+     }
+    ],
+    "Multiple comparisons": [
+     {
+      "id": "sq-p-hacking",
+      "s": "Slicing until something looks significant"
+     }
+    ],
+    "Effect size": [
+     {
+      "id": "rpsychologist-cohens-d",
+      "s": "Drag the effect and see the overlap"
+     }
+    ],
+    "Correlation vs causation": [
+     {
+      "id": "cc-correlation-causation",
+      "s": "Correlation is not causation"
+     }
+    ],
+    "Confounding": [
+     {
+      "id": "cc-controlled-experiments",
+      "s": "Why randomise"
+     }
+    ],
+    "Simpson's paradox": [
+     {
+      "id": "setosa-simpsons",
+      "s": "Watch the overall rate flip"
+     }
     ]
    },
    "remove": {
@@ -2290,14 +2561,28 @@
     ],
     "criteria": [
      "The notebook includes one interval worked by hand from the raw counts, and it matches the code output to two decimal places"
+    ],
+    "learn": [
+     "thinkstats-3e"
     ]
    },
    "learnPatch": {
     "openintro-stats": {
-     "use": "Chapters 1 (introduction to data), 2 (summarising data), 5 (foundations for inference) and 6 (inference for categorical data), plus sections 3.2 (conditional probability) and 3.4 (random variables and expected value). Skip the rest; later competencies point back to chapters 7 and 8 when they need them."
+     "use": "Chapters 1 (introduction to data), 2 (summarising data), 5 (foundations for inference) and 6 (inference for categorical data), plus sections 3.2 (conditional probability) and 3.4 (random variables and expected value). Skip the rest; later competencies point back to chapters 7 and 8 when they need them.",
+     "tier": "recommended"
     },
     "thinkstats-3e": {
      "tier": "optional"
+    },
+    "statquest-video-index": {
+     "tier": "core",
+     "use": "Watch in this order, one or two a day: Histograms; Mean, Variance and Standard Deviation; Conditional Probabilities; Expected Values; The Central Limit Theorem; Standard Deviation vs Standard Error; Bootstrapping Main Ideas; Confidence Intervals; p-values; Hypothesis Testing and the Null Hypothesis; Statistical Power; Power Analysis; p-hacking. Each is linked from its topic on the map."
+    },
+    "3b1b-probability-lessons": {
+     "use": "The medical test paradox (base rates) and Bayes theorem, the geometry of changing beliefs. Both are linked from their topics."
+    },
+    "dlai-math-for-ml": {
+     "use": "Course 3 (Probability and Statistics), only these lessons: the interactive tools for mean, median and standard deviation and for confidence intervals, Type I and Type II errors, Power of a Test, and ML Application: A/B Testing. Videos free with a free account."
     }
    }
   },
@@ -2352,6 +2637,9 @@
    "learnPatch": {
     "evanmiller-sample-size": {
      "tier": "visual"
+    },
+    "udacity-ab-testing": {
+     "use": "Lessons 1 (Overview), 3 (Choosing and Characterizing Metrics), 4 (Designing an Experiment) and 5 (Analyzing Results). Lesson 2 on policy and ethics is optional."
     }
    },
    "add": {
@@ -2365,6 +2653,11 @@
       "res": "ab-test-simulator-cuth",
       "tier": "visual",
       "use": "Set baseline and true rates, press run, watch Bayesian posteriors and p-values evolve as simulated users arrive, then run 1,000 peeking tests to see the false-positive rate inflate."
+     },
+     {
+      "res": "lenny-kohavi-ab",
+      "tier": "recommended",
+      "use": "The episode: how often ideas fail, sample ratio mismatch, Twyman's law and p-values in practice."
      }
     ]
    },
@@ -2412,12 +2705,24 @@
       "id": "ab-test-simulator-cuth",
       "s": "Set baseline and true rates, press run, watch Bayesian posteriors and p-values evolve as simulated users arrive, then run 1,000 peeking tests to see the false-positive rate inflate."
      }
+    ],
+    "Sequential testing": [
+     {
+      "id": "evanmiller-sequential",
+      "s": "A test you can check as it runs"
+     }
+    ],
+    "Sample ratio mismatch": [
+     {
+      "id": "lenny-kohavi-ab",
+      "s": "Kohavi on the checks that catch broken tests"
+     }
     ]
    }
   },
   "EV-02": {
    "set": {
-    "hours": 30
+    "hours": 22
    },
    "replace": {
     "exercise": [
@@ -2428,9 +2733,7 @@
     ]
    },
    "add": {
-    "criteria": [
-     "One Wilson interval and one paired difference are worked by hand and match the notebook"
-    ],
+    "criteria": [],
     "learn": [
      {
       "res": "seeing-theory",
@@ -2441,6 +2744,16 @@
       "res": "rpsychologist-power-significance",
       "tier": "visual",
       "use": "Drag the effect size, sample size and alpha sliders and watch the null and alternative distributions, power, Type I and Type II errors update together."
+     },
+     {
+      "res": "anthropic-stat-evals",
+      "tier": "core",
+      "use": "The whole post: the five recommendations are the shape of this competency."
+     },
+     {
+      "res": "evanmiller-wilson",
+      "tier": "recommended",
+      "use": "The whole article: why the Wilson interval is the right one for pass rates near 0 or 100%."
      }
     ]
    },
@@ -2455,6 +2768,14 @@
      {
       "id": "seeing-theory",
       "s": "Six chapters of draggable, animated models: flip coins and roll dice to watch the law of large numbers, sample from distributions to see the central limit theorem form, build confidence intervals, update a Bayesian prior and fit a regression line."
+     },
+     {
+      "id": "3b1b-binomial",
+      "s": "10 out of 10 versus 48 out of 50"
+     },
+     {
+      "id": "evanmiller-wilson",
+      "s": "The Wilson interval"
      }
     ],
     "Uncertainty in eval scores": [
@@ -2467,13 +2788,34 @@
      {
       "id": "rpsychologist-power-significance",
       "s": "Drag the effect size, sample size and alpha sliders and watch the null and alternative distributions, power, Type I and Type II errors update together."
-     }
-    ],
-    "Hypothesis testing": [
+     },
      {
       "id": "rpsychologist-power-significance",
-      "s": "Drag the effect size, sample size and alpha sliders and watch the null and alternative distributions, power, Type I and Type II errors update together."
+      "s": "Drag effect size, sample size and alpha and watch power change"
      }
+    ],
+    "Clustered standard errors": [
+     {
+      "id": "anthropic-stat-evals",
+      "s": "Questions that share a passage are not independent"
+     }
+    ],
+    "Paired comparisons": [
+     {
+      "id": "anthropic-stat-evals",
+      "s": "Analyse paired differences"
+     }
+    ]
+   },
+   "learnPatch": {
+    "paper-error-bars-evals": {
+     "tier": "reference",
+     "use": "The formulas behind the Anthropic post, for when a coding agent implements clustered errors or a power calculation and you check its approach."
+    }
+   },
+   "remove": {
+    "tree": [
+     "Hypothesis testing"
     ]
    }
   },
@@ -3786,6 +4128,18 @@
      {
       "id": "arena-ai",
       "s": "Compare model answers side by side, vote for the better one, and browse the crowd-sourced Elo-style leaderboard."
+     }
+    ],
+    "Cohen's kappa": [
+     {
+      "id": "numiqo-cohens-kappa",
+      "s": "A worked example"
+     }
+    ],
+    "Prevalence and the kappa paradox": [
+     {
+      "id": "arize-judge-alignment",
+      "s": "Low kappa despite high agreement"
      }
     ]
    }
@@ -5980,6 +6334,586 @@
    "source": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/",
    "verified": "2026-12-10",
    "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "sq-histograms",
+   "title": "StatQuest: Histograms, Clearly Explained",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=qBigTkBLU6g",
+   "type": "video",
+   "cost": "free",
+   "why": "Reading the shape of a distribution in a few minutes.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=qBigTkBLU6g",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-mean-variance-sd",
+   "title": "Calculating the Mean, Variance and Standard Deviation, Clearly Explained!!!",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=SzZ6GpcfoQY",
+   "type": "video",
+   "cost": "free",
+   "why": "What spread means, in plain terms.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=SzZ6GpcfoQY",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-conditional-probability",
+   "title": "Conditional Probabilities, Clearly Explained!!!",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=_IgyaD7vOOA",
+   "type": "video",
+   "cost": "free",
+   "why": "The basis for base rates, precision and judge flags.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=_IgyaD7vOOA",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-expected-values",
+   "title": "Expected Values, Main Ideas!!!",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=KLs_7b7SKi4",
+   "type": "video",
+   "cost": "free",
+   "why": "The cost of each error type times its probability: the PM decision tool.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=KLs_7b7SKi4",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-clt",
+   "title": "The Central Limit Theorem, Clearly Explained!!!",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=YAlJCEDH2uY",
+   "type": "video",
+   "cost": "free",
+   "why": "Why averages of noisy samples behave predictably, and so why error bars work.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=YAlJCEDH2uY",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-sd-vs-se",
+   "title": "Standard Deviation vs Standard Error, Clearly Explained!!!",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=A82brFpdr9g",
+   "type": "video",
+   "cost": "free",
+   "why": "The most-confused pair in statistics; every error bar rests on it.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=A82brFpdr9g",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-bootstrapping",
+   "title": "Bootstrapping Main Ideas!!!",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=Xz0x-8-cgaQ",
+   "type": "video",
+   "cost": "free",
+   "why": "How a coding agent puts an interval on any metric.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=Xz0x-8-cgaQ",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-confidence-intervals",
+   "title": "Confidence Intervals, Clearly Explained!!!",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=TqOeMYtOc1w",
+   "type": "video",
+   "cost": "free",
+   "why": "What an interval does and does not tell you.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=TqOeMYtOc1w",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-p-values",
+   "title": "p-values: What they are and how to interpret them",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=vemZtEM63GY",
+   "type": "video",
+   "cost": "free",
+   "why": "Interpretation only; skip the follow-up on calculating them.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=vemZtEM63GY",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-hypothesis-testing",
+   "title": "Hypothesis Testing and The Null Hypothesis, Clearly Explained!!!",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=0oc49DyA3hU",
+   "type": "video",
+   "cost": "free",
+   "why": "The logic of rejecting or failing to reject.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=0oc49DyA3hU",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-statistical-power",
+   "title": "Statistical Power, Clearly Explained!!!",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=Rsc5znwR5FA",
+   "type": "video",
+   "cost": "free",
+   "why": "Why small tests and small eval sets miss real effects.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=Rsc5znwR5FA",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-power-analysis",
+   "title": "Power Analysis, Clearly Explained!!!",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=VX_M3tIyiYk",
+   "type": "video",
+   "cost": "free",
+   "why": "How effect size, sample size and power connect; use it with a sample-size calculator.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=VX_M3tIyiYk",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-p-hacking",
+   "title": "p-hacking: What it is and how to avoid it!",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=HDCOUXE3HMM",
+   "type": "video",
+   "cost": "free",
+   "why": "Slicing a dashboard until something looks significant.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=HDCOUXE3HMM",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-cosine-similarity",
+   "title": "Cosine Similarity, Clearly Explained!!!",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=e9U0QAFbfLI",
+   "type": "video",
+   "cost": "free",
+   "why": "The exact measure behind vector search.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=e9U0QAFbfLI",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-gradient-descent",
+   "title": "Gradient Descent, Step-by-Step",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=sDv4f4s2SB8",
+   "type": "video",
+   "cost": "free",
+   "why": "How a model learns, on one small worked example.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=sDv4f4s2SB8",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-confusion-matrix",
+   "title": "Machine Learning Fundamentals: The Confusion Matrix",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=Kdsp6soqA7o",
+   "type": "video",
+   "cost": "free",
+   "why": "The base of every classifier, guardrail and judge metric.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=Kdsp6soqA7o",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-sensitivity-specificity",
+   "title": "Machine Learning Fundamentals: Sensitivity and Specificity",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=vP06aMoz4v8",
+   "type": "video",
+   "cost": "free",
+   "why": "True positive and true negative rates, the language of judge accuracy.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=vP06aMoz4v8",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-roc-auc",
+   "title": "ROC and AUC, Clearly Explained!",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=4jRBRDbJemM",
+   "type": "video",
+   "cost": "free",
+   "why": "Enough to read a vendor's AUC claim.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=4jRBRDbJemM",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-logistic-regression",
+   "title": "StatQuest: Logistic Regression",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=yIYKR4sgzI8",
+   "type": "video",
+   "cost": "free",
+   "why": "A score turned into a probability, then a threshold.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=yIYKR4sgzI8",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-decision-trees",
+   "title": "Decision and Classification Trees, Clearly Explained!!!",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=_L39rN6gz7Y",
+   "type": "video",
+   "cost": "free",
+   "why": "An interpretable model, step by step.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=_L39rN6gz7Y",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-cross-validation",
+   "title": "Machine Learning Fundamentals: Cross Validation",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=fSytzGwwBVw",
+   "type": "video",
+   "cost": "free",
+   "why": "Why one split is not enough.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=fSytzGwwBVw",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-bias-variance",
+   "title": "Machine Learning Fundamentals: Bias and Variance",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=EuBBz3bI-aA",
+   "type": "video",
+   "cost": "free",
+   "why": "Underfitting and overfitting in one picture.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=EuBBz3bI-aA",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-word-embedding",
+   "title": "Word Embedding and Word2Vec, Clearly Explained!!!",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=viZrOnJclY0",
+   "type": "video",
+   "cost": "free",
+   "why": "How words become vectors whose directions carry meaning.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=viZrOnJclY0",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "sq-softmax",
+   "title": "Neural Networks Part 5: ArgMax and SoftMax",
+   "provider": "StatQuest (Josh Starmer)",
+   "url": "https://www.youtube.com/watch?v=KpKog-L9veg",
+   "type": "video",
+   "cost": "free",
+   "why": "How scores become probabilities, the basis for temperature.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=KpKog-L9veg",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "3b1b-medical-test-paradox",
+   "title": "The medical test paradox, and redesigning Bayes' rule",
+   "provider": "3Blue1Brown",
+   "url": "https://www.3blue1brown.com/lessons/better-bayes",
+   "type": "video",
+   "cost": "free",
+   "why": "The clearest explanation of base rates: why an accurate test or judge still raises mostly false alarms when the thing it looks for is rare.",
+   "gaps": "About 20 minutes.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=lG4VkPoG3ko",
+   "verified": "2026-12-10",
+   "note": "Page loaded and title matched; video confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "3b1b-binomial",
+   "title": "Binomial distributions | Probabilities of probabilities, part 1",
+   "provider": "3Blue1Brown",
+   "url": "https://www.3blue1brown.com/lessons/binomial-distributions",
+   "type": "video",
+   "cost": "free",
+   "why": "Why 10 out of 10 is weaker evidence than 48 out of 50: the pass-rate question, told visually.",
+   "gaps": "The second part (beta distributions) is optional.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=8idr1WZ1A7Q",
+   "verified": "2026-12-10",
+   "note": "Page loaded and title matched; video confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "cc-correlation-causation",
+   "title": "Correlation Doesn't Equal Causation: Crash Course Statistics #8",
+   "provider": "CrashCourse",
+   "url": "https://www.youtube.com/watch?v=GtV-VYdNt_g",
+   "type": "video",
+   "cost": "free",
+   "why": "The clearest short video on the topic; StatQuest has none.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=GtV-VYdNt_g",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "cc-controlled-experiments",
+   "title": "Controlled Experiments: Crash Course Statistics #9",
+   "provider": "CrashCourse",
+   "url": "https://www.youtube.com/watch?v=kkBDa-ICvyY",
+   "type": "video",
+   "cost": "free",
+   "why": "Confounding, and why randomised tests beat before-and-after comparisons.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=kkBDa-ICvyY",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "setosa-simpsons",
+   "title": "Simpson's Paradox",
+   "provider": "Setosa (Victor Powell)",
+   "url": "https://setosa.io/simpsons/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Drag who applies where and watch an overall rate flip against every group, the trap in segmented eval and dashboard results.",
+   "gaps": "The original vudlab.com host is down; this is the working copy.",
+   "status": "current",
+   "source": "https://setosa.io/simpsons/",
+   "verified": "2026-12-10",
+   "note": "Page loaded and title matched."
+  },
+  {
+   "id": "rpsychologist-pvalue",
+   "title": "Understanding p-values",
+   "provider": "R Psychologist (Kristoffer Magnusson)",
+   "url": "https://rpsychologist.com/pvalue/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Watch how p-values spread out with and without a real effect, as you change the sample size.",
+   "gaps": "Free, no login.",
+   "status": "current",
+   "source": "https://rpsychologist.com/pvalue/",
+   "verified": "2026-12-10",
+   "note": "Page loaded and title matched."
+  },
+  {
+   "id": "mlu-logistic-regression",
+   "title": "Logistic Regression",
+   "provider": "MLU-Explain (Amazon)",
+   "url": "https://mlu-explain.github.io/logistic-regression/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Scroll through a fitted curve turning scores into probabilities and a decision.",
+   "gaps": "Free, no login.",
+   "status": "current",
+   "source": "https://mlu-explain.github.io/logistic-regression/",
+   "verified": "2026-12-10",
+   "note": "Page loaded and title matched."
+  },
+  {
+   "id": "mlu-random-forest",
+   "title": "Random Forest",
+   "provider": "MLU-Explain (Amazon)",
+   "url": "https://mlu-explain.github.io/random-forest/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Many trees voting, shown step by step.",
+   "gaps": "Free, no login.",
+   "status": "current",
+   "source": "https://mlu-explain.github.io/random-forest/",
+   "verified": "2026-12-10",
+   "note": "Page loaded and title matched."
+  },
+  {
+   "id": "mlu-cross-validation",
+   "title": "Cross-Validation",
+   "provider": "MLU-Explain (Amazon)",
+   "url": "https://mlu-explain.github.io/cross-validation/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Animated folds showing why every row gets a turn as test data.",
+   "gaps": "Free, no login.",
+   "status": "current",
+   "source": "https://mlu-explain.github.io/cross-validation/",
+   "verified": "2026-12-10",
+   "note": "Page loaded and title matched."
+  },
+  {
+   "id": "jalammar-word2vec",
+   "title": "The Illustrated Word2vec",
+   "provider": "Jay Alammar",
+   "url": "https://jalammar.github.io/illustrated-word2vec/",
+   "type": "article",
+   "cost": "free",
+   "visual": true,
+   "why": "Pictures of words as vectors, with the famous king minus man plus woman example.",
+   "gaps": "Free, no login.",
+   "status": "current",
+   "source": "https://jalammar.github.io/illustrated-word2vec/",
+   "verified": "2026-12-10",
+   "note": "Page loaded and title matched."
+  },
+  {
+   "id": "anthropic-stat-evals",
+   "title": "A statistical approach to model evaluations",
+   "provider": "Anthropic",
+   "url": "https://www.anthropic.com/research/statistical-approach-to-model-evals",
+   "type": "article",
+   "cost": "free",
+   "why": "Five recommendations written for evaluation scores: use the central limit theorem, cluster standard errors, reduce variance within questions, analyse paired differences and run a power analysis. Readable without the maths.",
+   "gaps": "The full paper (Adding Error Bars to Evals) has the formulas.",
+   "status": "current",
+   "source": "https://www.anthropic.com/research/statistical-approach-to-model-evals",
+   "verified": "2026-12-10",
+   "note": "Page loaded and title matched."
+  },
+  {
+   "id": "evanmiller-wilson",
+   "title": "How Not To Sort By Average Rating",
+   "provider": "Evan Miller",
+   "url": "https://www.evanmiller.org/how-not-to-sort-by-average-rating.html",
+   "type": "article",
+   "cost": "free",
+   "why": "The classic case for the Wilson interval: why 3 out of 3 is not better than 95 out of 100.",
+   "gaps": "Free, no login.",
+   "status": "current",
+   "source": "https://www.evanmiller.org/how-not-to-sort-by-average-rating.html",
+   "verified": "2026-12-10",
+   "note": "Page loaded and title matched."
+  },
+  {
+   "id": "evanmiller-sequential",
+   "title": "Simple Sequential A/B Testing",
+   "provider": "Evan Miller",
+   "url": "https://www.evanmiller.org/sequential-ab-testing.html",
+   "type": "article",
+   "cost": "free",
+   "why": "The fix for peeking: a test you can check as it runs without inflating false positives.",
+   "gaps": "Free, no login.",
+   "status": "current",
+   "source": "https://www.evanmiller.org/sequential-ab-testing.html",
+   "verified": "2026-12-10",
+   "note": "Page loaded and title matched."
+  },
+  {
+   "id": "lenny-kohavi-ab",
+   "title": "The ultimate guide to A/B testing (with Ronny Kohavi)",
+   "provider": "Lenny's Podcast",
+   "url": "https://www.lennysnewsletter.com/p/the-ultimate-guide-to-ab-testing",
+   "type": "video",
+   "cost": "free",
+   "why": "What goes wrong in real experiments: how often ideas fail, sample ratio mismatch, Twyman's law and reading p-values.",
+   "gaps": "The episode is free; the full written transcript may need a subscription.",
+   "status": "current",
+   "source": "https://www.lennysnewsletter.com/p/the-ultimate-guide-to-ab-testing",
+   "verified": "2026-12-10",
+   "note": "Page loaded and title matched."
+  },
+  {
+   "id": "pinecone-vector-similarity",
+   "title": "Vector Similarity Explained",
+   "provider": "Pinecone",
+   "url": "https://www.pinecone.io/learn/vector-similarity/",
+   "type": "article",
+   "cost": "free",
+   "why": "Cosine, dot product and Euclidean distance compared, and when search uses each.",
+   "gaps": "Vendor article; the comparison is vendor-neutral.",
+   "status": "current",
+   "source": "https://www.pinecone.io/learn/vector-similarity/",
+   "verified": "2026-12-10",
+   "note": "Page loaded and title matched."
+  },
+  {
+   "id": "numiqo-cohens-kappa",
+   "title": "Cohen's Kappa (Inter-Rater-Reliability)",
+   "provider": "numiqo (formerly DATAtab)",
+   "url": "https://www.youtube.com/watch?v=z4CiQPV0Mgw",
+   "type": "video",
+   "cost": "free",
+   "why": "A clean worked example of agreement beyond chance; StatQuest and 3Blue1Brown have no video on it.",
+   "gaps": "Short video; watch it for the idea, not the formulas.",
+   "status": "current",
+   "source": "https://www.youtube.com/watch?v=z4CiQPV0Mgw",
+   "verified": "2026-12-10",
+   "note": "Title and channel confirmed through YouTube oEmbed."
+  },
+  {
+   "id": "arize-judge-alignment",
+   "title": "How to Measure Human-LLM Judge Alignment",
+   "provider": "Arize",
+   "url": "https://arize.com/blog/measuring-human-llm-judge-alignment",
+   "type": "article",
+   "cost": "free",
+   "why": "Why kappa can look low despite high agreement when failures are rare, and why to report raw agreement beside it.",
+   "gaps": "Vendor blog.",
+   "status": "current",
+   "source": "https://arize.com/blog/measuring-human-llm-judge-alignment",
+   "verified": "2026-12-10",
+   "note": "Page loaded and title matched."
   }
  ],
  "descriptions": {
@@ -6061,6 +6995,106 @@
   },
   "mit-ai-risk-repository": {
    "visual": true
+  },
+  "dlai-a2a": {
+   "url": "https://learn.deeplearning.ai/courses/a2a-the-agent2agent-protocol/",
+   "cost": "free",
+   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+  },
+  "dlai-agentic-ai": {
+   "url": "https://learn.deeplearning.ai/courses/agentic-ai",
+   "cost": "free",
+   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+  },
+  "dlai-ai-for-everyone": {
+   "url": "https://learn.deeplearning.ai/courses/ai-for-everyone",
+   "cost": "free",
+   "gaps": "Pre-generative AI in places; introductory level. Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+  },
+  "dlai-context-engineering": {
+   "url": "https://learn.deeplearning.ai/courses/context-engineering",
+   "cost": "free",
+   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+  },
+  "dlai-deep-learning-specialization": {
+   "url": "https://learn.deeplearning.ai/specializations/deep-learning",
+   "cost": "free",
+   "gaps": "Transformer coverage predates current LLM practice; How Transformer LLMs Work fills that. Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+  },
+  "dlai-eval-agentic-apps": {
+   "url": "https://learn.deeplearning.ai/courses/evaluating-and-improving-agentic-applications",
+   "cost": "free",
+   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+  },
+  "dlai-evaluating-ai-agents": {
+   "url": "https://learn.deeplearning.ai/courses/evaluating-ai-agents",
+   "cost": "free",
+   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+  },
+  "dlai-generative-ai-for-everyone": {
+   "url": "https://learn.deeplearning.ai/courses/generative-ai-for-everyone",
+   "cost": "free",
+   "gaps": "Introductory; no evidence-based scoring method. Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+  },
+  "dlai-generative-ai-with-llms": {
+   "url": "https://learn.deeplearning.ai/courses/generative-ai-with-llms",
+   "cost": "free",
+   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+  },
+  "dlai-governing-ai-agents": {
+   "url": "https://learn.deeplearning.ai/courses/governing-ai-agents",
+   "cost": "free",
+   "gaps": "Technical and platform-flavoured; does not cover policy, regulation or authority design. Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+  },
+  "dlai-how-transformer-llms-work": {
+   "url": "https://learn.deeplearning.ai/courses/how-transformer-llms-work",
+   "cost": "free",
+   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+  },
+  "dlai-math-for-ml": {
+   "url": "https://learn.deeplearning.ai/specializations/mathematics-for-machine-learning-and-data-science",
+   "cost": "free",
+   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+  },
+  "dlai-ml-specialization": {
+   "url": "https://learn.deeplearning.ai/specializations/machine-learning",
+   "cost": "free",
+   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+  },
+  "dlai-open-source-models-hugging-face": {
+   "url": "https://learn.deeplearning.ai/courses/open-source-models-hugging-face",
+   "cost": "free",
+   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+  },
+  "dlai-preprocessing-unstructured-data": {
+   "url": "https://learn.deeplearning.ai/courses/preprocessing-unstructured-data-for-llm-applications",
+   "cost": "free",
+   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+  },
+  "dlai-pydantic-for-llm-workflows": {
+   "url": "https://learn.deeplearning.ai/courses/pydantic-for-llm-workflows",
+   "cost": "free",
+   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+  },
+  "dlai-rag": {
+   "url": "https://learn.deeplearning.ai/courses/retrieval-augmented-generation",
+   "cost": "free",
+   "gaps": "Access-controlled and multi-tenant retrieval need the separate sources listed. Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+  },
+  "dlai-safe-and-reliable-ai-via-guardrails": {
+   "url": "https://learn.deeplearning.ai/courses/safe-and-reliable-ai-via-guardrails",
+   "cost": "free",
+   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+  },
+  "dlai-spec-driven-development": {
+   "url": "https://learn.deeplearning.ai/courses/spec-driven-development-with-coding-agents",
+   "cost": "free",
+   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+  },
+  "dlai-transformers-in-practice": {
+   "url": "https://learn.deeplearning.ai/courses/transformers-in-practice/",
+   "cost": "free",
+   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
   }
  },
  "newCompetencies": [

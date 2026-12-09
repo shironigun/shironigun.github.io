@@ -76,6 +76,8 @@ Equivalence, from Meta's pairing (IC6 = M1, IC7 = M2, IC8 = D1): Staff = Group P
 
 ### The learn half: no new matrix
 Each competency already has a target (L1-L4) and a phase. A rung's requirement is a rule, not 87 x 9 hand-set cells:
+> Superseded on 10 Dec 2026: the phase-based rule below was replaced by a researched matrix (`docs/research/roadmap-leveling.md`).
+
 - **APM:** phases 1-2 at Apply (L2), or the target if lower. **No governance** except GV-01 principles at Understand (L1): no APM posting in any family asks for it.
 - **AI PM:** phases 1-3 at up to Evaluate (L3); phase 4 at Understand (L1). Governance only at Understand (GV-01, GV-02, GV-05, GV-10), deeper only for the Responsible AI title variant.
 - **Senior:** phases 1-5 at up to L3, plus L4 on the anchors Senior postings name: PM-02 strategy, PM-08 requirements, PM-12 metrics, EV-03 eval strategy, EV-16 release decisions, GV-05 risk.
