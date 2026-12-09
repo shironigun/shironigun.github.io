@@ -60,37 +60,7 @@
   },
   "AI-31": {
    "set": {
-    "hours": 40,
-    "target": 4,
-    "levels": {
-     "2": 2,
-     "5": 3,
-     "6": 4
-    }
-   },
-   "add": {
-    "outcomes": [
-     "Set a team standard for agent-written work: spec template, context files, review rules by risk, and how agent output is evaluated before merge"
-    ],
-    "criteria": [
-     "A one-page team standard for agent-written work exists, and at least one other person used it on a real change and you recorded what they changed in it"
-    ],
-    "topics": [
-     "Team standards for agentic work"
-    ],
-    "tree": [
-     {
-      "t": "Team standards for agentic work",
-      "type": "practice",
-      "id": "AI-31/team-standards-for-agentic-work",
-      "res": [
-       {
-        "id": "claude-code-best-practices",
-        "s": "Whole page, as the base for a team's spec, context-file and review rules"
-       }
-      ]
-     }
-    ]
+    "hours": 30
    }
   },
   "EV-11": {
@@ -121,46 +91,46 @@
      {
       "res": "portswigger-idor",
       "tier": "reference",
-      "use": "What are insecure direct object references (IDOR)? and IDOR examples, then the parent page's sections on horizontal and vertical privilege escalation. Read for recognition; the labs are optional."
+      "use": "One worked example of the most common class, broken access control: What are insecure direct object references (IDOR)? and IDOR examples. Read for recognition; the labs are optional."
      },
      {
       "res": "htb-penetration-tester",
       "tier": "optional",
-      "use": "Never required. If you want to see the attacker's side: Using Web Proxies and the IDOR sections of Web Attacks (Intro to IDOR, Identifying IDORs, IDOR Prevention). The full path trains penetration testers and is not part of this roadmap."
+      "use": "Never required. If you want to see the attacker's side of these classes: Using Web Proxies and Web Attacks. The full path trains penetration testers and is not part of this roadmap."
      }
     ],
     "outcomes": [
-     "Recognise the common web vulnerabilities (broken access control such as IDOR, injection, cross-site scripting, server-side request forgery) in a feature spec, and write the acceptance criterion that rules each out"
+     "Recognise the main vulnerability classes in web and API features (the OWASP Top 10 and the OWASP API Security Top 10: broken access control at object, function and property level, broken authentication and sessions, injection, cross-site scripting, cross-site request forgery, server-side request forgery, security misconfiguration, business-logic abuse, failing open on errors, vulnerable components) and write the requirement that rules each out"
     ],
     "criteria": [
-     "For the same feature, at least four web vulnerabilities that could apply are named, including one IDOR, each with the acceptance criterion and test case that rule it out"
+     "For the same feature, every class in the OWASP Top 10 and the API Security Top 10 is marked applies or does not apply with a one-line reason, and each class that applies has an acceptance criterion and a test case that rule it out"
     ],
     "exercise": [
-     "Then list the web vulnerabilities this feature could have, including whether one sales manager could read another rooftop's deals by changing an ID in a request (an IDOR), and write the acceptance criterion and test case that rule each out. You explain and specify; you do not attack anything."
+     "Then walk the feature through the OWASP Top 10 and the OWASP API Security Top 10. For each class, say in one line whether and how it could happen here (for example, could one sales manager read another rooftop's deals by changing an ID in a request, or could a forged request change a deal on their behalf?), and for each that could, write the acceptance criterion and test case that rule it out. You recognise and specify; you do not attack anything."
     ],
     "topics": [
-     "Common web vulnerabilities"
+     "Vulnerability classes"
     ],
     "tree": [
      {
-      "t": "Common web vulnerabilities",
+      "t": "Vulnerability classes",
       "type": "concept",
-      "id": "SF-03/common-web-vulnerabilities",
+      "id": "SF-03/vulnerability-classes",
       "res": [
        {
-        "id": "portswigger-idor",
-        "s": "What are insecure direct object references (IDOR)?; IDOR examples"
+        "id": "owasp-top10-2025",
+        "s": "All ten categories, as the web checklist"
        },
        {
-        "id": "owasp-top10-2025",
-        "s": "A01 Broken Access Control and the other entries, as the checklist"
+        "id": "portswigger-idor",
+        "s": "Broken access control, worked through one example"
        }
       ]
      }
     ]
    },
    "set": {
-    "hours": 30
+    "hours": 32
    }
   },
   "PM-06": {
@@ -231,7 +201,7 @@
   },
   "AI-02": {
    "set": {
-    "hours": 20,
+    "hours": 12,
     "outcomes": [
      "Run a project from a fresh clone with uv and its README, and fix the usual setup failures",
      "Read pytest tests and say what they prove and what they miss",
@@ -269,23 +239,48 @@
    "replace": {
     "exercise": [
      [
-      "Then, writing it yourself, add a check",
-      "Then have a coding agent add a check"
+      "Then, writing it yourself, add a check of 50,000 fictional new leads against 20,000 existing customers using nested lists, time it, rewrite it with a set or dictionary, time it again and explain the difference in plain words. ",
+      ""
      ]
+    ],
+    "evidence": [
+     [
+      "Review write-up, the test-first commits, a short screen recording or transcript of the debugger session, and the timing script with its explanation.",
+      "Review write-up, the test-first commits and a short screen recording or transcript of the debugger session."
+     ]
+    ]
+   },
+   "set": {
+    "hours": 24
+   },
+   "remove": {
+    "outcomes": [
+     "Refactor a tangled function into tested, separated parts",
+     "Spot code that will not scale, such as a nested loop over large lists, explain its complexity in plain words and name the data-structure fix"
+    ],
+    "criteria": [
+     "Before and after timings of the lead check are recorded with input sizes, and the complexity of both versions is stated in plain words"
     ]
    }
   },
   "AI-06": {
    "set": {
-    "hours": 20
-   },
-   "replace": {
-    "exercise": [
-     [
-      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
-      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
-     ]
-    ]
+    "hours": 10,
+    "outcomes": [
+     "Read an HTTP exchange and explain each status code class and the key headers",
+     "Read an API's documentation and say how it handles pagination, rate limits, authentication and errors, and what each means for a feature",
+     "Explain why clients retry with timeouts and backoff, and what a retry storm is",
+     "Explain what a webhook is, why it is signed and what a forged or replayed one could do"
+    ],
+    "criteria": [
+     "The issue count fetched matches the count shown on the repository",
+     "You explain, from a real 429 response, what its Retry-After header tells a client to do",
+     "The token never appears in the repository, logs or error messages",
+     "You explain why a webhook signature is checked and what a replay attack is, in plain words",
+     "You can explain what 2xx, 3xx, 4xx and 5xx mean and how the client reacts to each"
+    ],
+    "exercise": "Have a coding agent build, from your spec, a small client for the GitHub REST API that lists every issue of a public repository across all pages, with the token read from an environment variable. Read every request and response it makes: name each status code and key header, show where the pagination and rate-limit headers appear, and trigger one 401 and one 404 on purpose. Finish with a half-page note on webhooks: what they are, why they are signed and what a replayed one could do.",
+    "evidence": "Repository with the client and your annotated request log."
    }
   },
   "AI-07": {
@@ -315,14 +310,48 @@
   },
   "AI-08": {
    "set": {
-    "hours": 40
+    "hours": 25
    },
    "replace": {
     "exercise": [
      [
       "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
       "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
+     ],
+     [
+      "Design a schema for a fictional dealership group (customers, vehicles, leads, salespeople, appointments, sales) with keys and constraints, and load at least 1,000 synthetic rows.",
+      "Have a coding agent create a schema for a fictional dealership group (customers, vehicles, leads, salespeople, appointments, sales) and load at least 1,000 synthetic rows, then explain each key and constraint."
+     ],
+     [
+      ", a CTE with a window function that ranks salespeople by monthly sales, and a transaction that books an appointment and updates the lead together.",
+      ", and a CTE with a window function that ranks salespeople by monthly sales."
+     ],
+     [
+      "Compare EXPLAIN output before and after adding one index. ",
+      ""
      ]
+    ],
+    "outcomes": [
+     [
+      "Model a small schema with primary keys, foreign keys and constraints",
+      "Read a schema and explain its keys, foreign keys and constraints"
+     ],
+     [
+      "Read a query plan and add an index, and wrap related writes in a transaction",
+      "Explain in plain words what an index and a transaction are for"
+     ]
+    ],
+    "evidence": [
+     [
+      "SQL files for schema, data generation and queries, with a short note on the index experiment.",
+      "SQL files for the queries, with your notes on the schema."
+     ]
+    ]
+   },
+   "remove": {
+    "criteria": [
+     "Constraints reject three deliberately bad inserts (missing key, orphan foreign key, invalid value)",
+     "EXPLAIN shows the index being used after it is added"
     ]
    }
   },
@@ -350,18 +379,19 @@
    }
   },
   "AI-12": {
-   "replace": {
-    "exercise": [
-     [
-      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
-      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
-     ]
-    ]
+   "set": {
+    "hours": 6,
+    "criteria": [
+     "Every formula in the one-page explanation has a plain-English sentence beside it",
+     "The explanation is checked against 3Blue1Brown's lessons on dot products and the chain rule, and any mismatch is corrected"
+    ],
+    "exercise": "Write a one-page plain-English explanation of dot-product and cosine similarity, matrix multiplication as one transformation after another, the chain rule and what a gradient points to. Use a small NumPy demo a coding agent writes (cosine similarity between eight fictional vehicles) to check your intuition.",
+    "evidence": "The one-page explanation and the demo notebook."
    }
   },
   "AI-13": {
    "set": {
-    "hours": 22
+    "hours": 14
    },
    "replace": {
     "exercise": [
@@ -379,7 +409,7 @@
   },
   "AI-14": {
    "set": {
-    "hours": 10,
+    "hours": 6,
     "target": 1,
     "levels": {
      "3": 1
@@ -405,13 +435,37 @@
   },
   "AI-16": {
    "set": {
-    "hours": 14
+    "hours": 8,
+    "target": 1,
+    "levels": {
+     "3": 1
+    },
+    "outcomes": [
+     "Explain what tokens and embeddings are, and why token counts drive cost and context limits",
+     "Explain in plain words what attention lets a model do",
+     "Explain the transformer forward pass from text to next-token probabilities",
+     "Explain what pretraining, instruction tuning and alignment each change"
+    ],
+    "criteria": [
+     "The token-count table is explained, including why the VIN and prices split as they do",
+     "Nearest-neighbour results are sensible and one failure is explained",
+     "The forward-pass explanation covers tokens, embeddings, positions, attention, MLP, logits and sampling",
+     "The note gives one concrete example of what each of pretraining, instruction tuning and alignment changes"
+    ]
    },
    "replace": {
     "exercise": [
      [
       "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
       "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
+     ],
+     [
+      "Add a half-page architecture note: what CNNs and RNNs or LSTMs solved, why transformers replaced RNNs for language, and what adapting a pretrained image model to fictional vehicle-damage photos would need with transfer learning versus fine-tuning. ",
+      ""
+     ],
+     [
+      "Optional stretch: implement single-head causal self-attention in NumPy and check it against a reference.",
+      ""
      ]
     ]
    }
@@ -461,20 +515,56 @@
   },
   "AI-20": {
    "set": {
-    "hours": 35
+    "hours": 25
    },
    "replace": {
     "exercise": [
      [
       "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
       "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
+     ],
+     [
+      "Put model calls behind a small provider interface so the same test set runs on two providers. ",
+      ""
+     ]
+    ],
+    "outcomes": [
+     [
+      "Implement tool calling against your own functions behind a provider interface that runs on two providers",
+      "Implement tool calling against your own functions"
+     ]
+    ],
+    "criteria": [
+     [
+      "On a 30-message test set, every output either validates against the schema or ends in an explicit fallback, on each of two providers",
+      "On a 30-message test set, every output either validates against the schema or ends in an explicit fallback"
+     ]
+    ],
+    "evidence": [
+     [
+      "a run summary per provider",
+      "a run summary"
      ]
     ]
    }
   },
   "AI-21": {
    "set": {
-    "hours": 18
+    "hours": 8,
+    "target": 1,
+    "levels": {
+     "3": 1
+    },
+    "outcomes": [
+     "Explain what an embedding is and how semantic search finds similar text",
+     "Explain how keyword (BM25), semantic and hybrid search differ and where each fails",
+     "Read recall@k and MRR and say what they tell you about a search system"
+    ],
+    "criteria": [
+     "One table, from a coding agent's run on your labelled queries, reports recall@5 and MRR for keyword, semantic and hybrid search",
+     "At least two failures per method are explained (for example part numbers for semantic search, synonyms for keyword search)",
+     "You explain cosine similarity, and why exact identifiers need keyword search"
+    ]
    },
    "replace": {
     "exercise": [
@@ -485,13 +575,21 @@
      [
       "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
       "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
+     ],
+     [
+      "about 300 fictional",
+      "about 100 fictional"
+     ],
+     [
+      "and 50 queries",
+      "and 30 queries"
      ]
     ]
    }
   },
   "AI-22": {
    "set": {
-    "hours": 40
+    "hours": 24
    },
    "replace": {
     "exercise": [
@@ -499,12 +597,18 @@
       "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it. The retrieval, permission filtering and evaluation code must be yours.",
       "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right. The permission test cases and the failure analysis are yours."
      ]
+    ],
+    "outcomes": [
+     [
+      "Build a RAG pipeline with chunking, hybrid retrieval, reranking and cited answers",
+      "Specify a RAG design (chunking, retrieval, reranking, cited answers) and review a coding agent's build against it"
+     ]
     ]
    }
   },
   "AI-24": {
    "set": {
-    "hours": 40
+    "hours": 28
    },
    "replace": {
     "exercise": [
@@ -516,46 +620,70 @@
       "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
       "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
      ]
+    ],
+    "outcomes": [
+     [
+      "Build an agent loop with tool calling, persisted state and stop conditions",
+      "Specify an agent loop (tools, state, stop conditions) and review a coding agent's build against it"
+     ]
     ]
    }
   },
   "AI-25": {
    "set": {
-    "hours": 12
-   },
-   "replace": {
-    "exercise": [
-     [
-      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
-      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
-     ]
-    ]
+    "hours": 6,
+    "target": 1,
+    "levels": {
+     "4": 1
+    },
+    "outcomes": [
+     "Explain the orchestrator-worker pattern and when several agents beat one",
+     "Name the usual handoff and coordination failures",
+     "Write a subagent brief with goal, background, constraints, output format and stop condition"
+    ],
+    "criteria": [
+     "A half-page note states when a single agent wins, citing Anthropic's write-up of its multi-agent research system",
+     "The note names at least three handoff or coordination failures, with an example of each",
+     "One subagent brief has all five parts"
+    ],
+    "exercise": "Read how Anthropic built its multi-agent research system, then have a coding agent run a two-agent version of your AI-24 task (a research agent and a writer agent) on ten leads. Write half a page on when the multi-agent version is worth it, with the failures you saw and one complete subagent brief.",
+    "evidence": "The note and the subagent brief."
    }
   },
   "AI-26": {
    "set": {
-    "hours": 24
-   },
-   "replace": {
-    "exercise": [
-     [
-      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
-      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
-     ]
-    ]
+    "hours": 10,
+    "outcomes": [
+     "Explain what an MCP server exposes (resources, tools, prompts) and connect one to an agent",
+     "Specify scopes, user-delegated permissions instead of a shared service identity, a dry-run mode and an audit record for every write tool",
+     "Recognise the main MCP security risks (token passthrough, confused deputy, over-broad scopes, tool poisoning) from the security best-practices page",
+     "Explain when A2A applies and how it differs from MCP"
+    ],
+    "criteria": [
+     "An existing MCP server is connected to your agent, and you explain each resource and tool it exposes",
+     "The spec for a CRM write tool states scopes, delegated access, dry-run and audit fields, and a coding agent's build passes your test case for each",
+     "Each item of the MCP security best-practices page is answered for your spec",
+     "The A2A note distinguishes agent-to-agent from agent-to-tool correctly"
+    ],
+    "exercise": "Connect an existing MCP server (for example a filesystem or database server) to your AI-24 agent and explain what it exposes. Then write the spec for an MCP server for a fictional dealership CRM: a read-only customer resource, a read tool to search leads and a write tool to update lead status, with two scopes (leads:read, leads:write), user-delegated access so a sales rep sees only their own leads, a dry_run flag and an audit log. Have a coding agent build it and run your test cases. Answer the MCP security best-practices page against your spec, and add a one-page note on when two agents from different vendors should talk over A2A rather than through MCP tools.",
+    "evidence": "Spec, test results, the security checklist and the A2A note."
    }
   },
   "AI-27": {
    "set": {
-    "hours": 22
+    "hours": 12,
+    "target": 1,
+    "levels": {
+     "5": 1
+    },
+    "criteria": [
+     "Every flow across a trust boundary is labelled with its authentication method and data classification",
+     "Every threat from the GV-09 list has a named mitigation and the layer that enforces it",
+     "The note states which calls use delegated access and which a service identity, and why",
+     "Three decision records each list the options considered and why one won"
+    ]
    },
    "replace": {
-    "criteria": [
-     [
-      "Tests in the proof show the exchanged token has a narrower scope and audience than the original and that a request beyond the user's role fails",
-      "The identity map explains, for one agent call, how an exchanged token is narrower in scope and audience than the user's own, and what happens to a request beyond the user's role"
-     ]
-    ],
     "exercise": [
      [
       "Build a small proof in which the orchestrator exchanges the user's token for a narrower, short-lived token before calling a fake CRM tool API. ",
@@ -571,12 +699,18 @@
       "Architecture diagram, identity map, token-exchange proof with tests and three decision records.",
       "Architecture diagram, identity map and three decision records."
      ]
+    ],
+    "outcomes": [
+     [
+      "Choose, per call, between user-delegated access (on-behalf-of or token exchange) and a service identity, with scoped, short-lived tokens for agents",
+      "Explain the difference between user-delegated access and a service identity for an agent, and why agents get short-lived, narrow tokens"
+     ]
     ]
    }
   },
   "AI-28": {
    "set": {
-    "hours": 18
+    "hours": 12
    },
    "replace": {
     "outcomes": [
@@ -624,15 +758,24 @@
   },
   "AI-29": {
    "set": {
-    "hours": 25
-   },
-   "replace": {
-    "exercise": [
-     [
-      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
-      "A coding agent may build it from your spec; you set the SLOs and limits, read every change and run the measurements."
-     ]
-    ]
+    "hours": 12,
+    "target": 1,
+    "levels": {
+     "5": 1
+    },
+    "outcomes": [
+     "Define SLOs for latency, success and cost per request",
+     "Explain how prompt and response caching change cost and latency",
+     "Explain why retries need idempotency, and what provider fallback and per-tenant rate limits protect against",
+     "Write the incident runbook for a provider outage"
+    ],
+    "criteria": [
+     "The SLOs name p95 time to first token, p95 end-to-end latency, success rate and cost per request, each with a target and a reason",
+     "A before-and-after table from a coding agent's measurement run reports latency percentiles, cache hit rate and cost per 1,000 requests",
+     "The runbook names detection, mitigation, rollback and who is told"
+    ],
+    "exercise": "On your AI-20 app, define SLOs for p95 time to first token, p95 end-to-end latency, success rate and cost per request. Have a coding agent add prompt caching on the stable instructions and measure before and after. Write a one-page provider-outage runbook, and half a page explaining for a product audience what idempotent retries, provider fallback and per-tenant rate limits protect against.",
+    "evidence": "SLOs, the measurement table and the runbook."
    }
   },
   "AI-30": {
@@ -647,7 +790,7 @@
   },
   "SF-01": {
    "set": {
-    "hours": 60
+    "hours": 48
    },
    "replace": {
     "exercise": [
@@ -812,58 +955,48 @@
   },
   "GV-07": {
    "set": {
-    "hours": 26,
-    "target": 3,
+    "hours": 12,
+    "target": 2,
     "levels": {
-     "3": 2,
-     "5": 3
+     "3": 2
     }
    },
    "remove": {
     "outcomes": [
+     "Design an AI inventory with the fields needed for risk tiering, ownership and regulatory tracking",
+     "Design a risk-tiered intake and approval workflow with turnaround targets, including how hackathon prototypes enter the inventory",
      "Set committee structure, terms of reference and escalation paths, informed by real operating models",
      "Choose governance tooling that fits the organisation and set a maturity baseline and target state"
     ],
     "criteria": [
+     "The full inventory schema has at least 15 fields, including owner, purpose, data categories, vendor, model version, risk tier, regulatory flags and review date, and all 14 uses are tiered with the rule applied visibly",
+     "Each tier shows entry criteria, reviewers, turnaround target and exit evidence; two uses are walked through; committee terms of reference state membership, quorum, decision rights and escalation",
      "The operating-model comparison names at least two practices you adopted or rejected, with reasons; the tooling choice and the maturity baseline and target are written down",
      "You walked two colleagues from different functions through the intake workflow and RACI, and the anonymised record lists at least three changes they asked for and whether you made each"
     ]
    },
    "replace": {
-    "criteria": [
-     [
-      "Each tier shows entry criteria, reviewers, turnaround target and exit evidence; two uses are walked through; committee terms of reference state membership, quorum, decision rights and escalation",
-      "Each tier shows entry criteria, reviewers, turnaround target and exit evidence, and two uses are walked through"
-     ]
-    ],
+    "criteria": [],
     "exercise": [
      [
-      ", a three-tier intake and approval workflow with turnaround targets, and committee terms of reference.",
-      ", and a three-tier intake and approval workflow with turnaround targets."
-     ],
-     [
-      " Compare your design with two real operating models (the Microsoft Responsible AI Standard and the Anthropic Responsible Scaling Policy) in half a page, choose governance tooling (for example a spreadsheet inventory or a GRC platform) with reasons, and set a maturity baseline and target that GV-16 will track.",
-      ""
-     ],
-     [
-      " Then walk two colleagues from different functions (for example product and engineering) through the intake workflow and RACI, at work or in a community group, and record what they changed.",
-      ""
+      "Full operating model (target level): design the AI governance operating model for a fictional software company of 250 staff that builds a dealership CRM used by 300 dealer groups, with 14 known AI uses (a vendor chatbot, a lead-scoring model, staff using public chat assistants, engineers using coding agents, AI-drafted campaign copy, the conversation-reading assistant, three hackathon prototypes and others you define). Produce the inventory schema with all 14 entries, the tiering rule, a decision-rights (RACI) table, a three-tier intake and approval workflow with turnaround targets, and committee terms of reference. Compare your design with two real operating models (the Microsoft Responsible AI Standard and the Anthropic Responsible Scaling Policy) in half a page, choose governance tooling (for example a spreadsheet inventory or a GRC platform) with reasons, and set a maturity baseline and target that GV-16 will track. Walk two of the uses through the workflow from intake to decision, one of them a hackathon prototype. Then walk two colleagues from different functions (for example product and engineering) through the intake workflow and RACI, at work or in a community group, and record what they changed. ",
+      "Then write a decision-rights (RACI) table for these uses across product, engineering, security, privacy, legal and executives. "
      ]
     ],
     "evidence": [
      [
-      "operating model pack (inventory, RACI, workflow diagram, terms of reference, tooling choice and maturity baseline), plus an anonymised walkthrough record with the changes colleagues asked for.",
-      "operating model pack (inventory, RACI and workflow diagram)."
+      "Level 2: inventory, tiering rule and one-page acceptable-use policy. Full model: operating model pack (inventory, RACI, workflow diagram, terms of reference, tooling choice and maturity baseline), plus an anonymised walkthrough record with the changes colleagues asked for.",
+      "Inventory, tiering rule, one-page acceptable-use policy and the RACI table."
      ]
     ]
    }
   },
   "GV-08": {
    "set": {
-    "hours": 30,
-    "target": 3,
+    "hours": 15,
+    "target": 2,
     "levels": {
-     "5": 3
+     "5": 2
     }
    },
    "replace": {
@@ -887,6 +1020,10 @@
      [
       " Finally, walk someone who owns or tests a similar control (a colleague, or a maintainer in an open-source project) through your control test and record their view.",
       ""
+     ],
+     [
+      " and the framework references from the AICM mapping",
+      ""
      ]
     ],
     "evidence": [
@@ -898,46 +1035,34 @@
    },
    "remove": {
     "criteria": [
-     "You walked a colleague who owns or tests a similar control through your control test, and the anonymised record gives their judgement on design effectiveness and one improvement you adopted"
+     "You walked a colleague who owns or tests a similar control through your control test, and the anonymised record gives their judgement on design effectiveness and one improvement you adopted",
+     "Each control maps to at least one AICM control ID and one other framework reference",
+     "At least three pieces of evidence are produced automatically (for example a CI log, a trace export, an evaluation report)"
+    ],
+    "outcomes": [
+     "Map controls once to several frameworks (NIST AI RMF, ISO/IEC 42001, EU AI Act) so evidence is reused",
+     "Plan continuous assurance with evidence produced automatically by CI, traces and evaluation runs"
     ]
    }
   },
   "GV-16": {
    "set": {
-    "hours": 22,
-    "target": 3,
+    "hours": 6,
+    "target": 1,
     "levels": {
-     "6": 3
-    }
-   },
-   "replace": {
+     "6": 1
+    },
     "outcomes": [
-     [
-      "Track maturity against the GV-07 baseline and check the programme for coverage gaps against a published body of knowledge",
-      "Check the programme for coverage gaps against a published body of knowledge"
-     ]
+     "Explain what a governance roll-out involves (policies, literacy training, metrics) and which parts a product manager contributes",
+     "Explain what the amended EU AI Act Art. 4 on AI literacy does and does not require",
+     "Write a short acceptable-use policy staff can follow"
     ],
-    "exercise": [
-     [
-      "progress against the GV-07 maturity baseline and target, ",
-      ""
-     ],
-     [
-      " Then deliver one literacy session or policy briefing to at least five colleagues or community members and revise the policy from what you learn.",
-      ""
-     ]
-    ],
-    "evidence": [
-     [
-      "Roll-out plan, acceptable-use policy, executive dashboard and an anonymised session record with quiz results and policy changes.",
-      "Roll-out plan, acceptable-use policy and executive dashboard."
-     ]
-    ]
-   },
-   "remove": {
     "criteria": [
-     "You delivered a literacy session or policy briefing to at least five colleagues or community members, and the anonymised record shows attendance by role, before and after quiz scores and at least two policy changes from their feedback"
-    ]
+     "The acceptable-use policy is under two pages and comes with five test questions whose answers are each found in a named section",
+     "A half-page note separates legal duties from internal choices for AI literacy, with questions to confirm with legal"
+    ],
+    "exercise": "Expand your one-page GV-07 acceptable-use policy into a full policy under two pages, with five test questions. Add a half-page note on AI literacy for the fictional CRM company's staff and dealer users: what the AI Act requires, what is an internal choice, and questions to confirm with legal.",
+    "evidence": "Acceptable-use policy and the literacy note."
    }
   },
   "GV-04": {
@@ -968,6 +1093,97 @@
      [
       "Without an AI writing the code, write a grader library:",
       "Specify a grader library and have a coding agent write it, then check each grader against two cases you work by hand:"
+     ]
+    ]
+   }
+  },
+  "GV-03": {
+   "set": {
+    "hours": 10
+   }
+  },
+  "GV-05": {
+   "set": {
+    "hours": 30
+   }
+  },
+  "PM-14": {
+   "set": {
+    "hours": 34
+   }
+  },
+  "SF-06": {
+   "set": {
+    "hours": 14
+   },
+   "add": {
+    "criteria": [
+     "You estimate the monthly inference cost of three new feature ideas in under ten minutes each, and each estimate lands within 25% of the full model"
+    ]
+   }
+  },
+  "GV-13": {
+   "set": {
+    "hours": 14,
+    "target": 2,
+    "levels": {
+     "5": 2
+    }
+   },
+   "remove": {
+    "outcomes": [
+     "Check intellectual property terms: who owns outputs, what the provider says about training data, and the scope and conditions of any copyright indemnity"
+    ],
+    "criteria": [
+     "The intellectual property section covers output ownership, training-data statements and indemnity scope and conditions for both providers, each with a clause link or 'not found'"
+    ]
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Score each area, including an intellectual property section: output ownership, statements about training data, and whether a copyright indemnity exists, what it covers and what the customer must do to keep it.",
+      "Score each area."
+     ]
+    ]
+   }
+  },
+  "GV-14": {
+   "set": {
+    "hours": 20
+   },
+   "replace": {
+    "outcomes": [
+     [
+      "Assign incident roles (incident commander, scribe, internal and customer liaison) and run an incident with a live state document and clear handoffs",
+      "Know the incident roles (incident commander, scribe, liaisons) and what the product manager owns during an incident"
+     ]
+    ]
+   }
+  },
+  "PM-19": {
+   "set": {
+    "hours": 22,
+    "target": 3,
+    "levels": {
+     "6": 3
+    }
+   },
+   "remove": {
+    "criteria": [
+     "You ran the readiness assessment or the portfolio scoring with at least three colleagues or community members; the anonymised record shows their scores, the resistance raised and what changed in the plan"
+    ]
+   },
+   "replace": {
+    "exercise": [
+     [
+      " Then run the readiness assessment or the portfolio scoring with at least three colleagues or community members and revise the plan.",
+      ""
+     ]
+    ],
+    "evidence": [
+     [
+      "Adoption and change plan, measurement plan, portfolio ranking and the anonymised session record (kept private)",
+      "Adoption and change plan, measurement plan and portfolio ranking"
      ]
     ]
    }
@@ -1046,10 +1262,9 @@
   }
  ],
  "descriptions": {
-  "AI-31/team-standards-for-agentic-work": "A short shared standard for work done by coding agents: the spec template, context files, which changes get line-by-line review, and how agent output is checked before it merges.",
   "PM-06/several-solutions-per-opportunity": "Generating several different solutions for one target opportunity and comparing them, which beats asking whether a single idea is good.",
   "PM-07/systems-effects-of-ai-features": "An AI feature changes the system around it: usage feeds data, data shapes the model, the model shapes trust and behaviour. Map those loops and watch for second-order effects.",
-  "SF-03/common-web-vulnerabilities": "The usual ways web features go wrong, at recognition level: broken access control (for example an IDOR, where changing an ID in a request shows someone else's record), injection, cross-site scripting and server-side request forgery. A product manager names the risk and writes the acceptance criterion that rules it out; engineers and testers prove it."
+  "SF-03/vulnerability-classes": "The recurring ways web features and APIs go wrong, at recognition level: broken access control (reading or changing someone else's data, or calling a function you should not), broken authentication and sessions, injection, cross-site scripting and request forgery, server-side request forgery, insecure defaults, business-logic abuse and vulnerable components. The OWASP Top 10 and API Security Top 10 are the checklists. A product manager spots which classes a feature is exposed to and writes the requirement that rules each out; engineers and testers prove it."
  },
  "projects": {
   "P1": {
