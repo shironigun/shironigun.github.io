@@ -58,9 +58,52 @@ function patchItems(items, patches, label, errors) {
 export function applyOverrides(cur, ov) {
   const errors = [];
   const competencies = patchItems([...cur.competencies, ...(ov?.newCompetencies || [])], ov?.competencies, 'competency', errors);
+  // Merged competencies: removed, their topic trees moved into the competency that absorbs them,
+  // and every reference to them pointed there instead (see remapMerged). An entry is either the
+  // target id or { to, fold: { movedTopic: targetTopic } }; a folded topic nests under the target's
+  // topic of that name instead of becoming another top-level topic.
+  const spec = ov?.mergeInto || {};
+  const merged = Object.fromEntries(Object.entries(spec).map(([from, v]) => [from, typeof v === 'string' ? v : v.to]));
+  for (const [from, to] of Object.entries(merged)) {
+    const src = competencies.find((c) => c.id === from);
+    const dst = competencies.find((c) => c.id === to);
+    if (!src) errors.push(`overrides: merged competency ${from} does not exist`);
+    if (!dst) errors.push(`overrides: ${from} merges into missing ${to}`);
+    for (const [a, b] of Object.entries(spec[from]?.fold || {})) {
+      if (src && !(src.tree || []).some((t) => t.t === a)) errors.push(`overrides: ${from} has no topic "${a}" to fold`);
+      if (dst && ![...(dst.tree || []), ...(src?.tree || [])].some((t) => t.t === b)) errors.push(`overrides: no topic "${b}" to fold ${from} "${a}" into`);
+    }
+  }
+  const kept = competencies.filter((c) => !merged[c.id]).map((c) => {
+    const moved = competencies.filter((m) => merged[m.id] === c.id);
+    if (!moved.length) return c;
+    // Only topics from the moved competencies fold; the target's own topics stay where they are.
+    const incoming = moved.flatMap((m) => (m.tree || []).map((t) => ({ t, to: spec[m.id]?.fold?.[t.t] })));
+    const nested = incoming.filter((x) => x.to);
+    const tree = [...(c.tree || []), ...incoming.filter((x) => !x.to).map((x) => x.t)].map((t) => {
+      const under = nested.filter((n) => n.to === t.t).map((n) => n.t);
+      if (!under.length) return t;
+      // A topic folded into one of the same name gives up its own node: its children and resources join the target's.
+      const same = under.filter((u) => u.t === t.t);
+      const kids = [...(t.kids || []), ...under.flatMap((u) => (u.t === t.t ? u.kids || [] : [u]))];
+      const res = same.length ? [...(t.res || []), ...same.flatMap((u) => u.res || [])].filter((r, i, a) => a.findIndex((x) => x.id === r.id) === i) : t.res;
+      return { ...t, kids, ...(res ? { res } : {}) };
+    });
+    return { ...c, tree, topics: [...(c.topics || []), ...moved.flatMap((m) => m.topics || [])] };
+  });
+  competencies.splice(0, competencies.length, ...kept);
   const projects = patchItems(cur.projects || [], ov?.projects, 'project', errors);
   const pillars = patchItems(cur.pillars || [], ov?.pillars, 'pillar', errors);
-  return { competencies, projects, pillars, meta: { ...cur.meta, ...(ov?.meta?.set || {}) }, errors };
+  return { competencies, projects: remapMerged(projects, merged, ['competencies', 'prereqs', 'recommended']), pillars, meta: { ...cur.meta, ...(ov?.meta?.set || {}) }, merged, errors };
+}
+
+export function remapMerged(items, merged, fields) {
+  if (!Object.keys(merged).length) return items;
+  return items.map((x) => {
+    const n = { ...x };
+    for (const f of fields) if (Array.isArray(x[f])) n[f] = [...new Set(x[f].map((id) => merged[id] || id))].filter((id) => id !== x.id);
+    return n;
+  });
 }
 
 // "13-20" hours a week, about 4.33 weeks a month.
@@ -73,7 +116,7 @@ function monthsFor(hours, perWeek) {
 export function mergeLadder(cur, lad, ov) {
   const comps = lad.competencies.map((c) => ({ ...c, leadership: true }));
   const patched = applyOverrides(cur, ov);
-  const all = [...patched.competencies, ...comps];
+  const all = remapMerged([...patched.competencies, ...comps], patched.merged, ['prereqs', 'recommended', 'related']);
   const hours = cur.meta.hours + all.reduce((a, c) => a + c.hours, 0) - cur.competencies.reduce((a, c) => a + c.hours, 0)
     + patched.projects.reduce((a, p) => a + (p.hours || 0), 0) - (cur.projects || []).reduce((a, p) => a + (p.hours || 0), 0);
   const curriculum = {
@@ -89,6 +132,7 @@ export function mergeLadder(cur, lad, ov) {
     resources: [...cur.resources, ...lad.resources, ...(ov?.resources || [])].map((r) => (ov?.resourcePatch?.[r.id] ? { ...r, ...ov.resourcePatch[r.id] } : r)),
     rungIds: lad.rungs.map((r) => r.id),
     overrideErrors: patched.errors,
+    merged: patched.merged,
   };
   return { curriculum, ladder: lad };
 }

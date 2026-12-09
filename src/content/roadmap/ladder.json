@@ -568,8 +568,7 @@
    },
    "related": [
     "PM-14",
-    "PM-04",
-    "SF-06"
+    "PM-04"
    ],
    "hours": 28,
    "topics": [
@@ -620,7 +619,7 @@
    ],
    "evidence": "Portfolio view, investment split, business case, sunset case and reforecast (fictional company).",
    "projects": [],
-   "forYou": "PM-14 and SF-06 already give you unit economics and inference cost for one product. This competency scales that up to a portfolio and a budget you answer for.",
+   "forYou": "PM-14 already gives you unit economics and inference cost for one product. This competency scales that up to a portfolio and a budget you answer for.",
    "industry": "Director and VP postings describe owning a portfolio's business outcome and the P&L; Head of AI Product postings name AI strategy and P&L together.",
    "phase": 6,
    "prereqs": [
@@ -628,7 +627,7 @@
     "PM-04"
    ],
    "recommended": [
-    "SF-06"
+    "PM-14"
    ],
    "tree": [
     {
@@ -744,7 +743,7 @@
     "PM-02",
     "PM-19",
     "PM-18",
-    "GV-16"
+    "GV-07"
    ],
    "hours": 24,
    "topics": [

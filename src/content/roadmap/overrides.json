@@ -2712,7 +2712,7 @@
   },
   "GV-07": {
    "set": {
-    "hours": 12,
+    "hours": 15,
     "target": 2,
     "levels": {
      "3": 2
@@ -2746,11 +2746,34 @@
       "Inventory, tiering rule, one-page acceptable-use policy and the RACI table."
      ]
     ]
+   },
+   "add": {
+    "outcomes": [
+     "Explain what the amended EU AI Act Art. 4 on AI literacy does and does not require, and which parts of a literacy plan are internal choices"
+    ],
+    "criteria": [
+     "A half-page AI literacy note separates legal duties from internal choices for staff and dealer users, with questions to confirm with legal"
+    ],
+    "exercise": [
+     "Add a half-page note on AI literacy for the company's staff and dealer users: what the AI Act requires, what is an internal choice, and questions to confirm with legal."
+    ],
+    "learn": [
+     {
+      "res": "eu-digital-omnibus-ai",
+      "tier": "reference",
+      "use": "The Commission's AI literacy (Art. 4) questions and answers, as amended by the Digital Omnibus: still an obligation for providers and deployers, with no specific level mandated"
+     },
+     {
+      "res": "anthropic-academy-ai-fluency",
+      "tier": "optional",
+      "use": "Whole course, as a ready-made literacy framework to adapt for each role"
+     }
+    ]
    }
   },
   "GV-08": {
    "set": {
-    "hours": 15,
+    "hours": 18,
     "target": 2,
     "levels": {
      "5": 2
@@ -2800,47 +2823,16 @@
      "Map controls once to several frameworks (NIST AI RMF, ISO/IEC 42001, EU AI Act) so evidence is reused",
      "Plan continuous assurance with evidence produced automatically by CI, traces and evaluation runs"
     ]
-   }
-  },
-  "GV-16": {
-   "set": {
-    "hours": 6,
-    "target": 1,
-    "levels": {
-     "6": 1
-    },
-    "outcomes": [
-     "Explain what a governance roll-out involves (policies, literacy training, metrics) and which parts a product manager contributes",
-     "Explain what the amended EU AI Act Art. 4 on AI literacy does and does not require",
-     "Write a short acceptable-use policy staff can follow"
-    ],
-    "criteria": [
-     "The acceptable-use policy is under two pages and comes with five test questions whose answers are each found in a named section",
-     "A half-page note separates legal duties from internal choices for AI literacy, with questions to confirm with legal"
-    ],
-    "exercise": "Expand your one-page GV-07 acceptable-use policy into a full policy under two pages, with five test questions. Add a half-page note on AI literacy for the fictional CRM company's staff and dealer users: what the AI Act requires, what is an internal choice, and questions to confirm with legal.",
-    "evidence": "Acceptable-use policy and the literacy note."
-   }
-  },
-  "GV-04": {
-   "set": {
-    "hours": 5,
-    "target": 1,
-    "levels": {
-     "5": 1
-    },
-    "exercise": "A fictional dealer group's procurement team asks your dealership CRM supplier: \"Are you ISO/IEC 42001 certified, and if not, what is your plan?\" Using the AICM mapping, write a one-page note for your head of engineering: what 42001 is, that it is voluntary unless a contract or customer requires it, what each step of the management system cycle would ask the product team to produce and whether it already exists (for example acceptance criteria, test evidence, release gate records), and what a certification audit would check. End with questions for the compliance lead.",
-    "evidence": "One-page ISO/IEC 42001 note with a records map."
    },
-   "remove": {
+   "add": {
     "outcomes": [
-     "Describe the management system cycle (clauses 4 to 10) by the records each step produces",
-     "Draft a Statement of Applicability that includes or excludes each Annex A control area with a reason, using a free controls mapping"
+     "Explain what ISO/IEC 42001 is, that it is voluntary unless a contract or customer requires it, and what a product team would produce for a 42001 programme"
     ],
     "criteria": [
-     "The Statement of Applicability covers every Annex A control area (A.2 to A.10), each included or excluded with a reason",
-     "Cites at least eight AICM control objectives by ID with their 42001 mapping",
-     "Separates gaps from what already exists, with evidence links for the latter"
+     "A half-page answer to a customer's question \"Are you ISO/IEC 42001 certified?\" says what the standard is, that certification is a business decision, and which of your lifecycle records it would draw on"
+    ],
+    "exercise": [
+     "Add a half-page answer to a dealer group's question \"Are you ISO/IEC 42001 certified, and if not, what is your plan?\", drawing on your gates and controls."
     ]
    }
   },
@@ -2924,7 +2916,7 @@
   },
   "PM-14": {
    "set": {
-    "hours": 34
+    "hours": 44
    },
    "add": {
     "learn": [
@@ -2932,27 +2924,27 @@
       "res": "llm-prices",
       "tier": "visual",
       "use": "Enter input, cached-input and output token counts and compare the resulting cost across a table of current models."
-     }
-    ]
-   },
-   "treeRes": {
-    "Token economics": [
+     },
      {
-      "id": "llm-prices",
-      "s": "Enter input, cached-input and output token counts and compare the resulting cost across a table of current models."
-     }
-    ]
-   }
-  },
-  "SF-06": {
-   "set": {
-    "hours": 14
-   },
-   "add": {
-    "criteria": [
-     "You estimate the monthly inference cost of three new feature ideas in under ten minutes each, and each estimate lands within 25% of the full model"
-    ],
-    "learn": [
+      "res": "anthropic-pricing",
+      "tier": "reference",
+      "use": "Model pricing (note that models from Claude 4.7 on use a tokenizer that yields about 30% more tokens for the same text); Feature-specific pricing: prompt caching (cache-hit multipliers now differ by model), Batch processing, long context (Haiku 5.5 charges more above 100k-token prompts), data residency (US-only inference at 1.1x), tool use pricing; and the Managed Agents worked example (tokens plus session runtime). Record the price date in your model."
+     },
+     {
+      "res": "a16z-new-business-of-ai",
+      "tier": "reference",
+      "use": "The gross margin section, for the cost categories (compute, human review, long-tail edge cases) only; ignore its 2020 figures."
+     },
+     {
+      "res": "openai-pricing",
+      "tier": "reference",
+      "use": "Read with the same headings, to compare a second provider: input, cached input and output prices, Batch (30 to 40% off), tool fees (web search, file search, containers) and regional processing (+10% for models released on or after 5 Mar 2026). Flex is being wound down and Priority was renamed Fast mode on 2026-07-30."
+     },
+     {
+      "res": "anthropic-prompt-caching",
+      "tier": "reference",
+      "use": "Look up how caching works and what invalidates the cache when you model cache-hit rates. AI-29 owns the engineering detail."
+     },
      {
       "res": "artificial-analysis",
       "tier": "visual",
@@ -2962,56 +2954,33 @@
       "res": "tiktokenizer",
       "tier": "visual",
       "use": "Type or paste text, choose a model's tokenizer (GPT-4o, Llama and others) and see the token split, token ids and count."
-     },
-     {
-      "res": "llm-prices",
-      "tier": "visual",
-      "use": "Enter input, cached-input and output token counts and compare the resulting cost across a table of current models."
      }
+    ],
+    "outcomes": [
+     "Estimate the token cost of one request from provider price sheets, including cached and output tokens",
+     "Explain how batch processing, prompt caching and model choice change cost and latency",
+     "State which assumptions dominate the model and test them with a sensitivity table"
+    ],
+    "criteria": [
+     "Every price in the model cites the provider page and the date it was read",
+     "The sensitivity table names the two assumptions that move the total most",
+     "You estimate the monthly inference cost of three new feature ideas in under ten minutes each, and each estimate lands within 25% of the full model"
     ]
    },
    "treeRes": {
-    "Token pricing": [
-     {
-      "id": "tiktokenizer",
-      "s": "Type or paste text, choose a model's tokenizer (GPT-4o, Llama and others) and see the token split, token ids and count."
-     },
+    "Token economics": [
      {
       "id": "llm-prices",
       "s": "Enter input, cached-input and output token counts and compare the resulting cost across a table of current models."
      }
-    ],
-    "Cost levers": [
-     {
-      "id": "nb-kv-cache",
-      "s": "Generate tokens with and without a KV cache and watch the recomputation and memory grow, linking cost to context length."
-     }
-    ],
-    "Latency, cost and quality": [
-     {
-      "id": "zp-inference-stack",
-      "s": "An exploded 8-layer diagram following one chat request from app and SDK through gateway, batching, prefill/decode, KV cache and GPU and back; take the guided tour or pin any component."
-     },
-     {
-      "id": "latency-numbers-interactive",
-      "s": "Drag a year slider from 1990 to 2020 and watch latency for cache, memory, SSD, network round trips and disk redrawn as scaled rows of squares."
-     },
-     {
-      "id": "artificial-analysis",
-      "s": "Pick models and filters and explore scatter charts of intelligence against cost per task, time per task and tokens per task, plus provider speed and latency leaderboards."
-     }
-    ],
-    "Per-task cost model": [
-     {
-      "id": "llm-prices",
-      "s": "Enter input, cached-input and output token counts and compare the resulting cost across a table of current models."
-     }
-    ],
-    "Cost per successful task": [
-     {
-      "id": "artificial-analysis",
-      "s": "Pick models and filters and explore scatter charts of intelligence against cost per task, time per task and tokens per task, plus provider speed and latency leaderboards."
-     }
+    ]
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Using your SF-06 cost model and a usage distribution you define",
+      "First build its cost model in a spreadsheet: input and output tokens per request, retrieval calls, cache hit rate, the share of drafts a person edits and how long that takes, and the cost of a wrong answer reaching a customer, at two providers' current published prices, with a sensitivity table. Then, using that model and a usage distribution you define"
+     ]
     ]
    }
   },
@@ -4112,6 +4081,52 @@
       "res": "workos-sso-and-scim-guides",
       "tier": "reference",
       "use": "SSO: 'The basics: what SSO is and why you should care', 'Learning the lingo: SAML, SPs, IdPs, and assorted acronyms', 'Best practices ...' > 'UX'. SCIM: 'The developer’s guide to Directory Sync and SCIM' (https://workos.com/guide/the-developers-guide-to-scim): 'What is Directory Sync is and why you should care?', 'SCIM: the System for Cross Identity Management', 'Directory Sync vs. JIT provisioning: activating your users'. For a product-only quick read: 'What is SCIM Provisioning? Everything You Need to Know in 5 Minutes' (https://workos.com/blog/what-is-scim-provisioning-everything-you-need-to-know-in-5-minutes), esp. 'SCIM will help you win sales'."
+     }
+    ]
+   }
+  },
+  "SF-06": {
+   "treeRes": {
+    "Token pricing": [
+     {
+      "id": "tiktokenizer",
+      "s": "Type or paste text, choose a model's tokenizer (GPT-4o, Llama and others) and see the token split, token ids and count."
+     },
+     {
+      "id": "llm-prices",
+      "s": "Enter input, cached-input and output token counts and compare the resulting cost across a table of current models."
+     }
+    ],
+    "Cost levers": [
+     {
+      "id": "nb-kv-cache",
+      "s": "Generate tokens with and without a KV cache and watch the recomputation and memory grow, linking cost to context length."
+     }
+    ],
+    "Latency, cost and quality": [
+     {
+      "id": "zp-inference-stack",
+      "s": "An exploded 8-layer diagram following one chat request from app and SDK through gateway, batching, prefill/decode, KV cache and GPU and back; take the guided tour or pin any component."
+     },
+     {
+      "id": "latency-numbers-interactive",
+      "s": "Drag a year slider from 1990 to 2020 and watch latency for cache, memory, SSD, network round trips and disk redrawn as scaled rows of squares."
+     },
+     {
+      "id": "artificial-analysis",
+      "s": "Pick models and filters and explore scatter charts of intelligence against cost per task, time per task and tokens per task, plus provider speed and latency leaderboards."
+     }
+    ],
+    "Per-task cost model": [
+     {
+      "id": "llm-prices",
+      "s": "Enter input, cached-input and output token counts and compare the resulting cost across a table of current models."
+     }
+    ],
+    "Cost per successful task": [
+     {
+      "id": "artificial-analysis",
+      "s": "Pick models and filters and explore scatter charts of intelligence against cost per task, time per task and tokens per task, plus provider speed and latency leaderboards."
      }
     ]
    }
@@ -6177,5 +6192,40 @@
     }
    ]
   }
- ]
+ ],
+ "mergeInto": {
+  "SF-06": {
+   "to": "PM-14",
+   "fold": {
+    "Token pricing": "Token economics",
+    "Tool and retrieval costs": "Cost to serve",
+    "Human review cost": "Cost per successful task",
+    "Cost of errors": "Failure economics",
+    "Cost per successful task": "Cost per successful task",
+    "AI gross margin": "Unit economics",
+    "Cost tracking tools": "Internal cost controls"
+   }
+  },
+  "GV-16": {
+   "to": "GV-07",
+   "fold": {
+    "Phased roll-out plan": "Internal AI adoption tiers",
+    "Staff AI policies": "Staff acceptable-use policy",
+    "UK AI Playbook principles": "Operating model examples",
+    "Role-based literacy training": "AI literacy (Art. 4)",
+    "Executive reporting": "Governance metrics",
+    "Maturity tracking": "Maturity assessment",
+    "Programme sustainability": "Operating model patterns",
+    "Coverage self-check": "Control objectives coverage"
+   }
+  },
+  "GV-04": {
+   "to": "GV-08",
+   "fold": {
+    "Statement of Applicability": "Control mapping",
+    "Audit and certification": "Audit evidence pack",
+    "What a product team owes": "Management system cycle"
+   }
+  }
+ }
 }

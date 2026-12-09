@@ -42,7 +42,7 @@ His feedback: IDOR was only an example, read the intent; re-audit everything for
 - Gaps filled: a new competency PM-22 AI product sense and craft (Evaluate, 28 h, phase 2), which also holds interview and portfolio practice; prototype-led discovery in PM-06; behaviour specification in PM-08; usability testing, design critique and agent controls in PM-09; positioning and forward-deployed work in PM-11; SSO and SCIM in PM-16; a cost-estimation drill in SF-06.
 - Visual sources: 98 free interactive or animated sources from three research passes (AI and LLMs, foundations and security, product, evaluation and governance), every URL fetched on 10 Dec. A new Visual group in the competency Learn tab (up to three, free only) and a Visual box in the topic panel.
 
-**Departed from the re-audit:** SF-06 was not merged into PM-14 (removing a competency would lose saved progress and break references; the duplication was trimmed instead). Interview readiness went into PM-22 rather than a competency of its own.
+**Merges (same day, his call: "do not care about saved progress"):** SF-06 AI unit economics merged into PM-14 (44 h), GV-16 governance programme and AI literacy into GV-07 (15 h), and GV-04 ISO/IEC 42001 into GV-08 (18 h). Each absorbing competency took the merged one's key outcomes, criteria and exercise step; overlapping topics nest under the matching topic instead of duplicating it. Old links and saved notes point to the new home. 91 competencies became 88. Interview readiness went into PM-22 rather than a competency of its own.
 
 **Result:** 3,066 h before today, 2,414 h now (27-43 months at 13-20 h a week). Associate PM rung 763 h to 528 h; AI PM rung 1,511 h to 1,130 h. 91 competencies.
 

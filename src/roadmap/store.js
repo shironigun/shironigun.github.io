@@ -36,8 +36,9 @@ export function sanitize(raw, cur) {
   const compIds = new Set(cur.competencies.map((c) => c.id));
   const resIds = new Set(cur.resources.map((r) => r.id));
   const projIds = new Set(cur.projects.map((p) => p.id));
-  // v1.3 merged EV-06 (quality dimensions) into EV-03: keep its notes and evidence there.
-  const MERGED = { 'EV-06': 'EV-03' };
+  // v1.3 merged EV-06 (quality dimensions) into EV-03; the 10 Dec 2026 re-audit merged SF-06, GV-16 and GV-04.
+  // Keep their notes and evidence in the competency that absorbed them.
+  const MERGED = { 'EV-06': 'EV-03', 'SF-06': 'PM-14', 'GV-16': 'GV-07', 'GV-04': 'GV-08' };
   raw = { ...raw, comps: { ...(raw.comps || {}) } };
   for (const [from, to] of Object.entries(MERGED)) {
     const old = raw.comps[from];

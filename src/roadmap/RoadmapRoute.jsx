@@ -34,7 +34,7 @@ const INSPECTOR = 520;
 function readUrl() {
   const q = new URLSearchParams(window.location.search);
   const view = VIEWS.some((x) => x.id === q.get('view')) ? q.get('view') : q.get('c') ? 'map' : 'today';
-  const open = q.get('c') ? { kind: 'c', id: q.get('c') } : q.get('p') ? { kind: 'p', id: q.get('p') } : q.get('r') ? { kind: 'r', id: q.get('r') } : q.get('t') ? { kind: 't', id: q.get('t') } : null;
+  const open = q.get('c') ? { kind: 'c', id: curriculum.merged?.[q.get('c')] || q.get('c') } : q.get('p') ? { kind: 'p', id: q.get('p') } : q.get('r') ? { kind: 'r', id: q.get('r') } : q.get('t') ? { kind: 't', id: q.get('t') } : null;
   const valid = open && ((open.kind === 'c' && idx.byId.has(open.id)) || (open.kind === 'p' && idx.projById.has(open.id)) || (open.kind === 'r' && idx.resById.has(open.id)) || (open.kind === 't' && idx.topicById.has(open.id)));
   const rung = ladder.rungs.some((r) => r.id === q.get('rung')) ? q.get('rung') : null;
   return { view, open: valid ? open : null, rung };
