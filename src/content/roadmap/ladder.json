@@ -92,7 +92,7 @@
    "show": [
     "Features shipped with a senior PM's guidance",
     "Clear specs and written documents others act on",
-    "One AI feature or project whose failure analysis you did, using a test set you helped build, with guidance"
+    "One AI feature or project whose failure analysis you did, with guidance"
    ],
    "gate": "You set the roadmap for an area instead of executing someone else's, and make product decisions on your own.",
    "note": "Only the AI product family hires at this rung: no evaluation or governance APM postings were found. Some Google APM variants list AI/ML project work as a minimum.",
@@ -367,14 +367,15 @@
      "tier": "reference"
     }
    ],
-   "exercise": "For a fictional dealership CRM company growing from one product team to five (core CRM, AI assistant, data platform, integrations, evaluation and quality), design the product organisation: team boundaries, who reports to whom, spans of control and where the AI evaluation specialists sit. Write a one-page product career ladder (APM to Group PM) with observable signals per rung, then calibrate four fictional PM profiles against it and record the reasoning. Finish with the operating cadence for the org: planning, monthly business review, metrics and who decides what. Then write the hiring scorecard and interview loop for a Group PM to lead the AI assistant and evaluation teams, and a 90-day onboarding plan.",
+   "exercise": "For a fictional dealership CRM company growing from one product team to five (core CRM, AI assistant, data platform, integrations, evaluation and quality), design the product organisation: team boundaries, who reports to whom, spans of control and where the AI evaluation specialists sit. Write a one-page product career ladder (APM to Group PM) with observable signals per rung, then calibrate four fictional PM profiles against it and record the reasoning. Finish with the operating cadence for the org: planning, monthly business review, metrics and who decides what, with a delegation table for the group leads: the decisions each owns, the check-in rhythm and when you step in. Then write the hiring scorecard and interview loop for a Group PM to lead the AI assistant and evaluation teams, and a 90-day onboarding plan.",
    "criteria": [
     "The org design names every team's mission, its manager and the decisions it owns, with spans of control between 4 and 8 and the reason for each exception",
     "The career ladder has at least three observable signals per rung that separate it from the rung below",
     "Each calibration names the rung, the evidence for it and one thing that would move the person up",
     "The operating cadence lists each meeting with its purpose, inputs, decision owner and frequency",
     "A peer or manager reviewed the design and the note records what changed because of it",
-    "The scorecard has at least four observable signals for managing managers, each interview owns one signal, and the onboarding plan names the first decisions the new manager owns"
+    "The scorecard has at least four observable signals for managing managers, each interview owns one signal, and the onboarding plan names the first decisions the new manager owns",
+    "Each group lead has owned decisions, a check-in rhythm and at least two step-in triggers"
    ],
    "evidence": "Org design, career ladder with calibrations, hiring scorecard and onboarding plan, and operating cadence (fictional company), with review notes.",
    "projects": [],
@@ -753,7 +754,8 @@
     "PM-18"
    ],
    "recommended": [
-    "PM-19"
+    "PM-19",
+    "LD-01"
    ],
    "tree": [
     {

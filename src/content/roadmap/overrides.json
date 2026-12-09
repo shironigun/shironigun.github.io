@@ -18,7 +18,7 @@
      "Declare a file's encoding and handle money without float rounding errors",
      "Catch a coding agent's mistakes in a short script by reading it and running it"
     ],
-    "exercise": "Write a one-page spec for a command-line script of about 100 lines that reads a CSV of fictional service appointments for a dealership group (customer id, vehicle, branch, date, status), skips and reports malformed rows, counts no-shows per branch and weekday, and writes a summary CSV, using at least one class, one dictionary and a custom exception. Have a coding agent build it. Before running it, predict its output on three inputs you choose and annotate every function in your own words; then make two small changes yourself as a spot-check, and keep a list of everything you had to look up. Then have the coding agent make one more change and review its diff.",
+    "exercise": "Write a one-page spec for a command-line script of about 100 lines that reads a CSV of fictional service appointments for a dealership group (customer id, vehicle, branch, date, status), skips and reports malformed rows, counts no-shows per branch and weekday, and writes a summary CSV, using at least one class, one dictionary and a custom exception. Have a coding agent build it. Before running it, predict its output on three inputs you choose and annotate every function in your own words; then predict the effect of two small changes, have the agent make them, and check your predictions, and keep a list of everything you had to look up. Then have the coding agent make one more change and review its diff.",
     "criteria": [
      "The script runs on the clean sample file and on a deliberately corrupted file without crashing, and reports each bad row with its line number",
      "Your three output predictions are written down before running, and every wrong one is explained",
@@ -534,7 +534,7 @@
    },
    "learnPatch": {
     "dlai-generative-ai-for-everyone": {
-     "use": "Week 2 (Software applications; Advanced technologies: beyond prompting) and Week 3 (Generative AI and business; Generative AI and society). Week 1 is optional if SF-08 already gave you the picture. Verified included in DeepLearning.AI Pro (course page PRO markers, 2026-12-09)."
+     "use": "Week 2 (Software applications; Advanced technologies: beyond prompting) and Week 3 (Generative AI and business; Generative AI and society). Week 1 is optional if SF-08 already gave you the picture. Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09)."
     },
     "anthropic-building-effective-agents": {
      "use": "Reread with a decision lens (first read in SF-08): the five workflow patterns and when not to use an agent. AI-24 goes deeper in phase 4."
@@ -578,6 +578,9 @@
     },
     "py-tut": {
      "use": "Chapter 12 (Virtual Environments and Packages) for the venv concept under uv, the JSON part of chapter 7 and the iterators and generators sections of chapter 9 for the reading-advanced-Python topic"
+    },
+    "github-actions-python": {
+     "use": "Building and testing Python (installing dependencies, caching, pytest), extended with a Ruff step, so every pull request runs tests and lint"
     }
    },
    "remove": {
@@ -1116,6 +1119,11 @@
     "book-ddia": {
      "use": "Chapter 3 (Data Models and Query Languages) and Chapter 4 (Storage and Retrieval)"
     }
+   },
+   "set": {
+    "recommended": [
+     "AI-07"
+    ]
    }
   },
   "AI-10": {
@@ -1254,7 +1262,7 @@
      "use": "Only if you want it: Chapter 2 (The paradox of the derivative). A product manager needs the idea of a slope, which the StatQuest and 3Blue1Brown gradient-descent videos give you."
     },
     "dlai-math-for-ml": {
-     "use": "Course 1 week 3 ('The dot product', 'Geometric Dot Product', 'Multiplying a matrix by a vector', 'Matrix multiplication') and Course 2 week 2 ('Gradients and Gradient Descent'). Videos and ungraded labs are free to audit with a free login; graded labs and quizzes need a paid plan (checked 2026-12-09)."
+     "use": "Course 1 week 3 ('The dot product', 'Geometric Dot Product', 'Multiplying a matrix by a vector', 'Matrix multiplication') and Course 2 week 2 ('Gradients and Gradient Descent'). Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09)."
     }
    },
    "remove": {
@@ -1511,7 +1519,7 @@
    "learnPatch": {
     "dlai-deep-learning-specialization": {
      "tier": "recommended",
-     "use": "Course 1 weeks 1-3 only for more depth than 3Blue1Brown; Course 2 week 1 ('Regularization', 'Dropout Regularization', 'Other Regularization Methods', 'Vanishing / Exploding Gradients', 'Weight Initialization for Deep Networks') and week 2 ('Gradient Descent with Momentum', 'Adam Optimization Algorithm'); Course 3 week 1 for ML strategy. No programming assignments. Videos and ungraded labs are free to audit with a free login; graded labs and quizzes need a paid plan (checked 2026-12-09)."
+     "use": "Course 1 weeks 1-3 only for more depth than 3Blue1Brown; Course 2 week 1 ('Regularization', 'Dropout Regularization', 'Other Regularization Methods', 'Vanishing / Exploding Gradients', 'Weight Initialization for Deep Networks') and week 2 ('Gradient Descent with Momentum', 'Adam Optimization Algorithm'); Course 3 week 1 for ML strategy. No programming assignments. Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09)."
     },
     "3b1b-neural-networks": {
      "use": "Chapters 1, 2 and 3 (But what is a neural network?; Gradient descent, how neural networks learn; Backpropagation, intuitively). Skip chapter 4, which is the calculus."
@@ -1733,7 +1741,7 @@
      {
       "res": "dlai-deep-learning-specialization",
       "tier": "optional",
-      "use": "Course 5 week 1 (the first five RNN videos) and week 2 (Word Embeddings), for the earlier-architectures topic. Videos and ungraded labs are free to audit with a free login; graded labs and quizzes need a paid plan (checked 2026-12-09)."
+      "use": "Course 5 week 1 (the first five RNN videos) and week 2 (Word Embeddings), for the earlier-architectures topic. Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09)."
      }
     ]
    },
@@ -2313,7 +2321,7 @@
    },
    "learnPatch": {
     "dlai-rag": {
-     "use": "Module 2 (information retrieval and search foundations: BM25, semantic and hybrid search) and Module 3 (retrieval with vector databases, ANN indexes), videos. Videos are free to audit with a free login; labs and graded assignments need DeepLearning.AI Pro; your exercise replaces them."
+     "use": "Module 2 (information retrieval and search foundations: BM25, semantic and hybrid search) and Module 3 (retrieval with vector databases, ANN indexes), videos. Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09). Your exercise replaces the labs."
     },
     "pg-textsearch-intro": {
      "use": "Whole page, for a Postgres keyword baseline next to the BM25 search your coding agent builds (Postgres ranking is not BM25)"
@@ -2409,7 +2417,7 @@
    },
    "learnPatch": {
     "dlai-rag": {
-     "use": "Modules 1, 4 and 5, videos (RAG overview; LLMs and text generation; RAG systems in production). Modules 2-3 belong to AI-21. Videos are free to audit with a free login; labs and graded assignments need DeepLearning.AI Pro; your exercise replaces them."
+     "use": "Modules 1, 4 and 5, videos (RAG overview; LLMs and text generation; RAG systems in production). Modules 2-3 belong to AI-21. Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09). Your exercise replaces the labs."
     }
    }
   },
@@ -2480,7 +2488,7 @@
    },
    "learnPatch": {
     "dlai-agentic-ai": {
-     "use": "Modules 1-4, videos (agentic workflows, reflection, tool use, evals and error analysis). Module 5 belongs to AI-25. Videos are free to audit with a free login; labs and graded assignments need DeepLearning.AI Pro; your exercise replaces them."
+     "use": "Modules 1-4, videos (agentic workflows, reflection, tool use, evals and error analysis). Module 5 belongs to AI-25. Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09). Your exercise replaces the labs."
     }
    },
    "treeEdit": {
@@ -2509,7 +2517,8 @@
      "One subagent brief has all five parts"
     ],
     "exercise": "Read how Anthropic built its multi-agent research system, then have a coding agent run a two-agent version of your AI-24 task (a research agent and a writer agent) on ten leads. Write half a page on when the multi-agent version is worth it, with the failures you saw and one complete subagent brief.",
-    "evidence": "The note and the subagent brief."
+    "evidence": "The note and the subagent brief.",
+    "forYou": "Your Claude Code marketplace already splits work across eleven plugins with separate jobs; this is how you measure whether a second agent earns its extra tokens on a dealership task before it reaches a roadmap."
    },
    "add": {
     "learn": [
@@ -2534,7 +2543,7 @@
      "use": "Module 4 only (parallelisation, sub-graphs, map-reduce), to compare a framework with your hand-built orchestrator. The LangChain Certified Agent Engineer practice exam is free; the certification exam is paid."
     },
     "dlai-agentic-ai": {
-     "use": "Module 5 videos (planning, multi-agent workflows, communication patterns); the graded assignment needs DeepLearning.AI Pro."
+     "use": "Module 5 videos (planning, multi-agent workflows, communication patterns). Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09)."
     }
    },
    "treeEdit": {
@@ -3462,7 +3471,8 @@
     ]
    },
    "set": {
-    "summary": "Hypotheses, A/B and controlled experiments, power and minimum detectable effect, variance reduction (CUPED) at concept level, reading results, what to do when you cannot randomise, linking offline evaluation gains to online outcomes."
+    "summary": "Hypotheses, A/B and controlled experiments, power and minimum detectable effect, variance reduction (CUPED) at concept level, reading results, what to do when you cannot randomise, linking offline evaluation gains to online outcomes.",
+    "forYou": "Dealers already compare campaign and follow-up results across rooftops. This competency lets you design a fair test and say whether a change caused the difference."
    },
    "treeEdit": {
     "Qualitative feedback analysis": {
@@ -3476,13 +3486,20 @@
   "EV-02": {
    "set": {
     "hours": 22,
-    "exercise": "Take two prompt versions of your P2 dealer-group knowledge assistant and run each over your golden set five times. Have a coding agent write a Python notebook from your spec that computes per-version pass rates with Wilson and bootstrap intervals, a paired difference with standard errors clustered by source document, plus the pass rate for each dealer group reported as its own slice (two groups are too few clusters to cluster on), pass@1, pass@5 and pass^5, and a power calculation for the set size needed to detect a three-point difference. Write a half-page verdict on whether version B is better, in words a sales manager could follow.",
+    "exercise": "Take two prompt versions of your P2 dealer-group knowledge assistant and run each over your golden set five times. Have a coding agent write a Python notebook from your spec that computes per-version pass rates with Wilson and bootstrap intervals, a paired difference with standard errors clustered by source document, plus the pass rate for each dealer group reported as its own slice (two groups are too few clusters to cluster on) with slice comparisons corrected for multiple comparisons (Holm), pass@1, pass@5 and pass^5, and a power calculation for the set size needed to detect a three-point difference. Write a half-page verdict on whether version B is better, in words a sales manager could follow.",
     "recommended": [
      "EV-04"
+    ],
+    "criteria": [
+     "Every reported rate has an interval and the method is named",
+     "The paired, clustered analysis is shown next to a naive unpaired one, and the difference in width is explained",
+     "pass^5 is reported and its meaning for a user who asks the same question repeatedly is stated in one sentence",
+     "The power calculation gives a concrete set size and the verdict says whether the current set is large enough",
+     "A clean rerun of the notebook from the stored run logs reproduces every number, and the rerun output is saved next to the original",
+     "Slice comparisons are corrected for multiple comparisons, with the method named"
     ]
    },
    "add": {
-    "criteria": [],
     "learn": [
      {
       "res": "seeing-theory",
@@ -3609,7 +3626,7 @@
    },
    "learnPatch": {
     "dlai-eval-agentic-apps": {
-     "use": "Spine course, Module 2 lessons Analyze and Label Failures, Build a Test Set You Can Trust and Build the Northwind Benchmark, plus Lab 1 Build the Northwind Benchmark (40 min). Videos and ungraded labs are free to audit with a free login; graded labs and quizzes need a paid plan (checked 2026-12-09)."
+     "use": "Spine course, Module 2 lessons Analyze and Label Failures, Build a Test Set You Can Trust and Build the Northwind Benchmark, plus Lab 1 Build the Northwind Benchmark (40 min). Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09)."
     }
    }
   },
@@ -3655,7 +3672,7 @@
    },
    "learnPatch": {
     "dlai-eval-agentic-apps": {
-     "use": "Spine course, Module 3 (all lessons: Building Code Evaluators, Using an LLM Judge, Writing a Custom Rubric, Validating LLM Judges, Applying Evaluators to Northwind) and Lab 1 Build Evaluators You Can Trust (40 min). Videos and ungraded labs are free to audit with a free login; graded labs and quizzes need a paid plan (checked 2026-12-09)."
+     "use": "Spine course, Module 3 (all lessons: Building Code Evaluators, Using an LLM Judge, Writing a Custom Rubric, Validating LLM Judges, Applying Evaluators to Northwind) and Lab 1 Build Evaluators You Can Trust (40 min). Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09)."
     }
    }
   },
@@ -3703,7 +3720,7 @@
    },
    "learnPatch": {
     "dlai-eval-agentic-apps": {
-     "use": "Spine course, Module 4 (all lessons: Evaluating the Work Behind a Response, Evaluating Actions and Tool Calls, Evaluating Trajectories, Evaluating Across Conversation Turns, Verifying Task Outcomes, Interpreting Evaluation Results Together) and Lab 1 Evaluate What the Agent Does (40 min). Videos and ungraded labs are free to audit with a free login; graded labs and quizzes need a paid plan (checked 2026-12-09)."
+     "use": "Spine course, Module 4 (all lessons: Evaluating the Work Behind a Response, Evaluating Actions and Tool Calls, Evaluating Trajectories, Evaluating Across Conversation Turns, Verifying Task Outcomes, Interpreting Evaluation Results Together) and Lab 1 Evaluate What the Agent Does (40 min). Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09)."
     }
    }
   },
@@ -3733,7 +3750,7 @@
    },
    "learnPatch": {
     "dlai-eval-agentic-apps": {
-     "use": "Spine course, Module 5 lessons Planning an Improvement Test, Comparing Versions and Assessing Tradeoffs, Choosing Where to Intervene and Refining a Change After a Regression, plus the Module 5 lab. Videos and ungraded labs are free to audit with a free login; graded labs and quizzes need a paid plan (checked 2026-12-09)."
+     "use": "Spine course, Module 5 lessons Planning an Improvement Test, Comparing Versions and Assessing Tradeoffs, Choosing Where to Intervene and Refining a Change After a Regression, plus the Module 5 lab. Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09)."
     }
    }
   },
@@ -3799,7 +3816,7 @@
    },
    "learnPatch": {
     "dlai-eval-agentic-apps": {
-     "use": "Spine course, Module 5 lessons Improving Agents After Deployment and Turning Production Failures into Regression Tests. Videos and ungraded labs are free to audit with a free login; graded labs and quizzes need a paid plan (checked 2026-12-09)."
+     "use": "Spine course, Module 5 lessons Improving Agents After Deployment and Turning Production Failures into Regression Tests. Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09)."
     }
    }
   },
@@ -3970,9 +3987,9 @@
      "3": 2
     },
     "criteria": [
-     "the inventory lists P1, P2 and the AI tools used to build them, with at least 10 fields including owner, purpose, data categories, vendor, model version and risk tier",
-     "the tiering rule is written as criteria and applied visibly to every entry",
-     "the acceptable-use policy fits on one page, covers chat assistants and coding agents, and names allowed data, approved tools, review of generated code and how to report a problem",
+     "The inventory lists P1, P2 and the AI tools used to build them, with at least 10 fields including owner, purpose, data categories, vendor, model version and risk tier",
+     "The tiering rule is written as criteria and applied visibly to every entry",
+     "The acceptable-use policy fits on one page, covers chat assistants and coding agents, and names allowed data, approved tools, review of generated code and how to report a problem",
      "The RACI has exactly one accountable role per decision",
      "A half-page AI literacy note separates legal duties from internal choices for staff and dealer users, with questions to confirm with legal"
     ],
@@ -4029,6 +4046,22 @@
     },
     "uk-ai-playbook": {
      "use": "'Using AI safely and responsibly' > Governance: AI governance board, ethics committee, creating an AI systems inventory, governance structures for teams and managing risk, as a worked public example. Its ten principles are a model for the one-page staff policy; the full policy suite is under Staff acceptable-use policy in this competency"
+    },
+    "nist-ai-rmf-playbook": {
+     "use": "GOVERN suggested actions. For inventory and tiering: GOVERN 1.6 (AI system inventory) and the GOVERN 1 actions on risk tiers and policies. For decision rights: GOVERN 2 (roles, responsibilities and executive accountability), GOVERN 4 (culture) and GOVERN 6 (third parties). The Govern function itself was read in GV-03"
+    },
+    "anthropic-rsp": {
+     "use": "Operating-model example: capability thresholds, required safeguards, Risk Reports with external review, trust oversight and the separate noncompliance reporting policy. Compare its decision rights and escalation route with yours"
+    },
+    "microsoft-rai-standard": {
+     "use": "Operating-model example: the Accountability goals (A1 to A5) as a company standard with named review duties, including review of sensitive uses. You read the goals in GV-01; here read them for who decides and who reviews"
+    }
+   },
+   "treeEdit": {
+    "Maturity assessment": {
+     "resNote": {
+      "nist-ai-rmf-playbook": "GOVERN suggested actions, used as a maturity checklist; used as the maturity baseline"
+     }
     }
    }
   },
@@ -4038,7 +4071,8 @@
     "target": 2,
     "levels": {
      "5": 2
-    }
+    },
+    "exercise": "Define six lifecycle gates for your P2 and P3 systems (idea, data approval, build, pre-release, release, change and retirement). For each gate list the controls (type, owner, frequency) and the evidence produced, and include a tenant-isolation control (no dealer group's data in another's prompts, indexes, logs or evaluation sets). Then test one control for real, for example \"no prompt or model change reaches production without a passing evaluation run\", by attempting a change that should be blocked and recording what happened. Answer a fictional dealer group's audit request with a scoped evidence pack. Real-work evidence stays anonymised and public-safe: roles instead of names, no employer, customer or product names, no internal data. Add a half-page answer to a dealer group's question \"Are you ISO/IEC 42001 certified, and if not, what is your plan?\", drawing on your gates and controls."
    },
    "replace": {
     "outcomes": [
@@ -4055,16 +4089,6 @@
      [
       "One control test is documented with method, sample size and period, result and a judgement on design and operating effectiveness",
       "One control is tested by attempting a change it should block, and the result is recorded"
-     ]
-    ],
-    "exercise": [
-     [
-      " Finally, walk someone who owns or tests a similar control (a colleague, or a maintainer in an open-source project) through your control test and record their view.",
-      ""
-     ],
-     [
-      " and the framework references from the AICM mapping",
-      ""
      ]
     ],
     "evidence": [
@@ -4091,9 +4115,6 @@
     ],
     "criteria": [
      "A half-page answer to a customer's question \"Are you ISO/IEC 42001 certified?\" says what the standard is, that certification is a business decision, and which of your lifecycle records it would draw on"
-    ],
-    "exercise": [
-     "Add a half-page answer to a dealer group's question \"Are you ISO/IEC 42001 certified, and if not, what is your plan?\", drawing on your gates and controls."
     ],
     "learn": [
      {
@@ -4239,9 +4260,19 @@
   "PM-14": {
    "set": {
     "hours": 44,
-    "exercise": "A fictional dealership CRM sells an AI assistant as a flat per-seat add-on. First build its cost model in a spreadsheet: input and output tokens per request, retrieval calls, cache hit rate, the share of drafts a person edits and how long that takes, and the cost of a wrong answer reaching a customer, at two providers' current published prices, with a sensitivity table. Then, using that model and a usage distribution you define (most users light, 10% very heavy), show that the heaviest segment loses money. Model three fixes (routing to a cheaper model, caching, usage-based credits) and their effect on margin and quality. Add a false-positive and false-negative cost analysis for the assistant's lead-priority flag, and a one-page internal cost-governance policy with quotas and per-agent ceilings. Add a one-page buyer business case for one dealer group (hard and soft ROI, three-year total cost of ownership, payback). In phase 5, extend the model into a one-page pricing recommendation: compare per-seat, credits, per-outcome and hybrid options on margin, buyer predictability, adoption and sales complexity, then add packaging (which tier gets what) and a migration plan for existing dealer groups. Walk a finance, commercial or operations colleague through the model and record which assumptions they challenge. Finally, time-box three back-of-envelope monthly cost estimates for three new feature ideas (ten minutes each) and check each against your full model.",
+    "exercise": "A fictional dealership CRM sells an AI assistant as a flat per-seat add-on. First build its cost model in a spreadsheet: input and output tokens per request, retrieval calls, cache hit rate, the share of drafts a person edits and how long that takes, and the cost of a wrong answer reaching a customer, at two providers' current published prices, with a sensitivity table. Then, using that model and a usage distribution you define (most users light, 10% very heavy), show that the heaviest segment loses money. Model four fixes (routing to a cheaper model, prompt caching, batch processing for non-urgent work, usage-based credits) and their effect on margin and quality. Add a false-positive and false-negative cost analysis for the assistant's lead-priority flag, and a one-page internal cost-governance policy with quotas and per-agent ceilings. Add a one-page buyer business case for one dealer group (hard and soft ROI, three-year total cost of ownership, payback). In phase 5, extend the model into a one-page pricing recommendation: compare per-seat, credits, per-outcome and hybrid options on margin, buyer predictability, adoption and sales complexity, then add packaging (which tier gets what) and a migration plan for existing dealer groups. Walk a finance, commercial or operations colleague through the model and record which assumptions they challenge. Finally, time-box three back-of-envelope monthly cost estimates for three new feature ideas (ten minutes each) and check each against your full model.",
     "recommended": [
      "AI-20"
+    ],
+    "criteria": [
+     "The loss in the heavy segment is shown with numbers, and cost per successful task is defined with its success definition stated",
+     "Each fix shows its margin, latency and expected quality effect, and the threshold choice uses explicit costs for each error type",
+     "The governance policy states who owns each ceiling and what happens when it is hit",
+     "The four pricing models are compared on the same criteria in one table, with margin at light, typical and heavy usage, a charge metric linked to both customer value and cost, and a migration plan that covers existing contracts and notice",
+     "You walked a finance, commercial or operations colleague through the model; the anonymised log lists each challenged assumption and the change it caused",
+     "The buyer-side business case separates hard from soft ROI, shows three-year total cost of ownership for the customer and states the payback period with its assumptions",
+     "The sensitivity table names the two assumptions that move the total most",
+     "You estimate the monthly inference cost of three new feature ideas in under ten minutes each, and each estimate lands within 25% of the full model"
     ]
    },
    "add": {
@@ -4287,10 +4318,6 @@
      "Explain how batch processing, prompt caching and model choice change cost and latency",
      "State which assumptions dominate the model and test them with a sensitivity table"
     ],
-    "criteria": [
-     "The sensitivity table names the two assumptions that move the total most",
-     "You estimate the monthly inference cost of three new feature ideas in under ten minutes each, and each estimate lands within 25% of the full model"
-    ],
     "prereqs": [
      "PM-12",
      "SF-08"
@@ -4303,6 +4330,13 @@
       "s": "Enter input, cached-input and output token counts and compare the resulting cost across a table of current models."
      }
     ]
+   },
+   "treeEdit": {
+    "Cost to serve": {
+     "resNote": {
+      "anthropic-pricing": "Per-model prices and worked examples"
+     }
+    }
    }
   },
   "GV-13": {
@@ -4311,22 +4345,20 @@
     "target": 2,
     "levels": {
      "5": 2
-    }
+    },
+    "exercise": "Assess two model providers for a fictional dealership CRM's customer-facing assistant, used by many dealer groups, using the AI-CAIQ and public documents only (usage policies, data terms, service terms, system cards, Code of Practice signatory status). Compare each provider's data terms (training on customer data, retention, subprocessors, processing region) against the data rules you wrote in GV-10. Score each area. List the gaps, and write exit criteria (for example 'model deprecated with less than six months' notice' or 'training on customer data becomes the default') with a 30-day switch plan. Test the plan by running your P2 evaluation set on a second model. Add a half-page note on how hosting an open-weight model instead would shift supply-chain, licence, patching and hosting risk. End with questions for procurement and legal; do not interpret the terms yourself.",
+    "criteria": [
+     "Both providers are assessed on the same questions, with a source link for every answer",
+     "The data-terms comparison checks training use, retention, subprocessors and region against your GV-10 data rules, each with a link to the clause",
+     "At least five gaps, each with a requested contract term or a compensating control",
+     "Exit criteria are measurable and the switch plan names owners and steps",
+     "The P2 evaluation set is run on a second model and the quality difference is reported",
+     "The open-weight note names the risk that moves to you under each of supply chain, licence, patching and hosting"
+    ]
    },
    "remove": {
     "outcomes": [
      "Check intellectual property terms: who owns outputs, what the provider says about training data, and the scope and conditions of any copyright indemnity"
-    ],
-    "criteria": [
-     "The intellectual property section covers output ownership, training-data statements and indemnity scope and conditions for both providers, each with a clause link or 'not found'"
-    ]
-   },
-   "replace": {
-    "exercise": [
-     [
-      "Score each area, including an intellectual property section: output ownership, statements about training data, and whether a copyright indemnity exists, what it covers and what the customer must do to keep it.",
-      "Score each area."
-     ]
     ]
    }
   },
@@ -4372,6 +4404,13 @@
       "s": "Browse and filter an embedded database of 1,700+ AI risks from 65 frameworks by cause and by 7 domains and 24 subdomains; linked incident tracker and mitigations views."
      }
     ]
+   },
+   "treeEdit": {
+    "Tabletop exercises": {
+     "dropRes": [
+      "mitre-atlas"
+     ]
+    }
    }
   },
   "PM-19": {
@@ -4564,9 +4603,14 @@
      "At least three validity threats are named for each instrument, each with a check that would detect it",
      "Phase 3: the vendor claim and the P2 golden set are each assessed against at least four of the Bean et al. recommendations, with a verdict on what the number can and cannot support",
      "The memo ends with a clear rule: which instrument may be used in a release gate, under what conditions",
-     "Lead (by the end of phase 3): you ran a measurement review of a metric with at least two colleagues or community members, and dated, anonymised notes record at least one metric they changed, dropped or qualified as a result",
+     "Lead (phase 5): you ran a measurement review of a metric with at least two colleagues or community members, and dated, anonymised notes record at least one metric they changed, dropped or qualified as a result",
      "Phase 3: the memo argues content, convergent and discriminant validity for the chosen release-gate instrument, each with the evidence that would support or refute it"
-    ]
+    ],
+    "levels": {
+     "1": 2,
+     "3": 3,
+     "5": 4
+    }
    },
    "treeEdit": {
     "Measurement framework": {
@@ -4669,7 +4713,8 @@
      "Pair each success metric with a guardrail metric",
      "Define automation, intervention and escalation rates precisely",
      "Pull a metric with SQL and check it yourself against the raw rows"
-    ]
+    ],
+    "forYou": "You build delivery dashboards and know the dealership outcomes that matter, such as appointments set and first-response times. Here you build metrics that show when an AI feature truly helps a BDC agent, not just when it is used."
    },
    "treeEdit": {
     "Funnels": {
@@ -4820,7 +4865,8 @@
      "The consent check covers at least ten fictional buyers with mixed consent and opt-out states, labels each drafted email commercial or transactional with the reason, and drafts no marketing message for an opted-out buyer",
      "A deletion request is tested on P2 and the deleted document no longer appears in retrieval or answers",
      "Legal points are written as questions, not conclusions",
-     "Level 3: every rule in the other team's set is judged against your bar, with reasons"
+     "Level 3: every rule in the other team's set is judged against your bar, with reasons",
+     "A half-page brief summarises the EDPB view on model anonymity and the three-step legitimate-interest test, ending in questions for legal"
     ],
     "evidence": "Data rules page, data-flow diagram, privacy risk list and consent check; a deletion test record from P2; at level 3, the review.",
     "hours": 27
@@ -4982,7 +5028,7 @@
      {
       "res": "nng-usability-test-checklist",
       "tier": "reference",
-      "use": "Work through the nine steps: 1. Define Goals for the Study ... 5. Write Tasks that Match the Goals of the Study, 6. Conduct a Pilot Study ... 8. Write a Test Plan, 9. Motivate Team Members to Observe Sessions. Add 'Thinking Aloud: The #1 Usability Tool' (https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/: 'Defining Thinking Aloud Testing', 'Benefits of Think-Aloud', 'Downsides of Think-Aloud') and 'Turn User Goals into Task Scenarios for Usability Testing' (https://www.nngroup.com/articles/task-scenarios-usability-testing/)."
+      "use": "Work through the nine steps: 1. Define Goals for the Study ... 5. Write Tasks that Match the Goals of the Study, 6. Conduct a Pilot Study... 8. Write a Test Plan, 9. Motivate Team Members to Observe Sessions. Add 'Thinking Aloud: The #1 Usability Tool' (https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/: 'Defining Thinking Aloud Testing', 'Benefits of Think-Aloud', 'Downsides of Think-Aloud') and 'Turn User Goals into Task Scenarios for Usability Testing' (https://www.nngroup.com/articles/task-scenarios-usability-testing/)."
      },
      {
       "res": "nng-ten-usability-heuristics",
@@ -5293,14 +5339,15 @@
    },
    "set": {
     "hours": 36,
-    "exercise": "Write a PRD for a fictional dealership CRM feature that suggests a reply to a BDC agent while they handle an inbound text from a lead, grounded in the lead's history and the dealership's inventory. Include users and jobs (BDC agent, BDC manager, dealer admin), functional requirements, quality targets with how they are measured, abstention and fallback rules, escalation and the hand-off to a person, what the assistant must never say (for example a price or trade-in value it cannot verify), data sources and role permissions, security requirements, an evaluation plan outline, versioning and rollback, and launch criteria. Walk an engineer, an evaluator and a governance or security colleague (at work or in a community) through it, log their questions and revise. Add a behaviour spec for the assistant, modelled on the structure of a published model spec, and turn each rule into evaluation cases. Ask an engineer, or a coding agent, for a one-page design of the feature and review it against your PRD.",
+    "exercise": "Write a PRD for a fictional dealership CRM feature that suggests a reply to a BDC agent while they handle an inbound text from a lead, grounded in the lead's history and the dealership's inventory. Include users and jobs (BDC agent, BDC manager, dealer admin), functional requirements, quality targets with how they are measured, abstention and fallback rules, escalation and the hand-off to a person, what the assistant must never say (for example a price or trade-in value it cannot verify), data sources and role permissions, security requirements, explanation and AI-disclosure requirements matched to the feature's risk, an evaluation plan outline, versioning and rollback, and launch criteria. Walk an engineer, an evaluator and a governance or security colleague (at work or in a community) through it, log their questions and revise. Add a behaviour spec for the assistant, modelled on the structure of a published model spec, and turn each rule into evaluation cases. Ask an engineer, or a coding agent, for a one-page design of the feature and review it against your PRD.",
     "criteria": [
      "Every quality target has a metric, a threshold and a named evaluation method, and the acceptance criteria name the evaluation set and the pass threshold per slice the release must meet",
      "Each failure type (no answer found, low confidence, wrong answer, unsafe answer) has defined behaviour, and each hand-off to a person names its owner and response time",
      "Data, security and versioning requirements are testable statements, not intentions",
      "You walked an engineer, an evaluator and a governance or security colleague through the PRD; the anonymised question log shows each question and the revised PRD answers every one",
      "The behaviour spec has at least ten rules, each linked to at least two evaluation cases, and one rule is shown failing before a prompt change and passing after",
-     "A design review maps each PRD requirement to the design as met, missing or ambiguous, and logs at least three gaps"
+     "A design review maps each PRD requirement to the design as met, missing or ambiguous, and logs at least three gaps",
+     "Explanation and disclosure requirements are set per risk level (what the BDC agent sees about sources, what the lead is told about AI drafting), each with an acceptance test"
     ],
     "evidence": "PRD (before and after) with the behaviour spec and its evaluation cases, a design review, and the anonymised review question log (kept private)"
    },
@@ -5406,12 +5453,16 @@
      {
       "id": "dlai-deep-learning-specialization",
       "s": "Course 3 (Structuring Machine Learning Projects), week 1, the optimising and satisficing metrics lesson only"
+     },
+     {
+      "id": "dlai-deep-learning-specialization",
+      "s": "Course 3 week 1: single number evaluation metric; satisficing and optimizing metrics"
      }
     ]
    },
    "learnPatch": {
     "dlai-eval-agentic-apps": {
-     "use": "Spine course, first part: Module 1 as orientation (Why Evals Matter, The Evals Process parts 1 and 2, Traces and the two tracing labs) and Module 2 lessons Define Application Requirements and Turn Requirements into Test Cases. Videos and ungraded labs are free to audit with a free login; graded labs and quizzes need a paid plan (checked 2026-12-09)."
+     "use": "Spine course, first part: Module 1 as orientation (Why Evals Matter, The Evals Process parts 1 and 2, Traces and the two tracing labs) and Module 2 lessons Define Application Requirements and Turn Requirements into Test Cases. Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09)."
     }
    },
    "treeEdit": {
@@ -5500,7 +5551,7 @@
    },
    "learnPatch": {
     "dlai-ai-for-everyone": {
-     "use": "Week 1 What is AI, Week 2 Building AI Projects (workflow of an AI project; choosing a project) and Week 3 Building AI in Your Company. Skip Week 4 (GV covers AI and society). Videos and ungraded labs are free to audit with a free login; graded labs and quizzes need a paid plan (checked 2026-12-09)."
+     "use": "Week 1 What is AI, Week 2 Building AI Projects (workflow of an AI project; choosing a project) and Week 3 Building AI in Your Company. Skip Week 4 (GV covers AI and society). Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09)."
     }
    },
    "set": {
@@ -5597,12 +5648,17 @@
    "set": {
     "recommended": [
      "GV-13",
-     "EV-04"
+     "EV-04",
+     "PM-14"
     ]
    },
    "treeEdit": {
     "Provider comparison": {
-     "dedupe": true
+     "dedupe": true,
+     "resNote": {
+      "anthropic-pricing": "Per-model prices, Batch, data residency and tool costs",
+      "openai-pricing": "Processing tiers and regional pricing"
+     }
     },
     "Model watch": {
      "dedupe": true
@@ -5939,6 +5995,18 @@
      {
       "id": "clearer-thinking-calibration",
       "s": "Answer quick questions with a confidence level and see your calibration chart and score improve over rounds."
+     }
+    ],
+    "Investment requests": [
+     {
+      "id": "working-backwards-prfaq",
+      "s": "Internal FAQ: cost, alternatives and the ask"
+     }
+    ],
+    "Options and recommendations": [
+     {
+      "id": "working-backwards-prfaq",
+      "s": "Internal FAQ: cost, alternatives and the ask"
      }
     ]
    },
@@ -6603,6 +6671,9 @@
      "Each disclosure states what the AI does, its main limit and how to reach a person, checked against a written checklist included with the copy",
      "Decision records exist for at least two design choices that affect users",
      "One past answer is reconstructed from the audit trail (inputs, retrieved sources, model and prompt version, human action)"
+    ],
+    "recommended": [
+     "SF-02"
     ]
    }
   },
@@ -8041,7 +8112,7 @@
    "status": "current",
    "source": "https://claude.com/resources/articles/product-development-in-the-agentic-era",
    "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit. Retitled by Anthropic from \"Product management on the AI exponential\"; same article (Jess Yan, 29 Apr 2026)."
+   "note": "Retitled by Anthropic from \"Product management on the AI exponential\"; same article (Jess Yan, 29 Apr 2026)."
   },
   {
    "id": "lenny-jules-walter-product-sense",
@@ -8054,8 +8125,7 @@
    "gaps": "Pre-AI; nothing on model behaviour, non-determinism or AI feasibility. Pair with the AI product sense posts.",
    "status": "current",
    "source": "https://www.lennysnewsletter.com/p/product-sense",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
+   "verified": "2026-12-10"
   },
   {
    "id": "lenny-ai-product-sense-part-2",
@@ -8068,8 +8138,7 @@
    "gaps": "Post is marked paid (audience only_paid); everything after the start of 'What good guardrails look like in practice' is paywalled. Treat the full read as optional paid.",
    "status": "current",
    "source": "https://www.lennysnewsletter.com/p/building-ai-product-sense-part-2",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
+   "verified": "2026-12-10"
   },
   {
    "id": "aced-product-sense-interview",
@@ -8082,8 +8151,7 @@
    "gaps": "Vendor content that upsells paid courses and mocks. Old tryexponent.com/blog URLs redirect to aced.io; cite the aced.io URL.",
    "status": "current",
    "source": "https://www.aced.io/blog/product-sense-interview",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
+   "verified": "2026-12-10"
   },
   {
    "id": "lenny-how-to-build-ai-product-sense",
@@ -8096,8 +8164,7 @@
    "gaps": "Marked paid (audience only_paid); the rest of Step 7 is behind the paywall. The Cursor Pro credit offer is for paid subscribers only. Needs a Cursor install (free tier exists).",
    "status": "current",
    "source": "https://www.lennysnewsletter.com/p/how-to-build-ai-product-sense",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
+   "verified": "2026-12-10"
   },
   {
    "id": "shreyas-product-sense-ai-age",
@@ -8110,8 +8177,7 @@
    "gaps": "An argument, not a how-to; his structured method sits in the paid Maven course 'World-class Product Sense in Practice' (optional, paid). No headings to cite.",
    "status": "current",
    "source": "https://shreyasdoshi.substack.com/p/why-product-sense-is-the-only-product",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
+   "verified": "2026-12-10"
   },
   {
    "id": "aced-ai-pm-interview-questions",
@@ -8124,8 +8190,7 @@
    "gaps": "Breadth over depth; execution section is short. Company details are candidate-reported.",
    "status": "current",
    "source": "https://www.aced.io/blog/ai-product-manager-interview-questions",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
+   "verified": "2026-12-10"
   },
   {
    "id": "prepfully-meta-product-sense-with-ai",
@@ -8138,8 +8203,7 @@
    "gaps": "Not official Meta material; format and eligibility are candidate-reported and vary across prep sites. Paid coaching upsell.",
    "status": "current",
    "source": "https://prepfully.com/interview-guides/meta-pm-product-sense-with-ai",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
+   "verified": "2026-12-10"
   },
   {
    "id": "learnui-portfolio-case-study",
@@ -8152,8 +8216,7 @@
    "gaps": "Written for designers; adapt for PM (add problem framing, metrics, trade-offs and what you owned vs the team). No PM-specific free guide of equal quality was found.",
    "status": "current",
    "source": "https://www.learnui.design/blog/great-ux-ui-portfolio-case-study.html",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
+   "verified": "2026-12-10"
   },
   {
    "id": "openai-model-spec-2026-10-29",
@@ -8166,8 +8229,7 @@
    "gaps": "Long; cite the dated URL because the root URL redirects to whatever is newest. Pair with 'Inside our approach to the Model Spec' (https://openai.com/index/our-approach-to-the-model-spec/: 'Interpretive aids: decision rubrics and concrete examples', 'How we write and implement the Model Spec', 'What makes good Spec content').",
    "status": "current",
    "source": "https://model-spec.openai.com/2026-10-29.html",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
+   "verified": "2026-12-10"
   },
   {
    "id": "anthropic-claude-constitution",
@@ -8180,8 +8242,7 @@
    "gaps": "Explains values and reasoning more than testable rules; you must turn it into checkable criteria yourself. 'Claude's character' (https://www.anthropic.com/research/claude-character) is a short companion.",
    "status": "current",
    "source": "https://www.anthropic.com/constitution",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
+   "verified": "2026-12-10"
   },
   {
    "id": "braintrust-evals-are-the-new-prd",
@@ -8194,8 +8255,7 @@
    "gaps": "Vendor blog (eval tooling). The Lenny source for the phrase is the podcast 'Why AI evals are the hottest new skill for product builders | Hamel Husain & Shreya Shankar' (https://www.lennysnewsletter.com/p/why-ai-evals-are-the-hottest-new-skill): episode free, chapter 'Why evals are the new PRDs for AI products'; the written notes/transcript are paywalled. Hamel's free 'AI Evals: Everything You Need to Know' (https://hamel.dev/blog/posts/evals-faq/) is the deeper follow-up, e.g. 'Q: Should product managers and engineers collaborate on error analysis? How?'.",
    "status": "current",
    "source": "https://www.braintrust.dev/blog/evals-are-the-new-prd",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
+   "verified": "2026-12-10"
   },
   {
    "id": "nng-usability-testing-101",
@@ -8208,8 +8268,7 @@
    "gaps": "Overview only; pair with the planning checklist and think-aloud articles for how to run one. The 5-users article is from 2000 (updated Feb 2024) and applies to qualitative tests only.",
    "status": "current",
    "source": "https://www.nngroup.com/articles/usability-testing-101/",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
+   "verified": "2026-12-10"
   },
   {
    "id": "nng-usability-test-checklist",
@@ -8222,8 +8281,7 @@
    "gaps": "Three separate pages; the checklist was last updated Feb 2024.",
    "status": "current",
    "source": "https://www.nngroup.com/articles/usability-test-checklist/",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
+   "verified": "2026-12-10"
   },
   {
    "id": "nng-ten-usability-heuristics",
@@ -8236,8 +8294,7 @@
    "gaps": "Neither covers day-to-day PM-designer working agreements; no AI-specific heuristics.",
    "status": "current",
    "source": "https://www.nngroup.com/articles/ten-usability-heuristics/",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
+   "verified": "2026-12-10"
   },
   {
    "id": "smashing-agentic-ai-ux-patterns",
@@ -8250,8 +8307,7 @@
    "gaps": "Little on long-running async work, progress reporting or hand-back; pair with Shape of AI 'Action plan' / 'Stream of Thought'.",
    "status": "current",
    "source": "https://www.smashingmagazine.com/2026/02/designing-agentic-ai-practical-ux-patterns/",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
+   "verified": "2026-12-10"
   },
   {
    "id": "anthropic-safe-trustworthy-agents",
@@ -8264,8 +8320,7 @@
    "gaps": "Principles, not UI patterns. Google PAIR 'Feedback + Control' chapter (https://pair.withgoogle.com/chapter/feedback-controls/, '③ Balance control & automation') is a good free companion.",
    "status": "current",
    "source": "https://www.anthropic.com/news/our-framework-for-developing-safe-and-trustworthy-agents",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
+   "verified": "2026-12-10"
   },
   {
    "id": "figma-design-for-beginners-2025",
@@ -8278,8 +8333,7 @@
    "gaps": "Needs a free Figma account (login) to follow along. Aimed at making designs, not at PM-designer collaboration or Dev Mode handoff.",
    "status": "current",
    "source": "https://help.figma.com/hc/en-us/articles/30848209492887-Course-overview-Figma-Design-for-beginners-2025",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
+   "verified": "2026-12-10"
   },
   {
    "id": "pragmatic-engineer-fdes",
@@ -8292,8 +8346,7 @@
    "gaps": "Engineer-oriented; says little about the product manager's part. OpenAI's own FDE job posts exist but are volatile and location-specific, so not recommended as a stable link.",
    "status": "current",
    "source": "https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
+   "verified": "2026-12-10"
   },
   {
    "id": "a16z-trading-margin-for-moat",
@@ -8306,8 +8359,7 @@
    "gaps": "Investor view, startup-centric. URL slug ('services-led-growth') differs from the title. Companion: 'The Palantirization of everything' (https://a16z.com/the-palantirization-of-everything/), esp. '3. Make FDEs part of product, not just delivery'.",
    "status": "current",
    "source": "https://a16z.com/services-led-growth/",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
+   "verified": "2026-12-10"
   },
   {
    "id": "workos-sso-and-scim-guides",
@@ -8320,8 +8372,7 @@
    "gaps": "Vendor content that steers to WorkOS. Titles say 'developer's guide' but the opening sections are product-readable. SAML detail: 'What is SAML and how does it work?' (https://workos.com/guide/what-is-saml-and-how-does-it-work).",
    "status": "current",
    "source": "https://workos.com/guide/the-developers-guide-to-sso",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
+   "verified": "2026-12-10"
   },
   {
    "id": "owasp-api-security-top10-2023",
@@ -8334,8 +8385,7 @@
    "gaps": "2023 edition; no newer API list found.",
    "status": "current",
    "source": "https://api-security.owasp.org/editions/2023/en/0x11-t10/",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
+   "verified": "2026-12-10"
   },
   {
    "id": "sq-histograms",
@@ -9460,7 +9510,8 @@
   "dlai-a2a": {
    "url": "https://learn.deeplearning.ai/courses/a2a-the-agent2agent-protocol/",
    "cost": "free",
-   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro.",
+   "note": "Page opened 2026-12-09: graded work marked PRO; free enrolment not stated."
   },
   "dlai-agentic-ai": {
    "url": "https://learn.deeplearning.ai/courses/agentic-ai",
@@ -9505,7 +9556,8 @@
   "dlai-governing-ai-agents": {
    "url": "https://learn.deeplearning.ai/courses/governing-ai-agents",
    "cost": "free",
-   "gaps": "Technical and platform-flavoured; does not cover policy, regulation or authority design. Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+   "gaps": "Technical and platform-flavoured; does not cover policy, regulation or authority design. Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro.",
+   "note": "The course page (opened 9 Dec 2026) offers free audit access: 7 videos, 1 reading and 3 labs. The labs run on a free Databricks Free Edition account; the graded quiz needs a paid plan."
   },
   "dlai-how-transformer-llms-work": {
    "url": "https://learn.deeplearning.ai/courses/how-transformer-llms-work",
@@ -9555,7 +9607,8 @@
   "dlai-transformers-in-practice": {
    "url": "https://learn.deeplearning.ai/courses/transformers-in-practice/",
    "cost": "free",
-   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro.",
+   "note": "Page opened 2026-12-09: Module 1 Observed behaviour, Module 2 LLM internals and attention, Module 3 Scaling and deploying; six graded assignments and the certificate need Pro."
   },
   "docker-get-started": {
    "url": "https://docs.docker.com/learn/paths/get-started-with-docker-containers/",
@@ -9599,7 +9652,8 @@
   },
   "eu-digital-omnibus-ai": {
    "url": "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers",
-   "source": "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers"
+   "source": "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers",
+   "note": "Commission guidance page, not legislation. This page is the Art. 4 AI literacy Q&A, not a summary of the Digital Omnibus, so it is titled as such and sits in to GV-07; the amending Regulation itself is eu-reg-2026-1744. As amended, Art. 4 keeps AI literacy as a provider and deployer obligation with no specific level mandated."
   },
   "pip-audit": {
    "retired": true
@@ -9639,13 +9693,65 @@
   "csa-ai-controls-matrix": {
    "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1",
    "source": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1",
-   "verified": "2026-12-10"
+   "verified": "2026-12-10",
+   "note": "Voluntary controls framework, free download. Version 1.1 (released 22 Jun 2026): 247 control objectives in 18 domains, mapped to ISO/IEC 42001, the EU AI Act and the NIST AI RMF, with the AI-CAIQ and implementation and auditing guidelines included. Studied in GV-08 (42001 mapping and controls); referenced in GV-07 and GV-13."
   },
   "cfpb-circular-2022-03": {
    "retired": true
   },
   "owasp-llm08": {
    "retired": true
+  },
+  "cs50p": {
+   "why": "The best from-a-blank-file Python course, with auto-graded problem sets and an auto-checker that confirms your reading."
+  },
+  "3b1b-calculus": {
+   "note": "Exact chapter pages (titles verified 2026-12-09): Ch1 The Essence of Calculus https://www.3blue1brown.com/lessons/essence-of-calculus; Ch2 The paradox of the derivative https://www.3blue1brown.com/lessons/derivatives; Ch3 Derivative formulas through geometry https://www.3blue1brown.com/lessons/derivatives-power-rule; Ch4 Visualizing the chain rule and product rule https://www.3blue1brown.com/lessons/chain-rule-and-product-rule."
+  },
+  "3b1b-cross-entropy": {
+   "note": "Dated 16 July 2026. Part 1, \"How to invent entropy\", is at https://www.3blue1brown.com/lessons/entropy (title, 2026-12-09)."
+  },
+  "3b1b-linear-algebra": {
+   "note": "Exact chapter pages (titles verified 2026-12-09): Ch1 Vectors https://www.3blue1brown.com/lessons/vectors; Ch2 Linear combinations, span, and basis vectors https://www.3blue1brown.com/lessons/span; Ch3 Linear transformations and matrices https://www.3blue1brown.com/lessons/linear-transformations; Ch4 Matrix multiplication as composition https://www.3blue1brown.com/lessons/matrix-multiplication; Ch9 Dot products and duality https://www.3blue1brown.com/lessons/dot-products. Chapter numbers follow the series order (the topic page renders with JavaScript)."
+  },
+  "3b1b-neural-networks": {
+   "note": "Lesson pages (titles verified 2026-12-09; \"Large Language Models explained briefly\" and \"Cross-entropy\" opened 2026-12-09): Large Language Models explained briefly https://www.3blue1brown.com/lessons/mini-llm; Ch1 But what is a Neural Network? https://www.3blue1brown.com/lessons/neural-networks; Ch2 Gradient descent, how neural networks learn https://www.3blue1brown.com/lessons/gradient-descent; Ch3 Backpropagation, intuitively https://www.3blue1brown.com/lessons/backpropagation; Ch4 Backpropagation calculus https://www.3blue1brown.com/lessons/backpropagation-calculus; Ch5 Transformers, the tech behind LLMs https://www.3blue1brown.com/lessons/gpt; Ch6 Attention in transformers, step-by-step https://www.3blue1brown.com/lessons/attention; Ch7 How might LLMs store facts https://www.3blue1brown.com/lessons/mlp. Cite by title: site numbering is inconsistent."
+  },
+  "stanford-cs329z-2026": {
+   "note": "Playlist title checked 2026-12-09. Lecture titles: L7 How AI Agent Memory Works: MemGPT; L8 Multi-Agent Systems; L12 How to Evaluate AI Agents: Benchmark Design; L13 LLM-as-a-Judge: How to Grade AI Agents; L14 AI Agent Safety: Prompt Injection & Guardrails."
+  },
+  "owasp-ai-agent-security-cheatsheet": {
+   "note": "Community technical guidance, voluntary. Ten practice areas (read 9 Dec 2026)."
+  },
+  "mitre-atlas": {
+   "retired": true
+  },
+  "3b1b-probability-lessons": {
+   "note": "Free videos with written lesson pages. The topic page renders its list with JavaScript, so the lessons were checked one by one: Bayes theorem, the geometry of changing beliefs (/lessons/bayes-theorem); The medical test paradox, and redesigning Bayes' rule (/lessons/better-bayes); Binomial distributions, Probabilities of probabilities part 1 (/lessons/binomial-distributions); Why \"probability of 0\" does not mean \"impossible\", part 2 (/lessons/pdfs); But what is the Central Limit Theorem? (/lessons/clt); Why pi is in the normal distribution (/lessons/gaussian-integral); Convolutions, why X+Y in probability is a beautiful mess (/lessons/convolutions2). All under https://www.3blue1brown.com."
+  },
+  "cs230-2025": {
+   "note": "Nine in-class lectures of a flipped course whose core content is the Deep Learning Specialization videos."
+  },
+  "dlai-attention-pytorch": {
+   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro."
+  },
+  "dlai-building-systems-chatgpt": {
+   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro."
+  },
+  "dlai-building-toward-computer-use": {
+   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro."
+  },
+  "dlai-claude-code": {
+   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro."
+  },
+  "dlai-finetuning-llms": {
+   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro."
+  },
+  "dlai-mcp-anthropic": {
+   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro. Course page (9 Dec 2026) covers FastMCP servers, clients, Claude Desktop and remote deployment; it lists authorisation only as future roadmap, so use the official MCP docs (2026-07-28 revision) for authorisation."
+  },
+  "oai-prompt-caching": {
+   "note": ""
   }
  },
  "newCompetencies": [

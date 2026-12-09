@@ -54,7 +54,7 @@ function patchItems(items, patches, label, errors) {
     }
     if (o.treeEdit) {
       // Edit topics anywhere in the tree, found by title: drop, rename (the id stays, so progress is kept),
-      // change type, drop resources, remove a resource listed twice (dedupe), or add child topics (kids, or kidsFirst to put them first).
+      // change type, drop resources, rewrite a resource's note on that topic (resNote), remove a resource listed twice (dedupe), or add child topics (kids, or kidsFirst to put them first).
       const found = new Set();
       const walk = (nodes) => nodes.flatMap((t) => {
         const e = o.treeEdit[t.t];
@@ -64,6 +64,7 @@ function patchItems(items, patches, label, errors) {
         if (e?.rename) next.t = e.rename;
         if (e?.type) next.type = e.type;
         if (e?.dropRes) next.res = (next.res || []).filter((r) => !e.dropRes.includes(r.id ?? r));
+        if (e?.resNote) next.res = (next.res || []).map((r) => (typeof r === 'object' && e.resNote[r.id] !== undefined ? { ...r, s: e.resNote[r.id] } : r));
         if (e?.dedupe) next.res = (next.res || []).filter((r, i, a) => a.findIndex((q) => (q.id ?? q) === (r.id ?? r)) === i);
         if (e?.kidsFirst) next.kids = [...e.kidsFirst, ...(next.kids || [])];
         if (e?.kids) next.kids = [...(next.kids || []), ...e.kids];
@@ -145,7 +146,9 @@ function monthsFor(hours, perWeek) {
 export function mergeLadder(cur, lad, ov) {
   const comps = lad.competencies.map((c) => ({ ...c, leadership: true }));
   const patched = applyOverrides(cur, ov);
-  const all = remapMerged([...patched.competencies, ...comps], patched.merged, ['prereqs', 'recommended', 'related']);
+  // Topic chips always mirror the tree's top level, so a removed, renamed or merged topic can never linger as a chip.
+  const all = remapMerged([...patched.competencies, ...comps], patched.merged, ['prereqs', 'recommended', 'related'])
+    .map((c) => (c.tree?.length ? { ...c, topics: c.tree.map((t) => t.t) } : c));
   const hours = cur.meta.hours + all.reduce((a, c) => a + c.hours, 0) - cur.competencies.reduce((a, c) => a + c.hours, 0)
     + patched.projects.reduce((a, p) => a + (p.hours || 0), 0) - (cur.projects || []).reduce((a, p) => a + (p.hours || 0), 0);
   const curriculum = {

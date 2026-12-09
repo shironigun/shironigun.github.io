@@ -72,7 +72,16 @@ export function milestoneHeight(ph, w) {
 export function compHeight(c, inline) {
   const lines = lineCount(c.title, SIZES.comp - 32 - 30, 16, 600);
   let h = 26 + lines * 22 + 12 + 18 + 14 + 10;
-  if (inline && c.topics?.length) h += 8 + Math.ceil(c.topics.length / 3) * 24;
+  if (inline && c.topics?.length) {
+    // Pack the chips into rows the way flex-wrap does: 12px text, 6px padding each side, 1px border, 4px gap.
+    const inner = SIZES.comp - 32;
+    let rows = 1, x = 0;
+    for (const t of c.topics) {
+      const w = Math.min(inner, textWidth(t, 12, 400) + 14);
+      if (x && x + 4 + w > inner) { rows++; x = w; } else x += (x ? 4 : 0) + w;
+    }
+    h += 8 + rows * 24;
+  }
   return Math.round(h);
 }
 
