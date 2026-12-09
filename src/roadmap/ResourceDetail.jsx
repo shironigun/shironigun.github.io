@@ -1,7 +1,7 @@
 import { ExternalIcon } from '../components/Icons';
 import { update } from './store';
 import { CostBadge, TIER_NAME } from './ui';
-import { Chips, TopicChip, TypeBadge } from './PanelKit';
+import { Chips, FullCourse, TopicChip, TypeBadge } from './PanelKit';
 import { Checkbox } from './controls';
 import v from './Views.module.css';
 
@@ -39,6 +39,7 @@ export default function ResourceDetail({ ctx, id, back }) {
         <h3 className={v.h3}>Why it is here</h3>
         <p>{r.why}</p>
         {r.gaps && (<><h3 className={v.h3}>What it does not cover</h3><p>{r.gaps}</p></>)}
+        {r.full && (<><h3 className={v.h3}>If you take the whole course</h3><FullCourse full={r.full} open /></>)}
         {r.note && <div className={v.lockNote} role="note"><p><strong>Note:</strong> {r.note}</p></div>}
         {(() => {
           const ts = (idx.resTopics.get(id) || []).map((x) => idx.topicById.get(x)).filter(Boolean);

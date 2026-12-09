@@ -149,3 +149,30 @@ export function useDescription(id) {
   }, []);
   return map ? map[id] || '' : null;
 }
+
+// "Take the whole course": what the parts the roadmap skips would add, with a verdict for this goal.
+const VERDICT = { worth: 'Worth it', optional: 'Optional depth', skip: 'Skip the rest' };
+export function FullCourse({ full, open = false }) {
+  if (!full) return null;
+  const adds = full.adds || [];
+  const body = (
+    <>
+      {full.whole && <p className={p.fullWhole}>{full.whole}</p>}
+      {adds.length > 0 && (
+        <ul className={p.fullList}>{adds.map((a) => <li key={a}>{a}</li>)}</ul>
+      )}
+      {full.verdictText && <p className={p.fullVerdict}>{full.verdictText}</p>}
+      {full.certificate && <p className={p.fullMeta}>{full.certificate}</p>}
+      {full.unverified && <p className={p.fullMeta}>Syllabus not verified.</p>}
+    </>
+  );
+  const head = (
+    <>
+      <span className={p.fullLabel}>{adds.length ? 'Take the whole course' : 'The whole course'}</span>
+      {full.extraHours ? <span className={p.fullHours}>about {full.extraHours} h more</span> : null}
+      {full.verdict && <span className={`${p.verdict} ${p['verdict_' + full.verdict]}`}>{VERDICT[full.verdict]}</span>}
+    </>
+  );
+  if (open) return <div className={p.fullBox}><p className={p.fullHead}>{head}</p>{body}</div>;
+  return <details className={p.full}><summary className={p.fullHead}>{head}</summary>{body}</details>;
+}

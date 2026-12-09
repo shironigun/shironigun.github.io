@@ -47727,7 +47727,19 @@
    "status": "current",
    "source": "https://amplitude.com/books/north-star",
    "verified": "2026-12-09",
-   "note": "No email gate seen."
+   "note": "No email gate seen.",
+   "full": {
+    "whole": "7 chapters plus an introduction",
+    "adds": [
+     "Chapter 5: making the framework stick, and when and how to change your North Star.",
+     "Chapter 7: the benefits the framework brings to a team."
+    ],
+    "extraHours": 1,
+    "verdict": "optional",
+    "verdictText": "Read Chapter 5 if you will set or revise a team metric yourself; Chapter 7 adds little.",
+    "source": "https://amplitude.com/books/north-star",
+    "verified": "2026-12-09"
+   }
   },
   {
    "type": "doc",
@@ -47880,7 +47892,22 @@
    "gaps": "Tool-specific; does not teach reading diffs by hand.",
    "status": "current",
    "source": "https://academy.claude.com/courses/claude-code-in-action",
-   "verified": "2026-12-09"
+   "verified": "2026-12-09",
+   "full": {
+    "whole": "9 lessons and a quiz, about 1 h, completion badge",
+    "adds": [
+     "Lesson 5 hooks: running checks automatically on agent actions.",
+     "Lesson 6 scheduled tasks and headless runs for repeat work.",
+     "Lesson 7 GitHub Actions and automated code review.",
+     "Lesson 9 plugins for sharing a team setup."
+    ],
+    "extraHours": 1,
+    "verdict": "worth",
+    "verdictText": "Take the whole course: the extra half hour covers the automation and review controls you will specify when agents work unsupervised.",
+    "certificate": "Completion badge, not a certificate",
+    "source": "https://academy.claude.com/courses/claude-code-in-action",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "anthropic-academy-intro-evals",
@@ -47895,7 +47922,20 @@
    "status": "current",
    "source": "https://academy.claude.com/courses/introduction-to-evals",
    "verified": "2026-12-09",
-   "note": "Lessons: When to use what model; Build a minimum viable eval; Iterate the prompt before you upgrade the model; Evals in production: CI, batch, and drift. Free per the Academy home page."
+   "note": "Lessons: When to use what model; Build a minimum viable eval; Iterate the prompt before you upgrade the model; Evals in production: CI, batch, and drift. Free per the Academy home page.",
+   "full": {
+    "whole": "4 lessons, about 1 h, graded quiz",
+    "adds": [
+     "Lesson 2: building a minimum viable eval.",
+     "Lesson 4: evals in production with continuous integration, batch runs and drift checks."
+    ],
+    "extraHours": 1,
+    "verdict": "optional",
+    "verdictText": "Only half an hour more, so finish it for the badge; the evaluation pillar teaches both topics in more depth.",
+    "certificate": "Completion badge for passing the graded quiz",
+    "source": "https://academy.claude.com/courses/introduction-to-evals",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "anthropic-academy-mcp-advanced",
@@ -48257,7 +48297,22 @@
    "status": "current",
    "source": "https://www.oreilly.com/library/view/ai-engineering/9781098166298/",
    "verified": "2026-12-09",
-   "note": "Not opened (O'Reilly returned 403); chapter titles known from search results only. Price not verified."
+   "note": "Not opened (O'Reilly returned 403); chapter titles known from search results only. Price not verified.",
+   "full": {
+    "whole": "10 chapters, about 150,000 words",
+    "adds": [
+     "Chapters 3 and 4 on evaluation methodology: exact and AI-as-judge scoring, and building an evaluation pipeline.",
+     "Chapter 5 on prompt engineering, including defensive prompting against prompt attacks.",
+     "Chapter 8 on dataset engineering: data curation, augmentation and synthesis for fine-tuning.",
+     "Chapter 9 on inference optimisation: latency and cost levers such as quantisation and batching.",
+     "Chapter 10 on application architecture, guardrails and designing for user feedback."
+    ],
+    "extraHours": 15,
+    "verdict": "worth",
+    "verdictText": "Read the whole book: its evaluation, guardrails and user feedback chapters map straight onto the evaluation and product pillars you aim to lead.",
+    "source": "https://github.com/chiphuyen/aie-book",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "book-continuous-discovery",
@@ -48270,7 +48325,21 @@
    "status": "current",
    "source": "https://www.producttalk.org/",
    "verified": "2026-12-09",
-   "note": "The book is paid; the URL is the author's site. Free articles on the same topics: producttalk-ost and producttalk-assumption-testing."
+   "note": "The book is paid; the URL is the author's site. Free articles on the same topics: producttalk-ost and producttalk-assumption-testing.",
+   "full": {
+    "whole": "15 chapters",
+    "adds": [
+     "Chapter 3 outcomes over outputs and Chapter 4 visualising what the team already knows.",
+     "Chapter 5 continuous customer interviews: recruiting weekly and asking story-based questions.",
+     "Chapters 6 to 9: mapping and prioritising opportunities, ideation and finding hidden assumptions.",
+     "Chapter 11 measuring impact and Chapters 12 to 15 on running discovery cycles and starting small."
+    ],
+    "extraHours": 6,
+    "verdict": "worth",
+    "verdictText": "Read it all: weekly interviewing and the full opportunity to test loop are everyday product manager habits, and the book is short.",
+    "source": "https://www.producttalk.org/continuous-discovery-habits-book/",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "book-ddia",
@@ -48283,7 +48352,21 @@
    "status": "current",
    "source": "https://martin.kleppmann.com/2026/03/24/designing-data-intensive-applications-2e.html",
    "verified": "2026-12-09",
-   "note": "Second edition published in early 2026 (author's post says March, O'Reilly says February). A list price of about USD 69.99 was seen in retailer search results only. dataintensive.net still describes the first edition."
+   "note": "Second edition published in early 2026 (author's post says March, O'Reilly says February). A list price of about USD 69.99 was seen in retailer search results only. dataintensive.net still describes the first edition.",
+   "full": {
+    "whole": "About 670 pages in three parts: foundations, distributed data, derived data",
+    "adds": [
+     "Trade-offs in data systems architecture, and encoding and schema evolution.",
+     "Replication, sharding and transactions, and what each costs in consistency and latency.",
+     "Why distributed systems fail, and consistency and consensus.",
+     "Batch and stream processing for building derived data such as search indexes."
+    ],
+    "extraHours": 40,
+    "verdict": "optional",
+    "verdictText": "Read the whole book only if you will own data platform decisions; for an AI product role the data model and storage chapters are enough.",
+    "source": "https://martin.kleppmann.com/2026/03/24/designing-data-intensive-applications-2e.html",
+    "unverified": true
+   }
   },
   {
    "id": "book-mom-test",
@@ -48323,7 +48406,21 @@
    "status": "current",
    "source": "https://www.svpg.com/books/",
    "verified": "2026-12-09",
-   "note": "Price and year not shown on the books page."
+   "note": "Price and year not shown on the books page.",
+   "full": {
+    "whole": "Full book on the product operating model with detailed transformation case studies",
+    "adds": [
+     "The product model competencies: what product managers, designers, engineers and leaders each need to be good at.",
+     "The product model concepts in depth, from empowered teams to product discovery and delivery.",
+     "A full transformation story told from start to finish, with the obstacles and how they were handled.",
+     "How to judge where an organisation sits today and plan the move step by step."
+    ],
+    "extraHours": 8,
+    "verdict": "worth",
+    "verdictText": "Read the whole book if you aim for a Lead role, because leading means helping an organisation work in the product model, not just knowing the terms.",
+    "source": "https://www.svpg.com/books/",
+    "unverified": true
+   }
   },
   {
    "id": "bvp-ai-pricing-playbook",
@@ -48443,7 +48540,21 @@
    "status": "current",
    "source": "https://www.youtube.com/playlist?list=PLoROMvodv4rOaMFbaqxPDoLWjDaRAdP9D",
    "verified": "2026-12-09",
-   "note": "Mixes 2024 lectures with 2023 recordings; lecture numbers on YouTube have gaps. The course website could not be opened. Videos not watched; content inferred from titles."
+   "note": "Mixes 2024 lectures with 2023 recordings; lecture numbers on YouTube have gaps. The course website could not be opened. Videos not watched; content inferred from titles.",
+   "full": {
+    "whole": "23 videos: 2024 and 2023 lectures plus Python, PyTorch and Hugging Face tutorials",
+    "adds": [
+     "Benchmarking language models (2024 Lecture 11).",
+     "Reasoning and agents, and preference tuning after DPO (2024 Lectures 14 and 15).",
+     "Model interpretability and editing, and multimodal deep learning (2023 guest lectures).",
+     "Foundations: word vectors, backpropagation, RNNs, sequence-to-sequence models and text generation."
+    ],
+    "extraHours": 25,
+    "verdict": "optional",
+    "verdictText": "The whole series is university depth beyond this destination, but add the benchmarking lecture for the evaluation pillar.",
+    "source": "https://www.youtube.com/playlist?list=PLoROMvodv4rOaMFbaqxPDoLWjDaRAdP9D",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "cs230-2025",
@@ -48457,7 +48568,21 @@
    "status": "current",
    "source": "https://www.youtube.com/playlist?list=PLoROMvodv4rNRRGdS0rBbXOUGA0wjdh1X",
    "verified": "2026-12-09",
-   "note": "Nine in-class lectures of a flipped course whose core content is the Deep Learning Specialization videos. research/audit-named.md (2026-12-09) confirms the playlist title, the video count and Lecture 1 (Introduction to Deep Learning); later lecture titles come from search results only. Videos not watched."
+   "note": "Nine in-class lectures of a flipped course whose core content is the Deep Learning Specialization videos. research/audit-named.md (2026-12-09) confirms the playlist title, the video count and Lecture 1 (Introduction to Deep Learning); later lecture titles come from search results only. Videos not watched.",
+   "full": {
+    "whole": "9 recorded in-class lectures of a flipped course",
+    "adds": [
+     "Agents, prompts and retrieval-augmented generation in deep-learning practice (Lecture 8).",
+     "Looking inside a model to understand its behaviour (Lecture 10).",
+     "Adversarial robustness and generative models (Lecture 4).",
+     "Supervised, self-supervised and weakly supervised learning, and deep reinforcement learning (Lectures 2 and 5)."
+    ],
+    "extraHours": 10,
+    "verdict": "worth",
+    "verdictText": "Worth watching all nine: free and short, and the agents, robustness and interpretability lectures feed the evaluation and governance pillars.",
+    "source": "https://www.youtube.com/playlist?list=PLoROMvodv4rNRRGdS0rBbXOUGA0wjdh1X",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "cs50-cybersecurity",
@@ -48471,7 +48596,21 @@
    "status": "current",
    "source": "https://cs50.harvard.edu/cybersecurity/",
    "verified": "2026-12-09",
-   "note": "Year not shown on the page; hours not stated."
+   "note": "Year not shown on the page; hours not stated.",
+   "full": {
+    "whole": "5 lectures, each with an assignment, plus a required final project",
+    "adds": [
+     "The remaining weekly assignments (Lectures 1, 2 and 4) on securing data, systems and privacy.",
+     "A final project that applies the course to a security topic of your choice.",
+     "Feedback on submitted work, the route to a certificate."
+    ],
+    "extraHours": 10,
+    "verdict": "optional",
+    "verdictText": "All five lectures are already used; finish the assignments and final project only if you want the certificate as proof of security grounding for governance work.",
+    "certificate": "Verified certificate through edX (paid); free submissions need an edX account",
+    "source": "https://cs50.harvard.edu/cybersecurity/",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "cs50-sql",
@@ -48485,7 +48624,20 @@
    "status": "current",
    "source": "https://cs50.harvard.edu/sql/",
    "verified": "2026-12-09",
-   "note": "Uses SQLite, with MySQL and PostgreSQL in the Scaling week. Year not shown on the page."
+   "note": "Uses SQLite, with MySQL and PostgreSQL in the Scaling week. Year not shown on the page.",
+   "full": {
+    "whole": "7 weeks (Querying to Scaling), problem sets and a final project",
+    "adds": [
+     "Scaling (week 6): running the same work on MySQL and PostgreSQL, and reasoning about larger databases.",
+     "A final project designing and querying your own database end to end."
+    ],
+    "extraHours": 10,
+    "verdict": "worth",
+    "verdictText": "Worth finishing: one more week and a final project turn the roadmap's six weeks into a complete, demonstrable database piece.",
+    "certificate": "Verified certificate through edX; the free route ends in a final project",
+    "source": "https://cs50.harvard.edu/sql/",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "cs50p",
@@ -48513,7 +48665,21 @@
    "gaps": "Lectures use C; take the concepts and skip the C problem sets.",
    "status": "current",
    "source": "https://cs50.harvard.edu/x/",
-   "verified": "2026-12-09"
+   "verified": "2026-12-09",
+   "full": {
+    "whole": "11 weeks plus an AI unit, weekly problem sets and a final project",
+    "adds": [
+     "Programming fundamentals in C, arrays and memory (weeks 1, 2 and 4), with hands-on problem sets.",
+     "Python and SQL basics (weeks 6 and 7), the languages the rest of the roadmap uses.",
+     "A first web app with HTML, CSS, JavaScript and Flask (weeks 8 and 9), ending in a self-chosen final project.",
+     "A lecture-level introduction to artificial intelligence (the AI unit)."
+    ],
+    "verdict": "optional",
+    "verdictText": "Take the whole course only if you want a broad computer science grounding and a built project; the roadmap teaches Python, SQL and AI more directly elsewhere.",
+    "certificate": "Verified certificate through edX; the free route ends in a final project",
+    "source": "https://cs50.harvard.edu/x/",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "csa-ai-caiq",
@@ -48583,7 +48749,17 @@
    "why": "The strongest structured course on agent design patterns, with evals and error analysis built in.",
    "status": "current",
    "source": "https://www.deeplearning.ai/courses/agentic-ai",
-   "verified": "2026-12-09"
+   "verified": "2026-12-09",
+   "full": {
+    "whole": "5 modules, about 10 h, 31 videos, 8 graded assignments, certificate with Pro",
+    "adds": [],
+    "extraHours": 0,
+    "verdict": "worth",
+    "verdictText": "The roadmap already uses all five modules across two competencies, so taking the whole course is the plan.",
+    "certificate": "Certificate with DeepLearning.AI Pro",
+    "source": "https://www.deeplearning.ai/courses/agentic-ai",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "dlai-ai-for-everyone",
@@ -48599,7 +48775,20 @@
    "gaps": "Pre-generative AI in places; introductory level.",
    "status": "current",
    "source": "https://www.deeplearning.ai/courses/ai-for-everyone",
-   "verified": "2026-12-09"
+   "verified": "2026-12-09",
+   "full": {
+    "whole": "4 weeks, 35 videos, about 6h 54m, 4 graded assignments with Pro",
+    "adds": [
+     "Week 4 AI and Society: the impact of AI on society and how to navigate technological change.",
+     "The 4 graded assignments needed for the certificate."
+    ],
+    "extraHours": 2,
+    "verdict": "optional",
+    "verdictText": "Finish Week 4 and the quizzes only for the certificate; the governance pillar covers AI and society in more depth.",
+    "certificate": "Certificate with DeepLearning.AI Pro",
+    "source": "https://www.deeplearning.ai/courses/ai-for-everyone",
+    "verified": "2026-12-09"
+   }
   },
   {
    "type": "course",
@@ -48614,7 +48803,17 @@
    "pro": "verified",
    "duration": "1h 16m",
    "why": "Codes self-attention, masked attention and multi-head attention once, in PyTorch.",
-   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro. research/audit-named.md lists it as free."
+   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro. research/audit-named.md lists it as free.",
+   "full": {
+    "whole": "11 lessons with 3 code examples and a graded quiz, about 1 h 16 m",
+    "adds": [],
+    "extraHours": 0,
+    "verdict": "worth",
+    "verdictText": "The roadmap stretch already takes every lesson; only the graded quiz remains.",
+    "certificate": "Accomplishment with DeepLearning.AI Pro",
+    "source": "https://www.deeplearning.ai/courses/attention-in-transformers-concepts-and-code-in-pytorch/",
+    "verified": "2026-12-09"
+   }
   },
   {
    "type": "course",
@@ -48630,7 +48829,21 @@
    "duration": "1h 55m",
    "why": "Short lessons on chaining calls, checking inputs with a moderation classifier and evaluating outputs.",
    "gaps": "Uses an older OpenAI API; take the patterns, not the code.",
-   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro. research/audit-named.md lists it as free."
+   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro. research/audit-named.md lists it as free.",
+   "full": {
+    "whole": "11 lessons and a quiz, about 1 h 55 min, 9 code examples",
+    "adds": [
+     "Chat format and tokens: how system, user and assistant messages and token counts shape cost.",
+     "Classification of user queries to route them to the right instructions.",
+     "Chaining prompts and checking outputs before they reach the user."
+    ],
+    "extraHours": 1,
+    "verdict": "optional",
+    "verdictText": "Take the rest if you want the full end-to-end support assistant build in one sitting; the patterns hold but the API code is old.",
+    "certificate": "Accomplishment with DeepLearning.AI Pro",
+    "source": "https://www.deeplearning.ai/courses/chatgpt-building-system/",
+    "verified": "2026-12-09"
+   }
   },
   {
    "type": "course",
@@ -48645,7 +48858,22 @@
    "pro": "verified",
    "duration": "1h 47m",
    "why": "One guided course on multimodal requests, prompt caching, tool use and computer use.",
-   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro. Not in research/audit-named.md; research/deeplearningai.md lists it as included in Pro."
+   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro. Not in research/audit-named.md; research/deeplearningai.md lists it as included in Pro.",
+   "full": {
+    "whole": "9 lessons and a quiz, about 1 h 47 min",
+    "adds": [
+     "Working with the API: request structure, parameters and multi-turn messages.",
+     "Real-world prompting: building and refining long production prompts.",
+     "Prompt caching: cutting cost and latency on repeated context.",
+     "Tool use: defining tools and handling tool calls, the base of the computer-use agent."
+    ],
+    "extraHours": 1,
+    "verdict": "worth",
+    "verdictText": "Take the whole course: an extra hour adds prompt caching and tool use, both levers you will weigh on cost and capability.",
+    "certificate": "Accomplishment with DeepLearning.AI Pro",
+    "source": "https://www.deeplearning.ai/courses/building-toward-computer-use-with-anthropic",
+    "verified": "2026-12-09"
+   }
   },
   {
    "type": "course",
@@ -48660,7 +48888,17 @@
    "pro": "verified",
    "duration": "about 2h",
    "why": "A guided tour of working with a coding agent: codebase understanding, features, tests, parallel work, GitHub and hooks.",
-   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro. research/audit-named.md lists it as free."
+   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro. research/audit-named.md lists it as free.",
+   "full": {
+    "whole": "10 lessons, a quiz and readings, about 2 h",
+    "adds": [],
+    "extraHours": 0,
+    "verdict": "optional",
+    "verdictText": "The roadmap already uses the whole course, as a fallback or second view of the primary course.",
+    "certificate": "Accomplishment with DeepLearning.AI Pro",
+    "source": "https://www.deeplearning.ai/courses/claude-code-a-highly-agentic-coding-assistant/",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "dlai-context-engineering",
@@ -48675,7 +48913,17 @@
    "why": "Hands-on context management, agentic search and agent memory.",
    "status": "current",
    "source": "https://www.deeplearning.ai/courses/context-engineering",
-   "verified": "2026-12-09"
+   "verified": "2026-12-09",
+   "full": {
+    "whole": "4 modules, about 20 h, 37 videos, 6 graded assignments, certificate with Pro",
+    "adds": [],
+    "extraHours": 0,
+    "verdict": "worth",
+    "verdictText": "The roadmap already uses all four modules across two competencies, so taking the whole course is the plan.",
+    "certificate": "Certificate with DeepLearning.AI Pro",
+    "source": "https://www.deeplearning.ai/courses/context-engineering",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "dlai-deep-learning-specialization",
@@ -48692,7 +48940,22 @@
    "status": "current",
    "source": "https://www.deeplearning.ai/specializations/deep-learning",
    "verified": "2026-12-09",
-   "note": "The whole-specialisation certificate needs every graded assignment. Whether per-course certificates are issued inside the specialisation is unverified. Some outlines include an 'End of access to Lab Notebooks' item that is not explained publicly."
+   "note": "The whole-specialisation certificate needs every graded assignment. Whether per-course certificates are issued inside the specialisation is unverified. Some outlines include an 'End of access to Lab Notebooks' item that is not explained publicly.",
+   "full": {
+    "whole": "5 courses, about 127 h 29 m, 43 graded assignments",
+    "adds": [
+     "Implementing momentum, RMSprop, Adam, batch normalisation and hyperparameter search yourself (Course 2 graded labs).",
+     "A first framework in practice: TensorFlow, through the Course 2 labs.",
+     "Computer vision in depth: CNN architectures, ResNets, MobileNet, YOLO object detection, face recognition, style transfer (Course 4).",
+     "Sequence models for speech and audio, with graded labs (Course 5)."
+    ],
+    "extraHours": 90,
+    "verdict": "optional",
+    "verdictText": "Choose the full path for the certificate, vision or speech products, or more hands-on training practice; the evaluation and product targets need none of it.",
+    "certificate": "Whole-specialisation certificate with DeepLearning.AI Pro, after every graded assignment",
+    "source": "https://www.deeplearning.ai/specializations/deep-learning",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "dlai-eval-agentic-apps",
@@ -48707,7 +48970,17 @@
    "why": "The most complete evaluation course in the Pro catalogue: foundations, observing agents, trustworthy evaluators and evaluating agent actions.",
    "status": "current",
    "source": "https://www.deeplearning.ai/courses/evaluating-and-improving-agentic-applications",
-   "verified": "2026-12-09"
+   "verified": "2026-12-09",
+   "full": {
+    "whole": "5 modules, 28 videos, about 15h 7m, 10 graded assignments with Pro",
+    "adds": [],
+    "extraHours": 1,
+    "verdict": "worth",
+    "verdictText": "The roadmap already uses essentially the whole course; add the two practitioner conversations and the graded assignments to earn the certificate.",
+    "certificate": "Certificate with DeepLearning.AI Pro",
+    "source": "https://www.deeplearning.ai/courses/evaluating-and-improving-agentic-applications",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "dlai-evaluating-ai-agents",
@@ -48738,7 +49011,17 @@
    "pro": "verified",
    "duration": "1h 35m",
    "why": "When fine-tuning beats prompting, what data it needs and how a run is evaluated.",
-   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro. research/audit-named.md lists it as free."
+   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro. research/audit-named.md lists it as free.",
+   "full": {
+    "whole": "9 lessons and a quiz, about 1.5 h, 6 code examples",
+    "adds": [],
+    "extraHours": 0,
+    "verdict": "worth",
+    "verdictText": "The roadmap already uses the whole course; only the short graded quiz remains if you want the Pro accomplishment.",
+    "certificate": "Accomplishment with DeepLearning.AI Pro",
+    "source": "https://www.deeplearning.ai/courses/finetuning-large-language-models/",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "dlai-generative-ai-for-everyone",
@@ -48754,7 +49037,20 @@
    "gaps": "Introductory; no evidence-based scoring method.",
    "status": "current",
    "source": "https://www.deeplearning.ai/courses/generative-ai-for-everyone",
-   "verified": "2026-12-09"
+   "verified": "2026-12-09",
+   "full": {
+    "whole": "3 weeks, 32 videos, about 5h 1m, 6 graded assignments with Pro",
+    "adds": [
+     "Week 1 Introduction to Generative AI: what it is and its common applications, if not already done.",
+     "The 6 graded assignments needed for the certificate."
+    ],
+    "extraHours": 2,
+    "verdict": "optional",
+    "verdictText": "With Week 1 taken earlier, the roadmap uses essentially the whole course; do the quizzes only if you want the certificate.",
+    "certificate": "Certificate with DeepLearning.AI Pro",
+    "source": "https://www.deeplearning.ai/courses/generative-ai-for-everyone",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "dlai-generative-ai-with-llms",
@@ -48769,7 +49065,21 @@
    "status": "current",
    "source": "https://www.deeplearning.ai/courses/generative-ai-with-llms",
    "verified": "2026-12-09",
-   "note": "Aimed at data scientists and ML engineers; some tooling may be dated."
+   "note": "Aimed at data scientists and ML engineers; some tooling may be dated.",
+   "full": {
+    "whole": "3 weeks, about 13 h, 47 videos, 3 labs and 3 graded quizzes",
+    "adds": [
+     "Week 1: the generative AI project lifecycle, prompt configuration parameters and pre-training with scaling laws.",
+     "Week 1 domain adaptation case (BloombergGPT): when building a domain model pays off.",
+     "Week 3 alignment: RLHF, reward models, PPO, reward hacking and KL divergence.",
+     "Week 3 deployment optimisations and the responsible AI wrap-up."
+    ],
+    "extraHours": 8,
+    "verdict": "optional",
+    "verdictText": "Watch the week 1 lifecycle and RLHF lectures for context if you like, but skip the dated FLAN-T5 labs.",
+    "source": "https://www.deeplearning.ai/courses/generative-ai-with-llms",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "dlai-governing-ai-agents",
@@ -48786,7 +49096,17 @@
    "status": "current",
    "source": "https://www.deeplearning.ai/courses/governing-ai-agents",
    "verified": "2026-12-09",
-   "note": "Verified included in DeepLearning.AI Pro: the course page (opened 9 Dec 2026) says lessons are free for a limited time during the platform beta, and marks the graded quiz and the accomplishment as PRO. 9 lessons including 3 labs, with Databricks."
+   "note": "Verified included in DeepLearning.AI Pro: the course page (opened 9 Dec 2026) says lessons are free for a limited time during the platform beta, and marks the graded quiz and the accomplishment as PRO. 9 lessons including 3 labs, with Databricks.",
+   "full": {
+    "whole": "9 lessons, 3 labs and a graded quiz, about 1h 30m",
+    "adds": [],
+    "extraHours": 0,
+    "verdict": "worth",
+    "verdictText": "The roadmap already uses the whole course; only the short graded quiz remains, needed for the accomplishment.",
+    "certificate": "Accomplishment with DeepLearning.AI Pro",
+    "source": "https://www.deeplearning.ai/courses/governing-ai-agents",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "dlai-how-transformer-llms-work",
@@ -48800,7 +49120,17 @@
    "why": "A current, compact explanation of tokenizers, the transformer block, attention and Mixture of Experts.",
    "status": "current",
    "source": "https://www.deeplearning.ai/courses/how-transformer-llms-work",
-   "verified": "2026-12-09"
+   "verified": "2026-12-09",
+   "full": {
+    "whole": "13 lessons and a graded quiz, about 1 h 44 m",
+    "adds": [],
+    "extraHours": 0,
+    "verdict": "worth",
+    "verdictText": "The roadmap already takes the whole course, quiz included.",
+    "certificate": "Accomplishment with DeepLearning.AI Pro",
+    "source": "https://www.deeplearning.ai/courses/how-transformer-llms-work",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "dlai-math-for-ml",
@@ -48816,7 +49146,21 @@
    "status": "current",
    "source": "https://www.deeplearning.ai/specializations/mathematics-for-machine-learning-and-data-science",
    "verified": "2026-12-09",
-   "note": "The page shows PRO markers but its FAQ still describes Coursera enrolment and pricing; confirm it unlocks in Pro before relying on it."
+   "note": "The page shows PRO markers but its FAQ still describes Coursera enrolment and pricing; confirm it unlocks in Pro before relying on it.",
+   "full": {
+    "whole": "3 courses, about 94 h 29 m, 219 videos, 20 graded assignments",
+    "adds": [
+     "Solving linear systems by Gaussian elimination, row echelon form and rank, with a graded lab (Course 1 week 2).",
+     "Determinants, eigenvalues and eigenvectors, with a graded lab (Course 1 week 4).",
+     "Optimisation inside neural networks and Newton's method (Course 2 week 3)."
+    ],
+    "extraHours": 20,
+    "verdict": "skip",
+    "verdictText": "Skip the rest: the unused weeks are pure maths depth that product and evaluation decisions do not need, and Pro inclusion is still unconfirmed.",
+    "certificate": "Certificate with DeepLearning.AI Pro is stated on the page; Pro inclusion of this specialization is unverified.",
+    "source": "https://www.deeplearning.ai/specializations/mathematics-for-machine-learning-and-data-science",
+    "verified": "2026-12-09"
+   }
   },
   {
    "type": "course",
@@ -48832,7 +49176,17 @@
    "duration": "1h 58m",
    "why": "A guided first build of an MCP server, client, prompts and resources, and a remote server.",
    "gaps": "No authorisation lessons (only listed as future roadmap); SDK currency against the 2026-07-28 specification not checked.",
-   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro. research/audit-named.md lists it as free."
+   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro. research/audit-named.md lists it as free.",
+   "full": {
+    "whole": "11 lessons and a quiz, about 2 h, 6 code examples",
+    "adds": [],
+    "extraHours": 0,
+    "verdict": "worth",
+    "verdictText": "The roadmap already uses every teaching lesson; only the introduction, conclusion and quiz remain.",
+    "certificate": "Accomplishment with DeepLearning.AI Pro",
+    "source": "https://www.deeplearning.ai/courses/mcp-build-rich-context-ai-apps-with-anthropic/",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "dlai-ml-specialization",
@@ -48846,7 +49200,22 @@
    "why": "A video-led alternative to the Inria MOOC, with strong advice on applying ML.",
    "status": "current",
    "source": "https://www.deeplearning.ai/specializations/machine-learning",
-   "verified": "2026-12-09"
+   "verified": "2026-12-09",
+   "full": {
+    "whole": "3 courses, about 94 h 58 m, 42 graded assignments",
+    "adds": [
+     "Linear and logistic regression trained with gradient descent, from scratch (Course 1).",
+     "Neural networks and decision tree ensembles in TensorFlow (Course 2 weeks 1, 2 and 4).",
+     "Clustering, anomaly detection and PCA (Course 3).",
+     "Recommender systems with collaborative and content-based filtering, and an introduction to reinforcement learning (Course 3)."
+    ],
+    "extraHours": 85,
+    "verdict": "optional",
+    "verdictText": "Take it whole only if you prefer video teaching to the Inria course or expect to work on recommenders; otherwise it repeats ground the roadmap covers.",
+    "certificate": "Course and specialisation certificates with DeepLearning.AI Pro",
+    "source": "https://www.deeplearning.ai/specializations/machine-learning",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "dlai-open-source-models-hugging-face",
@@ -48860,7 +49229,21 @@
    "why": "A quick tour of open models across text, speech, vision and multimodal tasks.",
    "status": "current",
    "source": "https://www.deeplearning.ai/courses/open-source-models-hugging-face",
-   "verified": "2026-12-09"
+   "verified": "2026-12-09",
+   "full": {
+    "whole": "16 lessons and a quiz, about 2 h 13 min, 13 code examples",
+    "adds": [
+     "Text tasks with open models: language processing, translation and summarisation pipelines.",
+     "Sentence embeddings for similarity search with open models.",
+     "Deployment: wrapping a model in a simple demo app and hosting it."
+    ],
+    "extraHours": 1,
+    "verdict": "optional",
+    "verdictText": "The remaining half hour is quick, but text pipelines and demo hosting add little beyond what the roadmap already covers.",
+    "certificate": "Accomplishment with DeepLearning.AI Pro",
+    "source": "https://www.deeplearning.ai/courses/open-source-models-hugging-face",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "dlai-preprocessing-unstructured-data",
@@ -48874,7 +49257,20 @@
    "why": "Hands-on document parsing, metadata and chunking, the step most AI data flows depend on.",
    "status": "current",
    "source": "https://www.deeplearning.ai/courses/preprocessing-unstructured-data-for-llm-applications",
-   "verified": "2026-12-09"
+   "verified": "2026-12-09",
+   "full": {
+    "whole": "9 lessons with 5 code examples and a graded quiz, about 1 h 22 m",
+    "adds": [
+     "Normalising mixed documents into one element format before chunking (lesson 3).",
+     "Building a small retrieval chatbot on the preprocessed documents (lesson 7)."
+    ],
+    "extraHours": 1,
+    "verdict": "worth",
+    "verdictText": "Worth it: about half an hour more completes the flow from raw documents to a working retrieval bot.",
+    "certificate": "Accomplishment with DeepLearning.AI Pro",
+    "source": "https://www.deeplearning.ai/courses/preprocessing-unstructured-data-for-llm-applications",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "dlai-pydantic-for-llm-workflows",
@@ -48888,7 +49284,17 @@
    "why": "Short hands-on practice validating LLM output and tool calls with Pydantic.",
    "status": "current",
    "source": "https://www.deeplearning.ai/courses/pydantic-for-llm-workflows",
-   "verified": "2026-12-09"
+   "verified": "2026-12-09",
+   "full": {
+    "whole": "10 lessons and a quiz, about 1 h 50 min, 6 code examples",
+    "adds": [],
+    "extraHours": 0,
+    "verdict": "worth",
+    "verdictText": "The roadmap already uses essentially the whole course; the model basics lesson and appendix come along with it.",
+    "certificate": "Accomplishment with DeepLearning.AI Pro",
+    "source": "https://www.deeplearning.ai/courses/pydantic-for-llm-workflows",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "dlai-rag",
@@ -48904,7 +49310,17 @@
    "gaps": "Access-controlled and multi-tenant retrieval need the separate sources listed.",
    "status": "current",
    "source": "https://www.deeplearning.ai/courses/retrieval-augmented-generation",
-   "verified": "2026-12-09"
+   "verified": "2026-12-09",
+   "full": {
+    "whole": "5 modules, about 26 h, 49 videos, 10 graded assignments, certificate with Pro",
+    "adds": [],
+    "extraHours": 0,
+    "verdict": "worth",
+    "verdictText": "The roadmap already uses all five modules across two competencies, so taking the whole course is the plan.",
+    "certificate": "Certificate with DeepLearning.AI Pro after the assessments",
+    "source": "https://www.deeplearning.ai/courses/retrieval-augmented-generation",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "dlai-safe-and-reliable-ai-via-guardrails",
@@ -48933,7 +49349,17 @@
    "why": "Teaches turning a spec into a working build with a coding agent, which is how a PM prototypes in discovery.",
    "status": "current",
    "source": "https://www.deeplearning.ai/courses/spec-driven-development-with-coding-agents",
-   "verified": "2026-12-09"
+   "verified": "2026-12-09",
+   "full": {
+    "whole": "16 short lessons and a graded quiz, about 1 h 26 m, no code labs",
+    "adds": [],
+    "extraHours": 0,
+    "verdict": "worth",
+    "verdictText": "The roadmap already takes every lesson in AI-31, so only the graded quiz is left beyond it.",
+    "certificate": "Accomplishment with DeepLearning.AI Pro",
+    "source": "https://www.deeplearning.ai/courses/spec-driven-development-with-coding-agents",
+    "verified": "2026-12-09"
+   }
   },
   {
    "type": "course",
@@ -48948,7 +49374,20 @@
    "pro": "verified",
    "duration": "11h 1m",
    "why": "Graded practice on how LLMs behave: token sampling, structured generation, grounding, reasoning, then quantisation, KV cache and production issues.",
-   "note": "Page opened 2026-12-09: Module 1 Observed behaviour, Module 2 LLM internals and attention, Module 3 Scaling and deploying; six graded assignments and the certificate need Pro. research/audit-named.md lists it as Pro."
+   "note": "Page opened 2026-12-09: Module 1 Observed behaviour, Module 2 LLM internals and attention, Module 3 Scaling and deploying; six graded assignments and the certificate need Pro. research/audit-named.md lists it as Pro.",
+   "full": {
+    "whole": "3 modules, about 11 h, 19 videos, 6 graded assignments, certificate with Pro",
+    "adds": [
+     "Module 2 explains attention, positional encoding and model layers, with a lab on interpretable attention heads.",
+     "Module 2 lab on decoding intermediate layers, showing what each layer contributes to the next token."
+    ],
+    "extraHours": 4,
+    "verdict": "optional",
+    "verdictText": "Take Module 2 only if you want to read model internals and interpretability papers with confidence; product calls do not need it.",
+    "certificate": "Certificate with DeepLearning.AI Pro",
+    "source": "https://www.deeplearning.ai/courses/transformers-in-practice/",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "docker-get-started",
@@ -49158,7 +49597,20 @@
    "gaps": "Code and regression heavy for an L3 concept target; read the named chapter only.",
    "status": "current",
    "source": "https://matheusfacure.github.io/python-causality-handbook/landing-page.html",
-   "verified": "2026-12-09"
+   "verified": "2026-12-09",
+   "full": {
+    "whole": "25 chapters in 2 parts, all in Python",
+    "adds": [
+     "Chapters 1 to 4: causal basics, randomised experiments and graphical causal models.",
+     "Chapters 8 to 12 and 14 to 16: instrumental variables, matching, propensity scores, fixed effects, synthetic control and regression discontinuity.",
+     "Part II: heterogeneous treatment effects, meta learners and debiased machine learning for personalisation."
+    ],
+    "extraHours": 40,
+    "verdict": "skip",
+    "verdictText": "Skip the rest unless you move into analytics: it is code heavy econometrics, and an AI product manager needs to know when to ask for these designs, not how to run them.",
+    "source": "https://matheusfacure.github.io/python-causality-handbook/landing-page.html",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "fairlearn-docs",
@@ -49184,7 +49636,21 @@
    "status": "current",
    "source": "https://fairmlbook.org/",
    "verified": "2026-12-09",
-   "note": "Free online under CC BY-NC-ND 4.0. Chapter 6 covers US anti-discrimination law and is optional."
+   "note": "Free online under CC BY-NC-ND 4.0. Chapter 6 covers US anti-discrimination law and is optional.",
+   "full": {
+    "whole": "9 chapters",
+    "adds": [
+     "Chapter 2: when automated decision making is legitimate at all.",
+     "Chapters 4 and 5: relative notions of fairness and causal approaches to discrimination.",
+     "Chapter 6: anti-discrimination law in one jurisdiction, and Chapter 8 a broader view of discrimination.",
+     "Chapter 9: how datasets are built and where their harms come from."
+    ],
+    "extraHours": 20,
+    "verdict": "optional",
+    "verdictText": "Add Chapters 2 and 9 for governance work, as they shape whether and how a system should be built; the causal and legal chapters are deep reference.",
+    "source": "https://fairmlbook.org/",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "fastapi-tutorial",
@@ -49545,7 +50011,21 @@
    "status": "current",
    "source": "https://huggingface.co/learn/llm-course/chapter1/1",
    "verified": "2026-12-09",
-   "note": "The page states 6-8 hours per chapter."
+   "note": "The page states 6-8 hours per chapter.",
+   "full": {
+    "whole": "12 chapters, each about a week at 6 to 8 h",
+    "adds": [
+     "Sharing models on the Hub and working with the Datasets and Tokenizers libraries (chapters 4 to 6).",
+     "Classic NLP tasks and LLM techniques in code (chapters 7 and 8).",
+     "Building and sharing model demos (chapter 9).",
+     "Advanced fine-tuning, curating high-quality datasets and building reasoning models (chapters 10 to 12)."
+    ],
+    "extraHours": 60,
+    "verdict": "optional",
+    "verdictText": "Take more chapters if you will fine-tune or curate training data yourself; dataset curation in chapters 10 to 12 is the most useful extra for evaluation work.",
+    "source": "https://huggingface.co/learn/llm-course/chapter1/1",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "hf-smol-course",
@@ -49801,7 +50281,21 @@
    "status": "current",
    "source": "https://karpathy.ai/zero-to-hero.html",
    "verified": "2026-12-09",
-   "note": "Real effort is several times the video length when coding along."
+   "note": "Real effort is several times the video length when coding along.",
+   "full": {
+    "whole": "8 lectures, about 14 h 30 m of video, series ongoing",
+    "adds": [
+     "Character-level language models from bigrams to an MLP, with training, sampling and loss (makemore parts 1 and 2).",
+     "Activation and gradient health, batch normalisation and manual backpropagation (makemore parts 3 and 4).",
+     "Building a GPT transformer from scratch in code (Let's build GPT).",
+     "Building a byte pair encoding tokeniser and why tokenisation causes model quirks."
+    ],
+    "extraHours": 35,
+    "verdict": "optional",
+    "verdictText": "Take the whole series only if you want to build models yourself; it gives deep intuition but goes beyond what an AI product lead must do.",
+    "source": "https://karpathy.ai/zero-to-hero.html",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "kohavi-book",
@@ -49814,7 +50308,22 @@
    "status": "current",
    "source": "https://www.cambridge.org/9781108724265",
    "verified": "2026-12-09",
-   "note": "Search only: the publisher page returned 403. About USD 45 paperback per search, not confirmed. A free Chapter 1 excerpt is reported but was not opened."
+   "note": "Search only: the publisher page returned 403. About USD 45 paperback per search, not confirmed. A free Chapter 1 excerpt is reported but was not opened.",
+   "full": {
+    "whole": "23 chapters in 5 parts, about 245 pages",
+    "adds": [
+     "Chapters 2 to 4: running and analysing an experiment end to end, Twyman's law and building an experimentation culture.",
+     "Chapters 7 to 9: the overall evaluation criterion, institutional memory and meta-analysis, and ethics.",
+     "Chapters 10 and 11: complementary techniques and observational causal studies when you cannot randomise.",
+     "Chapters 14 and 15: choosing a randomisation unit and ramping exposure to trade speed against risk.",
+     "Part V: variance, A/A tests, triggering, interference and long-term effects."
+    ],
+    "extraHours": 15,
+    "verdict": "worth",
+    "verdictText": "Read the whole book if you aim to lead evaluation: it is the reference you will be expected to know when judging any online test of an AI feature.",
+    "source": "https://www.cambridge.org/core/books/trustworthy-online-controlled-experiments/D97B26382EB0EB2DC2019A7A7B518F59",
+    "unverified": true
+   }
   },
   {
    "id": "kotter-8-steps",
@@ -49885,7 +50394,21 @@
    "status": "current",
    "source": "https://academy.langchain.com/courses/foundation-introduction-to-deepagents",
    "verified": "2026-12-09",
-   "note": "Modules: 1 Building a Deep Agent; 2 Execution Environment; 3 Context Management; 4 Delegation; 5 Putting It All Together (sales assistant, async sub-agents); 6 Managed Agents. No date shown."
+   "note": "Modules: 1 Building a Deep Agent; 2 Execution Environment; 3 Context Management; 4 Delegation; 5 Putting It All Together (sales assistant, async sub-agents); 6 Managed Agents. No date shown.",
+   "full": {
+    "whole": "6 modules, 46 lessons, 0.5 h of video",
+    "adds": [
+     "Module 1: building a deep agent with system prompt, tools, Model Context Protocol, threads and human approval.",
+     "Module 2: execution environments, filesystem backends and sandboxes.",
+     "Module 3: context management through summarisation, offloading, skills and memory.",
+     "Modules 5 and 6: a full sales assistant project with asynchronous subagents, and managed agents."
+    ],
+    "extraHours": 4,
+    "verdict": "optional",
+    "verdictText": "Worth it if you will specify long-running agents, as Module 3 on context management shapes cost and quality; otherwise Module 4 alone is enough.",
+    "source": "https://academy.langchain.com/courses/foundation-introduction-to-deepagents",
+    "verified": "2026-12-09"
+   }
   },
   {
    "type": "course",
@@ -49912,7 +50435,20 @@
    "status": "current",
    "source": "https://academy.langchain.com/courses/building-reliable-agents",
    "verified": "2026-12-09",
-   "note": "Complete: 23 lessons in Modules 0 to 3. The page header still shows the older name Improving Agents with Evals. Earlier URL: /courses/improving-agents-with-evals."
+   "note": "Complete: 23 lessons in Modules 0 to 3. The page header still shows the older name Improving Agents with Evals. Earlier URL: /courses/improving-agents-with-evals.",
+   "full": {
+    "whole": "3 modules plus a getting started module, 23 lessons",
+    "adds": [
+     "Module 1: datasets, evaluators, experiments, code evaluators and judging with a language model.",
+     "Module 1: decision models and running evals in continuous integration.",
+     "Module 2: pairwise evals, trajectory evals, multimodal and sandboxed evals, and a benchmark build."
+    ],
+    "extraHours": 4,
+    "verdict": "worth",
+    "verdictText": "Take it all if you aim to lead evaluation: Modules 1 and 2 give a second, free practice run at offline and agent evals before the production module.",
+    "source": "https://academy.langchain.com/courses/building-reliable-agents",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "langchain-academy-intro-langchain",
@@ -49927,7 +50463,20 @@
    "status": "current",
    "source": "https://academy.langchain.com/courses/foundation-introduction-to-langchain-python",
    "verified": "2026-12-09",
-   "note": "Replaces the older DeepLearning.AI LangChain courses (LangChain for LLM Application Development; Functions, Tools and Agents with LangChain), which predate the current agent and middleware API. No version or date on the page."
+   "note": "Replaces the older DeepLearning.AI LangChain courses (LangChain for LLM Application Development; Functions, Tools and Agents with LangChain), which predate the current agent and middleware API. No version or date on the page.",
+   "full": {
+    "whole": "3 modules, 30 lessons, 1.5 h of video, 3 projects",
+    "adds": [
+     "Module 1: models, tools, short-term memory and multimodal messages, with a small agent project.",
+     "Module 2: Model Context Protocol, context and state, and multi-agent systems, with a planner project.",
+     "Module 3 extras: dynamic agents, an email assistant project and a chat interface."
+    ],
+    "extraHours": 4,
+    "verdict": "optional",
+    "verdictText": "Short and free, so worth finishing if you want to apply agent patterns hands on; not needed if your framework-free build already covers tools and memory.",
+    "source": "https://academy.langchain.com/courses/foundation-introduction-to-langchain-python",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "langchain-academy-intro-langgraph",
@@ -49943,7 +50492,19 @@
    "status": "current",
    "source": "https://academy.langchain.com/courses/intro-to-langgraph",
    "verified": "2026-12-09",
-   "note": "No updated date or LangGraph version shown on the page. Modules: 1 Introduction (graphs, routers, agents, agents with memory); 2 State and Memory; 3 UX and Human-in-the-Loop (streaming, breakpoints, editing state, time travel); 4 Building Your Assistant (parallelisation, sub-graphs, map-reduce, research assistant); 5 Long-Term Memory (Store, profile and collection schemas); 6 Deployment."
+   "note": "No updated date or LangGraph version shown on the page. Modules: 1 Introduction (graphs, routers, agents, agents with memory); 2 State and Memory; 3 UX and Human-in-the-Loop (streaming, breakpoints, editing state, time travel); 4 Building Your Assistant (parallelisation, sub-graphs, map-reduce, research assistant); 5 Long-Term Memory (Store, profile and collection schemas); 6 Deployment.",
+   "full": {
+    "whole": "6 modules, 55 lessons, about 6 h of video, free",
+    "adds": [
+     "Module 5 long-term memory: short versus long-term memory, the LangGraph Store, and profile and collection memory schemas.",
+     "Module 6 deployment: deployment concepts, connecting to a deployment, handling double texting, and assistants."
+    ],
+    "extraHours": 2,
+    "verdict": "optional",
+    "verdictText": "Add Modules 5 and 6 only if your team adopts this framework; the roadmap teaches memory and deployment framework-neutrally elsewhere.",
+    "source": "https://academy.langchain.com/courses/intro-to-langgraph",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "langchain-academy-intro-langsmith",
@@ -49959,7 +50520,21 @@
    "status": "current",
    "source": "https://academy.langchain.com/courses/intro-to-langsmith",
    "verified": "2026-12-09",
-   "note": "Modules: 1 Tracing (basics, run types, threads); 2 Testing and Evaluation (datasets, evaluators, experiments, analysing results, optional pairwise and summary evaluators); 3 Prompt Engineering (playground, prompt hub, lifecycle); 4 Collecting Human Feedback (user feedback, annotation queues); 5 Production Observability (filtering, online evaluation, automations, monitoring, dashboards). No date shown. The URL slug says 'intro-to-langsmith'; the catalogue title is as above."
+   "note": "Modules: 1 Tracing (basics, run types, threads); 2 Testing and Evaluation (datasets, evaluators, experiments, analysing results, optional pairwise and summary evaluators); 3 Prompt Engineering (playground, prompt hub, lifecycle); 4 Collecting Human Feedback (user feedback, annotation queues); 5 Production Observability (filtering, online evaluation, automations, monitoring, dashboards). No date shown. The URL slug says 'intro-to-langsmith'; the catalogue title is as above.",
+   "full": {
+    "whole": "6 modules, 43 lessons, 7.5 h of video",
+    "adds": [
+     "Module 2: datasets, evaluators, experiments and reading experiment results, with optional pairwise and summary evaluators.",
+     "Module 3: prompt playground, prompt hub and the prompt engineering lifecycle.",
+     "Module 4: collecting user feedback and running annotation queues.",
+     "Module 5: online evaluation, automations, monitoring and custom dashboards."
+    ],
+    "extraHours": 6,
+    "verdict": "worth",
+    "verdictText": "Take it all if you aim to lead evaluation: Modules 2 to 5 are a complete hands-on loop from dataset to production monitoring.",
+    "source": "https://academy.langchain.com/courses/intro-to-langsmith",
+    "verified": "2026-12-09"
+   }
   },
   {
    "type": "course",
@@ -50013,7 +50588,20 @@
    "status": "current",
    "source": "https://academy.langchain.com/courses/production-monitoring",
    "verified": "2026-12-09",
-   "note": "37 lessons, each module has a lab and a quiz. Page lists '0 hours of video content', so no duration given here. No date shown."
+   "note": "37 lessons, each module has a lab and a quiz. Page lists '0 hours of video content', so no duration given here. No date shown.",
+   "full": {
+    "whole": "4 modules with a lab and quiz each, plus a capstone, 37 lessons",
+    "adds": [
+     "Module 1: token and cost breakdowns, tracking and viewing cost per run.",
+     "Module 2: product analytics, analysing usage trends with insights.",
+     "A capstone project that ties cost, analytics, quality and security monitoring together."
+    ],
+    "extraHours": 3,
+    "verdict": "optional",
+    "verdictText": "Modules 1 and 2 are directly useful for a product manager who must answer for agent cost and usage; take them if those topics are not covered elsewhere in your path.",
+    "source": "https://academy.langchain.com/courses/production-monitoring",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "langfuse-cost",
@@ -50107,7 +50695,20 @@
    "gaps": "Classical-ML MLOps; not specific to prompt and model deployment for LLMs.",
    "status": "current",
    "source": "https://madewithml.com/",
-   "verified": "2026-12-09"
+   "verified": "2026-12-09",
+   "full": {
+    "whole": "MLOps course in 8 sections plus a Foundations course, free, self-paced",
+    "adds": [
+     "Product and system design for ML, including objectives and evaluation planning (Design section).",
+     "Experiment tracking, tuning, evaluation and model serving (Model section).",
+     "Testing code, data and models, and versioning for reproducibility.",
+     "CI/CD workflows, jobs and services, and production monitoring."
+    ],
+    "verdict": "optional",
+    "verdictText": "Take the MLOps course if you want to see how evaluation, testing and monitoring run in a real pipeline; it is classical ML, not LLM-specific.",
+    "source": "https://madewithml.com/",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "maven-ai-evals-course",
@@ -50135,7 +50736,21 @@
    "provider": "Wes McKinney",
    "url": "https://wesmckinney.com/book/",
    "why": "The pandas creator's book, free to read online: loading, cleaning, wrangling and aggregating data with pandas 2.",
-   "note": "Open-access HTML edition updated for pandas 2.0 and Python 3.10; chapters 5-11 cover pandas (checked 2026-12-09)."
+   "note": "Open-access HTML edition updated for pandas 2.0 and Python 3.10; chapters 5-11 cover pandas (checked 2026-12-09).",
+   "full": {
+    "whole": "13 chapters and 2 appendices, free online",
+    "adds": [
+     "Python, IPython and Jupyter basics and built-in data structures (chapters 2 and 3).",
+     "NumPy arrays and vectorised computation (chapter 4, appendix A).",
+     "Plotting and time series (chapters 9 and 11).",
+     "Modelling with statsmodels and scikit-learn, and worked analysis examples (chapters 12 and 13)."
+    ],
+    "extraHours": 25,
+    "verdict": "optional",
+    "verdictText": "Read chapters 2 to 4 if your Python is shaky and chapter 13 for practice; the modelling chapter is covered by the scikit-learn course.",
+    "source": "https://wesmckinney.com/book/",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "mcp-authorization",
@@ -50350,7 +50965,16 @@
    "provider": "Microsoft Learn",
    "url": "https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/",
    "why": "A free, vendor-light beginner path: cloud computing, shared responsibility, deployment models and service types.",
-   "note": "Three modules (checked 2026-12-09)."
+   "note": "Three modules (checked 2026-12-09).",
+   "full": {
+    "whole": "Learning path of 3 modules, part 1 of a four-part series toward the Azure Fundamentals exam",
+    "adds": [],
+    "extraHours": 0,
+    "verdict": "worth",
+    "verdictText": "The roadmap already uses the whole path; the other three parts of the series prepare for an Azure exam and are not needed for this destination.",
+    "source": "https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "ms-learn-rai-principles",
@@ -50578,7 +51202,20 @@
    "status": "current",
    "source": "https://www.openintro.org/book/os/",
    "verified": "2026-12-09",
-   "note": "Free PDF (optional contribution); print sold. Edition inferred from 'os4' in links; authors not shown on the page fetched."
+   "note": "Free PDF (optional contribution); print sold. Edition inferred from 'os4' in links; authors not shown on the page fetched.",
+   "full": {
+    "whole": "9 chapters, each with a lab in R and most in Python, plus videos and slides",
+    "adds": [
+     "Chapter 8 simple linear regression: fitting a line, residuals, outliers and inference for the slope.",
+     "Chapter 9 multiple and logistic regression: model selection, checking conditions and predicting a yes or no outcome.",
+     "Regression labs in Python that build on the pandas work already done."
+    ],
+    "extraHours": 15,
+    "verdict": "optional",
+    "verdictText": "Take Chapters 8 and 9 if you want to read regression output in analyst reports with confidence; the inference chapters already cover what product decisions need.",
+    "source": "https://www.openintro.org/book/os/",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "opentelemetry-docs",
@@ -51267,7 +51904,21 @@
    "status": "current",
    "source": "https://git-scm.com/book/en/v2",
    "verified": "2026-12-09",
-   "note": "Published 2014; Git fundamentals have not changed."
+   "note": "Published 2014; Git fundamentals have not changed.",
+   "full": {
+    "whole": "10 chapters and 3 appendices, free online",
+    "adds": [
+     "Git Tools (chapter 7): stashing, interactive rebase and rewriting history, bisect for finding the commit that broke something.",
+     "Distributed workflows and maintaining a project (chapter 5) for reviewing and merging others' contributions.",
+     "Running Git on a server, hooks and configuration (chapters 4 and 8).",
+     "How Git stores objects and refs internally (chapter 10)."
+    ],
+    "extraHours": 15,
+    "verdict": "skip",
+    "verdictText": "Skip the rest: server setup, customisation and internals are engineering depth; dip into chapter 7 only when a specific need comes up.",
+    "source": "https://git-scm.com/book/en/v2",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "prodpad-now-next-later",
@@ -51556,7 +52207,17 @@
    "gaps": "The dimensionality reduction, interpretation and clustering module is under construction.",
    "status": "current",
    "source": "https://inria.github.io/scikit-learn-mooc/",
-   "verified": "2026-12-09"
+   "verified": "2026-12-09",
+   "full": {
+    "whole": "8 core modules with quizzes, plus concluding remarks, appendix and 4 modules under construction",
+    "adds": [],
+    "extraHours": 2,
+    "verdict": "worth",
+    "verdictText": "The roadmap already takes essentially the whole course; the only extras are the concluding remarks and modules still under construction.",
+    "certificate": "Optional official certification through an external site linked from the course",
+    "source": "https://inria.github.io/scikit-learn-mooc/",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "sequoia-business-plan",
@@ -51583,7 +52244,16 @@
    "status": "current",
    "source": "https://basecamp.com/shapeup",
    "verified": "2026-12-09",
-   "note": "Full text readable online; print sold."
+   "note": "Full text readable online; print sold.",
+   "full": {
+    "whole": "15 chapters in 3 parts, plus 3 appendices",
+    "adds": [],
+    "extraHours": 1,
+    "verdict": "optional",
+    "verdictText": "The roadmap already uses the whole book; the appendices on adjusting to team size and how to begin are a quick optional read.",
+    "source": "https://basecamp.com/shapeup",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "sklearn-cost-sensitive",
@@ -51637,7 +52307,21 @@
    "status": "dated",
    "source": "https://sre.google/sre-book/table-of-contents/",
    "verified": "2026-12-09",
-   "note": "2016; principles still standard. Chapters used here: 6 Monitoring Distributed Systems, 27 Reliable Product Launches at Scale."
+   "note": "2016; principles still standard. Chapters used here: 6 Monitoring Distributed Systems, 27 Reliable Product Launches at Scale.",
+   "full": {
+    "whole": "34 chapters in 5 parts, plus 6 appendices",
+    "adds": [
+     "Chapters 3 and 4: embracing risk, error budgets and setting service level objectives.",
+     "Chapters 6 and 10: monitoring distributed systems and practical alerting.",
+     "Chapter 27 reliable product launches, with the Appendix E launch checklist.",
+     "Appendices C and D: an example incident state document and an example postmortem."
+    ],
+    "extraHours": 40,
+    "verdict": "optional",
+    "verdictText": "Add Chapters 3, 4, 6 and 27 and the appendices for service levels and launches; skip the load balancing, consensus and data pipeline chapters, which are for engineers.",
+    "source": "https://sre.google/sre-book/table-of-contents/",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "sre-slo",
@@ -51650,7 +52334,16 @@
    "status": "current",
    "source": "https://sre.google/sre-book/service-level-objectives/",
    "verified": "2026-12-09",
-   "note": "2016 book; principles still standard. No LLM-specific content."
+   "note": "2016 book; principles still standard. No LLM-specific content.",
+   "full": {
+    "whole": "One book chapter in 4 sections, free online",
+    "adds": [],
+    "extraHours": 0,
+    "verdict": "worth",
+    "verdictText": "The roadmap already uses the whole chapter, which is short and directly useful for quality targets.",
+    "source": "https://sre.google/sre-book/service-level-objectives/",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "sre-workbook-canary",
@@ -51703,7 +52396,21 @@
    "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV",
    "why": "How language models are built end to end (tokenisation, architectures, training, data, alignment), as a stretch for depth.",
    "gaps": "Model building is out of scope for this destination; watch, do not build.",
-   "note": "Playlist title checked 2026-12-09; 18 videos per research/audit-named.md. The complete Spring 2025 run is https://www.youtube.com/playlist?list=PLoROMvodv4rOY23Y0BoGoBGgQ1zmU_MT_ (17 videos)."
+   "note": "Playlist title checked 2026-12-09; 18 videos per research/audit-named.md. The complete Spring 2025 run is https://www.youtube.com/playlist?list=PLoROMvodv4rOY23Y0BoGoBGgQ1zmU_MT_ (17 videos).",
+   "full": {
+    "whole": "17 lectures (Spring 2026) and five build-from-scratch assignments",
+    "adds": [
+     "Assignment 1 builds a tokenizer, transformer and training loop from scratch in PyTorch.",
+     "Systems lectures and Assignment 2 cover GPU kernels, profiling and multi-GPU parallelism.",
+     "Scaling laws (Assignment 3): fitting compute-optimal model and data sizes from small runs.",
+     "Data (Assignment 4) and alignment (Assignment 5): filtering web data, then SFT and RL-based post-training."
+    ],
+    "extraHours": 20,
+    "verdict": "skip",
+    "verdictText": "Skip the rest: it trains you to build and scale models yourself, which is research engineering, not product decisions.",
+    "source": "https://github.com/stanford-cs336/lectures",
+    "unverified": true
+   }
   },
   {
    "id": "statquest-video-index",
@@ -51859,7 +52566,21 @@
    "gaps": "Weaker than OpenIntro on choosing tests and on experimental design.",
    "status": "current",
    "source": "https://allendowney.github.io/ThinkStats/",
-   "verified": "2026-12-09"
+   "verified": "2026-12-09",
+   "full": {
+    "whole": "14 chapters as runnable Jupyter notebooks",
+    "adds": [
+     "Chapters 3 to 6 on mass, cumulative and density functions and modelling distributions, done in code.",
+     "Chapters 10 and 11 on least squares and multiple regression with Python.",
+     "Chapter 12 time series analysis, useful for reading metric trends and seasonality.",
+     "Chapter 13 survival analysis, a way to model retention and time to churn."
+    ],
+    "extraHours": 25,
+    "verdict": "optional",
+    "verdictText": "Worth the time series and survival chapters only if you end up owning retention or usage trend analysis; otherwise the chapters used are enough.",
+    "source": "https://allendowney.github.io/ThinkStats/",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "torres-customer-interviews",
@@ -51898,7 +52619,15 @@
    "status": "current",
    "source": "https://www.udacity.com/course/ab-testing--ud257",
    "verified": "2026-12-09",
-   "note": "Lessons: Overview; Policy and Ethics for Experiments; Choosing and Characterizing Metrics; Designing an Experiment; Analyzing Results. Last updated 23 May 2025 (06-resources-sf-pm.md). The page title now reads Introduction to A/B Testing."
+   "note": "Lessons: Overview; Policy and Ethics for Experiments; Choosing and Characterizing Metrics; Designing an Experiment; Analyzing Results. Last updated 23 May 2025 (06-resources-sf-pm.md). The page title now reads Introduction to A/B Testing.",
+   "full": {
+    "whole": "5 lessons, free",
+    "adds": [],
+    "verdict": "optional",
+    "verdictText": "The roadmap already uses all five lessons; only the optional final project remains, worth doing if you want a worked experiment design to show.",
+    "source": "https://www.udacity.com/course/ab-testing--ud257",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "uk-ai-playbook",
@@ -51978,7 +52707,21 @@
    "status": "current",
    "source": "https://learnwardleymapping.com/book/",
    "verified": "2026-12-09",
-   "note": "CC BY-SA 4.0; 19 chapters, long. Read only the chapters named."
+   "note": "CC BY-SA 4.0; 19 chapters, long. Read only the chapters named.",
+   "full": {
+    "whole": "19 chapters",
+    "adds": [
+     "Chapters 1 to 5: drawing a map, reading the landscape, doctrine and choosing a play.",
+     "Chapters 6 to 11: applying maps to purpose, competition and forecasting change.",
+     "Chapters 12 to 17: scenario planning and longer range strategic play.",
+     "Chapter 19 On Playing Chess: using maps to out-think competitors."
+    ],
+    "extraHours": 25,
+    "verdict": "optional",
+    "verdictText": "Take Chapters 1 to 5 if you want mapping as a regular strategy tool; the rest is long and discursive, so skip it unless strategy becomes your main job.",
+    "source": "https://learnwardleymapping.com/book/",
+    "verified": "2026-12-09"
+   }
   },
   {
    "id": "weng-extrinsic-hallucinations",

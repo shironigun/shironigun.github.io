@@ -3,7 +3,7 @@ import { ExternalIcon } from '../components/Icons';
 import { blockReason, derivedStatus, missingPrereqs, nextAction, stateOf, stepsOf, STEP_NAMES, textKey, minutesOn, rank } from './logic';
 import { update } from './store';
 import { Chip, LEVEL_NAME, PRIORITY_NAME, TIER_NAME, pillarName } from './ui';
-import { ResBox, ResRow } from './PanelKit';
+import { FullCourse, ResBox, ResRow } from './PanelKit';
 import pk from './Panel.module.css';
 import { Checkbox } from './controls';
 import { Glyph } from './canvas/nodes';
@@ -209,6 +209,7 @@ export default function CompetencyDetail({ ctx, id, back }) {
                       more={(
                         <>
                           {l.use && <p className={pk.use}>{l.use}</p>}
+                          <FullCourse full={r.full} />
                           {alt && <p className={pk.rowSub}>Free alternative: <button type="button" className={pk.rowMore} onClick={() => openItem('r', alt.id)}>{alt.title}</button></p>}
                         </>
                       )} />

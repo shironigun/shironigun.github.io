@@ -142,3 +142,24 @@
 .body { margin: 0; font-size: 14.5px; line-height: 1.65; color: var(--ink); }
 .use { margin: 0; font-size: 12px; line-height: 1.5; color: var(--graphite); }
 .box_ref .boxIcon { color: var(--graphite); }
+
+/* Take the whole course */
+.full { margin-top: 2px; font-size: 12.5px; }
+.full summary { list-style: none; cursor: pointer; }
+.full summary::-webkit-details-marker { display: none; }
+.full summary::before { content: '▸'; color: var(--graphite); margin-right: 4px; }
+.full[open] summary::before { content: '▾'; }
+.fullHead { margin: 0; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12.5px; color: var(--graphite); }
+.fullLabel { font-weight: 600; color: var(--cobalt-text); }
+.fullHours { color: var(--graphite); }
+.verdict { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--hairline-strong); }
+.verdict_worth { color: #0F6B3E; border-color: color-mix(in srgb, #1F9D5A 50%, transparent); background: color-mix(in srgb, #1F9D5A 10%, transparent); }
+.verdict_optional { color: var(--graphite); }
+.verdict_skip { color: #8A5A00; border-color: color-mix(in srgb, #C98A00 45%, transparent); }
+:global(:root[data-theme='dark']) .verdict_worth { color: #7FE0A8; }
+:global(:root[data-theme='dark']) .verdict_skip { color: #F2C14E; }
+.fullBox { display: grid; gap: 6px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--hairline); background: var(--surface); }
+.fullWhole { margin: 6px 0 2px; font-size: 12.5px; color: var(--ink); }
+.fullList { margin: 4px 0; padding-left: 18px; display: grid; gap: 3px; font-size: 12.5px; line-height: 1.5; color: var(--ink); }
+.fullVerdict { margin: 4px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--graphite); }
+.fullMeta { margin: 2px 0 0; font-size: 12px; color: var(--graphite); }
