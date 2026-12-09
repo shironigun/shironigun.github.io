@@ -1,6 +1,7 @@
 import { ExternalIcon } from '../components/Icons';
 import { update } from './store';
 import { CostBadge, TIER_NAME } from './ui';
+import { Chips, TopicChip, TypeBadge } from './PanelKit';
 import { Checkbox } from './controls';
 import v from './Views.module.css';
 
@@ -25,7 +26,7 @@ export default function ResourceDetail({ ctx, id, back }) {
     <article className={v.detail}>
       <header className={v.detailHead}>
         {back && <button type="button" className={v.backLink} onClick={back.go}>← {back.label}</button>}
-        <p className={v.crumb}>Resource · <CostBadge r={r} /></p>
+        <p className={v.crumb}><TypeBadge type={r.type} /> <CostBadge r={r} /></p>
         <h2 id="detail-title" className={v.detailTitle}>{r.title}</h2>
         <div className={v.headActions}>
           <a className={v.btnPrimary} href={r.url} target="_blank" rel="noopener noreferrer">Open resource <ExternalIcon className={v.ext} /></a>
@@ -50,13 +51,7 @@ export default function ResourceDetail({ ctx, id, back }) {
               {[...by.entries()].map(([comp, list]) => (
                 <div key={comp} className={v.teachGroup}>
                   <p className={v.teachComp}><button type="button" className={v.linkBtn} onClick={() => openItem('c', comp)}>{comp} · {idx.byId.get(comp).title}</button></p>
-                  <div className={v.chips}>
-                    {list.map((t) => (
-                      <button key={t.id} type="button" className={v.topicChip} onClick={() => openItem('t', t.id)} title={t.res?.find((x) => x.id === id)?.s || ''}>
-                        {progress.topics?.[t.id] && <span aria-hidden="true">✓ </span>}{t.t}{t.type !== 'concept' && <span className={v.chipType}>{t.type}</span>}
-                      </button>
-                    ))}
-                  </div>
+                  <Chips>{list.map((t) => <TopicChip key={t.id} t={t} state={progress.topics?.[t.id]} onClick={() => openItem('t', t.id)} />)}</Chips>
                 </div>
               ))}
             </>

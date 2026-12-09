@@ -8,6 +8,8 @@ import v from './Views.module.css';
 
 const fmtDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
+const SHORT_PILLAR = { SF: 'Foundations', PM: 'Product', AI: 'Applied AI', EV: 'Evaluation', GV: 'Governance' };
+
 export default function TodayView({ ctx }) {
   const { idx, progress, openItem, go } = ctx;
   const phase = currentPhase(idx, progress);
@@ -149,13 +151,14 @@ export default function TodayView({ ctx }) {
         <p className={v.muted}>Each cell fills as competencies are demonstrated. Select a cell to open the map at that phase.</p>
         <div className={v.matrixWrap}>
           <table className={v.matrix}>
-            <thead><tr><th scope="col"><span className="visually-hidden">Pillar</span></th>{idx.phases.map((p) => <th key={p.id} scope="col">Phase {p.id}</th>)}<th scope="col">Total</th></tr></thead>
+            <colgroup><col className={v.matrixLabel} />{idx.phases.map((p) => <col key={p.id} />)}<col /></colgroup>
+            <thead><tr><th scope="col"><span className="visually-hidden">Pillar</span></th>{idx.phases.map((p) => <th key={p.id} scope="col"><span className={v.longLabel}>Phase {p.id}</span><span className={v.shortLabel}><span aria-hidden="true">P{p.id}</span><span className="visually-hidden">Phase {p.id}</span></span></th>)}<th scope="col"><span className={v.longLabel}>Total</span><span className={v.shortLabel}><span aria-hidden="true">All</span><span className="visually-hidden">Total</span></span></th></tr></thead>
             <tbody>
               {PILLAR_ORDER.map((p) => {
                 const pp = pillarProgress(idx, progress, p);
                 return (
                   <tr key={p} className={v[`p_${p}`]}>
-                    <th scope="row"><span className={v.rowBar} aria-hidden="true" />{pillarName(idx, p)}</th>
+                    <th scope="row"><span className={v.rowBar} aria-hidden="true" /><span className={v.longLabel}>{pillarName(idx, p)}</span><span className={v.shortLabel}>{SHORT_PILLAR[p]}</span></th>
                     {idx.phases.map((phx) => {
                       const list = idx.competencies.filter((c) => c.pillar === p && c.phase === phx.id);
                       const done = list.filter((c) => stateOf(idx, progress, c.id) === 'done').length;

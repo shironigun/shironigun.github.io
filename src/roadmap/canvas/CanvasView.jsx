@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ReactFlow, ReactFlowProvider, Background, BackgroundVariant, MiniMap, Panel, useReactFlow, useViewport } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { buildLayout, dependencyEdges, SIZES } from './layout';
+import { useFontsReady } from './measure';
 import { nodeTypes, CanvasContext } from './nodes';
 import Sidebar from './Sidebar';
 import { isFiltering } from '../Filters';
@@ -76,7 +77,9 @@ function Canvas({ ctx, selected, selectedTopic, states, visible, currentPhase, i
     return () => m.removeEventListener('change', on);
   }, []);
 
-  const layout = useMemo(() => buildLayout(idx, { path, detail, pillars: filters.pillars, narrow, currentPhase }), [idx, path, detail, filters.pillars, narrow, currentPhase]);
+  const fontsV = useFontsReady();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const layout = useMemo(() => buildLayout(idx, { path, detail, pillars: filters.pillars, narrow, currentPhase }), [idx, path, detail, filters.pillars, narrow, currentPhase, fontsV]);
   const byId = useMemo(() => new Map(layout.nodes.map((n) => [n.id, n])), [layout]);
   const nextUp = useMemo(() => recommendations(idx, progress, 1)[0]?.id, [idx, progress]);
 

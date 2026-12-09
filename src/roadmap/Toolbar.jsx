@@ -69,7 +69,7 @@ export default function Toolbar({ ctx, views, view, onView, onSearch, onHelp }) 
     <header className={v.topbar}>
       <div className={v.brand}>
         <span className={v.logo} aria-hidden="true"><ViewIcon id="map" /></span>
-        <h1 className={v.brandTitle}>AI Product Manager roadmap</h1>
+        <h1 className={v.brandTitle}><span className={v.brandLong}>AI Product Manager roadmap</span><span className={v.brandShort} aria-hidden="true">AI PM roadmap</span></h1>
       </div>
 
       <nav className={v.viewNav} aria-label="Roadmap views">

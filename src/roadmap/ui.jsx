@@ -49,7 +49,7 @@ export function CostBadge({ r }) {
   return <span className={`${s.badge} ${s.badgePaid}`}>{r.price ? `Paid · ${r.price}` : 'Paid'}</span>;
 }
 
-export const TIER_NAME = { core: 'Core', recommended: 'Recommended', optional: 'Optional', alternative: 'Free alternative' };
+export const TIER_NAME = { core: 'Core', recommended: 'Recommended', optional: 'Optional', reference: 'Reference', alternative: 'Free alternative' };
 
 export function Chip({ idx, progress, id, onOpen, stateOf, label }) {
   const node = idx.byId.get(id) || idx.projById.get(id);

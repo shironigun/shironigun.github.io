@@ -73,13 +73,13 @@ export default function Sidebar({ ctx, states, visible, onPhase, onFly, currentP
                 </button>
               ))}
             </div>
-            <Segmented label="Detail" value={String(detail)} onChange={(v) => update((d) => { d.prefs.detail = { ...(d.prefs.detail || {}), [path]: Number(v) }; })} options={DETAIL} />
+            <Segmented label="Detail" value={String(detail)} onChange={(v) => update((d) => { d.prefs.detail = { ...(d.prefs.detail || {}), [path]: Number(v) }; })} options={DETAIL} vertical />
             <p className={s.sideNote}>{path === 'all' ? 'All four pillars and the shared foundations, phase by phase.' : 'This pillar on its own, with the shared foundations it builds on. Sections are its skill groups.'}</p>
           </div>
 
           <button type="button" className={s.searchBtn} onClick={openSearch}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M20 20l-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-            Find a competency or resource
+            Search the roadmap
             <span className={s.kbd} aria-hidden="true">/</span>
           </button>
 

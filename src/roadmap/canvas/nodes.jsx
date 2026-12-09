@@ -111,7 +111,7 @@ const TNode = memo(({ data }) => {
   const { idx, progress, states, rel, visible, filtering, openItem, setHover, selectedTopic } = useContext(CanvasContext);
   const t = data.topic ? idx.topicById.get(data.topic) : null;
   const label = data.label || t?.t || '';
-  const done = data.topic ? Boolean(progress.topics?.[data.topic]) || states[data.comp] === 'done' : false;
+  const done = data.topic ? progress.topics?.[data.topic] === true || states[data.comp] === 'done' : false;
   const dim = (filtering && !visible.has(data.comp)) || (rel && !rel[data.comp]);
   const tag = t?.type && TYPE_TAG[t.type];
   const open = () => (data.topic ? openItem('t', data.topic) : openItem('c', data.comp));
@@ -121,7 +121,7 @@ const TNode = memo(({ data }) => {
       <button
         type="button"
         tabIndex={-1}
-        className={[s.tnode, s['d' + data.depth], data.group ? s.tGroup : '', done ? s.tDone : '', data.side === 'left' ? s.tLeft : '', selectedTopic && selectedTopic === data.topic ? s.tSelected : ''].join(' ')}
+        className={[s.tnode, s['d' + data.depth], data.group ? s.tGroup : '', done ? s.tDone : '', !done && data.topic && progress.topics?.[data.topic] === 'learning' ? s.tLearning : '', !done && data.topic && progress.topics?.[data.topic] === 'skip' ? s.tSkip : '', data.side === 'left' ? s.tLeft : '', selectedTopic && selectedTopic === data.topic ? s.tSelected : ''].join(' ')}
         onClick={open}
         onMouseEnter={() => setHover(data.comp)}
         onMouseLeave={() => setHover(null)}
@@ -146,10 +146,10 @@ const TCluster = memo(({ data }) => {
       <div className={[s.cluster, data.side === 'left' ? s.clusterLeft : ''].join(' ')} onMouseEnter={() => setHover(data.comp)} onMouseLeave={() => setHover(null)}>
         {data.items.map((it) => {
           const tag = TYPE_TAG[it.type];
-          const done = compDone || Boolean(progress.topics?.[it.id]);
+          const done = compDone || progress.topics?.[it.id] === true;
           return (
-            <button key={it.id} type="button" tabIndex={-1} style={{ width: it.w }}
-              className={[s.chip, it.depth === 3 ? s.chip3 : s.chip2, done ? s.chipDone : '', selectedTopic === it.id ? s.tSelected : ''].join(' ')}
+            <button key={it.id} type="button" tabIndex={-1} style={{ width: it.w, height: it.h }}
+              className={[s.chip, it.depth === 3 ? s.chip3 : s.chip2, it.h > 28 ? s.chipWrap : '', done ? s.chipDone : '', !done && progress.topics?.[it.id] === 'learning' ? s.tLearning : '', !done && progress.topics?.[it.id] === 'skip' ? s.tSkip : '', selectedTopic === it.id ? s.tSelected : ''].join(' ')}
               onClick={() => openItem('t', it.id)} title={it.t} aria-label={it.t + (tag ? ', ' + tag : '') + (done ? ', done' : '')}>
               {tag && <span className={[s.tTag, s['tag_' + it.type]].join(' ')}>{tag}</span>}
               <span className={s.chipText}>{it.t}</span>

@@ -5,6 +5,7 @@
 // that grow outward from the spine, each parent centred on its children.
 
 import { PILLAR_ORDER, pillarName } from '../ui';
+import { textWidth, tagWidth, lineCount } from './measure';
 
 export const SIZES = { comp: 320, milestone: 680, project: 600 };
 const HUB_GAP = 72;        // hub edge to competency card
@@ -24,26 +25,53 @@ const CHIP_H = 28;
 const CHIP_GAP = 6;
 const BOX_PAD = 10;
 
-// Pack sub-topic chips into rows inside a fixed-width box (no truncation: long chips take a row).
+const SLACK = 6;           // safety margin on measured text
+const CHIP_LINE = 17;
+
+// Pack sub-topic chips into rows inside a fixed-width box. Chips are sized to their measured
+// text; a chip too long for the box wraps onto more lines and grows taller, never truncates.
 function packChips(items) {
-  const inner = BOX_W - BOX_PAD * 2;
-  let rowsN = 1;
+  const inner = BOX_W - BOX_PAD * 2 - 2;
+  const rowsH = [];
   let line = 0;
+  let rowH = 0;
   const out = items.map((it) => {
-    const w = Math.min(inner, Math.ceil(it.t.length * (it.depth === 3 ? 7.4 : 7.9)) + (it.type && it.type !== 'concept' ? 72 : 28));
-    if (line && line + CHIP_GAP + w > inner) { rowsN += 1; line = 0; }
+    const size = it.depth === 3 ? 12.5 : 13;
+    const tag = tagWidth(it.type);
+    const chrome = 20 + (tag ? tag + 6 : 0) + SLACK;
+    let w = textWidth(it.t, size, 500) + chrome;
+    let h = CHIP_H;
+    if (w > inner) {
+      const lines = lineCount(it.t, inner - chrome, size, 500);
+      w = inner;
+      h = Math.max(CHIP_H, lines * CHIP_LINE + 11);
+    }
+    if (line && line + CHIP_GAP + w > inner) { rowsH.push(rowH); line = 0; rowH = 0; }
     line += (line ? CHIP_GAP : 0) + w;
-    return { ...it, w };
+    rowH = Math.max(rowH, h);
+    return { ...it, w, h };
   });
-  return { items: out, w: BOX_W, h: BOX_PAD * 2 + rowsN * CHIP_H + (rowsN - 1) * CHIP_GAP };
+  rowsH.push(rowH);
+  const h = BOX_PAD * 2 + 2 + rowsH.reduce((a, b) => a + b, 0) + (rowsH.length - 1) * CHIP_GAP;
+  return { items: out, w: BOX_W, h };
 }
 
-const textW = (s, px) => Math.ceil(s.length * px);
-export const topicNodeWidth = (n) => Math.max(120, textW(n.t, 8.4) + (n.type && n.type !== 'concept' && n.type !== 'group' ? 80 : 36));
-export const hubWidth = (name) => Math.max(240, textW(name, 9.6) + 120);
+// Main topic node: 12px padding each side, 1px borders, type tag + 8px gap, room for the done tick.
+export const topicNodeWidth = (n, { weight = 600, size = 14 } = {}) => {
+  const tag = n.type && n.type !== 'concept' && n.type !== 'group' ? tagWidth(n.type) + 8 : 0;
+  return Math.max(120, textWidth(n.t, size, weight) + 26 + tag + 20 + SLACK);
+};
+// Section hub: display type, padding 18 + 14, the done/total count and gaps.
+export const hubWidth = (name) => Math.max(240, textWidth(name, 16, 600, { display: true }) + 32 + 56 + 24 + SLACK * 2);
+// Competency card: the title wraps in the card (320 minus padding and the status ring).
+// Phase milestone: borders, padding, the badge row, the name and the focus line, wrapped to the card width.
+export function milestoneHeight(ph, w) {
+  const inner = w - 50;
+  return Math.max(MILESTONE_H, Math.ceil(5 + 40 + 21 + 6 + lineCount(ph.name, inner, 30, 700) * 35 + 6 + (ph.focus ? lineCount(ph.focus, inner, 14, 400) * 21 : 0) + SLACK));
+}
 export function compHeight(c, inline) {
-  const lines = Math.max(1, Math.ceil(textW(c.title, 8.6) / 250));
-  let h = 26 + Math.min(3, lines) * 22 + 12 + 18 + 14;
+  const lines = lineCount(c.title, SIZES.comp - 32 - 30, 16, 600);
+  let h = 26 + lines * 22 + 12 + 18 + 14 + 10;
   if (inline && c.topics?.length) h += 8 + Math.ceil(c.topics.length / 3) * 24;
   return Math.round(h);
 }
@@ -128,9 +156,10 @@ export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narro
     const projects = idx.projects.filter((p) => p.phase === ph.id && (path === 'all' ? !pillars.length : p.competencies.some((x) => idx.byId.get(x)?.pillar === path)));
     if (!inPhase.length && !projects.length) continue;
     const top = y;
-    place({ id: `ms-${ph.id}`, type: 'milestone', position: { x: -W.milestone / 2, y }, data: { phase: ph, w: W.milestone, path }, width: W.milestone, height: MILESTONE_H });
+    const msH = milestoneHeight(ph, W.milestone);
+    place({ id: `ms-${ph.id}`, type: 'milestone', position: { x: -W.milestone / 2, y }, data: { phase: ph, w: W.milestone, path }, width: W.milestone, height: msH });
     spine.push(`ms-${ph.id}`); spinePhase.push(ph.id);
-    y += MILESTONE_H + 80;
+    y += msH + 80;
 
     // Sections: pillars in the combined path, skill groups (in curriculum order) in a pillar path.
     const sections = [];
@@ -188,9 +217,10 @@ export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narro
     }
 
     for (const pr of projects) {
-      place({ id: pr.id, type: 'project', position: { x: -W.project / 2, y }, data: { id: pr.id, w: W.project }, width: W.project, height: PROJECT_H });
+      const prH = Math.max(PROJECT_H, Math.ceil(4 + 32 + 16 + 2 + lineCount(pr.name, W.project - 92, 18, 700) * 23 + 2 + lineCount('Unlocks when 12 prerequisites are met', W.project - 92, 13, 400) * 18 + SLACK));
+      place({ id: pr.id, type: 'project', position: { x: -W.project / 2, y }, data: { id: pr.id, w: W.project }, width: W.project, height: prH });
       spine.push(pr.id); spinePhase.push(ph.id);
-      y += PROJECT_H + BLOCK;
+      y += prH + BLOCK;
     }
     phaseBounds[ph.id] = { top, bottom: y };
     y += PHASE_GAP - BLOCK;
@@ -243,15 +273,16 @@ export function buildResourceLayout(idx, { scope = 'all', focus = [], phase = 1,
       const box = packChips(ts.map((tp) => ({ id: tp.id, t: tp.t, type: tp.type, depth: 2 })));
       return { comp, label: comp + ' · ' + idx.byId.get(comp).title, box, h: Math.max(NODE_H, box.h) };
     });
-    const h = Math.max(132, rows.reduce((a, rw) => a + rw.h + TOPIC_GAP, -TOPIC_GAP));
-    nodes.push({ id: 'res-' + r.id, type: 'resource', position: { x: -w / 2, y: y + Math.max(0, (h - 132) / 2) }, data: { res: r.id, w, count: topics.length }, width: w, height: 132 });
+    const rh = 28 + 2 + 16 + 6 + lineCount(r.title, w - 38, 17, 700) * 21 + 6 + lineCount(r.provider + ' · teaches ' + topics.length + ' topics', w - 38, 13, 400) * 18 + SLACK;
+    const h = Math.max(rh, rows.reduce((a, rw) => a + rw.h + TOPIC_GAP, -TOPIC_GAP));
+    nodes.push({ id: 'res-' + r.id, type: 'resource', position: { x: -w / 2, y: y + Math.max(0, (h - rh) / 2) }, data: { res: r.id, w, count: topics.length }, width: w, height: rh });
     if (prev) edges.push({ id: 'rs-' + i, source: prev, target: 'res-' + r.id, sourceHandle: 'b', targetHandle: 't', type: 'straight', className: 'rm-spine', focusable: false, selectable: false });
     prev = 'res-' + r.id;
     const gx = dir > 0 ? w / 2 + 72 : -w / 2 - 72;
     let gy = y;
     for (const rw of rows) {
       const pillar = idx.byId.get(rw.comp).pillar;
-      const gw = Math.max(220, Math.ceil(rw.label.length * 8.2) + 36);
+      const gw = Math.max(220, topicNodeWidth({ t: rw.label }, { weight: 700 }));
       const gid = 'rg-' + r.id + '-' + rw.comp;
       nodes.push({ id: gid, type: 'tnode', position: { x: dir > 0 ? gx : gx - gw, y: gy }, data: { label: rw.label, comp: rw.comp, pillar, depth: 1, side: dir > 0 ? 'right' : 'left', w: gw, group: true }, width: gw, height: NODE_H });
       edges.push({ id: 're-' + gid, source: 'res-' + r.id, target: gid, sourceHandle: dir > 0 ? 'r' : 'l', targetHandle: dir > 0 ? 'l' : 'r', type: 'smoothstep', pathOptions: { borderRadius: 10 }, className: 'rm-branch rm-p-' + pillar, focusable: false, selectable: false });

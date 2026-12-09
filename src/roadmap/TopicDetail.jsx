@@ -1,23 +1,40 @@
-import { ExternalIcon } from '../components/Icons';
 import { update } from './store';
-import { CostBadge, pillarName } from './ui';
-import { Checkbox } from './controls';
+import { pillarName } from './ui';
+import { Chips, Lead, ResBox, ResRow, StatusSwitch, TopicChip, splitByCost, useDescription } from './PanelKit';
 import v from './Views.module.css';
+import pk from './Panel.module.css';
 
 const TYPE = { concept: 'Concept', skill: 'Skill', tool: 'Tool', framework: 'Framework', standard: 'Standard', law: 'Law', practice: 'Practice' };
+const STATUS = [
+  { value: 'todo', label: 'To learn' },
+  { value: 'learning', label: 'Learning', icon: '◔' },
+  { value: 'done', label: 'Done', icon: '✓' },
+  { value: 'skip', label: 'Skip' },
+];
+const toValue = (s) => (s === true ? 'done' : s === 'learning' || s === 'skip' ? s : 'todo');
+const MSG = { todo: 'Set back to “to learn”.', learning: 'Marked as learning.', done: 'Marked as learned.', skip: 'Skipped.' };
 
 // A single topic, skill, tool or standard from a competency's tree: what teaches it, where it sits.
 export default function TopicDetail({ ctx, id, back }) {
   const { idx, progress, openItem } = ctx;
   const t = idx.topicById.get(id);
+  const desc = useDescription(id);
   if (!t) return null;
   const c = idx.byId.get(t.comp);
   const trail = [];
   for (let p = t.parent; p; p = idx.topicById.get(p)?.parent) trail.unshift(idx.topicById.get(p));
   const kids = (t.kids || []).map((k) => idx.topicById.get(k.id)).filter(Boolean);
-  const done = Boolean(progress.topics?.[id]);
+  const status = toValue(progress.topics?.[id]);
   const elsewhere = [...idx.topicById.values()].filter((x) => x.id !== id && x.t.toLowerCase() === t.t.toLowerCase());
   const res = (t.resolvedRes || []).map((r) => ({ ...r, r: idx.resById.get(r.id) })).filter((x) => x.r);
+  const { free, paid } = splitByCost(res, (x) => x.r);
+  const inherited = !t.own ? `Taught as part of ${trail.length ? `“${trail[trail.length - 1].t}”` : 'the competency'}: the same sections cover it.` : null;
+  const setStatus = (val) => update((d) => {
+    d.topics = { ...(d.topics || {}) };
+    if (val === 'todo') delete d.topics[id];
+    else d.topics[id] = val === 'done' ? true : val;
+  }, { toast: MSG[val] });
+  const row = ({ r, s }) => <ResRow key={r.id + s} r={r} part={s} done={Boolean(progress.resources[r.id])} onDetails={() => openItem('r', r.id)} />;
 
   return (
     <article className={`${v.detail} ${v[`p_${c.pillar}`]}`}>
@@ -31,35 +48,22 @@ export default function TopicDetail({ ctx, id, back }) {
         <h2 id="detail-title" className={v.detailTitle}>{t.t}</h2>
         <div className={v.headActions}>
           <span className={v.typeBadge}>{TYPE[t.type] || 'Topic'}</span>
-          <Checkbox checked={done} onChange={(on) => update((d) => { d.topics = { ...(d.topics || {}) }; if (on) d.topics[id] = true; else delete d.topics[id]; }, { toast: on ? `Marked “${t.t}” as learned.` : 'Unmarked.' })}>I have learned this</Checkbox>
+          <StatusSwitch label="Your status for this topic" value={status} options={STATUS} onChange={setStatus} />
         </div>
       </header>
       <div className={v.panel}>
+        {desc === null ? <div aria-hidden="true"><div className={pk.skeleton} /><div className={pk.skeleton} style={{ width: '70%' }} /></div> : <Lead>{desc}</Lead>}
         <h3 className={v.h3}>Where to learn it</h3>
-        {!t.own && <p className={v.muted}>Taught as part of {trail.length ? `“${trail[trail.length - 1].t}”` : 'the competency'}: the same sections cover it.</p>}
         {res.length === 0 ? <p className={v.muted}>The competency's core resources cover this.</p> : (
-          <ul className={v.resList}>
-            {res.map(({ r, s }) => (
-              <li key={r.id + s} className={`${v.resItem} ${progress.resources[r.id] ? v.resDone : ''}`}>
-                <div className={v.resBody}>
-                  <p className={v.resUse}>{s || 'Relevant sections'}</p>
-                  <p className={v.resFrom}><a href={r.url} target="_blank" rel="noopener noreferrer">{r.title}<ExternalIcon className={v.ext} /></a></p>
-                  <p className={v.resMeta}><CostBadge r={r} /> <span>{r.provider}</span><button type="button" className={v.linkBtn} onClick={() => openItem('r', r.id)}>Everything this resource teaches</button></p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <>
+            {free.length > 0 && <ResBox title="Free resources" icon="♥" tone="free" note={inherited}>{free.map(row)}</ResBox>}
+            {paid.length > 0 && <ResBox title="Paid and Pro resources" icon="★" tone="paid" note={free.length ? null : inherited}>{paid.map(row)}</ResBox>}
+          </>
         )}
         {kids.length > 0 && (
           <>
             <h3 className={v.h3}>Inside this topic <span className={v.count}>{kids.length}</span></h3>
-            <div className={v.chips}>
-              {kids.map((k) => (
-                <button key={k.id} type="button" className={v.topicChip} onClick={() => openItem('t', k.id)}>
-                  {progress.topics?.[k.id] && <span aria-hidden="true">✓ </span>}{k.t}{k.type !== 'concept' && <span className={v.chipType}>{TYPE[k.type]}</span>}
-                </button>
-              ))}
-            </div>
+            <Chips>{kids.map((k) => <TopicChip key={k.id} t={k} state={progress.topics?.[k.id]} onClick={() => openItem('t', k.id)} />)}</Chips>
           </>
         )}
         <h3 className={v.h3}>Part of</h3>

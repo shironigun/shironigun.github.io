@@ -128,7 +128,7 @@ export function Switch({ checked, onChange, children }) {
 }
 
 // Radio group with roving tabindex and arrow keys.
-export function Segmented({ label, value, options, onChange }) {
+export function Segmented({ label, value, options, onChange, vertical = false }) {
   const id = useId();
   const onKey = (e, i) => {
     if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
@@ -140,7 +140,7 @@ export function Segmented({ label, value, options, onChange }) {
   return (
     <div className={c.segWrap}>
       <span className={c.label} id={`${id}-l`}>{label}</span>
-      <div className={c.segmented} role="radiogroup" aria-labelledby={`${id}-l`}>
+      <div className={`${c.segmented} ${vertical ? c.segVertical : ''}`} role="radiogroup" aria-orientation={vertical ? 'vertical' : 'horizontal'} aria-labelledby={`${id}-l`}>
         {options.map((o, i) => (
           <button key={o.value} id={`${id}-${i}`} type="button" role="radio" aria-checked={value === o.value} tabIndex={value === o.value ? 0 : -1}
             onClick={() => onChange(o.value)} onKeyDown={(e) => onKey(e, i)}>{o.label}</button>

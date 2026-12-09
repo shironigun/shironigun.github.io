@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import { ExternalIcon } from '../components/Icons';
 import { blockReason, derivedStatus, missingPrereqs, nextAction, stateOf, stepsOf, STEP_NAMES, textKey, minutesOn, rank } from './logic';
 import { update } from './store';
-import { Chip, CostBadge, LEVEL_NAME, PRIORITY_NAME, TIER_NAME, pillarName } from './ui';
+import { Chip, LEVEL_NAME, PRIORITY_NAME, TIER_NAME, pillarName } from './ui';
+import { ResBox, ResRow } from './PanelKit';
+import pk from './Panel.module.css';
 import { Checkbox } from './controls';
 import { Glyph } from './canvas/nodes';
 import SessionLog from './SessionLog';
@@ -37,7 +39,7 @@ function TreeList({ list, progress, openItem, depth = 1 }) {
       {list.map((n) => (
         <li key={n.id}>
           <button type="button" className={v.treeItem} onClick={() => openItem('t', n.id)}>
-            {progress.topics?.[n.id] ? <span className={v.treeDone} aria-label="learned">✓</span> : <span className={v.treeDot} aria-hidden="true" />}
+            {progress.topics?.[n.id] === true ? <span className={v.treeDone} aria-label="learned">✓</span> : <span className={v.treeDot} aria-hidden="true" />}
             <span>{n.t}</span>
             {TYPE_TAG[n.type] && <span className={v.chipType}>{TYPE_TAG[n.type]}</span>}
           </button>
@@ -86,7 +88,7 @@ export default function CompetencyDetail({ ctx, id, back }) {
       { toast: `Demonstrated: ${c.title}.${unlocks.length ? ` Unlocks ${unlocks.join(', ')}.` : ''}`, undo: true });
   };
 
-  const byTier = ['core', 'recommended', 'optional'].map((t) => ({ t, items: c.learn.filter((l) => l.tier === t) })).filter((g) => g.items.length);
+  const byTier = ['core', 'recommended', 'optional', 'reference'].map((t) => ({ t, items: c.learn.filter((l) => l.tier === t) })).filter((g) => g.items.length);
   const dependents = idx.dependents.get(id) || [];
   const projects = idx.projectsOf.get(id) || [];
   const canDemonstrate = steps.done[1] && steps.done[2] && steps.done[3] && !steps.done[4];
@@ -195,30 +197,24 @@ export default function CompetencyDetail({ ctx, id, back }) {
               </details>
             )}
             {byTier.map(({ t, items }) => (
-              <div key={t} className={v.tierGroup}>
-                <p className={`${v.tierName} ${v[`tier_${t}`]}`}>{TIER_NAME[t]}{t === 'core' ? ' · needed for the Learn step' : ''}</p>
-                <ul className={v.resList}>
-                  {items.map((l) => {
-                    const r = idx.resById.get(l.res);
-                    const alt = l.free && idx.resById.get(l.free);
-                    const done = Boolean(progress.resources[r.id]);
-                    return (
-                      <li key={l.res} className={`${v.resItem} ${done ? v.resDone : ''}`}>
-                        <Checkbox checked={done} label={`Mark ${r.title} completed`} onChange={() => edit((e, d) => { if (done) delete d.resources[r.id]; else d.resources[r.id] = true; })} />
-                        <div className={v.resBody}>
-                          <p className={v.resUse}>{l.use}</p>
-                          <p className={v.resFrom}>
-                            <a href={r.url} target="_blank" rel="noopener noreferrer">{r.title}<ExternalIcon className={v.ext} /></a>
-                          </p>
-                          <p className={v.resMeta}><CostBadge r={r} /> <span>{r.provider}</span>{r.duration && <span>· {r.duration} in full</span>}
-                            <button type="button" className={v.linkBtn} onClick={() => openItem('r', r.id)}>Details</button></p>
-                          {alt && <p className={v.resMeta}>Free alternative: <button type="button" className={v.linkBtn} onClick={() => openItem('r', alt.id)}>{alt.title}</button></p>}
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
+              <ResBox key={t} tone={t === 'core' ? 'free' : t === 'recommended' ? 'topics' : t === 'optional' ? 'paid' : 'ref'} icon={t === 'core' ? '●' : t === 'recommended' ? '◐' : t === 'optional' ? '○' : '▤'}
+                title={`${TIER_NAME[t]}${t === 'core' ? ' · needed for the Learn step' : t === 'reference' ? ' · docs to look things up in' : ''}`}>
+                {items.map((l) => {
+                  const r = idx.resById.get(l.res);
+                  const alt = l.free && idx.resById.get(l.free);
+                  const done = Boolean(progress.resources[r.id]);
+                  return (
+                    <ResRow key={l.res} r={r} done={done} onDetails={() => openItem('r', r.id)}
+                      control={<Checkbox checked={done} label={`Mark ${r.title} completed`} onChange={() => edit((e, d) => { if (done) delete d.resources[r.id]; else d.resources[r.id] = true; })} />}
+                      more={(
+                        <>
+                          {l.use && <p className={pk.use}>{l.use}</p>}
+                          {alt && <p className={pk.rowSub}>Free alternative: <button type="button" className={pk.rowMore} onClick={() => openItem('r', alt.id)}>{alt.title}</button></p>}
+                        </>
+                      )} />
+                  );
+                })}
+              </ResBox>
             ))}
             <Checkbox checked={Boolean(entry.learned)} onChange={(val) => edit((e) => { e.learned = val; })}>I learned this another way (counts as the Learn step)</Checkbox>
           </>

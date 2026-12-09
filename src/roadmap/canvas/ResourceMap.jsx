@@ -2,6 +2,7 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { ReactFlow, ReactFlowProvider, Background, BackgroundVariant, Panel, useReactFlow, useViewport } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { buildResourceLayout } from './layout';
+import { useFontsReady } from './measure';
 import { nodeTypes, CanvasContext } from './nodes';
 import { currentPhase } from '../logic';
 import s from './Canvas.module.css';
@@ -25,7 +26,9 @@ function Zoom() {
 function Map({ ctx, scope, cost, states }) {
   const { idx, progress, openItem } = ctx;
   const phase = currentPhase(idx, progress);
-  const layout = useMemo(() => buildResourceLayout(idx, { scope, focus: progress.focus, phase, cost }), [idx, scope, progress.focus, phase, cost]);
+  const fontsV = useFontsReady();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const layout = useMemo(() => buildResourceLayout(idx, { scope, focus: progress.focus, phase, cost }), [idx, scope, progress.focus, phase, cost, fontsV]);
   const [hover, setHover] = useState(null);
   const value = useMemo(() => ({ idx, progress, states, rel: null, visible: new Set(), filtering: false, openItem, selected: null, selectedTopic: null, setHover, onFocusNode: () => {} }),
     [idx, progress, states, openItem]);

@@ -35,6 +35,18 @@ export function sanitize(raw, cur) {
   const compIds = new Set(cur.competencies.map((c) => c.id));
   const resIds = new Set(cur.resources.map((r) => r.id));
   const projIds = new Set(cur.projects.map((p) => p.id));
+  // v1.3 merged EV-06 (quality dimensions) into EV-03: keep its notes and evidence there.
+  const MERGED = { 'EV-06': 'EV-03' };
+  raw = { ...raw, comps: { ...(raw.comps || {}) } };
+  for (const [from, to] of Object.entries(MERGED)) {
+    const old = raw.comps[from];
+    if (!old || compIds.has(from) || !compIds.has(to)) continue;
+    const into = { ...(raw.comps[to] || {}) };
+    const carry = [old.notes, old.evidence].filter((x) => typeof x === 'string' && x.trim()).join('\n');
+    if (carry) into.notes = [into.notes, `From ${from} (merged into ${to}):\n${carry}`].filter(Boolean).join('\n\n');
+    raw.comps[to] = into;
+    delete raw.comps[from];
+  }
   for (const [id, e] of Object.entries(raw.comps || {})) {
     if (!e || typeof e !== 'object') continue;
     const entry = {
@@ -55,7 +67,7 @@ export function sanitize(raw, cur) {
   const topicIds = new Set();
   const walk = (list) => { for (const n of list || []) { if (n.id) topicIds.add(n.id); walk(n.kids); } };
   cur.competencies.forEach((c) => walk(c.tree));
-  for (const [id, v] of Object.entries(raw.topics || {})) if (v === true && topicIds.has(id)) out.topics[id] = true;
+  for (const [id, v] of Object.entries(raw.topics || {})) if ((v === true || v === 'learning' || v === 'skip') && topicIds.has(id)) out.topics[id] = v;
   for (const [id, e] of Object.entries(raw.projects || {})) {
     if (!projIds.has(id) || !e) continue;
     out.projects[id] = {
