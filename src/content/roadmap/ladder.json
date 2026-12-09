@@ -1,13 +1,13 @@
 {
  "meta": {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "researched": "2026-12-09",
   "title": "Career ladder",
   "statement": "From Associate PM to VP or Head of AI Product. Each rung is a real job level: what tech giants and AI companies ask for, the titles they use for it, the part of this roadmap it needs, and what you have to show at work.",
   "caveats": [
    "No company publishes an official PM level map. Level codes come from levels.fyi, job postings, practitioner write-ups and anonymous forums, and they disagree at Senior and above, so they are shown as commonly mapped, not as fact.",
    "Years overlap between rungs: postings ask 4 to 10 years for the same Group PM title. Scope and evidence separate the rungs; years are a range.",
-   "From Senior up, promotion is decided on the show half: scope, track record and the people you lead. Finishing the roadmap covers the learn half up to Director and Principal; VP asks Lead on leadership competencies that only the job teaches.",
+   "From Senior up, promotion is decided on the show half: scope, track record and the people you lead. Finishing the roadmap covers the learn half up to Director and Principal; VP's Lead on leadership is shown on the job (the VP show items), not taught here.",
    "Evaluation and responsible AI are specialisms within these rungs, not ladders of their own: they appear as title variants.",
    "The level each rung asks of each competency is set by hand from career-ladder research (public PM job families, practitioner write-ups and AI PM postings), not from the roadmap phase: the management track keeps judgement high and hands-on depth at Apply or below after Senior, and the individual track keeps depth rising to the target."
   ],
@@ -84,7 +84,7 @@
     "Google": "L3",
     "Meta": "IC3",
     "Microsoft": "59",
-    "Amazon": "L4",
+    "Amazon": "None (PM starts at L5)",
     "Apple": "ICT2"
    },
    "yoe": "0-2 years",
@@ -92,13 +92,13 @@
    "show": [
     "Features shipped with a senior PM's guidance",
     "Clear specs and written documents others act on",
-    "One AI feature or project whose test set and failure analysis you built, with guidance"
+    "One AI feature or project whose failure analysis you did, using a test set you helped build, with guidance"
    ],
    "gate": "You set the roadmap for an area instead of executing someone else's, and make product decisions on your own.",
    "note": "Only the AI product family hires at this rung: no evaluation or governance APM postings were found. Some Google APM variants list AI/ML project work as a minimum.",
    "outlook": {
     "tag": "Near term",
-    "text": "The World Economic Forum expects software tester roles to shrink 16% by 2030, and testers to have fewer close pathways into growing roles by 2032 than today (Future of Jobs Report 2027, pp. 22 and 70-75). This rung and the next are easier to reach now than later."
+    "text": "The World Economic Forum expects software tester roles to shrink 16% by 2032, and testers to have fewer close pathways into growing roles by 2032 than today (Future of Jobs Report 2027, pp. 22 and 70-75). This rung and the next are easier to reach now than later."
    }
   },
   {
@@ -132,7 +132,7 @@
    "note": "Frontier labs use the flat title Product Manager at every level, so the title alone does not show the rung there.",
    "outlook": {
     "tag": "Near term",
-    "text": "The World Economic Forum expects software tester roles to shrink 16% by 2030, and testers to have fewer close pathways into growing roles by 2032 than today (Future of Jobs Report 2027, pp. 22 and 70-75). This rung and the next are easier to reach now than later."
+    "text": "The World Economic Forum expects software tester roles to shrink 16% by 2032, and testers to have fewer close pathways into growing roles by 2032 than today (Future of Jobs Report 2027, pp. 22 and 70-75). This rung and the next are easier to reach now than later."
    }
   },
   {
@@ -320,13 +320,12 @@
     "Hire and onboard a manager of product managers",
     "Run an operating cadence (planning, reviews, metrics) for several teams"
    ],
-   "target": 4,
+   "target": 3,
    "priority": "I",
    "levels": {
     "6": 3
    },
    "related": [
-    "PM-21",
     "PM-19",
     "PM-18"
    ],
@@ -368,15 +367,16 @@
      "tier": "reference"
     }
    ],
-   "exercise": "For a fictional dealership CRM company growing from one product team to five (core CRM, AI assistant, data platform, integrations, evaluation and quality), design the product organisation: team boundaries, who reports to whom, spans of control and where the AI evaluation specialists sit. Write a one-page product career ladder (APM to Group PM) with observable signals per rung, then calibrate four fictional PM profiles against it and record the reasoning. Finish with the operating cadence for the org: planning, monthly business review, metrics and who decides what.",
+   "exercise": "For a fictional dealership CRM company growing from one product team to five (core CRM, AI assistant, data platform, integrations, evaluation and quality), design the product organisation: team boundaries, who reports to whom, spans of control and where the AI evaluation specialists sit. Write a one-page product career ladder (APM to Group PM) with observable signals per rung, then calibrate four fictional PM profiles against it and record the reasoning. Finish with the operating cadence for the org: planning, monthly business review, metrics and who decides what. Then write the hiring scorecard and interview loop for a Group PM to lead the AI assistant and evaluation teams, and a 90-day onboarding plan.",
    "criteria": [
     "The org design names every team's mission, its manager and the decisions it owns, with spans of control between 4 and 8 and the reason for each exception",
     "The career ladder has at least three observable signals per rung that separate it from the rung below",
     "Each calibration names the rung, the evidence for it and one thing that would move the person up",
     "The operating cadence lists each meeting with its purpose, inputs, decision owner and frequency",
-    "A peer or manager reviewed the design and the note records what changed because of it"
+    "A peer or manager reviewed the design and the note records what changed because of it",
+    "The scorecard has at least four observable signals for managing managers, each interview owns one signal, and the onboarding plan names the first decisions the new manager owns"
    ],
-   "evidence": "Org design, career ladder, calibration notes and operating cadence (fictional company), with review notes.",
+   "evidence": "Org design, career ladder with calibrations, hiring scorecard and onboarding plan, and operating cadence (fictional company), with review notes.",
    "projects": [],
    "forYou": "This comes after Senior and Group PM. Until then, the useful practice is helping your manager with hiring loops, writing role expectations and running planning for more than one team.",
    "industry": "Director postings ask for years of managing managers (one asks 5+ of direct PM management), and promotion to Director is described as becoming a manager of leads.",
@@ -475,6 +475,16 @@
       }
      ],
      "id": "LD-01/career-ladders-and-calibration"
+    },
+    {
+     "t": "Hiring and onboarding managers",
+     "type": "practice",
+     "id": "LD-01/hiring-and-onboarding-managers",
+     "res": [
+      {
+       "id": "lenny-managing-managers"
+      }
+     ]
     }
    ]
   },
@@ -492,15 +502,12 @@
     "Set a yearly product budget and reforecast it when results change",
     "Decide to stop or sunset a product with a clear case and a plan for the customers"
    ],
-   "target": 4,
+   "target": 3,
    "priority": "I",
    "levels": {
     "6": 3
    },
-   "related": [
-    "PM-14",
-    "PM-04"
-   ],
+   "related": [],
    "hours": 28,
    "topics": [
     "Annual financial plan and budget",
@@ -538,12 +545,17 @@
      "res": "mtp-sunsetting-product",
      "use": "Use as the checklist when retiring a product.",
      "tier": "reference"
+    },
+    {
+     "res": "a16z-new-business-of-ai",
+     "tier": "recommended",
+     "use": "The gross-margin section: how inference and human support costs sit in cost of revenue."
     }
    ],
    "exercise": "For a fictional dealership CRM company with four products (core CRM, AI assistant, analytics add-on, a legacy desktop tool), build a one-page portfolio view with made-up revenue, growth, gross margin and cost to serve, including model inference cost for the AI assistant. Propose next year's investment split across core, adjacent and new bets, write a two-page business case for one new AI bet with a kill criterion, and write a sunset case for the legacy tool. Then reforecast after one quarter in which AI usage doubles and inference cost per conversation falls by a third.",
    "criteria": [
     "The portfolio view shows revenue, growth, gross margin and cost to serve for every product, with the assumptions stated",
-    "The investment split names a percentage per horizon and the reason, and says what is not funded",
+    "The investment split names a percentage and a budget per horizon and the reason, and says what is not funded",
     "The business case has costs, benefits, the top three risks and a measurable kill criterion with a date",
     "The sunset case covers customer impact, migration, revenue at risk and the communication plan",
     "The reforecast changes at least one decision and explains why"
@@ -557,9 +569,7 @@
     "PM-14",
     "PM-04"
    ],
-   "recommended": [
-    "PM-14"
-   ],
+   "recommended": [],
    "tree": [
     {
      "t": "Annual financial plan and budget",
@@ -648,6 +658,19 @@
       }
      ],
      "id": "LD-02/sunsetting-products"
+    },
+    {
+     "t": "Reading a product P&L",
+     "type": "skill",
+     "id": "LD-02/reading-a-product-p-l",
+     "res": [
+      {
+       "id": "a16z-new-business-of-ai"
+      },
+      {
+       "id": "a16z-16-startup-metrics"
+      }
+     ]
     }
    ]
   },
@@ -661,19 +684,17 @@
    "outcomes": [
     "Write a company-level AI product strategy with a diagnosis, guiding choices and coherent actions",
     "Turn it into a narrative memo that executives can read, question and decide on",
-    "Run an operating review that ties the strategy to metrics, owners and decisions",
+    "Turn the strategy into the input metrics and owners the LD-01 operating review tracks",
     "Answer board questions about AI: value, cost, risk, competition and talent",
     "Say clearly what the company will not do with AI, and why"
    ],
-   "target": 4,
+   "target": 3,
    "priority": "I",
    "levels": {
     "6": 3
    },
    "related": [
-    "PM-02",
     "PM-19",
-    "PM-18",
     "GV-07"
    ],
    "hours": 24,
@@ -688,19 +709,19 @@
    ],
    "learn": [
     {
-     "res": "wb-prfaq-template",
-     "use": "Write a PR/FAQ for one AI product bet, including the internal FAQ economics and risks.",
-     "tier": "core"
-    },
-    {
      "res": "larson-llm-strategy",
      "use": "Use as the model for a company-level AI strategy document (policy, diagnosis, exploration).",
-     "tier": "recommended"
+     "tier": "core"
     },
     {
      "res": "aws-narrative-process",
      "use": "Structure the annual strategy narrative and run the reading meeting.",
      "tier": "recommended"
+    },
+    {
+     "res": "wb-prfaq-template",
+     "use": "Reuse your PM-18 PR/FAQ for any single bet named in the strategy.",
+     "tier": "reference"
     },
     {
      "res": "commoncog-amazon-wbr",
@@ -717,9 +738,10 @@
    "criteria": [
     "The strategy has a diagnosis, guiding choices and actions that follow from them, and names at least two things the company will not do",
     "The memo reads as prose with data, not bullet slides, and fits in six pages",
-    "The board summary covers value, cost, risk and competitive position on one page",
+    "The board summary covers value, cost, risk, competitive position and talent on one page",
     "The mock review had at least two people and the notes record each question and the change it caused",
-    "Every claim in the memo cites a source or a stated assumption"
+    "Every claim in the memo cites a source or a stated assumption",
+    "Each guiding choice has one input metric, an owner and the review where it is checked"
    ],
    "evidence": "Strategy, narrative memo, board summary and review notes (fictional company).",
    "projects": [],
@@ -810,6 +832,16 @@
       }
      ],
      "id": "LD-03/board-communication-for-product"
+    },
+    {
+     "t": "Strategy kernel (diagnosis, guiding policy, coherent action)",
+     "type": "framework",
+     "id": "LD-03/strategy-kernel-diagnosis-guiding-policy-coherent-action",
+     "res": [
+      {
+       "id": "larson-llm-strategy"
+      }
+     ]
     }
    ]
   }
@@ -1340,7 +1372,7 @@
    0,
    3,
    1,
-   4
+   3
   ],
   "LD-02": [
    0,
@@ -1350,7 +1382,7 @@
    2,
    3,
    3,
-   4
+   3
   ],
   "LD-03": [
    0,
@@ -1360,7 +1392,7 @@
    1,
    3,
    3,
-   4
+   3
   ],
   "AI-01": [
    1,

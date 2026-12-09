@@ -45,15 +45,27 @@ for (const path of cur.paths) if (!res.has(path.resource)) errors.push(`path ${p
 const ID = /\b(SF|PM|AI|EV|GV|LD)-\d\d\b/g;
 const HOLDOUTS = new Set(['AI-03', 'AI-04', 'AI-08']); // the three skills he deliberately practises without an agent
 const used = new Set(cur.paths.map((p) => p.resource));
-const walk = (c, nodes) => { for (const n of nodes || []) { for (const x of n.res || []) { const id = typeof x === 'string' ? x : x.id; used.add(id); if (!res.has(id)) errors.push(`${c.id}: topic "${n.t}" links missing resource ${id}`); } walk(c, n.kids); } };
+const walk = (c, nodes) => {
+  const titles = new Set();
+  for (const n of nodes || []) {
+    if (titles.has(n.t)) errors.push(`${c.id}: topic "${n.t}" appears twice at the same level`);
+    titles.add(n.t);
+    const ids = (n.res || []).map((x) => (typeof x === 'string' ? x : x.id));
+    for (const id of ids) { used.add(id); if (!res.has(id)) errors.push(`${c.id}: topic "${n.t}" links missing resource ${id}`); }
+    if (new Set(ids).size < ids.length) errors.push(`${c.id}: topic "${n.t}" lists a resource twice`);
+    walk(c, n.kids);
+  }
+};
 for (const c of cur.competencies) {
   for (const l of c.learn) { used.add(l.res); if (l.free) used.add(l.free); }
   walk(c, c.tree);
   const keys = Object.keys(c.levels || {}).map(Number);
   if (keys.some((k) => k < c.phase)) errors.push(`${c.id}: asks for a level in phase ${Math.min(...keys)}, before its own phase ${c.phase}`);
   const top = Math.max(0, ...Object.values(c.levels || {}));
-  if (c.levels && (top > c.target || (top < c.target && !c.id.startsWith('LD-')))) errors.push(`${c.id}: highest level ${top} does not match target ${c.target}`);
+  if (c.levels && top !== c.target) errors.push(`${c.id}: highest level ${top} does not match target ${c.target}`);
   for (const id of c.recommended || []) if (comp.get(id)?.phase > c.phase) errors.push(`${c.id}: recommends ${id}, which comes later`);
+  for (const id of c.recommended || []) if (c.prereqs.includes(id)) errors.push(`${c.id}: ${id} is both a prerequisite and recommended`);
+  if (new Set(c.learn.map((l) => l.res)).size < c.learn.length) errors.push(`${c.id}: a resource is listed twice in Learn`);
   const text = JSON.stringify({ ...c, id: undefined, prereqs: undefined, recommended: undefined, related: undefined, tree: undefined });
   for (const id of new Set(text.match(ID) || [])) if (!comp.has(id)) errors.push(`${c.id}: text mentions ${id}, which does not exist (merged or renamed?)`);
   if (!HOLDOUTS.has(c.id) && /without (AI|an agent)/i.test(text)) errors.push(`${c.id}: says "without AI"; only ${[...HOLDOUTS].join(', ')} are hand-written holdouts`);

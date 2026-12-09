@@ -9,31 +9,27 @@
  "competencies": {
   "AI-01": {
    "set": {
-    "hours": 30
+    "hours": 30,
+    "outcomes": [
+     "Read a 100-line script and explain what every function does, predicting its output before running it",
+     "Choose between lists, dictionaries, sets and classes for a given data shape",
+     "Read and write CSV and text files and handle bad input with exceptions",
+     "Split a program into functions and modules that can be tested",
+     "Declare a file's encoding and handle money without float rounding errors",
+     "Catch a coding agent's mistakes in a short script by reading it and running it"
+    ],
+    "exercise": "Write a one-page spec for a command-line script of about 100 lines that reads a CSV of fictional service appointments for a dealership group (customer id, vehicle, branch, date, status), skips and reports malformed rows, counts no-shows per branch and weekday, and writes a summary CSV, using at least one class, one dictionary and a custom exception. Have a coding agent build it. Before running it, predict its output on three inputs you choose and annotate every function in your own words; then make two small changes yourself as a spot-check, and keep a list of everything you had to look up. Then have the coding agent make one more change and review its diff.",
+    "criteria": [
+     "The script runs on the clean sample file and on a deliberately corrupted file without crashing, and reports each bad row with its line number",
+     "Your three output predictions are written down before running, and every wrong one is explained",
+     "Before starting you write five possible requirement changes; a coding agent implements one drawn at random, and you find and explain at least one mistake or weakness in its change",
+     "A recorded walkthrough of under 15 minutes explains every function in the script without notes",
+     "The script reads a file with accented names in a declared encoding and computes one money total with decimal, with a test showing the float version is wrong"
+    ],
+    "evidence": "Repository with the spec, the script, sample data, the corrupted test file, the encoding and decimal test, your look-up list and the walkthrough recording.",
+    "industry": "AI product roles increasingly expect PMs to prototype and read code with coding agents every day, which assumes enough Python to judge what an agent wrote."
    },
    "replace": {
-    "outcomes": [
-     [
-      "Write a 100-line script from a blank file without AI help",
-      "Write a short script yourself and read a 100-line one, explaining what every function does"
-     ]
-    ],
-    "criteria": [
-     [
-      "Every CS50P problem set from weeks 0 to 9 passes check50",
-      "The CS50P problem sets for weeks 0 to 4 pass check50, written yourself so you can read code fluently; later weeks are optional"
-     ],
-     [
-      "Before starting you write five possible requirement changes; one drawn at random is implemented in under 20 minutes without AI, with the screen recording kept",
-      "Before starting you write five possible requirement changes; a coding agent implements one drawn at random, and you find and explain at least one mistake or weakness in its change"
-     ]
-    ],
-    "exercise": [
-     [
-      "All the logic is yours: no coding agent, and AI only to explain an error message.",
-      "Write this first version yourself, with AI only to explain error messages, then have a coding agent make one change and review its diff."
-     ]
-    ],
     "summary": [
      [
       "Writing correct Python from a blank file:",
@@ -47,19 +43,55 @@
      ]
     ]
    },
-   "add": {
-    "outcomes": [
-     "Catch a coding agent's mistakes in a short script by reading it and running it"
-    ]
-   },
    "learnPatch": {
     "cs50p": {
-     "use": "Lectures 0-6 (Functions and Variables, Conditionals, Loops, Exceptions, Libraries, Unit Tests, File I/O). Problem sets for weeks 0 to 4, written yourself and submitted with check50. Lectures 7-9 and the later problem sets are optional."
+     "use": "Lectures 0-6 (Functions and Variables, Conditionals, Loops, Exceptions, Libraries, Unit Tests, File I/O), Lecture 8 (Object-Oriented Programming) and Lecture 9 (Et Cetera: comprehensions, map and filter, *args, type hints, generators). Lecture 7 (Regular Expressions) for the regex topic. The problem sets for weeks 0 to 4 are recommended practice for reading fluency: AI may explain, and check50 confirms. Later problem sets are optional."
     }
    },
    "remove": {
     "tree": [
      "Regular expressions"
+    ]
+   },
+   "treeEdit": {
+    "Unaided practice": {
+     "rename": "Practice and verification",
+     "type": "practice"
+    },
+    "Writing from a blank file": {
+     "rename": "Predicting output before running",
+     "type": "skill"
+    }
+   },
+   "add": {
+    "tree": [
+     {
+      "t": "Regular expressions",
+      "type": "concept",
+      "id": "AI-01/regular-expressions",
+      "res": [
+       {
+        "id": "cs50p"
+       }
+      ],
+      "kids": [
+       {
+        "t": "Reading a pattern",
+        "type": "skill",
+        "id": "AI-01/regular-expressions/reading-a-pattern"
+       },
+       {
+        "t": "re.search and re.fullmatch",
+        "type": "tool",
+        "id": "AI-01/regular-expressions/re-search-and-re-fullmatch"
+       },
+       {
+        "t": "Where regex breaks (names, addresses)",
+        "type": "concept",
+        "id": "AI-01/regular-expressions/where-regex-breaks-names-addresses"
+       }
+      ]
+     }
     ]
    }
   },
@@ -300,6 +332,11 @@
       "id": "hacksplaining",
       "s": "45+ short lessons that walk you through an attack on a mock app step by step (SQL injection, XSS, CSRF, SSRF, broken access control, toxic dependencies, prompt injection, slopsquatting) and then the fix."
      }
+    ],
+    "AI security maps": [
+     {
+      "id": "owasp-llm-top10-2026"
+     }
     ]
    },
    "remove": {
@@ -315,11 +352,43 @@
     "criteria": [
      "Your own project repository has dependency alerts, secret scanning and push protection turned on, a committed lockfile, and a clean pip-audit run (or each finding triaged)"
     ]
+   },
+   "treeEdit": {
+    "AI security maps": {
+     "dropRes": [
+      "owasp-llm-top10-2025"
+     ]
+    },
+    "OWASP LLM Top 10": {
+     "rename": "OWASP Top 10 for LLM Applications 2026 (taught in GV-09)"
+    },
+    "Encryption": {
+     "dropRes": [
+      "illustrated-tls13"
+     ]
+    }
+   },
+   "learnPatch": {
+    "github-secure-repo-quickstart": {
+     "use": "All steps: dependency graph and Dependabot alerts, Dependabot updates, secret scanning and push protection. Turn them on for your P2 repository, and go back and turn them on for P1."
+    }
    }
   },
   "PM-06": {
    "set": {
-    "hours": 36
+    "hours": 36,
+    "exercise": "From your PM-05 problem statement, build an opportunity solution tree for one outcome (for example, fewer stalled deals in a dealership CRM). Rank at least five opportunities with a short sizing for each. For the top one, generate at least three different solutions and compare them, pick one, then write the three riskiest assumptions and a test for each, then build a clickable prototype from a one-page spec (with a coding agent; a no-code tool is the fallback) and test it with three users. Walk at least two colleagues or peers through the tree and record what they challenged. Write what you learned and your decision.",
+    "criteria": [
+     "The tree runs from one outcome to opportunities, solutions and assumption tests",
+     "Each ranked opportunity shows size, evidence strength and the reason for its rank",
+     "The prototype spec is included, and dated files or a session log show the build took under one day",
+     "The decision (continue, change, stop) cites what users did with the prototype, not what they said",
+     "You walked at least two colleagues or community peers through the tree; the anonymised record shows which opportunity or assumption they challenged and what you changed",
+     "The target opportunity shows at least three distinct solutions with the comparison that chose one"
+    ],
+    "recommended": [
+     "AI-31"
+    ]
    },
    "add": {
     "outcomes": [
@@ -342,7 +411,7 @@
      {
       "res": "anthropic-pm-ai-exponential",
       "tier": "reference",
-      "use": "Whole article: why a spec that reads well can fall apart the first time you build against it, and how prototypes come before specs."
+      "use": "Section 'Product development, then and now': why a spec that reads well can fall apart when you build against it, and prototyping before the spec is final."
      }
     ],
     "tree": [
@@ -373,24 +442,35 @@
       "Build a throwaway prototype (no-code mock-up, clickable wireframe or a coding agent working from a short spec) and test it with users",
       "Build a working prototype with a coding agent from a one-page spec within a day, and put it in front of users before anyone writes a full spec"
      ]
-    ],
-    "criteria": [
-     [
-      "The prototype spec is included and dated files or a session log show the build took under two days",
-      "The prototype spec is included, and dated files or a session log show the build took under one day"
-     ]
-    ],
-    "exercise": [
-     [
-      "(a no-code tool is fine; a coding agent is optional)",
-      "(with a coding agent, from a one-page spec; a no-code tool is the fallback)"
-     ]
     ]
+   },
+   "treeEdit": {
+    "Figma": {
+     "drop": true
+    },
+    "Clickable wireframes": {
+     "kids": [
+      {
+       "t": "Figma prototypes",
+       "type": "tool",
+       "id": "PM-06/rapid-prototyping/clickable-wireframes/figma-prototypes"
+      }
+     ]
+    }
    }
   },
   "PM-07": {
    "set": {
-    "hours": 35
+    "hours": 35,
+    "exercise": "You have eight fictional AI ideas for a dealership CRM and support desk (for example: lead scoring, email drafting, duplicate contact merging, call summaries, an autonomous agent that re-prices used stock, ticket routing, sentiment alerts, a chat assistant for the knowledge base). Score each for user value, AI fit (rule, ML, LLM, agent), data readiness, feasibility, cost and risk. Recommend three to pursue and reject at least two, one of them because a rule or classical model would do better. Then ask at least two colleagues or peers to score the same ideas with your rubric and compare. For each idea you recommend, draw its feedback loops (usage, data, model behaviour, trust) and name one second-order effect to monitor.",
+    "criteria": [
+     "Every idea has a technique choice with a one-line reason and a non-AI baseline",
+     "The scoring rubric is written down before scoring and applied the same way to every idea",
+     "At least two ideas are rejected with specific evidence, one in favour of a simpler technique",
+     "The agent idea is assessed for error cost and oversight, and a workflow alternative is considered",
+     "You ran a scoring session where at least two colleagues or community peers scored the same ideas with your rubric; the anonymised record shows where scores differed and how you changed the rubric",
+     "Each recommended idea has a loop diagram and one named second-order effect with the metric that would reveal it"
+    ]
    },
    "add": {
     "outcomes": [
@@ -443,11 +523,19 @@
       "s": "Draw circles and arrows to build a causal loop diagram, then poke a node and watch positive and negative feedback ripple through."
      }
     ]
+   },
+   "learnPatch": {
+    "dlai-generative-ai-for-everyone": {
+     "use": "Week 2 (Software applications; Advanced technologies: beyond prompting) and Week 3 (Generative AI and business; Generative AI and society). Week 1 is optional if SF-08 already gave you the picture. Verified included in DeepLearning.AI Pro (course page PRO markers, 2026-12-09)."
+    },
+    "anthropic-building-effective-agents": {
+     "use": "Reread with a decision lens (first read in SF-08): the five workflow patterns and when not to use an agent. AI-24 goes deeper in phase 4."
+    }
    }
   },
   "AI-02": {
    "set": {
-    "hours": 10,
+    "hours": 12,
     "outcomes": [
      "Run a project from a fresh clone with uv and its README, and fix the usual setup failures",
      "Read pytest tests and say what they prove and what they miss",
@@ -458,25 +546,30 @@
      "A fresh clone installs and passes its tests by following the README alone",
      "Breaking the CSV parsing on purpose makes at least one test fail, and you say which test and why",
      "No secrets or machine-specific paths are in the repository, and the pre-commit hook blocks a planted fake key",
-     "You explain one failed CI run from its log: the step, the cause and the fix"
+     "You explain one failed CI run from its log: the step, the cause and the fix",
+     "docker compose up starts the database from the README alone, and you explain each line of the Compose file",
+     "CI runs pytest and Ruff on every pull request and goes red on a planted lint error"
     ],
     "phase": 2,
     "levels": {
      "2": 2
-    }
-   },
-   "replace": {
-    "exercise": [
-     [
-      "Turn your AI-01 script into an installable package with a pyproject file, pinned dependencies, configuration read from environment variables, type hints, logging instead of print, and at least 15 pytest tests. Build the package with python -m build and install the wheel in a new virtual environment to prove it works outside your project folder. Write it yourself; use AI only to explain error messages, and log what you asked.",
-      "From written instructions you give it, have a coding agent turn your AI-01 script into a uv project with a lockfile, configuration from environment variables, a pre-commit secret scan, a GitHub Actions workflow and at least 15 pytest tests. Then, yourself: run it from a fresh clone using only the README, break the CSV parsing on purpose and check a test catches it, plant a fake key and check the hook blocks it, and explain one failed CI run. End with a half-page note on what each file is for."
-     ]
-    ]
+    },
+    "exercise": "From written instructions you give it, have a coding agent turn your AI-01 script into a uv project with a lockfile, configuration from environment variables, a pre-commit secret scan, a docker-compose.yml that starts Postgres with pgvector, a GitHub Actions workflow and at least 15 pytest tests. Then, yourself: run it from a fresh clone using only the README, break the CSV parsing on purpose and check a test catches it, plant a fake key and check the hook blocks it, and explain one failed CI run. End with a half-page note on what each file is for. If a coding agent generates boilerplate such as the pyproject file, review every line and be able to explain it.",
+    "evidence": "Repository with pyproject, lockfile, tests, Compose file, CI workflow, the half-page file note and the explained CI failure."
    },
    "learnPatch": {
     "docker-get-started": {
-     "tier": "optional",
-     "use": "Only if a project you run needs it: What is a container and Run your first container."
+     "tier": "recommended",
+     "use": "What is a container; Run your first container; Run a multi-container app with Compose (https://docs.docker.com/learn/content/run-a-multi-container-app-with-compose/)."
+    },
+    "missing-semester": {
+     "use": "2026 lectures 'Packaging and Shipping Code' (dependencies and lockfiles, reproducibility, containers, configuration) and 'Code Quality' (formatting, linting, testing, coverage, pre-commit hooks, CI). Practise everything in one uv project with pytest, Ruff, logging, a pre-commit hook, a Compose file for Postgres and a CI workflow."
+    },
+    "pypa-packaging-projects": {
+     "use": "Configuring metadata (pyproject.toml) only. Skip building and uploading."
+    },
+    "py-tut": {
+     "use": "Chapter 12 (Virtual Environments and Packages) for the venv concept under uv, the JSON part of chapter 7 and the iterators and generators sections of chapter 9 for the reading-advanced-Python topic"
     }
    },
    "remove": {
@@ -486,6 +579,59 @@
      "Async basics",
      "Packaging with pyproject"
     ]
+   },
+   "add": {
+    "tree": [
+     {
+      "t": "Reading advanced Python",
+      "type": "concept",
+      "id": "AI-02/reading-advanced-python",
+      "res": [
+       {
+        "id": "py-tut"
+       },
+       {
+        "id": "cs50p"
+       }
+      ],
+      "kids": [
+       {
+        "t": "Decorators",
+        "type": "concept",
+        "id": "AI-02/reading-advanced-python/decorators"
+       },
+       {
+        "t": "Iterators and generators",
+        "type": "concept",
+        "id": "AI-02/reading-advanced-python/iterators-and-generators"
+       },
+       {
+        "t": "async and await",
+        "type": "concept",
+        "id": "AI-02/reading-advanced-python/async-and-await"
+       }
+      ]
+     }
+    ]
+   },
+   "treeEdit": {
+    "Modern project tooling (uv)": {
+     "kids": [
+      {
+       "t": "pyproject.toml",
+       "type": "concept",
+       "id": "AI-02/modern-project-tooling-uv/pyproject-toml",
+       "res": [
+        {
+         "id": "uv-projects"
+        },
+        {
+         "id": "pypa-packaging-projects"
+        }
+       ]
+      }
+     ]
+    }
    }
   },
   "AI-03": {
@@ -551,16 +697,31 @@
       "Using two clones of a repository holding your AI-01 script"
      ]
     ]
+   },
+   "treeEdit": {
+    "Branching and merging": {
+     "kids": [
+      {
+       "t": "Worktrees for parallel agent sessions",
+       "type": "concept",
+       "id": "AI-03/branching-and-merging/worktrees-for-parallel-agent-sessions",
+       "res": [
+        {
+         "id": "pro-git"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "learnPatch": {
+    "missing-semester": {
+     "use": "2026 lectures: Course Overview and Shell; Command-line Environment; Version Control and Git; Development Environment and Tools (skim)"
+    }
    }
   },
   "AI-04": {
    "replace": {
-    "exercise": [
-     [
-      "Then, writing it yourself, add a check of 50,000 fictional new leads against 20,000 existing customers using nested lists, time it, rewrite it with a set or dictionary, time it again and explain the difference in plain words. ",
-      ""
-     ]
-    ],
     "evidence": [
      [
       "Review write-up, the test-first commits, a short screen recording or transcript of the debugger session, and the timing script with its explanation.",
@@ -569,15 +730,56 @@
     ]
    },
    "set": {
-    "hours": 24
-   },
-   "remove": {
+    "hours": 24,
+    "exercise": "Have a coding agent write a module of about 300 lines that deduplicates fictional dealership leads (names, phone numbers, emails, branch) and merges their histories. Ask a study partner, or a second agent session whose output you do not read, to plant three bugs in a copy: for example an off-by-one, a wrong default and a swallowed exception. Without AI help, find and fix all three using tests and the debugger. Then write a review of the whole diff with a merge or no-merge verdict; you may use an AI reviewer, but you check each comment and the verdict is yours. The module under review is agent-written on purpose; the tests, debugging, fixes and review are yours, with no AI help.",
     "outcomes": [
-     "Refactor a tangled function into tested, separated parts",
-     "Spot code that will not scale, such as a nested loop over large lists, explain its complexity in plain words and name the data-structure fix"
+     "Trace a request through an unfamiliar repository and explain the flow",
+     "Find a root cause from a traceback with breakpoints rather than guesswork",
+     "Review a diff for correctness, tests, security and clarity, and give a merge verdict",
+     "Spot a design that will not scale (an N+1 query, a list lookup where a dictionary belongs) and say what to change"
     ],
     "criteria": [
-     "Before and after timings of the lead check are recorded with input sizes, and the complexity of both versions is stated in plain words"
+     "All three planted bugs are found, each with a failing test written before the fix",
+     "The review classifies comments by severity and includes at least one real issue beyond the planted bugs",
+     "A screen recording or transcript shows a breakpoint session that isolates one of the bugs",
+     "The merge verdict is justified against the code-review standard you studied",
+     "The review names at least one design or scaling issue with the change you would ask for"
+    ]
+   },
+   "learnPatch": {
+    "missing-semester": {
+     "use": "2026 lectures: Debugging and Profiling (Debugging, Printf Debugging and Logging, Debuggers, AI for Debugging, Timing, CPU Profilers; skip strace, eBPF, sanitizers and Valgrind); Beyond the Code (the Reviewing section); Agentic Coding (What to watch out for) for reviewing AI-written code."
+    },
+    "eng-review": {
+     "use": "How To Do A Code Review (all pages, including What to look for: Design; Complexity, with over-engineering) and The CL Author's Guide"
+    }
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "sentry-n-plus-one",
+      "tier": "reference",
+      "use": "Whole page"
+     }
+    ]
+   },
+   "treeEdit": {
+    "Design principles for reviewing code": {
+     "dropRes": [
+      "missing-semester"
+     ]
+    }
+   },
+   "treeRes": {
+    "Design principles for reviewing code": [
+     {
+      "id": "eng-review"
+     }
+    ],
+    "N+1 queries": [
+     {
+      "id": "sentry-n-plus-one"
+     }
     ]
    }
   },
@@ -591,13 +793,13 @@
      "Explain what a webhook is, why it is signed and what a forged or replayed one could do"
     ],
     "criteria": [
-     "The issue count fetched matches the count shown on the repository",
-     "You explain, from a real 429 response, what its Retry-After header tells a client to do",
+     "The count of open issues fetched, excluding pull requests (identified by the pull_request key), matches the count shown on the repository",
+     "You explain, from GitHub's 'Exceeding the rate limit' section and your own 429 simulation, what x-ratelimit-reset and retry-after tell a client, and what a retry storm is",
      "The token never appears in the repository, logs or error messages",
      "You explain why a webhook signature is checked and what a replay attack is, in plain words",
      "You can explain what 2xx, 3xx, 4xx and 5xx mean and how the client reacts to each"
     ],
-    "exercise": "Have a coding agent build, from your spec, a small client for the GitHub REST API that lists every issue of a public repository across all pages, with the token read from an environment variable. Read every request and response it makes: name each status code and key header, show where the pagination and rate-limit headers appear, and trigger one 401 and one 404 on purpose. Finish with a half-page note on webhooks: what they are, why they are signed and what a replayed one could do.",
+    "exercise": "Have a coding agent build, from your spec, a small client for the GitHub REST API that lists every issue of a public repository across all pages, with the token read from an environment variable. Read every request and response it makes: name each status code and key header, show where the pagination and rate-limit headers appear, and trigger one 401 and one 404 on purpose. Then point the client at https://httpbin.org/status/429 and https://httpbin.org/delay/10 to simulate a rate limit and a timeout, and show it backs off and gives up cleanly. Finish with a half-page note on webhooks: what they are, why they are signed and what a replayed one could do.",
     "evidence": "Repository with the client and your annotated request log."
    },
    "add": {
@@ -616,6 +818,30 @@
       "res": "encore-retries",
       "tier": "visual",
       "use": "Add clients and servers, set failure rates and watch retry storms crash a system, then see fixed delay, exponential backoff and jitter calm it."
+     }
+    ],
+    "tree": [
+     {
+      "t": "Testing an API client",
+      "type": "practice",
+      "id": "AI-06/testing-an-api-client",
+      "res": [
+       {
+        "id": "httpbin"
+       }
+      ],
+      "kids": [
+       {
+        "t": "Simulated failures (timeouts, 429, 5xx)",
+        "type": "skill",
+        "id": "AI-06/testing-an-api-client/simulated-failures-timeouts-429-5xx"
+       },
+       {
+        "t": "Mocked responses in tests",
+        "type": "concept",
+        "id": "AI-06/testing-an-api-client/mocked-responses-in-tests"
+       }
+      ]
      }
     ]
    },
@@ -682,6 +908,11 @@
      "HTTP caching",
      "Testing API clients"
     ]
+   },
+   "learnPatch": {
+    "mdn-http": {
+     "use": "Guides: Overview of HTTP, A typical HTTP session, HTTP messages, HTTP authentication; Reference: request methods and response status codes"
+    }
    }
   },
   "AI-07": {
@@ -697,7 +928,8 @@
      "At least 12 tests pass, including cases for 401, 404, 409 and 422; you wrote the cases and expected results, and the agent may have coded them",
      "The generated OpenAPI page matches your spec, and you list every difference you found",
      "Invalid input never reaches the database (shown by a test)",
-     "A fresh clone runs from the README"
+     "A fresh clone runs from the README",
+     "A one-page design review of the agent's API covers resource naming, versioning, one error format (RFC 9457 or a stated alternative) and whether create is idempotent"
     ]
    },
    "replace": {
@@ -707,31 +939,25 @@
       "A coding agent builds it from your spec. Write the test cases (input and expected status) yourself, and review every change it makes."
      ]
     ]
+   },
+   "learnPatch": {
+    "fastapi-tutorial": {
+     "use": "Tutorial from First Steps through Handling Errors (parameters, request body, validation, response model, status codes), then Dependencies, Security, SQL (Relational) Databases, Bigger Applications and Testing; Advanced User Guide: Settings and Environment Variables; skim Server-Sent Events, Background Tasks, Middleware and CORS"
+    }
    }
   },
   "AI-08": {
    "set": {
-    "hours": 20
+    "hours": 20,
+    "criteria": [
+     "The outer-join result is checked by hand on a small subset and matches",
+     "The window-function ranking handles ties correctly",
+     "Three business questions you wrote down before starting are each answered by a correct query written in under 15 minutes without AI, with the times recorded",
+     "Using one of your own queries, you explain what an index would speed up and what it costs, and why two salespeople booking the same slot needs a transaction"
+    ],
+    "exercise": "Have a coding agent create a schema for a fictional dealership group (customers, vehicles, leads, salespeople, appointments, sales) and load at least 1,000 synthetic rows, then explain each key and constraint. Write ten queries yourself, including a LEFT JOIN that finds leads with no follow-up, conversion rate per salesperson, and a CTE with a window function that ranks salespeople by monthly sales. The coding agent builds only the schema and the synthetic data; the queries are yours (SQL is one of the three write-it-yourself holdouts). Review the agent's schema and be able to explain each part."
    },
    "replace": {
-    "exercise": [
-     [
-      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
-      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
-     ],
-     [
-      "Design a schema for a fictional dealership group (customers, vehicles, leads, salespeople, appointments, sales) with keys and constraints, and load at least 1,000 synthetic rows.",
-      "Have a coding agent create a schema for a fictional dealership group (customers, vehicles, leads, salespeople, appointments, sales) and load at least 1,000 synthetic rows, then explain each key and constraint."
-     ],
-     [
-      ", a CTE with a window function that ranks salespeople by monthly sales, and a transaction that books an appointment and updates the lead together.",
-      ", and a CTE with a window function that ranks salespeople by monthly sales."
-     ],
-     [
-      "Compare EXPLAIN output before and after adding one index. ",
-      ""
-     ]
-    ],
     "outcomes": [
      [
       "Model a small schema with primary keys, foreign keys and constraints",
@@ -750,10 +976,6 @@
     ]
    },
    "remove": {
-    "criteria": [
-     "Constraints reject three deliberately bad inserts (missing key, orphan foreign key, invalid value)",
-     "EXPLAIN shows the index being used after it is added"
-    ],
     "tree": [
      "Transactions",
      "Indexes and query plans",
@@ -776,6 +998,40 @@
       "res": "sql-murder-mystery",
       "tier": "visual",
       "use": "Solve a crime by writing queries in an in-browser editor, exploring an unfamiliar schema diagram and chaining joins to find the culprit."
+     }
+    ],
+    "tree": [
+     {
+      "t": "Indexes and transactions",
+      "type": "concept",
+      "id": "AI-08/indexes-and-transactions",
+      "res": [
+       {
+        "id": "cs50-sql"
+       }
+      ],
+      "kids": [
+       {
+        "t": "Indexes and their trade-offs",
+        "type": "concept",
+        "id": "AI-08/indexes-and-transactions/indexes-and-their-trade-offs"
+       },
+       {
+        "t": "Query plans (EXPLAIN)",
+        "type": "concept",
+        "id": "AI-08/indexes-and-transactions/query-plans-explain"
+       },
+       {
+        "t": "Transactions and ACID",
+        "type": "concept",
+        "id": "AI-08/indexes-and-transactions/transactions-and-acid"
+       },
+       {
+        "t": "Race conditions",
+        "type": "concept",
+        "id": "AI-08/indexes-and-transactions/race-conditions"
+       }
+      ]
      }
     ]
    },
@@ -832,6 +1088,11 @@
       "s": "Solve a crime by writing queries in an in-browser editor, exploring an unfamiliar schema diagram and chaining joins to find the culprit."
      }
     ]
+   },
+   "learnPatch": {
+    "cs50-sql": {
+     "use": "Weeks 0-5 (Querying, Relating, Designing, Writing, Viewing, Optimizing) with one problem from each week's set (the rest optional). From phase 2 on, run the same SQL against Postgres in Docker (set up in AI-02), the single store your prototypes and retrieval work (AI-21, AI-22) build on."
+    }
    }
   },
   "AI-09": {
@@ -842,6 +1103,11 @@
       "a coding agent may write the cache logic; review it"
      ]
     ]
+   },
+   "learnPatch": {
+    "book-ddia": {
+     "use": "Chapter 3 (Data Models and Query Languages) and Chapter 4 (Storage and Retrieval)"
+    }
    }
   },
   "AI-10": {
@@ -855,6 +1121,39 @@
       "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
      ]
     ]
+   },
+   "learnPatch": {
+    "mckinney-pda3": {
+     "use": "Chapter 5 sections 5.1-5.2; chapter 7 sections 7.1-7.2; chapter 8 section 8.2; chapter 10 section 10.1; chapter 9 section 9.2 (Plotting with pandas and seaborn). Run the examples in a notebook (an agent may write them) and change one thing in each to see the effect. The rest of chapters 5-11 is optional."
+    }
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "pandas-tutor",
+      "tier": "visual",
+      "use": "Paste a pandas chain (filter, merge, groupby) and see which rows move where, to check the agent's cleaning code"
+     }
+    ]
+   },
+   "treeEdit": {
+    "Cleaning rules": {
+     "dropRes": [
+      "thinkstats-3e"
+     ]
+    }
+   },
+   "treeRes": {
+    "Cleaning rules": [
+     {
+      "id": "mckinney-pda3"
+     }
+    ],
+    "Joins and combining": [
+     {
+      "id": "pandas-tutor"
+     }
+    ]
    }
   },
   "AI-12": {
@@ -862,10 +1161,16 @@
     "hours": 4,
     "criteria": [
      "Every formula in the one-page explanation has a plain-English sentence beside it",
-     "The explanation is checked against the 3Blue1Brown and StatQuest lessons on dot products, cosine similarity and gradient descent, and any mismatch is corrected"
+     "The explanation is checked against the 3Blue1Brown and StatQuest lessons on dot products, cosine similarity and gradient descent, and any mismatch is corrected",
+     "For one embedding lookup (8 vehicles x 4 features times a 4-feature query) you state every shape before the demo runs, and the demo confirms it"
     ],
     "exercise": "Write a one-page plain-English explanation of dot-product and cosine similarity, what the shapes in a matrix multiplication mean, and what a gradient points to. Use a small NumPy demo a coding agent writes (cosine similarity between eight fictional vehicles) to check your intuition.",
-    "evidence": "The one-page explanation and the demo notebook."
+    "evidence": "The one-page explanation and the demo notebook.",
+    "outcomes": [
+     "Explain a dot product and cosine similarity in plain words and check them with a small NumPy demo",
+     "Read the shapes in a matrix multiplication well enough to follow an embedding or attention diagram",
+     "Explain what a gradient points to and why gradient descent follows it downhill"
+    ]
    },
    "add": {
     "learn": [
@@ -883,6 +1188,16 @@
       "res": "sq-cosine-similarity",
       "tier": "core",
       "use": "The whole video: the measure vector search uses."
+     },
+     {
+      "res": "sq-gradient-descent",
+      "tier": "core",
+      "use": "Whole video"
+     },
+     {
+      "res": "3b1b-neural-networks",
+      "tier": "recommended",
+      "use": "Chapter 2 only (Gradient descent, how neural networks learn): https://www.3blue1brown.com/lessons/gradient-descent"
      }
     ]
    },
@@ -903,10 +1218,6 @@
      {
       "id": "immersive-linear-algebra",
       "s": "An online linear algebra book where you drag vectors in interactive figures to see dot products, transformations and matrix multiplication."
-     },
-     {
-      "id": "immersive-linear-algebra",
-      "s": "Drag vectors and watch a matrix act on them"
      }
     ],
     "Cosine similarity": [
@@ -932,10 +1243,10 @@
     },
     "3b1b-calculus": {
      "tier": "optional",
-     "use": "Only if you want it: Chapter 2 (The paradox of the derivative). A product manager needs the idea of a slope, which the gradient-descent videos give you."
+     "use": "Only if you want it: Chapter 2 (The paradox of the derivative). A product manager needs the idea of a slope, which the StatQuest and 3Blue1Brown gradient-descent videos give you."
     },
     "dlai-math-for-ml": {
-     "use": "Course 1 week 3 ('The dot product', 'Geometric Dot Product') and Course 2 week 2 ('Gradients and Gradient Descent'). Videos free with a free account."
+     "use": "Course 1 week 3 ('The dot product', 'Geometric Dot Product', 'Multiplying a matrix by a vector', 'Matrix multiplication') and Course 2 week 2 ('Gradients and Gradient Descent'). Videos and ungraded labs are free to audit with a free login; graded labs and quizzes need a paid plan (checked 2026-12-09)."
     }
    },
    "remove": {
@@ -953,17 +1264,38 @@
       "Vectors, matrices, dot products, derivatives, the chain rule and gradients",
       "Vectors, dot products and cosine similarity, matrix shapes, and the idea of a gradient"
      ]
-    ],
-    "outcomes": [
-     [
-      "Explain matrix multiplication as applying one transformation after another",
-      "Read the shapes in a matrix multiplication well enough to follow an embedding or attention diagram"
-     ],
-     [
-      "Explain what a derivative and the chain rule tell you, and what a gradient points to",
-      "Explain what a gradient points to and why gradient descent follows it downhill"
-     ]
     ]
+   },
+   "treeEdit": {
+    "Matrix multiplication": {
+     "kidsFirst": [
+      {
+       "t": "A matrix as a transformation",
+       "type": "concept",
+       "id": "AI-12/matrix-multiplication/a-matrix-as-a-transformation",
+       "res": [
+        {
+         "id": "3b1b-linear-algebra"
+        }
+       ]
+      }
+     ],
+     "dedupe": true
+    },
+    "Gradients": {
+     "kidsFirst": [
+      {
+       "t": "Derivative as slope",
+       "type": "concept",
+       "id": "AI-12/gradients/derivative-as-slope",
+       "res": [
+        {
+         "id": "3b1b-calculus"
+        }
+       ]
+      }
+     ]
+    }
    }
   },
   "AI-13": {
@@ -986,6 +1318,9 @@
     "dlai-ml-specialization": {
      "tier": "core",
      "use": "Videos only, free with a free account: Course 1 week 3 ('Classification with logistic regression', 'Decision boundary', 'The problem of overfitting'), Course 2 week 3 ('Advice for applying machine learning', 'Error metrics for skewed datasets', 'Trading off precision and recall') and Course 2 week 4 ('Decision tree model', 'Tree ensembles', 'When to use decision trees')."
+    },
+    "stanford-cs229-2026": {
+     "use": "Lectures 2, 4 and 6 (Supervised Learning Setup; Exponential Family, GLMs Classification; Dataset Split, ML Advice), if you want the theory under the MOOC. Not required."
     }
    },
    "add": {
@@ -1004,6 +1339,11 @@
       "res": "mlu-precision-recall",
       "tier": "visual",
       "use": "Move a classification threshold and watch the confusion matrix, precision and recall change."
+     },
+     {
+      "res": "sq-roc-auc",
+      "tier": "recommended",
+      "use": "Whole video"
      }
     ]
    },
@@ -1154,18 +1494,25 @@
     ],
     "criteria": [
      "Loss curves for a normal, a diverging and an overfitting run are each explained in one sentence",
-     "A one-page note explains training, from data to weights, in plain words a dealer principal could follow"
+     "A one-page note explains training, from data to weights, in plain words a dealer principal could follow",
+     "The note says in one sentence each what a better optimiser, regularisation and more data change on your loss curves"
     ],
-    "exercise": "Run a small public training notebook, or one a coding agent writes for you, on a synthetic two-feature dataset (for example whether a fictional lead books a test drive). Raise the learning rate until one run diverges and remove regularisation until one overfits, then explain each loss curve in one sentence. Write a one-page plain-words explanation of forward pass, loss, backpropagation and gradient descent. Optional stretch: code Karpathy's micrograd along by hand.",
+    "exercise": "Run a small public training notebook, or one a coding agent writes for you, on a synthetic two-feature dataset (for example whether a fictional lead books a test drive). Raise the learning rate until one run diverges and remove regularisation until one overfits, then explain each loss curve in one sentence. Write a one-page plain-words explanation of forward pass, loss, backpropagation and gradient descent. Optional stretch: follow Karpathy's micrograd lecture in a notebook (an agent may type the code) and explain each step.",
     "evidence": "Loss curves with one-sentence explanations, and the one-page note."
    },
    "learnPatch": {
     "dlai-deep-learning-specialization": {
-     "tier": "optional",
-     "use": "Course 1 lectures, weeks 1 to 3, only if you want more depth than 3Blue1Brown. The programming assignments are not needed."
+     "tier": "recommended",
+     "use": "Course 1 weeks 1-3 only for more depth than 3Blue1Brown; Course 2 week 1 ('Regularization', 'Dropout Regularization', 'Other Regularization Methods', 'Vanishing / Exploding Gradients', 'Weight Initialization for Deep Networks') and week 2 ('Gradient Descent with Momentum', 'Adam Optimization Algorithm'); Course 3 week 1 for ML strategy. No programming assignments. Videos and ungraded labs are free to audit with a free login; graded labs and quizzes need a paid plan (checked 2026-12-09)."
     },
     "3b1b-neural-networks": {
      "use": "Chapters 1, 2 and 3 (But what is a neural network?; Gradient descent, how neural networks learn; Backpropagation, intuitively). Skip chapter 4, which is the calculus."
+    },
+    "karpathy-zero-to-hero": {
+     "use": "Stretch: Lecture 1 (micrograd), followed in a notebook, then the makemore lectures if you want to build models yourself. Real effort is 40-60 hours for the full series, beyond this destination."
+    },
+    "cs230-2025": {
+     "use": "Lectures 1, 3 and 6 (Introduction to Deep Learning; Full Cycle of a DL project; AI Project Strategy), for how deep-learning projects are run."
     }
    },
    "add": {
@@ -1184,6 +1531,35 @@
       "res": "mlu-bias-variance",
       "tier": "visual",
       "use": "Change model complexity and watch bias, variance and test error move, with fitted curves redrawn live."
+     },
+     {
+      "res": "google-mlcc",
+      "tier": "core",
+      "use": "Overfitting module: Interpreting loss curves (https://developers.google.com/machine-learning/crash-course/overfitting/interpreting-loss-curves)"
+     }
+    ],
+    "tree": [
+     {
+      "t": "Training stability",
+      "type": "concept",
+      "id": "AI-14/training-stability",
+      "res": [
+       {
+        "id": "dlai-deep-learning-specialization"
+       }
+      ],
+      "kids": [
+       {
+        "t": "Vanishing and exploding gradients",
+        "type": "concept",
+        "id": "AI-14/training-stability/vanishing-and-exploding-gradients"
+       },
+       {
+        "t": "Weight initialisation",
+        "type": "concept",
+        "id": "AI-14/training-stability/weight-initialisation"
+       }
+      ]
      }
     ]
    },
@@ -1240,6 +1616,9 @@
      {
       "id": "pair-grokking",
       "s": "Hover over training curves to watch a small model's weights reorganise as it shifts from memorising to generalising (grokking)."
+     },
+     {
+      "id": "google-mlcc"
      }
     ],
     "Backpropagation": [
@@ -1279,12 +1658,25 @@
       "id": "distill-momentum",
       "s": "Drag the step size and momentum sliders and watch gradient descent zig-zag, converge or diverge on a loss surface."
      }
+    ],
+    "ML strategy and error analysis": [
+     {
+      "id": "cs230-2025"
+     }
     ]
    },
    "remove": {
     "tree": [
      "Initialisation and training stability"
     ]
+   },
+   "treeEdit": {
+    "Deep learning project cycle": {
+     "drop": true
+    },
+    "Error analysis by hand": {
+     "rename": "Reading misclassified examples (see EV-14)"
+    }
    }
   },
   "AI-16": {
@@ -1302,30 +1694,20 @@
     ],
     "criteria": [
      "The token-count table is explained, including why the VIN and prices split as they do",
-     "Nearest-neighbour results are sensible and one failure is explained",
      "The forward-pass explanation covers tokens, embeddings, positions, attention, MLP, logits and sampling",
      "The note gives one concrete example of what each of pretraining, instruction tuning and alignment changes"
-    ]
-   },
-   "replace": {
-    "exercise": [
-     [
-      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
-      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
-     ],
-     [
-      "Add a half-page architecture note: what CNNs and RNNs or LSTMs solved, why transformers replaced RNNs for language, and what adapting a pretrained image model to fictional vehicle-damage photos would need with transfer learning versus fine-tuning. ",
-      ""
-     ],
-     [
-      "Optional stretch: implement single-head causal self-attention in NumPy and check it against a reference.",
-      ""
-     ]
-    ]
+    ],
+    "exercise": "In a notebook, tokenise 20 fictional dealership emails and SMS messages with two different tokenisers and compare token counts, showing how a VIN, a price and a misspelt model name split. Optionally, embed the messages with a small open model and find nearest neighbours (AI-21 does this properly). Finish with a one-page explanation of the forward pass and of what pretraining, instruction tuning and alignment change. A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right. "
    },
    "learnPatch": {
     "transformer-explainer": {
      "tier": "visual"
+    },
+    "dlai-how-transformer-llms-work": {
+     "use": "All 13 lessons and the quiz (bag-of-words, embeddings, attention, tokenisers, the transformer block, self-attention, recent improvements, Mixture of Experts). Current (updated Dec 2026) and decoder-only, unlike the 2021 Course 5 of the Deep Learning Specialization."
+    },
+    "stanford-cs336-2026": {
+     "use": "Stretch: Lecture 1 (Overview, Tokenization), Lecture 3 (Architectures) and Lecture 15 (Mid/Post-Training). Watch for understanding; building a model is out of scope."
     }
    },
    "add": {
@@ -1339,6 +1721,11 @@
       "res": "nb-attention",
       "tier": "visual",
       "use": "Drag query, key and value arrows for an ambiguous word and watch the scores, softmax weights and blended output update; toggle causal masking, heads and positional encoding."
+     },
+     {
+      "res": "dlai-deep-learning-specialization",
+      "tier": "optional",
+      "use": "Course 5 week 1 (the first five RNN videos) and week 2 (Word Embeddings), for the earlier-architectures topic. Videos and ungraded labs are free to audit with a free login; graded labs and quizzes need a paid plan (checked 2026-12-09)."
      }
     ]
    },
@@ -2115,7 +2502,8 @@
   },
   "AI-28": {
    "set": {
-    "hours": 12
+    "hours": 12,
+    "recommended": []
    },
    "replace": {
     "outcomes": [
@@ -2359,14 +2747,19 @@
      "2": 1,
      "3": 2,
      "4": 3
-    }
-   },
-   "replace": {
-    "exercise": [
-     [
-      "In a Python notebook whose analysis code you write yourself,",
-      "In a Python notebook (a coding agent may write the code; you check every number),"
-     ]
+    },
+    "forYou": "You work on a dealership CRM whose core data is leads and how fast they are answered, and you have built delivery dashboards for your team. This competency lets you say how sure a number is, and whether a difference between rooftops or campaigns is real, before anyone acts on it.",
+    "exercise": "You get a fictional export of 2,000 leads from a multi-dealer CRM with source, rooftop, first-response time and whether each became a sale. In a Python notebook (a coding agent may write the code; you check every number), describe the data, estimate the conversion rate with a 95% confidence interval, test whether leads answered within 15 minutes convert better than slower ones, compute P(sale | answered within 15 minutes) and P(sale | slower) and use them to estimate the expected extra sales per 100 leads if every lead were answered within 15 minutes, set against the cost of the extra BDC time, and write a half-page memo for a dealer principal saying what the result shows, what it does not show (it is observational, not an experiment) and what you would need to claim cause.",
+    "criteria": [
+     "The notebook runs top to bottom from a fresh kernel and produces every number in the memo",
+     "The interval and the test are named, their assumptions are stated, and the choice is justified",
+     "The memo reports an effect size with its interval, not only a p-value",
+     "The memo names at least two confounders, says why the result is not causal, and checks whether the effect holds within rooftops as well as overall",
+     "The memo shows the two conditional probabilities and an expected-value estimate of the fast-response policy, with its assumptions"
+    ],
+    "recommended": [
+     "AI-01",
+     "AI-10"
     ]
    },
    "add": {
@@ -2559,9 +2952,6 @@
      "Distributions",
      "Statistics in Python"
     ],
-    "criteria": [
-     "The notebook includes one interval worked by hand from the raw counts, and it matches the code output to two decimal places"
-    ],
     "learn": [
      "thinkstats-3e"
     ]
@@ -2623,6 +3013,38 @@
       "s": "Guided tours in a live observability tool: investigate a slow checkout with traces, a service map and BubbleUp, using real sample telemetry."
      }
     ]
+   },
+   "set": {
+    "outcomes": [
+     "Explain the difference between logs, metrics and traces and when each answers a question",
+     "Specify the instrumentation of a small Python app (traces, a custom span and a counter), have a coding agent add it, and check that each span records what you asked for",
+     "Read a trace for one request and say what happened, how long each step took and what it cost",
+     "Record the attributes an LLM span needs: model, prompt version, token counts, latency, outcome",
+     "Separate what is kept for debugging from what is kept for audit, with retention and access for each"
+    ],
+    "criteria": [
+     "Every LLM call produces a span with model, prompt version, token counts, latency and result",
+     "The three questions are answered from trace data, with screenshots or trace IDs",
+     "The policy states retention, access and personal-data handling separately for debug and audit records",
+     "Every custom span has a code comment naming the question it helps answer, and you can explain each span and counter in a short walkthrough",
+     "One counter or histogram is exported, and the note says which of the three questions a log, a metric or a trace answered best, and why"
+    ],
+    "prereqs": [
+     "AI-01"
+    ],
+    "recommended": []
+   },
+   "remove": {
+    "learn": [
+     "quickstart-langsmith-essentials"
+    ]
+   },
+   "treeEdit": {
+    "LLM observability tools": {
+     "dropRes": [
+      "quickstart-langsmith-essentials"
+     ]
+    }
    }
   },
   "PM-13": {
@@ -2640,6 +3062,9 @@
     },
     "udacity-ab-testing": {
      "use": "Lessons 1 (Overview), 3 (Choosing and Characterizing Metrics), 4 (Designing an Experiment) and 5 (Analyzing Results). Lesson 2 on policy and ethics is optional."
+    },
+    "statsig-perspectives": {
+     "use": "Whole article. Vendor content."
     }
    },
    "add": {
@@ -2718,18 +3143,25 @@
       "s": "Kohavi on the checks that catch broken tests"
      }
     ]
+   },
+   "set": {
+    "summary": "Hypotheses, A/B and controlled experiments, power and minimum detectable effect, variance reduction (CUPED) at concept level, reading results, what to do when you cannot randomise, linking offline evaluation gains to online outcomes."
+   },
+   "treeEdit": {
+    "Qualitative feedback analysis": {
+     "drop": true
+    },
+    "Sample size and power": {
+     "dedupe": true
+    }
    }
   },
   "EV-02": {
    "set": {
-    "hours": 22
-   },
-   "replace": {
-    "exercise": [
-     [
-      "Write a Python notebook yourself, without an AI writing the code, that computes",
-      "Have a coding agent write a Python notebook from your spec that computes"
-     ]
+    "hours": 22,
+    "exercise": "Take two prompt versions of your P2 dealer-group knowledge assistant and run each over your golden set five times. Have a coding agent write a Python notebook from your spec that computes per-version pass rates with Wilson and bootstrap intervals, a paired difference with standard errors clustered by source document, plus the pass rate for each dealer group reported as its own slice (two groups are too few clusters to cluster on), pass@1, pass@5 and pass^5, and a power calculation for the set size needed to detect a three-point difference. Write a half-page verdict on whether version B is better, in words a sales manager could follow.",
+    "recommended": [
+     "EV-04"
     ]
    },
    "add": {
@@ -2788,10 +3220,6 @@
      {
       "id": "rpsychologist-power-significance",
       "s": "Drag the effect size, sample size and alpha sliders and watch the null and alternative distributions, power, Type I and Type II errors update together."
-     },
-     {
-      "id": "rpsychologist-power-significance",
-      "s": "Drag effect size, sample size and alpha and watch power change"
      }
     ],
     "Clustered standard errors": [
@@ -2821,15 +3249,8 @@
   },
   "EV-04": {
    "set": {
-    "hours": 34
-   },
-   "replace": {
-    "exercise": [
-     [
-      "Write the hashing, holdout and overlap-check code yourself, without an AI writing it.",
-      "A coding agent may write the hashing, holdout and overlap-check code from your spec; you check its output on five pairs by hand."
-     ]
-    ]
+    "hours": 34,
+    "exercise": "Build the P2 golden set: at least 60 questions over your fictional dealer group's policies, service FAQs and product guides, sampled along four dimensions (user role, dealer group, question type, difficulty), with expected sources and a 20 percent private holdout. Draw at least ten cases from traced runs of the P2 prototype, redacting names, phone numbers and deal figures or replacing them with synthetic substitutes, and write who may see the raw traces. Write a datasheet (provenance, owner, licence, known gaps), version it with hashes, and run an overfitting check by testing paraphrased and verbatim versions of 15 items (on your own fictional set this detects prompt tuning to the exact wording; true training-data contamination only applies to public benchmarks). Plant two deliberately gameable cases and show your graders catch or miss them. Score the set against the BetterBench checklist and write a half-page note on one benchmark-integrity case (SWE-bench Verified or the Leaderboard Illusion) and what it means for reading vendor claims. A coding agent may write the hashing, holdout and overlap-check code from your spec; you check its output on five pairs by hand."
    },
    "add": {
     "learn": [
@@ -2842,6 +3263,11 @@
       "res": "pair-data-leak",
       "tier": "visual",
       "use": "Toggle individual training points in and out and watch how a model memorises outliers, then see differential privacy limit the leak."
+     },
+     {
+      "res": "openai-swebench-verified",
+      "tier": "reference",
+      "use": "The audit and contamination findings, as the second benchmark-integrity case for your note"
      }
     ]
    },
@@ -2857,7 +3283,17 @@
       "id": "pair-data-leak",
       "s": "Toggle individual training points in and out and watch how a model memorises outliers, then see differential privacy limit the leak."
      }
+    ],
+    "SWE-bench Verified": [
+     {
+      "id": "openai-swebench-verified"
+     }
     ]
+   },
+   "learnPatch": {
+    "dlai-eval-agentic-apps": {
+     "use": "Spine course, Module 2 lessons Analyze and Label Failures, Build a Test Set You Can Trust and Build the Northwind Benchmark, plus Lab 1 Build the Northwind Benchmark (40 min). Videos and ungraded labs are free to audit with a free login; graded labs and quizzes need a paid plan (checked 2026-12-09)."
+    }
    }
   },
   "EV-08": {
@@ -2899,11 +3335,19 @@
       "s": "Compare model answers side by side, vote for the better one, and browse the crowd-sourced Elo-style leaderboard."
      }
     ]
+   },
+   "learnPatch": {
+    "dlai-eval-agentic-apps": {
+     "use": "Spine course, Module 3 (all lessons: Building Code Evaluators, Using an LLM Judge, Writing a Custom Rubric, Validating LLM Judges, Applying Evaluators to Northwind) and Lab 1 Build Evaluators You Can Trust (40 min). Videos and ungraded labs are free to audit with a free login; graded labs and quizzes need a paid plan (checked 2026-12-09)."
+    }
    }
   },
   "EV-09": {
    "set": {
-    "hours": 24
+    "hours": 24,
+    "recommended": [
+     "EV-02"
+    ]
    },
    "replace": {
     "exercise": [
@@ -2925,11 +3369,23 @@
       "A coding agent may write the end-state graders, transcript checks and simulated-user harness from your spec; you check each on two transcripts by hand."
      ]
     ]
+   },
+   "learnPatch": {
+    "dlai-eval-agentic-apps": {
+     "use": "Spine course, Module 4 (all lessons: Evaluating the Work Behind a Response, Evaluating Actions and Tool Calls, Evaluating Trajectories, Evaluating Across Conversation Turns, Verifying Task Outcomes, Interpreting Evaluation Results Together) and Lab 1 Evaluate What the Agent Does (40 min). Videos and ungraded labs are free to audit with a free login; graded labs and quizzes need a paid plan (checked 2026-12-09)."
+    }
    }
   },
   "EV-13": {
    "set": {
-    "hours": 32
+    "hours": 32,
+    "criteria": [
+     "A fresh clone runs the full evaluation with one documented command",
+     "Every run records model, prompt, dataset, grader and harness versions",
+     "A deliberately degraded prompt fails CI, and the failing report shows why",
+     "The report shows candidate vs baseline with intervals, run cost and run time",
+     "The suite health review reports all five measures with the action taken for each, and the build-versus-buy note compares at least two options on cost, data handling, lock-in, vendor ownership and independence from your model provider, and team skills with a recommendation"
+    ]
    },
    "replace": {
     "exercise": [
@@ -2943,6 +3399,11 @@
     "prereqs": [
      "EV-05"
     ]
+   },
+   "learnPatch": {
+    "dlai-eval-agentic-apps": {
+     "use": "Spine course, Module 5 lessons Planning an Improvement Test, Comparing Versions and Assessing Tradeoffs, Choosing Where to Intervene and Refining a Change After a Regression, plus the Module 5 lab. Videos and ungraded labs are free to audit with a free login; graded labs and quizzes need a paid plan (checked 2026-12-09)."
+    }
    }
   },
   "EV-14": {
@@ -2977,14 +3438,15 @@
   },
   "EV-15": {
    "set": {
-    "hours": 30
-   },
-   "replace": {
-    "exercise": [
-     [
-      "Write the online graders and drift checks yourself, without an AI writing them.",
-      "A coding agent may write the online graders and drift checks from your spec; you review them."
-     ]
+    "hours": 30,
+    "exercise": "Write and run a monitoring design for your P2 dealer-group knowledge assistant serving simulated traffic over two weeks of fictional data, including a mid-period event that shifts questions (a new recall or a month-end finance offer). Define a five percent sample, online graders, a thumbs signal and an \"answer copied into a customer message\" signal, drift checks on question topics and roles, and thresholds with owners. Then swap in a new model version as a canary on 10 percent of traffic, with rollback criteria written first, then widen to 50 percent and test whether offline score differences predicted the online differences you observed. Compare the offline pass rate on your golden set with the online sampled pass rate for the same period and explain the gap (traffic mix, grader drift, intents the golden set lacks). A coding agent may write the online graders and drift checks from your spec; you review them.",
+    "prereqs": [
+     "EV-08",
+     "SF-04",
+     "SF-07"
+    ],
+    "recommended": [
+     "EV-13"
     ]
    },
    "add": {
@@ -3003,11 +3465,26 @@
       "s": "Move a threshold over two score distributions and watch the ROC curve trace out and the AUC update."
      }
     ]
+   },
+   "learnPatch": {
+    "dlai-eval-agentic-apps": {
+     "use": "Spine course, Module 5 lessons Improving Agents After Deployment and Turning Production Failures into Regression Tests. Videos and ungraded labs are free to audit with a free login; graded labs and quizzes need a paid plan (checked 2026-12-09)."
+    }
    }
   },
   "EV-17": {
    "set": {
-    "hours": 14
+    "hours": 14,
+    "recommended": [
+     "AI-24"
+    ],
+    "criteria": [
+     "The design states the randomisation, outcome metrics, sample size (worked out with the PM-13 and EV-02 methods) and the expected effect taken from the field and lab studies, all before data collection",
+     "Over-reliance and under-reliance rates are reported separately with intervals, and the note states what the small sample cannot show",
+     "Perceived and measured benefit are compared in one table",
+     "At least two design or oversight changes are recommended from the data",
+     "At least one change is applied to your PM-09 interaction design, with the before and after design, the result that justified it and the result that would reverse it"
+    ]
    },
    "replace": {
     "exercise": [
@@ -3020,7 +3497,19 @@
    "add": {
     "prereqs": [
      "PM-09"
+    ],
+    "learn": [
+     {
+      "res": "metr-uplift-update-2026",
+      "tier": "reference",
+      "use": "Why the follow-up could not give a clean estimate (selection effects): a lesson for your own with-and-without design"
+     }
     ]
+   },
+   "learnPatch": {
+    "paper-metr-dev-productivity": {
+     "use": "Study design, outcome measures, and the perceived vs measured speed-up results, read as a measurement lesson. METR's February 2026 update says current tools likely speed developers up more and that it is redesigning the study, so do not quote the 19% slowdown as the current effect."
+    }
    }
   },
   "GV-11": {
@@ -3262,9 +3751,6 @@
       "tier": "visual",
       "use": "Drag a threshold slider over separated, unseparated and imbalanced toy datasets and watch true and false positives and negatives change, with short exercises."
      }
-    ],
-    "prereqs": [
-     "AI-19"
     ]
    },
    "treeRes": {
@@ -3277,6 +3763,13 @@
       "id": "google-mlcc-thresholding",
       "s": "Drag a threshold slider over separated, unseparated and imbalanced toy datasets and watch true and false positives and negatives change, with short exercises."
      }
+    ]
+   },
+   "set": {
+    "prereqs": [
+     "EV-14",
+     "AI-20",
+     "AI-19"
     ]
    }
   },
@@ -3324,7 +3817,11 @@
   },
   "PM-14": {
    "set": {
-    "hours": 44
+    "hours": 44,
+    "exercise": "A fictional dealership CRM sells an AI assistant as a flat per-seat add-on. First build its cost model in a spreadsheet: input and output tokens per request, retrieval calls, cache hit rate, the share of drafts a person edits and how long that takes, and the cost of a wrong answer reaching a customer, at two providers' current published prices, with a sensitivity table. Then, using that model and a usage distribution you define (most users light, 10% very heavy), show that the heaviest segment loses money. Model three fixes (routing to a cheaper model, caching, usage-based credits) and their effect on margin and quality. Add a false-positive and false-negative cost analysis for the assistant's lead-priority flag, and a one-page internal cost-governance policy with quotas and per-agent ceilings. Add a one-page buyer business case for one dealer group (hard and soft ROI, three-year total cost of ownership, payback). In phase 5, extend the model into a one-page pricing recommendation: compare per-seat, credits, per-outcome and hybrid options on margin, buyer predictability, adoption and sales complexity, then add packaging (which tier gets what) and a migration plan for existing dealer groups. Walk a finance, commercial or operations colleague through the model and record which assumptions they challenge. Finally, time-box three back-of-envelope monthly cost estimates for three new feature ideas (ten minutes each) and check each against your full model.",
+    "recommended": [
+     "AI-20"
+    ]
    },
    "add": {
     "learn": [
@@ -3346,7 +3843,7 @@
      {
       "res": "openai-pricing",
       "tier": "reference",
-      "use": "Read with the same headings, to compare a second provider: input, cached input and output prices, Batch (30 to 40% off), tool fees (web search, file search, containers) and regional processing (+10% for models released on or after 5 Mar 2026). Flex is being wound down and Priority was renamed Fast mode on 2026-07-30."
+      "use": "Read with the same headings, to compare a second provider: input, cached input and output prices, Batch (50% off) and background requests on newer models (30% off for a 2-hour window, 40% for 8 hours), tool fees (web search, file search, containers) and regional processing (+10% for models released on or after 5 Mar 2026). Flex is being wound down and Priority was renamed Fast mode on 2026-07-30."
      },
      {
       "res": "anthropic-prompt-caching",
@@ -3372,6 +3869,10 @@
     "criteria": [
      "The sensitivity table names the two assumptions that move the total most",
      "You estimate the monthly inference cost of three new feature ideas in under ten minutes each, and each estimate lands within 25% of the full model"
+    ],
+    "prereqs": [
+     "PM-12",
+     "SF-08"
     ]
    },
    "treeRes": {
@@ -3380,14 +3881,6 @@
       "id": "llm-prices",
       "s": "Enter input, cached-input and output token counts and compare the resulting cost across a table of current models."
      }
-    ]
-   },
-   "replace": {
-    "exercise": [
-     [
-      "Using your SF-06 cost model and a usage distribution you define",
-      "First build its cost model in a spreadsheet: input and output tokens per request, retrieval calls, cache hit rate, the share of drafts a person edits and how long that takes, and the cost of a wrong answer reaching a customer, at two providers' current published prices, with a sensitivity table. Then, using that model and a usage distribution you define"
-     ]
     ]
    }
   },
@@ -3462,28 +3955,21 @@
   },
   "PM-19": {
    "set": {
-    "hours": 22,
+    "hours": 26,
     "target": 3,
     "levels": {
      "6": 3
-    }
-   },
-   "remove": {
+    },
+    "exercise": "Write a six-month AI adoption plan for a fictional dealer group of 12 rooftops taking up its CRM's AI features (60 BDC agents and sales reps, 20 service advisors and a manager at each rooftop). Include a readiness assessment, a change plan mapped to Kotter's eight steps, with individual-level actions mapped to ADKAR (from PM-21), and a stakeholder and resistance map, training needs (GV-07 owns the literacy programme), two redesigned processes, adoption tiers with governance checkpoints, and a measurement plan at the three levels with baselines. Score five candidate AI investments with a value, risk and readiness method and write a kill criterion for each. With your team's agreement, you can write the plan for your own organisation's adoption of AI tools instead, anonymised.",
     "criteria": [
-     "You ran the readiness assessment or the portfolio scoring with at least three colleagues or community members; the anonymised record shows their scores, the resistance raised and what changed in the plan"
+     "The readiness assessment covers skills, data, process and governance with a rating and evidence each",
+     "Each of Kotter's eight steps has at least one dated action, the individual-level actions are mapped to ADKAR, and the resistance map names each group's likely objection and response",
+     "Measures cover organisational benefit, individual adoption and plan delivery, with baselines taken before rollout and at least one objective rather than self-reported measure",
+     "Each of the five investments has value, risk and readiness scores, a rank and a kill criterion written before any results",
+     "Each adoption tier (experiment, team, organisation) names its governance checkpoint and entry condition, and each redesigned process shows before and after steps and who reviews AI output"
     ]
    },
    "replace": {
-    "exercise": [
-     [
-      " Then run the readiness assessment or the portfolio scoring with at least three colleagues or community members and revise the plan.",
-      ""
-     ],
-     [
-      "(GV-16 owns the literacy programme)",
-      "(GV-07 owns the literacy programme)"
-     ]
-    ],
     "evidence": [
      [
       "Adoption and change plan, measurement plan, portfolio ranking and the anonymised session record (kept private)",
@@ -3507,17 +3993,66 @@
       "s": "Draw circles and arrows to build a causal loop diagram, then poke a node and watch positive and negative feedback ripple through."
      }
     ]
+   },
+   "treeEdit": {
+    "Creating the climate": {
+     "drop": true
+    },
+    "Engaging the organisation": {
+     "drop": true
+    },
+    "Sustaining the change": {
+     "drop": true
+    },
+    "Kotter's eight steps": {
+     "kids": [
+      {
+       "t": "Create a sense of urgency",
+       "type": "concept",
+       "id": "PM-19/kotter-s-eight-steps/create-a-sense-of-urgency"
+      },
+      {
+       "t": "Build a guiding coalition",
+       "type": "concept",
+       "id": "PM-19/kotter-s-eight-steps/build-a-guiding-coalition"
+      },
+      {
+       "t": "Form a strategic vision",
+       "type": "concept",
+       "id": "PM-19/kotter-s-eight-steps/form-a-strategic-vision"
+      },
+      {
+       "t": "Enlist a volunteer army",
+       "type": "concept",
+       "id": "PM-19/kotter-s-eight-steps/enlist-a-volunteer-army"
+      },
+      {
+       "t": "Enable action by removing barriers",
+       "type": "concept",
+       "id": "PM-19/kotter-s-eight-steps/enable-action-by-removing-barriers"
+      },
+      {
+       "t": "Generate short-term wins",
+       "type": "concept",
+       "id": "PM-19/kotter-s-eight-steps/generate-short-term-wins"
+      },
+      {
+       "t": "Sustain acceleration",
+       "type": "concept",
+       "id": "PM-19/kotter-s-eight-steps/sustain-acceleration"
+      },
+      {
+       "t": "Institute change",
+       "type": "concept",
+       "id": "PM-19/kotter-s-eight-steps/institute-change"
+      }
+     ]
+    }
    }
   },
   "SF-04": {
    "add": {
-    "learn": [
-     {
-      "res": "aiatlas-llm-basics",
-      "tier": "visual",
-      "use": "Narrated, animated diagrams where tokens, requests and tool calls move between components; modules include How an LLM Works, The Context Window, Embeddings & RAG, The Agent Loop, Multi-Agent Systems, MCP Architecture, LoRA/QLoRA, Autonomous Coding Agents and the ADLC."
-     }
-    ]
+    "learn": []
    },
    "treeRes": {
     "Lifecycle stages": [
@@ -3526,6 +4061,28 @@
       "s": "Narrated, animated diagrams where tokens, requests and tool calls move between components; modules include How an LLM Works, The Context Window, Embeddings & RAG, The Agent Loop, Multi-Agent Systems, MCP Architecture, LoRA/QLoRA, Autonomous Coding Agents and the ADLC."
      }
     ]
+   },
+   "set": {
+    "criteria": [
+     "All eight steps have an artefact, an owner role and a gate",
+     "Model, prompt, index and dataset versions each appear at the steps where they change",
+     "For each versioned component the map states the trigger that forces a new version",
+     "The prompt-change trace names who decides, which evaluation reruns, what is logged and which gate it passes before release",
+     "The map shows where production traces become new evaluation cases (who selects them, and which dataset version they enter)",
+     "The Release step states entry and exit criteria for experiment, beta and general availability"
+    ]
+   },
+   "treeEdit": {
+    "Lifecycle stages": {
+     "dropRes": [
+      "aiatlas-llm-basics"
+     ]
+    }
+   },
+   "learnPatch": {
+    "nist-ai-rmf": {
+     "use": "Part 1, Section 2 Audience: Figure 2 (lifecycle and key dimensions of an AI system) and Figure 3 (AI actors across lifecycle stages); Appendix A (AI actor tasks). Version 1.0 is the current framework. On 2026-12-09 NIST released the draft Super Intelligence Risk Management Framework (SI RMF 2.0, NIST SP 2400-101 initial public draft), the first update to AI RMF 1.0, with comments to 2027-02-08; re-check after it is final."
+    }
    }
   },
   "EV-01": {
@@ -3534,17 +4091,17 @@
      {
       "res": "mlu-precision-recall",
       "tier": "visual",
-      "use": "Move a classification threshold and watch the confusion matrix, precision and recall change."
-     },
-     {
-      "res": "mlu-roc-auc",
-      "tier": "visual",
-      "use": "Move a threshold over two score distributions and watch the ROC curve trace out and the AUC update."
+      "use": "Move a threshold and watch the confusion matrix, precision and recall change: how a cut-off on a grader score turns into false passes and false fails."
      },
      {
       "res": "google-mlcc-thresholding",
       "tier": "visual",
       "use": "Drag a threshold slider over separated, unseparated and imbalanced toy datasets and watch true and false positives and negatives change, with short exercises."
+     },
+     {
+      "res": "hamel-evals-faq",
+      "tier": "recommended",
+      "use": "Phase 1: \"Why do you recommend binary (pass/fail) evaluations instead of 1-5 ratings?\" and \"Why is error analysis so important, and how is it performed?\""
      }
     ]
    },
@@ -3562,12 +4119,42 @@
       "id": "google-mlcc-thresholding",
       "s": "Drag a threshold slider over separated, unseparated and imbalanced toy datasets and watch true and false positives and negatives change, with short exercises."
      }
+    ],
+    "Metrics in release gates": [
+     {
+      "id": "mlu-precision-recall",
+      "s": "How a cut-off on a grader score turns into false passes and false fails"
+     },
+     {
+      "id": "google-mlcc-thresholding",
+      "s": "How a cut-off on a grader score turns into false passes and false fails"
+     }
     ]
    },
    "remove": {
     "recommended": [
      "SF-01"
     ]
+   },
+   "set": {
+    "criteria": [
+     "Phase 1: the spreadsheet holds 30 graded drafts against binary criteria, reports your week-apart agreement as a percentage, and lists at least three criteria changes made while grading, each with the draft that caused it",
+     "The memo names all four levels of the measurement framework for the construct and keeps them distinct",
+     "At least three validity threats are named for each instrument, each with a check that would detect it",
+     "Phase 3: the vendor claim and the P2 golden set are each assessed against at least four of the Bean et al. recommendations, with a verdict on what the number can and cannot support",
+     "The memo ends with a clear rule: which instrument may be used in a release gate, under what conditions",
+     "Lead (by the end of phase 3): you ran a measurement review of a metric with at least two colleagues or community members, and dated, anonymised notes record at least one metric they changed, dropped or qualified as a result",
+     "Phase 3: the memo argues content, convergent and discriminant validity for the chosen release-gate instrument, each with the evidence that would support or refute it"
+    ]
+   },
+   "treeEdit": {
+    "Measurement framework": {
+     "dropRes": [
+      "mlu-precision-recall",
+      "mlu-roc-auc",
+      "google-mlcc-thresholding"
+     ]
+    }
    }
   },
   "PM-12": {
@@ -3579,14 +4166,14 @@
       "use": "Short lessons, each with an in-browser query box and a result table that checks your answer, from SELECT through joins, aggregates and writing data."
      },
      {
-      "res": "ncase-loopy",
-      "tier": "visual",
-      "use": "Draw circles and arrows to build a causal loop diagram, then poke a node and watch positive and negative feedback ripple through."
-     },
-     {
       "res": "amplitude-demo",
       "tier": "visual",
       "use": "Open a real product-analytics workspace pre-loaded with demo data and build funnel, retention and segmentation charts yourself."
+     },
+     {
+      "res": "google-heart-paper",
+      "tier": "reference",
+      "use": "HEART categories and the goals-signals-metrics process only"
      }
     ]
    },
@@ -3646,7 +4233,39 @@
       "id": "ncase-loopy",
       "s": "Draw circles and arrows to build a causal loop diagram, then poke a node and watch positive and negative feedback ripple through."
      }
+    ],
+    "HEART": [
+     {
+      "id": "google-heart-paper"
+     }
     ]
+   },
+   "set": {
+    "exercise": "Define a metric tree for a fictional AI reply-suggestion feature in a dealership CRM's messaging inbox. Start from a north star tied to dealer and customer value (for example, appointments kept), break it into input metrics, and define automation rate, intervention rate (suggestions edited or discarded), escalation rate and confirmed outcome precisely. Add a guardrail for each success metric (for example, opt-out rate). Then write the SQL, or have a coding agent draft it and review every line, against a small fictional events table you create, with several dealer groups as tenants, to compute three of the metrics by weekly cohort and by dealer group, and sketch the dashboard. Review the definitions with at least two colleagues or peers and record what they disputed.",
+    "outcomes": [
+     "Build a metric tree from a north star to inputs for an AI feature",
+     "Define quality-adjusted outcomes so that usage alone cannot look like success",
+     "Pair each success metric with a guardrail metric",
+     "Define automation, intervention and escalation rates precisely",
+     "Pull a metric with SQL and check it yourself against the raw rows"
+    ]
+   },
+   "treeEdit": {
+    "Funnels": {
+     "dropRes": [
+      "langchain-academy-production-monitoring"
+     ]
+    },
+    "Dashboards and storytelling": {
+     "dropRes": [
+      "langchain-academy-production-monitoring"
+     ]
+    },
+    "Metric trees": {
+     "dropRes": [
+      "ncase-loopy"
+     ]
+    }
    }
   },
   "GV-09": {
@@ -3763,9 +4382,9 @@
    "add": {
     "learn": [
      {
-      "res": "pair-randomized-response",
-      "tier": "visual",
-      "use": "Simulated students flip coins before answering a sensitive survey question, and you can see how the added noise protects individuals while the group estimate stays usable, the core idea of differential privacy."
+      "res": "uk-gov-data-quality-framework",
+      "tier": "recommended",
+      "use": "The section 'Data quality dimensions – how to measure your data quality' only: the six core dimensions, with how to measure each."
      }
     ]
    },
@@ -3775,7 +4394,32 @@
       "id": "pair-randomized-response",
       "s": "Simulated students flip coins before answering a sensitive survey question, and you can see how the added noise protects individuals while the group estimate stays usable, the core idea of differential privacy."
      }
+    ],
+    "Data quality dimensions": [
+     {
+      "id": "uk-gov-data-quality-framework"
+     }
     ]
+   },
+   "learnPatch": {
+    "google-data-cards-playbook": {
+     "use": "The Answer module plus the Provenance theme and the Access, Retention and Wipeout theme only. The page says this 2022 Playbook may not reflect current Data Card practice."
+    }
+   },
+   "set": {
+    "criteria": [
+     "Every source has its type (structured or unstructured, operational or analytical) and format, a named owner role, lineage, access rule, retention period, freshness expectation and at least one expected quality issue named against a quality dimension",
+     "At least one source is marked fix-first or excluded, with a specific reason",
+     "The tenant isolation approach between dealer groups is stated and one way it could leak is named",
+     "Each exclusion or restriction is traced to a GDPR Article 5 principle or a quality finding"
+    ]
+   },
+   "treeEdit": {
+    "Access and classification": {
+     "dropRes": [
+      "pair-randomized-response"
+     ]
+    }
    }
   },
   "PM-02": {
@@ -3790,6 +4434,21 @@
       "res": "online-wardley-maps",
       "tier": "visual",
       "use": "Type a simple map script and see a Wardley map of a value chain draw itself, with components placed by visibility and evolution."
+     },
+     {
+      "res": "mars-market-sizing",
+      "tier": "recommended",
+      "use": "TAM, SAM and SOM, bottom-up versus top-down."
+     },
+     {
+      "res": "hbs-five-forces",
+      "tier": "reference",
+      "use": "The five forces, looked up when you assess the competitive landscape."
+     },
+     {
+      "res": "a16z-ai-enterprise-2025",
+      "tier": "reference",
+      "use": "Buyer-side findings on switching between models and buying rather than building applications, to test your moat claims."
      }
     ]
    },
@@ -3805,7 +4464,37 @@
       "id": "online-wardley-maps",
       "s": "Type a simple map script and see a Wardley map of a value chain draw itself, with components placed by visibility and evolution."
      }
+    ],
+    "Opportunity sizing": [
+     {
+      "id": "mars-market-sizing"
+     }
+    ],
+    "Five forces": [
+     {
+      "id": "hbs-five-forces"
+     }
     ]
+   },
+   "treeEdit": {
+    "Opportunity sizing": {
+     "dropRes": [
+      "working-backwards-prfaq"
+     ]
+    },
+    "AI defensibility and moats": {
+     "dropRes": [
+      "roger-martin-strategy-cascade"
+     ]
+    }
+   },
+   "set": {
+    "recommended": [
+     "PM-06",
+     "PM-07",
+     "PM-18"
+    ],
+    "hours": 46
    }
   },
   "PM-09": {
@@ -3861,14 +4550,6 @@
      "Plan and run a moderated usability test with tasks, a pilot and thinking aloud, and turn findings into prioritised fixes",
      "Critique a design with the ten usability heuristics and work with a designer in a Figma file",
      "Design the controls of an agent that acts for a user: plan preview, autonomy level, progress, pause, undo and escalation"
-    ],
-    "criteria": [
-     "A test plan has goals, five tasks and a pilot; five sessions are run and findings are ranked by severity",
-     "A heuristic critique of one screen names at least five issues by heuristic and is discussed with a designer or peer in Figma comments",
-     "The agent design shows an intent preview, an autonomy setting, progress, pause, undo and escalation for one write action"
-    ],
-    "exercise": [
-     "Separately, run a five-user think-aloud test of one screen in a product you use, planned with the NN/g checklist, and critique it with the ten heuristics in Figma comments. Then design the controls for an agent that books service appointments for a customer: intent preview, autonomy level, progress, pause, undo and escalation."
     ],
     "topics": [
      "Usability testing",
@@ -3979,10 +4660,33 @@
       "id": "hax-playbook",
       "s": "Answer questions about a planned AI feature and get a generated list of likely human-AI failure scenarios to test and share with the team."
      }
+    ],
+    "Design tools": [
+     {
+      "id": "figma-design-for-beginners-2025"
+     }
     ]
    },
    "set": {
-    "hours": 45
+    "hours": 36,
+    "exercise": "Take a fictional chat assistant in a dealership CRM that answers a service advisor's questions about a customer's vehicle service history. Audit the current flow (sketch it first, deliberately with weak patterns) against the 18 HAX guidelines (from the HAX Toolkit) and the PAIR chapters. Redesign it in wireframes for appropriate reliance: citations to service records, an abstain state, an easy correction path, an approval step before anything is sent to a customer, feedback capture and AI disclosure. Plan with the NN/g checklist (goals, five tasks, pilot) and run five think-aloud sessions on the weak flow and then on the redesign, and report what changed in how users checked answers; critique the weak flow with the ten heuristics in Figma comments. Then design the controls for an agent that books service appointments for a customer: intent preview, autonomy level, progress, pause, undo and escalation.",
+    "criteria": [
+     "The audit cites specific guidelines for each problem found",
+     "The redesign includes an abstain state, citations, a correction path and a disclosure decision with reasons",
+     "Feedback capture produces a labelled record you could use in an evaluation set",
+     "The test report counts how often users verified an answer before and after the redesign",
+     "Accessibility (keyboard, screen reader labels for confidence and citations) is checked, and at least three answers are checked in a second language with any quality or abstention difference noted",
+     "A test plan has goals, five tasks and a pilot; five sessions are run and findings are ranked by severity",
+     "A heuristic critique of the weak flow names at least five issues by heuristic and is discussed with a designer or peer in Figma comments",
+     "The agent design shows an intent preview, an autonomy setting, progress, pause, undo and escalation for one write action"
+    ]
+   },
+   "treeEdit": {
+    "Design tools": {
+     "dropRes": [
+      "microsoft-hax-toolkit"
+     ]
+    }
    }
   },
   "SF-05": {
@@ -4034,6 +4738,17 @@
       "s": "Answer questions about a planned AI feature and get a generated list of likely human-AI failure scenarios to test and share with the team."
      }
     ]
+   },
+   "treeEdit": {
+    "Confidence display": {
+     "rename": "Confidence display (designed in PM-09)"
+    },
+    "Explanations and citations": {
+     "rename": "Explanations and citations (designed in PM-09)"
+    },
+    "Measuring reliance": {
+     "rename": "Measuring reliance (measured in EV-17)"
+    }
    }
   },
   "PM-08": {
@@ -4051,23 +4766,27 @@
      },
      {
       "res": "anthropic-claude-constitution",
-      "tier": "reference",
+      "tier": "optional",
       "use": "Start with 'Read a summary of the constitution', then 'Overview' > \"Claude's core values\", 'Being helpful' (\"Claude's three types of principals\", 'How to treat operators and users', 'Handling conflicts between operators and users'), and 'Being broadly ethical' > 'Instructable behaviors'."
      },
      {
       "res": "braintrust-evals-are-the-new-prd",
       "tier": "reference",
       "use": "Read 'What an eval actually is', 'Translating PRDs into evals', 'A concrete example', 'Common mistakes' and 'The PM's new job description'."
+     },
+     {
+      "res": "sre-slo",
+      "tier": "reference",
+      "use": "'Service Level Terminology' and 'Choosing Targets' only, to phrase latency and availability as testable requirements."
+     },
+     {
+      "res": "atlassian-prd",
+      "tier": "reference",
+      "use": "The PRD sections, as the skeleton you extend with the AI sections."
      }
     ],
     "outcomes": [
      "Write the intended behaviour of an AI feature as a spec (scope, tone, refusals, escalation, what it must never do) and turn each rule into evaluation cases"
-    ],
-    "criteria": [
-     "The behaviour spec has at least ten rules, each linked to at least two evaluation cases, and one rule is shown failing before a prompt change and passing after"
-    ],
-    "exercise": [
-     "Add a behaviour spec for the assistant, modelled on the structure of a published model spec, and turn each rule into evaluation cases."
     ],
     "topics": [
      "Behaviour specification"
@@ -4096,10 +4815,62 @@
       "id": "hax-playbook",
       "s": "Answer questions about a planned AI feature and get a generated list of likely human-AI failure scenarios to test and share with the team."
      }
+    ],
+    "Security and versioning": [
+     {
+      "id": "owasp-llm-top10-2026"
+     }
+    ],
+    "Design review against the PRD": [
+     {
+      "id": "hax-playbook"
+     }
+    ],
+    "PRD structure": [
+     {
+      "id": "atlassian-prd"
+     }
     ]
    },
    "set": {
-    "hours": 36
+    "hours": 36,
+    "exercise": "Write a PRD for a fictional dealership CRM feature that suggests a reply to a BDC agent while they handle an inbound text from a lead, grounded in the lead's history and the dealership's inventory. Include users and jobs (BDC agent, BDC manager, dealer admin), functional requirements, quality targets with how they are measured, abstention and fallback rules, escalation and the hand-off to a person, what the assistant must never say (for example a price or trade-in value it cannot verify), data sources and role permissions, security requirements, an evaluation plan outline, versioning and rollback, and launch criteria. Walk an engineer, an evaluator and a governance or security colleague (at work or in a community) through it, log their questions and revise. Add a behaviour spec for the assistant, modelled on the structure of a published model spec, and turn each rule into evaluation cases. Ask an engineer, or a coding agent, for a one-page design of the feature and review it against your PRD.",
+    "criteria": [
+     "Every quality target has a metric, a threshold and a named evaluation method, and the acceptance criteria name the evaluation set and the pass threshold per slice the release must meet",
+     "Each failure type (no answer found, low confidence, wrong answer, unsafe answer) has defined behaviour, and each hand-off to a person names its owner and response time",
+     "Data, security and versioning requirements are testable statements, not intentions",
+     "You walked an engineer, an evaluator and a governance or security colleague through the PRD; the anonymised question log shows each question and the revised PRD answers every one",
+     "The behaviour spec has at least ten rules, each linked to at least two evaluation cases, and one rule is shown failing before a prompt change and passing after",
+     "A design review maps each PRD requirement to the design as met, missing or ambiguous, and logs at least three gaps"
+    ],
+    "evidence": "PRD (before and after) with the behaviour spec and its evaluation cases, a design review, and the anonymised review question log (kept private)"
+   },
+   "learnPatch": {
+    "google-pair-guidebook": {
+     "use": "Data + Model Evolution (all three sections, including Define your AI and data requirements and Evolve AI with evaluation), then reread Errors + Graceful Failures (from SF-05) with a requirements lens."
+    }
+   },
+   "treeEdit": {
+    "Security and versioning": {
+     "dropRes": [
+      "owasp-llm-top10-2025"
+     ]
+    },
+    "Failure behaviour": {
+     "dropRes": [
+      "microsoft-hax-toolkit"
+     ]
+    },
+    "Design review against the PRD": {
+     "dropRes": [
+      "microsoft-hax-toolkit"
+     ]
+    }
+   },
+   "remove": {
+    "learn": [
+     "microsoft-hax-toolkit"
+    ]
    }
   },
   "EV-05": {
@@ -4142,6 +4913,17 @@
       "s": "Low kappa despite high agreement"
      }
     ]
+   },
+   "set": {
+    "exercise": "Write 60 fictional SMS and email threads between dealership staff and customers, some containing commitments the dealership owes (a call back with a trade-in figure, a loaner car, a price check) and some with only customer promises or small talk. First write a one-page SME workflow: who drafts the expected answers and criteria (one named domain expert, which can be you), who approves them and how a change is recorded. Write annotation guidelines for \"open commitment owed by the dealership\" (who owes it, what, by when), then run a simple extraction prompt over the threads and label each extracted item pass or fail with a written reason. Recruit one other person (a colleague or a community member, labelling fictional data only), label the same 60 threads independently, compute Cohen's kappa with a bootstrap interval, revise the guidelines where you disagreed through your approval workflow, then label a fresh 40 threads and recompute. If nobody is available, relabel the 60 yourself two weeks later without seeing your first labels and report that intra-rater figure, stating that it overstates true agreement. A coding agent may write the agreement and bootstrap code from your spec; you compute percent agreement and kappa by hand for the first 20 items and check they match.",
+    "criteria": [
+     "Guidelines contain definitions, decision rules and at least six borderline examples",
+     "The SME workflow names the drafter, the approver and the change record, and every guideline revision shows its approval",
+     "Agreement is reported for both rounds with intervals and the metric choice is justified",
+     "Each guideline change is linked to a specific disagreement",
+     "The adjudicated labels are stored with the rater ids and guideline version used",
+     "Raw percent agreement is reported next to kappa, with one sentence on how the share of real commitments in the threads affects kappa"
+    ]
    }
   },
   "EV-03": {
@@ -4160,7 +4942,25 @@
       "id": "pair-calibration",
       "s": "Adjust a model's confidence scores and calibration curve to see when a predicted 70% really means 70%, and how calibration drifts with new data."
      }
+    ],
+    "Optimising and satisficing metrics": [
+     {
+      "id": "dlai-deep-learning-specialization",
+      "s": "Course 3 (Structuring Machine Learning Projects), week 1, the optimising and satisficing metrics lesson only"
+     }
     ]
+   },
+   "learnPatch": {
+    "dlai-eval-agentic-apps": {
+     "use": "Spine course, first part: Module 1 as orientation (Why Evals Matter, The Evals Process parts 1 and 2, Traces and the two tracing labs) and Module 2 lessons Define Application Requirements and Turn Requirements into Test Cases. Videos and ungraded labs are free to audit with a free login; graded labs and quizzes need a paid plan (checked 2026-12-09)."
+    }
+   },
+   "treeEdit": {
+    "Optimising and satisficing metrics": {
+     "dropRes": [
+      "dlai-deep-learning-specialization"
+     ]
+    }
    }
   },
   "EV-16": {
@@ -4191,6 +4991,11 @@
       "s": "Answer quick questions with a confidence level and see your calibration chart and score improve over rounds."
      }
     ]
+   },
+   "learnPatch": {
+    "nist-ai-600-1": {
+     "use": "Appendix A.1.4 Pre-Deployment Testing (its limits) and A.1.5 Structured Public Feedback (field testing and AI red-teaming composition), for stating what your evidence cannot show"
+    }
    }
   },
   "PM-01": {
@@ -4200,6 +5005,21 @@
       "res": "sim-loyalty",
       "tier": "visual",
       "use": "Set monthly acquisition and short, medium and long-term retention segments with sliders, or paste real retention data to fit, and watch single-cohort decay and stacked cohort growth toward a ceiling."
+     },
+     {
+      "res": "gitlab-pm-competencies",
+      "tier": "reference",
+      "use": "The competency table by level: look up what changes at each level."
+     },
+     {
+      "res": "firstround-superhuman-pmf",
+      "tier": "recommended",
+      "use": "The 40% 'very disappointed' survey, the high-expectation customer, and tracking the score over time."
+     },
+     {
+      "res": "svpg-product-vs-feature-teams",
+      "tier": "reference",
+      "use": "The whole article: empowered product teams versus feature teams, as the contrast your assessment names."
      }
     ]
    },
@@ -4208,8 +5028,41 @@
      {
       "id": "sim-loyalty",
       "s": "Set monthly acquisition and short, medium and long-term retention segments with sliders, or paste real retention data to fit, and watch single-cohort decay and stacked cohort growth toward a ceiling."
+     },
+     {
+      "id": "firstround-superhuman-pmf"
+     }
+    ],
+    "Feature factory": [
+     {
+      "id": "svpg-product-vs-feature-teams"
      }
     ]
+   },
+   "learnPatch": {
+    "dlai-ai-for-everyone": {
+     "use": "Week 1 What is AI, Week 2 Building AI Projects (workflow of an AI project; choosing a project) and Week 3 Building AI in Your Company. Skip Week 4 (GV covers AI and society). Videos and ungraded labs are free to audit with a free login; graded labs and quizzes need a paid plan (checked 2026-12-09)."
+    }
+   },
+   "set": {
+    "exercise": "Write a two-page assessment of a fictional dealership CRM's AI lead-scoring feature that has been live for a year. Place it on the lifecycle, assess product-market fit with the evidence you would want (usage by role and rooftop, retention, willingness to pay, qualitative signals from dealer principals and sales managers), name the riskiest of the four product risks today, and recommend the next decision: invest, sustain, reposition or retire. With your team's agreement, you can assess an anonymised real feature instead. Say whether the team that runs the feature works as an empowered product team or a feature team, with one piece of evidence and one change you would make.",
+    "criteria": [
+     "The lifecycle stage is stated and supported by at least three evidence types",
+     "Each of the four risks is assessed, with one named as dominant and why",
+     "The recommendation follows from the evidence and names what would change it",
+     "Each claim in the assessment cites the evidence behind it or is labelled as an assumption",
+     "The assessment names the team's operating model (empowered team or feature factory) with one piece of evidence and one recommended change"
+    ]
+   },
+   "treeEdit": {
+    "Product-market fit": {
+     "dropRes": [
+      "sequoia-business-plan"
+     ]
+    },
+    "Generative AI product basics": {
+     "drop": true
+    }
    }
   },
   "PM-20": {
@@ -4222,6 +5075,10 @@
     },
     "openai-pricing": {
      "use": "Reread your PM-14 notes for processing tiers and regional pricing."
+    },
+    "a16z-ai-enterprise-2025": {
+     "tier": "optional",
+     "use": "The 2025 edition, only to see how buyer behaviour moved in a year."
     }
    },
    "add": {
@@ -4235,6 +5092,11 @@
       "res": "arena-ai",
       "tier": "visual",
       "use": "Compare model answers side by side, vote for the better one, and browse the crowd-sourced Elo-style leaderboard."
+     },
+     {
+      "res": "a16z-enterprise-ai-2026",
+      "tier": "recommended",
+      "use": "Leadership depends on the use case; Build v. Buy; Trust in frontier labs; multi-model and switching-cost findings"
      }
     ]
    },
@@ -4266,7 +5128,26 @@
       "id": "artificial-analysis",
       "s": "Pick models and filters and explore scatter charts of intelligence against cost per task, time per task and tokens per task, plus provider speed and latency leaderboards."
      }
+    ],
+    "Lock-in and exit": [
+     {
+      "id": "a16z-enterprise-ai-2026"
+     }
     ]
+   },
+   "set": {
+    "recommended": [
+     "GV-13",
+     "EV-04"
+    ]
+   },
+   "treeEdit": {
+    "Provider comparison": {
+     "dedupe": true
+    },
+    "Model watch": {
+     "dedupe": true
+    }
    }
   },
   "PM-04": {
@@ -4276,6 +5157,16 @@
       "res": "online-wardley-maps",
       "tier": "visual",
       "use": "Type a simple map script and see a Wardley map of a value chain draw itself, with components placed by visibility and evolution."
+     },
+     {
+      "res": "nordicapis-api-as-product",
+      "tier": "reference",
+      "use": "The Product Mindset; Know Thy Dev; Nail The Human Experience."
+     },
+     {
+      "res": "bvp-ai-pricing-playbook",
+      "tier": "reference",
+      "use": "Reread the copilot, agent and services models and their charge metrics."
      }
     ]
    },
@@ -4291,7 +5182,38 @@
       "id": "online-wardley-maps",
       "s": "Type a simple map script and see a Wardley map of a value chain draw itself, with components placed by visibility and evolution."
      }
+    ],
+    "Platform and API products": [
+     {
+      "id": "nordicapis-api-as-product"
+     }
     ]
+   },
+   "set": {
+    "exercise": "A fictional dealership CRM vendor needs call transcription and summarisation for sales calls. Map the capability's components, then cost three options over three years: build on an open-weight model, buy a specialist vendor's API, or partner with a telephony platform that already offers it. Compare cost, time to market, quality control, data handling and exit. Recommend one option and say what would make you switch. Then say which business model (copilot, agent or services) and charge metric the vendor should use, whether to expose the capability to partners as an API, and whether to sell it product-led or through enterprise sales.",
+    "criteria": [
+     "The map shows at least six components and their evolution stage",
+     "All three options are costed over three years with assumptions listed",
+     "Exit cost and lock-in are assessed for each option",
+     "The recommendation states a trigger that would reverse it",
+     "The paper names a business model and charge metric with a reason, and a growth motion with a reason",
+     "If an API or partner route is recommended, the paper states the developer-experience requirement (documentation, onboarding time to first call) and the partner certification step"
+    ]
+   },
+   "treeEdit": {
+    "Platform and API products": {
+     "dropRes": [
+      "anthropic-building-effective-agents"
+     ]
+    },
+    "Better for less": {
+     "drop": true
+    }
+   },
+   "learnPatch": {
+    "wardley-maps-book": {
+     "use": "Chapter 2 'Finding a Path' (evolution stages) and the 'use appropriate methods' part of Chapter 4 'Doctrine'. Chapters 1, 3 and 5 are optional. Build, buy or partner itself is costed with a plain three-year total cost of ownership table, set out in the exercise."
+    }
    }
   },
   "GV-01": {
@@ -4311,6 +5233,11 @@
       "s": "Search and filter thousands of real AI incident reports, switch to table, list, entity, taxonomy or spatial views, or open a random incident."
      }
     ]
+   },
+   "treeEdit": {
+    "Principles to requirements": {
+     "dedupe": true
+    }
    }
   },
   "GV-02": {
@@ -4387,6 +5314,11 @@
       "res": "ncase-evolution-of-trust",
       "tier": "visual",
       "use": "Play repeated trust games against different strategies, then run tournaments and change payoffs and mistake rates to see when cooperation survives."
+     },
+     {
+      "res": "rework-team-effectiveness",
+      "tier": "reference",
+      "use": "The five team dynamics in order of importance"
      }
     ]
    },
@@ -4396,17 +5328,22 @@
       "id": "ncase-evolution-of-trust",
       "s": "Play repeated trust games against different strategies, then run tournaments and change payoffs and mistake rates to see when cooperation survives."
      }
+    ],
+    "Project Aristotle": [
+     {
+      "id": "rework-team-effectiveness"
+     }
     ]
+   },
+   "learnPatch": {
+    "rework-great-managers": {
+     "use": "Project Oxygen's ten manager behaviours, as a short reference."
+    }
    }
   },
   "PM-18": {
    "add": {
     "learn": [
-     {
-      "res": "ncase-evolution-of-trust",
-      "tier": "visual",
-      "use": "Play repeated trust games against different strategies, then run tournaments and change payoffs and mistake rates to see when cooperation survives."
-     },
      {
       "res": "clearer-thinking-calibration",
       "tier": "visual",
@@ -4427,21 +5364,42 @@
       "s": "Answer quick questions with a confidence level and see your calibration chart and score improve over rounds."
      }
     ]
+   },
+   "learnPatch": {
+    "amazon-2017-shareholder-letter": {
+     "tier": "core"
+    },
+    "working-backwards-prfaq": {
+     "tier": "recommended",
+     "use": "PR/FAQ format used in PM-02 and PM-08; read the internal FAQ as a way to surface objections"
+    }
+   },
+   "treeEdit": {
+    "Investment requests": {
+     "dropRes": [
+      "working-backwards-prfaq"
+     ]
+    },
+    "Explaining AI limits": {
+     "dropRes": [
+      "working-backwards-prfaq"
+     ]
+    },
+    "Options and recommendations": {
+     "dropRes": [
+      "working-backwards-prfaq"
+     ]
+    },
+    "Stakeholder mapping": {
+     "dropRes": [
+      "ncase-evolution-of-trust"
+     ]
+    }
    }
   },
   "PM-11": {
    "add": {
     "learn": [
-     {
-      "res": "ncase-evolution-of-trust",
-      "tier": "visual",
-      "use": "Play repeated trust games against different strategies, then run tournaments and change payoffs and mistake rates to see when cooperation survives."
-     },
-     {
-      "res": "x-dunford-quickstart-positioning",
-      "tier": "reference",
-      "use": "Read 'Defining positioning', 'Positioning as context setting', 'A positioning statement can't help you', 'The 5 components of positioning', 'A customer-centric methodology' and 'Common mistakes'."
-     },
      {
       "res": "pragmatic-engineer-fdes",
       "tier": "reference",
@@ -4451,17 +5409,12 @@
       "res": "a16z-trading-margin-for-moat",
       "tier": "reference",
       "use": "Read 'The implementation necessity', 'Agents become active coworkers', 'Agent onboarding can learn from human onboarding' and 'Best practices for teams building their first services team'."
+     },
+     {
+      "res": "prosci-adkar",
+      "tier": "reference",
+      "use": "The five ADKAR stages, to plan customer adoption."
      }
-    ],
-    "outcomes": [
-     "Write the positioning for an AI feature (competitive alternatives, unique attributes, value, target customers, market category) and turn it into launch messaging and a demo script",
-     "Explain forward-deployed product work and when a team should embed with an enterprise customer"
-    ],
-    "criteria": [
-     "The positioning covers all five components, and the demo script was run once with a customer-facing colleague or peer, whose questions are logged"
-    ],
-    "exercise": [
-     "Add positioning for the assistant using the five components, a launch message and a ten-minute demo script, and run the demo once with a customer-facing colleague or peer."
     ],
     "topics": [
      "Positioning and messaging"
@@ -4481,7 +5434,23 @@
         "s": "The FDE role at OpenAI"
        }
       ]
+     },
+     {
+      "t": "Forward-deployed product work",
+      "type": "concept",
+      "id": "PM-11/forward-deployed-product-work",
+      "res": [
+       {
+        "id": "pragmatic-engineer-fdes"
+       },
+       {
+        "id": "a16z-trading-margin-for-moat"
+       }
+      ]
      }
+    ],
+    "prereqs": [
+     "PM-02"
     ]
    },
    "treeRes": {
@@ -4490,10 +5459,62 @@
       "id": "ncase-evolution-of-trust",
       "s": "Play repeated trust games against different strategies, then run tournaments and change payoffs and mistake rates to see when cooperation survives."
      }
+    ],
+    "Positioning and messaging": [
+     {
+      "id": "dunford-quickstart-positioning"
+     }
     ]
    },
    "set": {
-    "hours": 32
+    "hours": 28,
+    "outcomes": [
+     "Design a pilot with a success definition, a chosen group, a budget ceiling, entry and exit criteria and a decision date",
+     "Define experiment, beta and general availability stages with gates",
+     "Plan a staged rollout with a launch checklist and rollback criteria",
+     "Choose a launch tier and plan enablement for sales, support and customer admins",
+     "Write the go or no-go report to leadership at the end of a pilot",
+     "Turn the product's positioning (from PM-02) into launch messaging and a demo script",
+     "Explain forward-deployed product work and when a team should embed with an enterprise customer"
+    ],
+    "exercise": "Design a six-week pilot of an AI follow-up assistant with three fictional dealership groups. Write the pilot charter (success measures, groups, budget ceiling, entry and exit criteria, risks, decision date), a staged rollout plan to general availability with rollback criteria, and a launch plan with the tier, sales and support enablement, and admin onboarding. Finish with a mock go or no-go report using made-up pilot results that are mixed, and say whether scaling needs a forward-deployed team. Share the enablement pack with at least one sales, support or customer-facing colleague and revise it from their comments. Using your PM-02 positioning, write a launch message and a ten-minute demo script, and run the demo once with a customer-facing colleague or peer.",
+    "criteria": [
+     "The exit criteria are measurable and were written before the mock results",
+     "The budget ceiling and what happens when it is reached are stated",
+     "The rollout plan has stages, gates and rollback triggers",
+     "The enablement plan names materials for sales, support and customer admins, and a sales, support or customer-facing colleague reviewed the pack; the anonymised notes show what they changed",
+     "The go or no-go report makes a clear call from mixed results and states residual risk",
+     "The launch message traces to the positioning, and the demo script was run once with a customer-facing colleague or peer, whose questions are logged",
+     "The go or no-go report states whether a forward-deployed team is needed for scale-up, with a reason"
+    ],
+    "recommended": [
+     "PM-12"
+    ]
+   },
+   "treeEdit": {
+    "Positioning and messaging": {
+     "rename": "Launch messaging",
+     "dropRes": [
+      "x-dunford-quickstart-positioning",
+      "pragmatic-engineer-fdes"
+     ]
+    },
+    "Customer change management": {
+     "dropRes": [
+      "ncase-evolution-of-trust"
+     ]
+    },
+    "Canary releases": {
+     "rename": "Canary releases (taught in AI-28)",
+     "dropRes": [
+      "sre-workbook-canary"
+     ]
+    }
+   },
+   "learnPatch": {
+    "github-copilot-pilot": {
+     "use": "All six sections, from 'Before you start your pilot' (success criteria, pilot group, budget ceiling) to 'Act on your decision' (expand or roll back). Read it with an AI feature for dealer groups in mind."
+    }
    }
   },
   "GV-06": {
@@ -4532,28 +5553,57 @@
       "s": "Answer quick questions with a confidence level and see your calibration chart and score improve over rounds."
      }
     ]
+   },
+   "set": {
+    "exercise": "Plan a quarter for a fictional team of five building AI features in a dealership CRM (messaging, campaigns, service reminders). Score twelve incoming requests from dealer groups, sales and support with RICE and note where you overrule the score. Shape three pitches with appetite, boundaries and no-gos, including one where the model quality is uncertain. Produce a now, next, later roadmap tied to two objectives that shows what you bet on, what you deliberately left out, and the decision you will make at the six-week mark for the uncertain pitch. Run the betting step as a real session with at least two colleagues or peers. With your team's agreement, you can use an anonymised real backlog instead. For the uncertain pitch, hold a trade-off discussion with an engineer or peer (for example a larger model versus latency and cost) and write a one-paragraph decision record.",
+    "criteria": [
+     "Each pitch has an appetite, a problem statement, boundaries and at least one no-go",
+     "All twelve requests have a RICE score with its inputs, and every overruled score has a written reason",
+     "The roadmap ties each item to an objective and shows a 'not this quarter' list of at least three requests with reasons on its first page",
+     "The uncertain pitch has a measurable checkpoint and a stop condition",
+     "You ran a betting or prioritisation session with at least two colleagues or community peers using your scoring; the anonymised record shows the bets made, the disagreements and what was left out",
+     "A decision record states the options, the choice, who agreed and the trigger that would reverse it"
+    ]
    }
   },
   "PM-16": {
    "set": {
-    "hours": 33
+    "hours": 33,
+    "criteria": [
+     "Every questionnaire answer cites a line in the architecture note or is marked as a gap, and at least three gaps have a remediation owner and date",
+     "The tenant lifecycle covers trial, active use, suspension and offboarding, with what happens to AI data and logs at each",
+     "The proof-of-value plan has success criteria with thresholds, a baseline taken before it starts, a time box, a named decision at the end, and links to the PM-14 buyer business case",
+     "Admin settings cover enable or disable per dealer group and per rooftop, role access, data retention and logging",
+     "The SLA does not promise accuracy the evaluation evidence cannot support",
+     "The admin settings spec states SSO, SCIM deprovisioning and audit-log export behaviour for the AI feature",
+     "The architecture note explains tenant isolation and each integration point in terms a customer security reviewer can check, and the questionnaire answers cite it"
+    ]
    },
    "add": {
     "outcomes": [
      "Explain SSO (SAML, OIDC) and SCIM provisioning to an enterprise buyer, and specify what an AI feature needs from them"
-    ],
-    "criteria": [
-     "The admin settings spec states SSO, SCIM deprovisioning and audit-log export behaviour for the AI feature"
     ],
     "learn": [
      {
       "res": "workos-sso-and-scim-guides",
       "tier": "reference",
       "use": "SSO: 'The basics: what SSO is and why you should care', 'Learning the lingo: SAML, SPs, IdPs, and assorted acronyms', 'Best practices ...' > 'UX'. SCIM: 'The developer’s guide to Directory Sync and SCIM' (https://workos.com/guide/the-developers-guide-to-scim): 'What is Directory Sync is and why you should care?', 'SCIM: the System for Cross Identity Management', 'Directory Sync vs. JIT provisioning: activating your users'. For a product-only quick read: 'What is SCIM Provisioning? Everything You Need to Know in 5 Minutes' (https://workos.com/blog/what-is-scim-provisioning-everything-you-need-to-know-in-5-minutes), esp. 'SCIM will help you win sales'."
+     },
+     {
+      "res": "vanta-iso27001",
+      "tier": "reference",
+      "use": "What the standard requires, clauses versus Annex A, what certification involves; vendor secondary source"
      }
     ],
     "prereqs": [
      "PM-14"
+    ]
+   },
+   "treeRes": {
+    "ISO 27001": [
+     {
+      "id": "vanta-iso27001"
+     }
     ]
    }
   },
@@ -4600,6 +5650,279 @@
       "id": "artificial-analysis",
       "s": "Pick models and filters and explore scatter charts of intelligence against cost per task, time per task and tokens per task, plus provider speed and latency leaderboards."
      }
+    ]
+   },
+   "treeEdit": {
+    "Embedding and retrieval costs": {
+     "drop": true
+    },
+    "Review time per item": {
+     "drop": true
+    }
+   }
+  },
+  "AI-11": {
+   "treeEdit": {
+    "Chunking": {
+     "rename": "Chunking (owned by AI-22)"
+    }
+   }
+  },
+  "EV-12": {
+   "add": {
+    "learn": [
+     {
+      "res": "paper-mllm-as-a-judge",
+      "tier": "recommended",
+      "use": "Abstract and findings only: pair comparison vs scoring vs batch ranking agreement with humans"
+     }
+    ]
+   },
+   "treeRes": {
+    "Weaker multimodal judges": [
+     {
+      "id": "paper-mllm-as-a-judge"
+     }
+    ]
+   }
+  },
+  "PM-05": {
+   "add": {
+    "learn": [
+     {
+      "res": "nng-task-analysis",
+      "tier": "recommended",
+      "use": "The whole article: goals, tasks and steps, and how to gather them."
+     },
+     {
+      "res": "nng-contextual-inquiry",
+      "tier": "reference",
+      "use": "The whole article, before you watch someone do the follow-up task."
+     }
+    ]
+   },
+   "treeEdit": {
+    "Workflow and task analysis": {
+     "dropRes": [
+      "dlai-generative-ai-for-everyone"
+     ]
+    }
+   },
+   "treeRes": {
+    "Workflow and task analysis": [
+     {
+      "id": "nng-task-analysis"
+     }
+    ],
+    "Task analysis": [
+     {
+      "id": "nng-task-analysis"
+     }
+    ],
+    "Contextual inquiry": [
+     {
+      "id": "nng-contextual-inquiry"
+     }
+    ]
+   },
+   "set": {
+    "criteria": [
+     "The interview guide contains no leading or hypothetical 'would you' questions",
+     "Every claim in the problem statement links to at least two interview quotes or observations",
+     "The buying-group section names at least three roles and one likely objection each",
+     "You presented the synthesis to at least two colleagues or community peers in a readout; the anonymised record lists their challenges and the decision or backlog item that changed because of it",
+     "The workflow map lists each task with an automation level (automate, augment or leave to people) and a reason tied to error cost, and marks at least three pain points with frequency or time evidence",
+     "If you used AI to help code or summarise notes, every theme it proposed is checked against at least two source quotes, and rejected themes are listed"
+    ]
+   }
+  },
+  "PM-17": {
+   "set": {
+    "exercise": "Your fictional dealership CRM's follow-up drafting assistant runs on a model the provider has just scheduled for retirement in 90 days. Write the decision record: usage audit, candidate replacements, the regression evaluation you require (reuse a golden set or build a small one), acceptance thresholds, staged rollout across dealer groups, rollback trigger, and the notice to dealer groups who may see behaviour change, and a version register (model ID, prompt version, configuration, index version) showing how each logged result records them. Classify three fictional complaints raised during the switch as a model regression, a prompt problem or a product bug, with the evidence for each. Then run a model-change review with at least two colleagues (engineering, support or evaluation) using your record as the template.",
+    "criteria": [
+     "The record names the evaluation evidence and the threshold that must be met before switching, and classifies the three complaints with the evidence for each",
+     "The rollback trigger is measurable and the rollback path is tested or described step by step",
+     "The customer notice says what may change, when, and how to raise problems",
+     "The timeline fits inside the 90 days with buffer",
+     "You ran a model-change review with at least two colleagues or community peers using your record; the anonymised notes show what they added to the gates, the rollback or the notice",
+     "The version register ties every production result in the record to a model, prompt and configuration version, and the complaint classification uses it"
+    ],
+    "recommended": [
+     "EV-16",
+     "EV-14",
+     "GV-08"
+    ],
+    "summary": "Model and prompt version management, upgrades and replacement, regression assessment, rollback, deprecation, release gates, moving customers to a new model and handling provider deprecations."
+   },
+   "treeEdit": {
+    "Version tracking": {
+     "kids": [
+      {
+       "t": "Pinned snapshot vs alias",
+       "type": "concept",
+       "id": "PM-17/version-tracking/pinned-snapshot-vs-alias",
+       "res": [
+        {
+         "id": "anthropic-model-deprecations"
+        }
+       ]
+      }
+     ]
+    },
+    "Model selection": {
+     "rename": "Model selection record (from AI-18)"
+    }
+   }
+  },
+  "PM-22": {
+   "set": {
+    "why": "Hiring loops now test it directly: Meta added a Product Sense with AI interview, one of the larger changes to that loop in recent years, in which candidates work a product problem with AI in real time.",
+    "criteria": [
+     "Five product teardowns, at least three of AI products, each naming the user, the job, two failure modes and one change with its reason",
+     "One AI feature has a failure-mode map with examples of all three kinds and a written quality bar with do-not-ship conditions",
+     "Three timed product-sense cases, at least one with a coding agent, each scored against a published rubric, and the weakest rubric area improves in the next case; the agent-assisted case notes at least one point where the model guessed and what you did about it",
+     "One portfolio case study of under 1,000 words leads with the result and shows two decisions with their trade-offs"
+    ]
+   },
+   "treeEdit": {
+    "Product critique": {
+     "kids": [
+      {
+       "t": "User and job",
+       "type": "concept",
+       "id": "PM-22/product-critique/user-and-job"
+      },
+      {
+       "t": "Teardown",
+       "type": "concept",
+       "id": "PM-22/product-critique/teardown"
+      },
+      {
+       "t": "Product taste",
+       "type": "concept",
+       "id": "PM-22/product-critique/product-taste"
+      }
+     ]
+    },
+    "AI failure modes": {
+     "kids": [
+      {
+       "t": "Obviously wrong",
+       "type": "concept",
+       "id": "PM-22/ai-failure-modes/obviously-wrong"
+      },
+      {
+       "t": "Ambiguous",
+       "type": "concept",
+       "id": "PM-22/ai-failure-modes/ambiguous"
+      },
+      {
+       "t": "Unexpectedly difficult",
+       "type": "concept",
+       "id": "PM-22/ai-failure-modes/unexpectedly-difficult"
+      }
+     ]
+    },
+    "Minimum viable quality": {
+     "kids": [
+      {
+       "t": "Acceptable bar",
+       "type": "concept",
+       "id": "PM-22/minimum-viable-quality/acceptable-bar"
+      },
+      {
+       "t": "Delight bar",
+       "type": "concept",
+       "id": "PM-22/minimum-viable-quality/delight-bar"
+      },
+      {
+       "t": "Do-not-ship bar",
+       "type": "concept",
+       "id": "PM-22/minimum-viable-quality/do-not-ship-bar"
+      },
+      {
+       "t": "Cost envelope",
+       "type": "concept",
+       "id": "PM-22/minimum-viable-quality/cost-envelope"
+      },
+      {
+       "t": "Guardrails where behaviour breaks",
+       "type": "concept",
+       "id": "PM-22/minimum-viable-quality/guardrails-where-behaviour-breaks"
+      }
+     ]
+    },
+    "Product-sense cases": {
+     "kids": [
+      {
+       "t": "Clarify and set assumptions",
+       "type": "skill",
+       "id": "PM-22/product-sense-cases/clarify-and-set-assumptions"
+      },
+      {
+       "t": "Choose a user and problem",
+       "type": "skill",
+       "id": "PM-22/product-sense-cases/choose-a-user-and-problem"
+      },
+      {
+       "t": "Generate and prioritise solutions",
+       "type": "skill",
+       "id": "PM-22/product-sense-cases/generate-and-prioritise-solutions"
+      },
+      {
+       "t": "Define success",
+       "type": "skill",
+       "id": "PM-22/product-sense-cases/define-success"
+      },
+      {
+       "t": "Interview rubric",
+       "type": "skill",
+       "id": "PM-22/product-sense-cases/interview-rubric"
+      }
+     ]
+    },
+    "AI-assisted product work": {
+     "kids": [
+      {
+       "t": "Meta Product Sense with AI round",
+       "type": "concept",
+       "id": "PM-22/ai-assisted-product-work/meta-product-sense-with-ai-round"
+      },
+      {
+       "t": "Prototyping during a case",
+       "type": "concept",
+       "id": "PM-22/ai-assisted-product-work/prototyping-during-a-case"
+      },
+      {
+       "t": "Noticing when the model guesses",
+       "type": "concept",
+       "id": "PM-22/ai-assisted-product-work/noticing-when-the-model-guesses"
+      }
+     ]
+    },
+    "Portfolio case study": {
+     "kids": [
+      {
+       "t": "Lead with the result",
+       "type": "skill",
+       "id": "PM-22/portfolio-case-study/lead-with-the-result"
+      },
+      {
+       "t": "Decisions and trade-offs",
+       "type": "skill",
+       "id": "PM-22/portfolio-case-study/decisions-and-trade-offs"
+      }
+     ]
+    }
+   }
+  },
+  "SF-08": {
+   "set": {
+    "criteria": [
+     "The note explains tokens, next-token prediction, the training stages and the context window in words a new colleague can follow",
+     "Each difference or invented fact in your log is explained by a named cause (sampling, missing knowledge, what was in the context), not by \"the AI got confused\"",
+     "The agent task is traced step by step: what the model decided, which tool ran and what came back",
+     "The note names two things LLMs did well and two they did badly in your runs, each with a product example from your work"
     ]
    }
   }
@@ -6001,7 +7324,7 @@
   {
    "id": "anthropic-pm-ai-exponential",
    "title": "Product development in the agentic era",
-   "provider": "Anthropic",
+   "provider": "Anthropic (Jess Yan)",
    "url": "https://claude.com/resources/articles/product-development-in-the-agentic-era",
    "type": "article",
    "cost": "free",
@@ -6247,20 +7570,6 @@
    "gaps": "Needs a free Figma account (login) to follow along. Aimed at making designs, not at PM-designer collaboration or Dev Mode handoff.",
    "status": "current",
    "source": "https://help.figma.com/hc/en-us/articles/30848209492887-Course-overview-Figma-Design-for-beginners-2025",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
-  },
-  {
-   "id": "x-dunford-quickstart-positioning",
-   "title": "A quickstart guide to positioning",
-   "provider": "Lenny's Newsletter (by April Dunford)",
-   "url": "https://www.lennysnewsletter.com/p/positioning",
-   "type": "article",
-   "cost": "free",
-   "why": "Dunford's own free condensed method (26 Jan 2021, audience everyone). Same piece on her Substack with an extra example section: https://aprildunford.substack.com/p/a-quickstart-guide-to-positioning ('An Example - Janna Systems').",
-   "gaps": "Not AI-specific; the full method is in her book 'Obviously Awesome' (optional, paid) and her paid Lenny post 'A guide to advanced B2B positioning' (Mar 2026).",
-   "status": "current",
-   "source": "https://www.lennysnewsletter.com/p/positioning",
    "verified": "2026-12-10",
    "note": "Added in the 10 Dec re-audit."
   },
@@ -6899,6 +8208,230 @@
    "source": "https://arize.com/blog/measuring-human-llm-judge-alignment",
    "verified": "2026-12-10",
    "note": "Page loaded and title matched."
+  },
+  {
+   "id": "sentry-n-plus-one",
+   "title": "N+1 Queries",
+   "provider": "Sentry Docs",
+   "url": "https://docs.sentry.io/product/issues/issue-details/performance-issues/n-one-queries/",
+   "type": "doc",
+   "cost": "free",
+   "why": "A short, concrete explanation of the N+1 query problem, with an example and the fix, so you can spot it in a code review.",
+   "gaps": "Vendor documentation; the tool-specific detection parts can be skipped.",
+   "status": "current",
+   "source": "https://docs.sentry.io/product/issues/issue-details/performance-issues/n-one-queries/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "pandas-tutor",
+   "title": "Pandas Tutor",
+   "provider": "Sam Lau and Philip Guo (UC San Diego)",
+   "url": "https://pandastutor.com/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Paste a chain of pandas operations and see, step by step, which rows move where, so you can check what an agent's cleaning code actually does.",
+   "status": "current",
+   "source": "https://pandastutor.com/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "openai-swebench-verified",
+   "title": "Why we no longer evaluate SWE-bench Verified",
+   "provider": "OpenAI (Feb 2026)",
+   "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+   "type": "article",
+   "cost": "free",
+   "why": "The primary source for a benchmark-integrity case: an audit found flawed tests and descriptions in many hard problems, and frontier models could reproduce the reference patches, so the score stopped measuring capability.",
+   "gaps": "A model provider's own account of a benchmark it reported on.",
+   "status": "current",
+   "source": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "paper-mllm-as-a-judge",
+   "title": "MLLM-as-a-Judge: Assessing Multimodal LLM-as-a-Judge with Vision-Language Benchmark",
+   "provider": "Chen et al., ICML 2024",
+   "url": "https://arxiv.org/abs/2402.04788",
+   "type": "paper",
+   "cost": "free",
+   "why": "The primary evidence that multimodal judges agree with people far better on pairwise comparison than on absolute scores or batch ranking.",
+   "status": "current",
+   "source": "https://arxiv.org/abs/2402.04788",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "metr-uplift-update-2026",
+   "title": "We are Changing our Developer Productivity Experiment Design",
+   "provider": "METR (24 Feb 2026)",
+   "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+   "type": "article",
+   "cost": "free",
+   "why": "The follow-up to the 2025 study: current tools likely speed developers up more, and selection effects meant the new round could not give a clean estimate, so METR is redesigning the study.",
+   "status": "current",
+   "source": "https://metr.org/blog/2026-02-24-uplift-update/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "firstround-superhuman-pmf",
+   "title": "How Superhuman Built an Engine to Find Product/Market Fit",
+   "provider": "First Round Review (Rahul Vohra)",
+   "url": "https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit/",
+   "type": "article",
+   "cost": "free",
+   "why": "A concrete, repeatable way to measure product-market fit: the \"very disappointed\" survey with its 40% benchmark, the high-expectation customer, and tracking the score over time.",
+   "gaps": "One consumer-software case; treat the 40% line as a heuristic, not a law.",
+   "status": "current",
+   "source": "https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "svpg-product-vs-feature-teams",
+   "title": "Product vs. Feature Teams",
+   "provider": "SVPG (Marty Cagan)",
+   "url": "https://www.svpg.com/product-vs-feature-teams/",
+   "type": "article",
+   "cost": "free",
+   "why": "The plainest statement of the difference between empowered product teams and feature teams (the \"feature factory\"), and why it matters for outcomes.",
+   "status": "current",
+   "source": "https://www.svpg.com/product-vs-feature-teams/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "mars-market-sizing",
+   "title": "Total Addressable Market: A Beginner's Guide to Market Sizing",
+   "provider": "MaRS Startup Toolkit",
+   "url": "https://learn.marsdd.com/article/total-addressable-market-a-beginners-guide-to-market-sizing/",
+   "type": "article",
+   "cost": "free",
+   "why": "A short, practical guide to TAM, SAM and SOM and to bottom-up versus top-down sizing, the method the exercise asks for.",
+   "status": "current",
+   "source": "https://learn.marsdd.com/article/total-addressable-market-a-beginners-guide-to-market-sizing/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "hbs-five-forces",
+   "title": "The Five Forces",
+   "provider": "Harvard Business School Institute for Strategy and Competitiveness",
+   "url": "https://www.isc.hbs.edu/strategy/business-strategy/Pages/the-five-forces.aspx",
+   "type": "article",
+   "cost": "free",
+   "why": "Porter's own institute's summary of the five forces that shape an industry's profitability.",
+   "status": "current",
+   "source": "https://www.isc.hbs.edu/strategy/business-strategy/Pages/the-five-forces.aspx",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "nordicapis-api-as-product",
+   "title": "How Do You Treat an API as a Product?",
+   "provider": "Nordic APIs (Bill Doerrfeld)",
+   "url": "https://nordicapis.com/how-do-you-treat-an-api-as-a-product/",
+   "type": "article",
+   "cost": "free",
+   "why": "What it means to run an API as a product: the product mindset, knowing the developers who use it, and onboarding them to a first successful call.",
+   "status": "current",
+   "source": "https://nordicapis.com/how-do-you-treat-an-api-as-a-product/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "nng-task-analysis",
+   "title": "Task Analysis: Support Users in Achieving Their Goals",
+   "provider": "Nielsen Norman Group",
+   "url": "https://www.nngroup.com/articles/task-analysis/",
+   "type": "article",
+   "cost": "free",
+   "why": "How to break a job into goals, tasks and steps by observing people do it, the basis for deciding which steps AI should automate or augment.",
+   "status": "current",
+   "source": "https://www.nngroup.com/articles/task-analysis/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "nng-contextual-inquiry",
+   "title": "Contextual Inquiry: Inspire Design by Observing and Interviewing Users in Their Context",
+   "provider": "Nielsen Norman Group",
+   "url": "https://www.nngroup.com/articles/contextual-inquiry/",
+   "type": "article",
+   "cost": "free",
+   "why": "How to watch and interview people in their own workplace while they do the work, so you see the workarounds they would not mention in an interview.",
+   "status": "current",
+   "source": "https://www.nngroup.com/articles/contextual-inquiry/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "atlassian-prd",
+   "title": "What is a Product Requirements Document (PRD)?",
+   "provider": "Atlassian",
+   "url": "https://www.atlassian.com/agile/product-management/requirements",
+   "type": "article",
+   "cost": "free",
+   "why": "The usual sections of a product requirements document, as the skeleton you extend with the AI-specific sections.",
+   "gaps": "Vendor guide with a light tool pitch.",
+   "status": "current",
+   "source": "https://www.atlassian.com/agile/product-management/requirements",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "google-heart-paper",
+   "title": "Measuring the User Experience on a Large Scale: User-Centered Metrics for Web Applications",
+   "provider": "Google Research (Rodden, Hutchinson and Fu, CHI 2010)",
+   "url": "https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/",
+   "type": "paper",
+   "cost": "free",
+   "why": "The original HEART framework (happiness, engagement, adoption, retention, task success) and the goals-signals-metrics process for choosing product metrics.",
+   "gaps": "The PDF link on the page is hosted on a third-party domain.",
+   "status": "current",
+   "source": "https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "vanta-iso27001",
+   "title": "ISO 27001 requirements",
+   "provider": "Vanta",
+   "url": "https://www.vanta.com/collection/iso-27001/requirements",
+   "type": "article",
+   "cost": "free",
+   "why": "A plain explanation of what ISO 27001 requires: the management-system clauses versus the Annex A controls, and what certification involves.",
+   "gaps": "Vendor secondary source with a product pitch; the standard itself is paid.",
+   "status": "current",
+   "source": "https://www.vanta.com/collection/iso-27001/requirements",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "a16z-enterprise-ai-2026",
+   "title": "Leaders, gainers and unexpected winners in the Enterprise AI arms race",
+   "provider": "Andreessen Horowitz (Wang, Kahl and Xu, 30 Jan 2026)",
+   "url": "https://a16z.com/leaders-gainers-and-unexpected-winners-in-the-enterprise-ai-arms-race/",
+   "type": "article",
+   "cost": "free",
+   "why": "The 2026 survey of enterprise AI buyers: multi-model use (most use three or more), routing, build versus buy, trust in frontier labs and rising switching costs.",
+   "gaps": "Survey of large US enterprises by an investor; treat the figures as one sample.",
+   "status": "current",
+   "source": "https://a16z.com/leaders-gainers-and-unexpected-winners-in-the-enterprise-ai-arms-race/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "rework-team-effectiveness",
+   "title": "Understand team effectiveness",
+   "provider": "Google re:Work",
+   "url": "https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness",
+   "type": "article",
+   "cost": "free",
+   "why": "Google's Project Aristotle findings: the five dynamics of effective teams, led by psychological safety, in order of importance.",
+   "status": "current",
+   "source": "https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "uk-gov-data-quality-framework",
+   "title": "The Government Data Quality Framework",
+   "provider": "UK Government Data Quality Hub (GOV.UK)",
+   "url": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+   "type": "doc",
+   "cost": "free",
+   "why": "A free, authoritative definition of the six core data-quality dimensions (completeness, uniqueness, consistency, timeliness, validity, accuracy), with how to measure each.",
+   "status": "current",
+   "source": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+   "verified": "2026-12-10"
   }
  ],
  "descriptions": {
@@ -6920,12 +8453,6 @@
  "projects": {
   "P1": {
    "replace": {
-    "outcomes": [
-     [
-      "Write and organise a multi-file Python program without AI writing it",
-      "Direct a coding agent to build a multi-file Python program from your spec, and review and explain every part"
-     ]
-    ],
     "independence": [
      [
       "Written by you. If you use an AI assistant, use it only to explain errors, and keep a short log of what you asked. The walkthrough is the proof.",
@@ -6938,6 +8465,27 @@
       "Specifying it, directing a coding agent and reviewing every line turns API knowledge you already use in testing into a working tool you can explain."
      ]
     ]
+   },
+   "set": {
+    "outcomes": [
+     "Direct a coding agent to build a multi-file Python program from your spec, and review and explain every part",
+     "Integrate external APIs with batching, timeouts, retries, rate-limit handling and error handling",
+     "Validate data with Pydantic and store it with SQL",
+     "Test, log and document the work so someone else can run it",
+     "Frame a small tool as a product: a problem statement and a measurable success metric"
+    ],
+    "competencies": [
+     "AI-01",
+     "AI-02",
+     "AI-03",
+     "AI-04",
+     "AI-06",
+     "AI-07",
+     "AI-08",
+     "SF-07",
+     "PM-06",
+     "AI-31"
+    ]
    }
   },
   "P2": {
@@ -6947,6 +8495,106 @@
       "Core retrieval and evaluation code written by you. You may use a coding agent for UI or boilerplate, and you review and explain every change it makes.",
       "A coding agent may write the code from your spec. The retrieval design, permission tests, evaluation set and failure analysis are yours, and you review and explain every change it makes."
      ]
+    ]
+   },
+   "set": {
+    "competencies": [
+     "AI-20",
+     "AI-21",
+     "AI-22",
+     "SF-02",
+     "SF-03",
+     "PM-14",
+     "EV-03",
+     "EV-04",
+     "EV-07",
+     "EV-09",
+     "GV-09",
+     "GV-10",
+     "PM-08",
+     "PM-12",
+     "EV-14",
+     "EV-02",
+     "AI-31"
+    ],
+    "deliverables": [
+     "Repository with the app and ingestion pipeline",
+     "A golden set of at least 60 questions with expected sources, including unanswerable, cross-role and cross-tenant questions",
+     "Evaluation report: retrieval precision and recall, faithfulness, citation accuracy, leakage tests across roles and tenants, with intervals on the headline numbers",
+     "Failure analysis from error analysis of real outputs, with a categorised list of errors and what you changed",
+     "One-page product brief: users, requirements, abstention and fallback behaviour",
+     "Metric definitions (PM-12): answer acceptance, deflection versus confirmed resolution, escalation rate, and cost per successful answer, each with how it is measured",
+     "A deployed prototype: a simple chat UI on a managed host, access restricted, secrets in the host settings and a provider spend cap (a one-click managed host is enough; production deployment is AI-28, phase 5)",
+     "Short threat model (prompt injection through documents, data leakage between tenants)"
+    ]
+   }
+  },
+  "P3": {
+   "set": {
+    "independence": "A coding agent may write the code from your spec. The authority policy, the tool permissions, the evaluation design and every enforcement check are yours: you specify them, review every change and explain each in a walkthrough.",
+    "competencies": [
+     "AI-24",
+     "AI-26",
+     "SF-05",
+     "SF-07",
+     "EV-10",
+     "EV-11",
+     "GV-15",
+     "PM-07",
+     "PM-09",
+     "PM-12",
+     "PM-13",
+     "PM-14",
+     "GV-12",
+     "SF-01",
+     "EV-17"
+    ]
+   }
+  },
+  "P4": {
+   "set": {
+    "competencies": [
+     "EV-01",
+     "EV-02",
+     "EV-03",
+     "EV-04",
+     "EV-05",
+     "EV-07",
+     "EV-08",
+     "EV-13",
+     "EV-14",
+     "SF-01",
+     "PM-18"
+    ],
+    "deliverables": [
+     "Repository with the harness, configuration and CI workflow",
+     "Annotation guidelines and a labelled set with inter-annotator agreement",
+     "Judge calibration report: agreement with humans, bias checks (position, verbosity)",
+     "Statistical comparison of two prompt or model versions with intervals",
+     "Failure taxonomy built from traces",
+     "Release recommendation for P2: go or no-go, thresholds, residual risks, monitoring plan",
+     "Model-deprecation regression: treat the P2 model as if it had a retirement notice, rerun the P2 suite (and the P3 suite if P3 is done) on a replacement (including any request settings the new API version rejects), and classify each changed result as a model regression, a prompt problem or a product bug",
+     "A two-page release decision memo for the switch (first draft, finalised in P5 under EV-16) (go, go with conditions, or no-go) with the evidence, thresholds, residual risks with owners and the rollback trigger"
+    ],
+    "scope": "Built on an open-source harness (Promptfoo, open source and owned by OpenAI since 2026, or Inspect from the UK AI Security Institute) or your own Python, plus Langfuse or similar for traces. Applied to P2 first, then P3."
+   }
+  },
+  "P5": {
+   "set": {
+    "prereqs": [
+     "PM-07",
+     "PM-08",
+     "PM-14",
+     "EV-16",
+     "GV-06",
+     "GV-08",
+     "AI-27",
+     "P2",
+     "P3",
+     "P4"
+    ],
+    "recommended": [
+     "PM-17"
     ]
    }
   }
@@ -7126,6 +8774,29 @@
    "source": "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers"
   },
   "pip-audit": {
+   "retired": true
+  },
+  "anthropic-demystifying-agent-evals": {
+   "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "source": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  },
+  "promptfoo-docs": {
+   "provider": "Promptfoo (part of OpenAI since March 2026; open source)"
+  },
+  "book-transformed": {
+   "url": "https://www.svpg.com/books/transformed-moving-to-the-product-operating-model/",
+   "source": "https://www.svpg.com/books/transformed-moving-to-the-product-operating-model/"
+  },
+  "book-continuous-discovery": {
+   "url": "https://www.producttalk.org/continuous-discovery-habits/",
+   "source": "https://www.producttalk.org/continuous-discovery-habits/"
+  },
+  "statsig-perspectives": {
+   "url": "https://statsig.com/perspectives/abtesting-llms-misleading",
+   "source": "https://statsig.com/perspectives/abtesting-llms-misleading",
+   "title": "A/B testing for LLMs: When statistical significance misleads"
+  },
+  "quickstart-langsmith-essentials": {
    "retired": true
   }
  },

@@ -45,11 +45,33 @@ function patchItems(items, patches, label, errors) {
       const walk = (nodes) => nodes.map((t) => {
         const extra = o.treeRes[t.t];
         if (extra) found.add(t.t);
-        const next = extra ? { ...t, res: [...(t.res || []), ...extra] } : t;
+        const has = (id) => (t.res || []).some((r) => (r.id ?? r) === id);
+        const next = extra ? { ...t, res: [...(t.res || []), ...extra.filter((x) => !has(x.id))] } : t;
         return next.kids ? { ...next, kids: walk(next.kids) } : next;
       });
       n.tree = walk(n.tree || []);
       for (const k of Object.keys(o.treeRes)) if (!found.has(k)) errors.push(`overrides ${x.id}: topic "${k}" not found`);
+    }
+    if (o.treeEdit) {
+      // Edit topics anywhere in the tree, found by title: drop, rename (the id stays, so progress is kept),
+      // change type, drop resources, remove a resource listed twice (dedupe), or add child topics (kids, or kidsFirst to put them first).
+      const found = new Set();
+      const walk = (nodes) => nodes.flatMap((t) => {
+        const e = o.treeEdit[t.t];
+        if (e) found.add(t.t);
+        if (e?.drop) return [];
+        const next = { ...t };
+        if (e?.rename) next.t = e.rename;
+        if (e?.type) next.type = e.type;
+        if (e?.dropRes) next.res = (next.res || []).filter((r) => !e.dropRes.includes(r.id ?? r));
+        if (e?.dedupe) next.res = (next.res || []).filter((r, i, a) => a.findIndex((q) => (q.id ?? q) === (r.id ?? r)) === i);
+        if (e?.kidsFirst) next.kids = [...e.kidsFirst, ...(next.kids || [])];
+        if (e?.kids) next.kids = [...(next.kids || []), ...e.kids];
+        if (next.kids) next.kids = walk(next.kids);
+        return [next];
+      });
+      n.tree = walk(n.tree || []);
+      for (const k of Object.keys(o.treeEdit)) if (!found.has(k)) errors.push(`overrides ${x.id}: topic "${k}" to edit not found`);
     }
     return n;
   });
