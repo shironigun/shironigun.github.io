@@ -10891,8 +10891,8 @@
      "type": "standard",
      "res": [
       {
-       "id": "iso-42001",
-       "s": "Clauses 4 to 10, at overview level (paid standard)"
+       "id": "csa-ai-controls-matrix",
+       "s": "ISO/IEC 42001 mapping sheet (free route to the standard)"
       }
      ],
      "kids": [
@@ -40366,18 +40366,6 @@
      "res": "csa-ai-controls-matrix",
      "tier": "core",
      "use": "AICM v1.1: the ISO/IEC 42001 mapping sheet, then the governance, risk and compliance domain and the model and application security domains you touch. This is the free route to the shape of 42001; the AICM is studied here and in GV-08, and only referenced elsewhere"
-    },
-    {
-     "res": "iso-42001",
-     "tier": "optional",
-     "use": "Clauses 4 to 10, Annex A (controls) and Annex B (implementation guidance). Buy only if a certification programme is real",
-     "free": "csa-ai-controls-matrix"
-    },
-    {
-     "res": "iso-23894",
-     "tier": "optional",
-     "use": "Clause 6 (risk process) and Annex C (risk across the lifecycle). Buy only for a real certification programme; the comparison with the NIST AI RMF is a GV-05 topic",
-     "free": "nist-ai-rmf"
     }
    ],
    "exercise": "A fictional dealer group's procurement team asks your dealership CRM supplier: \"Are you ISO/IEC 42001 certified, and if not, what is your plan?\" Using the AICM mapping, write a two-page brief for your head of engineering in three parts. First, the management system cycle as records: for each step from scope and AI policy through risk and impact assessment, operation, internal audit and management review, the record the product team would produce and whether it already exists (for example acceptance criteria, test evidence, release gate records). Second, a draft Statement of Applicability for the Annex A control areas, each included or excluded with a reason and the AICM control objectives that map to it. Third, what internal audit, management review and a certification audit would look at, with a rough effort estimate and questions for the compliance lead (scope, certification body, timeline, cost). Or, with your team's agreement, do it on an anonymised real workflow.",
@@ -40417,10 +40405,6 @@
       {
        "id": "csa-ai-controls-matrix",
        "s": "ISO/IEC 42001 mapping sheet"
-      },
-      {
-       "id": "iso-42001",
-       "s": "Clauses 4 to 10 (optional, paid)"
       }
      ],
      "kids": [
@@ -40476,10 +40460,6 @@
       {
        "id": "csa-ai-controls-matrix",
        "s": "ISO/IEC 42001 mapping, to find the AICM objectives behind each Annex A area"
-      },
-      {
-       "id": "iso-42001",
-       "s": "Clause 6 and Annex A (optional, paid)"
       }
      ],
      "kids": [
@@ -40573,10 +40553,6 @@
      "type": "practice",
      "res": [
       {
-       "id": "iso-42001",
-       "s": "Clauses 9 and 10; catalogue page (certifiable standard)"
-      },
-      {
        "id": "csa-ai-controls-matrix",
        "s": "Auditing guidelines included with the AICM"
       }
@@ -40640,10 +40616,6 @@
       {
        "id": "csa-ai-controls-matrix",
        "s": "Governance and risk management domains with 42001 mapping"
-      },
-      {
-       "id": "iso-42001",
-       "s": "Clauses 6 and 8, Annex A.5 and A.6"
       }
      ],
      "kids": [
@@ -40921,10 +40893,6 @@
       {
        "id": "nist-ai-rmf",
        "s": "Part 2: MAP 4, MEASURE 3 and MANAGE 1 (inputs to the register)"
-      },
-      {
-       "id": "iso-23894",
-       "s": "Recording and reporting in the risk process"
       }
      ],
      "kids": [
@@ -41160,10 +41128,6 @@
       {
        "id": "nist-ai-rmf",
        "s": "Part 2: GOVERN 4 and MEASURE 3"
-      },
-      {
-       "id": "iso-23894",
-       "s": "Communication and consultation; monitoring and review"
       }
      ],
      "kids": [
@@ -41228,8 +41192,8 @@
      "type": "standard",
      "res": [
       {
-       "id": "iso-23894",
-       "s": "Risk process and AI risk sources annex"
+       "id": "nist-ai-rmf",
+       "s": "Map and Measure functions (free equivalent of the ISO/IEC 23894 process)"
       }
      ],
      "kids": [
@@ -41297,12 +41261,6 @@
      "res": "eu-ai-act-service-desk",
      "tier": "reference",
      "use": "AI Act Explorer: Art. 27 (fundamental rights impact assessment for certain deployers) and Art. 26 (deployer duties)"
-    },
-    {
-     "res": "iso-42005",
-     "tier": "optional",
-     "use": "Impact-assessment process, documentation and timing; the free ANSI preview may be enough",
-     "free": "microsoft-rai-impact-assessment"
     }
    ],
    "exercise": "Run an AI impact assessment for a fictional feature that suggests which leads a dealership sales or BDC team should call first, configurable by each dealer group, using a template you build from the Microsoft impact assessment guide and GDPR Art. 35. Identify affected groups (car, farm and equipment buyers, staff judged on conversions, people whose data sits in the CRM but who never asked to be contacted, dealer admins who configure the scoring) and rate impacts and propose mitigations. At least one finding must change the design (for example removing an input from scoring or adding an opt-out). End with questions to confirm with legal and the data protection officer, including whether a DPIA or FRIA is required and whether the vendor or the dealer group would carry each assessment. Or, with your team's agreement, do it on an anonymised real workflow.",
@@ -41748,10 +41706,6 @@
       {
        "id": "microsoft-rai-impact-assessment",
        "s": "Guide: when to update the assessment"
-      },
-      {
-       "id": "iso-42005",
-       "s": "Timing of assessments across the lifecycle"
       }
      ],
      "kids": [
@@ -41793,8 +41747,8 @@
      "type": "standard",
      "res": [
       {
-       "id": "iso-42005",
-       "s": "Impact-assessment process, documentation and timing (ANSI preview may be enough)"
+       "id": "microsoft-rai-impact-assessment",
+       "s": "Impact Assessment Guide and Template (free equivalent of the ISO/IEC 42005 process)"
       }
      ],
      "kids": [
@@ -50159,45 +50113,6 @@
    "source": "https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/",
    "verified": "2026-12-09",
    "note": "Published 5 Jan 2018; the method has not changed. Vendor blog. The formula is shown as an image on the page."
-  },
-  {
-   "id": "iso-23894",
-   "title": "ISO/IEC 23894:2023 Information technology: Artificial intelligence: Guidance on risk management",
-   "provider": "ISO/IEC JTC 1/SC 42",
-   "url": "https://www.iso.org/standard/77304.html",
-   "type": "standard",
-   "cost": "paid",
-   "why": "Adapts ISO 31000 risk management to AI; overlaps the NIST AI RMF heavily, so optional here.",
-   "status": "current",
-   "source": "https://www.iso.org/standard/77304.html",
-   "verified": "2026-12-09",
-   "note": "ISO/IEC 23894:2023, Edition 1 (February 2023), published; CHF 155 on iso.org (checked 9 Dec 2026). Voluntary guidance, not certifiable. Free alternative: NIST AI RMF."
-  },
-  {
-   "id": "iso-42001",
-   "title": "ISO/IEC 42001:2023 Information technology: Artificial intelligence: Management system",
-   "provider": "ISO/IEC JTC 1/SC 42",
-   "url": "https://www.iso.org/standard/42001",
-   "type": "standard",
-   "cost": "paid",
-   "why": "The certifiable AI management system standard customers ask about; buy only if a certification programme is real.",
-   "status": "current",
-   "source": "https://www.iso.org/standard/42001",
-   "verified": "2026-12-09",
-   "note": "ISO/IEC 42001:2023, Edition 1 (December 2023), published; CHF 225 on iso.org (checked in a real browser 9 Dec 2026). Voluntary and certifiable; required only where a contract or customer demands it."
-  },
-  {
-   "id": "iso-42005",
-   "title": "ISO/IEC 42005:2025 Information technology: Artificial intelligence: AI system impact assessment",
-   "provider": "ISO/IEC JTC 1/SC 42",
-   "url": "https://www.iso.org/standard/44545.html",
-   "type": "standard",
-   "cost": "paid",
-   "why": "The most structured template for AI impact assessments.",
-   "status": "current",
-   "source": "https://www.iso.org/standard/44545.html",
-   "verified": "2026-12-09",
-   "note": "ISO/IEC 42005:2025, Edition 1 (May 2025), published; CHF 181 on iso.org (checked 9 Dec 2026). Voluntary guidance on AI system impact assessment."
   },
   {
    "id": "istqb-ct-ai",

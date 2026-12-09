@@ -1,4 +1,4 @@
-# /roadmap: career ladder brainstorm (draft for approval, 10 Dec 2026)
+# /roadmap: career ladder brainstorm (draft approved in direction, 10 Dec 2026)
 
 Hand-off note for continuing this design in a new session. Nothing here is built yet. Shape decided, research done ([levels](research/roadmap-ladder-levels.md), [postings](research/roadmap-ladder-postings.md), all sources accessed 9 Dec 2026). The draft ladder below waits for his approval.
 
@@ -76,8 +76,8 @@ Equivalence, from Meta's pairing (IC6 = M1, IC7 = M2, IC8 = D1): Staff = Group P
 
 ### The learn half: no new matrix
 Each competency already has a target (L1-L4) and a phase. A rung's requirement is a rule, not 87 x 9 hand-set cells:
-- **APM:** phases 1-2 at Apply (L2), or the target if lower.
-- **AI PM:** phases 1-3 at up to Evaluate (L3); phase 4 at Understand (L1).
+- **APM:** phases 1-2 at Apply (L2), or the target if lower. **No governance** except GV-01 principles at Understand (L1): no APM posting in any family asks for it.
+- **AI PM:** phases 1-3 at up to Evaluate (L3); phase 4 at Understand (L1). Governance only at Understand (GV-01, GV-02, GV-05, GV-10), deeper only for the Responsible AI title variant.
 - **Senior:** phases 1-5 at up to L3, plus L4 on the anchors Senior postings name: PM-02 strategy, PM-08 requirements, PM-12 metrics, EV-03 eval strategy, EV-16 release decisions, GV-05 risk.
 - **Staff / Group PM:** the whole current roadmap at its targets (it ends here).
 - **Principal / Director / VP:** the whole roadmap, plus the new competencies below.
@@ -95,11 +95,11 @@ Each rung lists the evidence promotions are decided on (from the research): APM,
 
 ## Uncomfortable truths
 - **Finishing the roadmap does not make anyone a Director.** It covers the learn half up to Staff. From Senior up, the gate is the show half: years, scope, people. The ladder will say so on each rung.
-- **The roadmap overweights standards** relative to what product postings ask for (finding 4). Worth a separate decision whether to cut governance hours; this draft does not change them.
+- **The roadmap overweights standards** relative to what product postings ask for (finding 4). On 10 Dec he chose to cut only what research does not support: the three paid ISO standards went (see decisions.md). Hours and Lead levels unchanged; governance depth is now placed by rung instead.
 - **His likely fastest lane is IC (Staff, Principal) in evaluation.** Eval PM postings run all the way to Senior Staff, and his roadmap is deepest there. Governance tops out at Director, mostly outside big tech.
 
 ## Next steps
-1. He approves, changes or cuts this draft.
+1. Done 10 Dec: he agreed lower rungs need not touch every area (governance starts thin), and approved evidence-based governance trims.
 2. Then: add `ladder` (rungs, titles, codes, YoE, owns, show, rule) and four LD competencies to `curriculum.json`, a Ladder view in `src/roadmap/`, and a "required at rung" chip on each competency. Record the decision in `docs/decisions.md`.
 
 ## Earlier next steps (kept for history)
