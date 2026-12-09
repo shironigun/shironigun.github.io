@@ -10,11 +10,11 @@ export const TYPE_NAME = { concept: 'Concept', skill: 'Skill', tool: 'Tool', fra
 
 const RES_TYPE = {
   video: 'Video', 'lecture-series': 'Video', article: 'Article', paper: 'Paper', doc: 'Docs', course: 'Course',
-  specialization: 'Course', interactive: 'Interactive', book: 'Book', standard: 'Standard', law: 'Law', tool: 'Tool',
+  specialization: 'Course', interactive: 'Interactive', explorable: 'Explorable', simulation: 'Simulation', game: 'Game', 'pattern-library': 'Patterns', book: 'Book', standard: 'Standard', law: 'Law', tool: 'Tool',
 };
 const RES_TONE = {
   video: 'violet', 'lecture-series': 'violet', article: 'amber', paper: 'slate', doc: 'blue', course: 'teal',
-  specialization: 'teal', interactive: 'teal', book: 'rose', standard: 'slate', law: 'slate', tool: 'blue',
+  specialization: 'teal', interactive: 'violet', explorable: 'violet', simulation: 'violet', game: 'violet', 'pattern-library': 'violet', book: 'rose', standard: 'slate', law: 'slate', tool: 'blue',
 };
 
 export function TypeBadge({ type }) {

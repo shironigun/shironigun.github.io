@@ -29,8 +29,10 @@ for (const c of cur.competencies) {
     if (!r) { errors.push(`${c.id}: resource ${l.res} does not exist`); continue; }
     if (l.free && !res.has(l.free)) errors.push(`${c.id}: free alternative ${l.free} does not exist`);
     if (l.tier === 'core') { if (r.cost === 'paid') errors.push(`${c.id}: core resource ${l.res} is paid`); else core = true; }
+    if (l.tier === 'visual' && (!r.visual || r.cost !== 'free')) errors.push(`${c.id}: visual ${l.res} must be a free resource marked visual`);
   }
   if (!core) errors.push(`${c.id}: no free or Pro core resource`);
+  if (c.learn.filter((l) => l.tier === 'visual').length > 3) errors.push(`${c.id}: more than 3 visual resources`);
 }
 for (const r of cur.resources) {
   if (!/^https:\/\//.test(r.url)) errors.push(`${r.id}: url must be https`);

@@ -27,7 +27,8 @@ export default function TopicDetail({ ctx, id, back }) {
   const status = toValue(progress.topics?.[id]);
   const elsewhere = [...idx.topicById.values()].filter((x) => x.id !== id && x.t.toLowerCase() === t.t.toLowerCase());
   const res = (t.resolvedRes || []).map((r) => ({ ...r, r: idx.resById.get(r.id) })).filter((x) => x.r);
-  const { free, paid } = splitByCost(res, (x) => x.r);
+  const visual = res.filter((x) => x.r.visual);
+  const { free, paid } = splitByCost(res.filter((x) => !x.r.visual), (x) => x.r);
   const inherited = !t.own ? `Taught as part of ${trail.length ? `“${trail[trail.length - 1].t}”` : 'the competency'}: the same sections cover it.` : null;
   const setStatus = (val) => update((d) => {
     d.topics = { ...(d.topics || {}) };
@@ -58,6 +59,7 @@ export default function TopicDetail({ ctx, id, back }) {
           <>
             {free.length > 0 && <ResBox title="Free resources" icon="♥" tone="free" note={inherited}>{free.map(row)}</ResBox>}
             {paid.length > 0 && <ResBox title="Paid and Pro resources" icon="★" tone="paid" note={free.length ? null : inherited}>{paid.map(row)}</ResBox>}
+            {visual.length > 0 && <ResBox title="Visual · see it work and play with it" icon="◈" tone="visual">{visual.map(row)}</ResBox>}
           </>
         )}
         {kids.length > 0 && (

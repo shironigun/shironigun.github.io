@@ -5,7 +5,7 @@ import { Select, Segmented } from './controls';
 import ResourceMap from './canvas/ResourceMap';
 import v from './Views.module.css';
 
-const TIER_RANK = { core: 0, recommended: 1, optional: 2, reference: 3, alternative: 4 };
+const TIER_RANK = { core: 0, recommended: 1, optional: 2, visual: 3, reference: 4, alternative: 5 };
 const COST = { free: 'Free', pro: 'Pro', paid: 'Paid' };
 
 // Resources as a data table: one toolbar, sticky header, filters for what matters now.
@@ -57,7 +57,7 @@ export default function ResourcesView({ ctx, states }) {
         </label>
         <Select compact hideLabel label="Show" value={scope} onChange={setScope} options={[{ value: 'focus', label: 'For my focus' }, { value: 'phase', label: `Current phase (${phase})` }, { value: 'all', label: 'All resources' }]} />
         <Select compact hideLabel label="Cost" value={cost} onChange={setCost} options={[{ value: '', label: 'Any cost' }, { value: 'free', label: 'Free' }, { value: 'pro', label: 'DeepLearning.AI Pro' }, { value: 'paid', label: 'Paid' }]} />
-        <Select compact hideLabel label="Importance" value={tier} onChange={setTier} options={[{ value: '', label: 'Any importance' }, { value: 'core', label: 'Core' }, { value: 'recommended', label: 'Recommended' }, { value: 'optional', label: 'Optional' }, { value: 'reference', label: 'Reference' }, { value: 'alternative', label: 'Free alternative' }]} />
+        <Select compact hideLabel label="Importance" value={tier} onChange={setTier} options={[{ value: '', label: 'Any importance' }, { value: 'core', label: 'Core' }, { value: 'recommended', label: 'Recommended' }, { value: 'optional', label: 'Optional' }, { value: 'reference', label: 'Reference' }, { value: 'visual', label: 'Visual' }, { value: 'alternative', label: 'Free alternative' }]} />
         <Select compact hideLabel label="Completed" value={done} onChange={setDone} options={[{ value: '', label: 'Done or not' }, { value: 'no', label: 'Not completed' }, { value: 'yes', label: 'Completed' }]} />
         <span className={v.toolbarCount} role="status">{list.length} shown</span>
       </div>

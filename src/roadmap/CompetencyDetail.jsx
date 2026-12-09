@@ -90,7 +90,7 @@ export default function CompetencyDetail({ ctx, id, back }) {
       { toast: `Demonstrated: ${c.title}.${unlocks.length ? ` Unlocks ${unlocks.join(', ')}.` : ''}`, undo: true });
   };
 
-  const byTier = ['core', 'recommended', 'optional', 'reference'].map((t) => ({ t, items: c.learn.filter((l) => l.tier === t) })).filter((g) => g.items.length);
+  const byTier = ['core', 'visual', 'recommended', 'optional', 'reference'].map((t) => ({ t, items: c.learn.filter((l) => l.tier === t) })).filter((g) => g.items.length);
   const dependents = idx.dependents.get(id) || [];
   const projects = idx.projectsOf.get(id) || [];
   const canDemonstrate = steps.done[1] && steps.done[2] && steps.done[3] && !steps.done[4];
@@ -210,8 +210,8 @@ export default function CompetencyDetail({ ctx, id, back }) {
               </details>
             )}
             {byTier.map(({ t, items }) => (
-              <ResBox key={t} tone={t === 'core' ? 'free' : t === 'recommended' ? 'topics' : t === 'optional' ? 'paid' : 'ref'} icon={t === 'core' ? '●' : t === 'recommended' ? '◐' : t === 'optional' ? '○' : '▤'}
-                title={`${TIER_NAME[t]}${t === 'core' ? ' · needed for the Learn step' : t === 'reference' ? ' · docs to look things up in' : ''}`}>
+              <ResBox key={t} tone={t === 'core' ? 'free' : t === 'visual' ? 'visual' : t === 'recommended' ? 'topics' : t === 'optional' ? 'paid' : 'ref'} icon={t === 'core' ? '●' : t === 'visual' ? '◈' : t === 'recommended' ? '◐' : t === 'optional' ? '○' : '▤'}
+                title={`${TIER_NAME[t]}${t === 'core' ? ' · needed for the Learn step' : t === 'visual' ? ' · see it work and play with it' : t === 'reference' ? ' · docs to look things up in' : ''}`}>
                 {items.map((l) => {
                   const r = idx.resById.get(l.res);
                   const alt = l.free && idx.resById.get(l.free);
