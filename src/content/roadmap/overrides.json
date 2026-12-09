@@ -61,6 +61,47 @@
   "AI-31": {
    "set": {
     "hours": 30
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "ai-software-factory",
+      "tier": "visual",
+      "use": "A 10-step guided course on working with coding agents, from first setup through context files, planning, feedback loops, skills and hooks, review and parallel agents, with progress tracking, self-check questions and per-tool tabs."
+     }
+    ]
+   },
+   "treeRes": {
+    "How coding agents work": [
+     {
+      "id": "ai-software-factory",
+      "s": "A 10-step guided course on working with coding agents, from first setup through context files, planning, feedback loops, skills and hooks, review and parallel agents, with progress tracking, self-check questions and per-tool tabs."
+     }
+    ],
+    "Context files": [
+     {
+      "id": "ai-software-factory",
+      "s": "A 10-step guided course on working with coding agents, from first setup through context files, planning, feedback loops, skills and hooks, review and parallel agents, with progress tracking, self-check questions and per-tool tabs."
+     }
+    ],
+    "Plan first": [
+     {
+      "id": "ai-software-factory",
+      "s": "A 10-step guided course on working with coding agents, from first setup through context files, planning, feedback loops, skills and hooks, review and parallel agents, with progress tracking, self-check questions and per-tool tabs."
+     }
+    ],
+    "Permissions and hooks": [
+     {
+      "id": "ai-software-factory",
+      "s": "A 10-step guided course on working with coding agents, from first setup through context files, planning, feedback loops, skills and hooks, review and parallel agents, with progress tracking, self-check questions and per-tool tabs."
+     }
+    ],
+    "Subagents and parallel work": [
+     {
+      "id": "ai-software-factory",
+      "s": "A 10-step guided course on working with coding agents, from first setup through context files, planning, feedback loops, skills and hooks, review and parallel agents, with progress tracking, self-check questions and per-tool tabs."
+     }
+    ]
    }
   },
   "EV-11": {
@@ -70,6 +111,21 @@
       "res": "htb-ai-red-teamer",
       "tier": "optional",
       "use": "Prompt Injection Attacks and LLM Output Attacks as hands-on labs beside promptfoo; GV-09 uses the same path for the security side."
+     },
+     {
+      "res": "lakera-agent-breaker",
+      "tier": "visual",
+      "use": "Try to make simulated AI agent apps leak data, misuse tools or break their rules through direct and indirect prompt injection, with levels that add defences."
+     },
+     {
+      "res": "portswigger-web-security-academy",
+      "tier": "visual",
+      "use": "Plain-language topic pages on access control, SQL injection, XSS, CSRF, SSRF, API testing, OAuth and web LLM attacks, each with live vulnerable labs you can try."
+     },
+     {
+      "res": "pair-data-leak",
+      "tier": "visual",
+      "use": "Toggle individual training points in and out and watch how a model memorises outliers, then see differential privacy limit the leak."
      }
     ]
    },
@@ -82,6 +138,52 @@
       "Write the red-team configuration and the metamorphic tests yourself, without an AI writing them.",
       "Design the red-team plan and the metamorphic tests yourself; a coding agent may write the configuration and code."
      ]
+    ]
+   },
+   "treeRes": {
+    "Indirect prompt injection": [
+     {
+      "id": "portswigger-web-security-academy",
+      "s": "Plain-language topic pages on access control, SQL injection, XSS, CSRF, SSRF, API testing, OAuth and web LLM attacks, each with live vulnerable labs you can try."
+     },
+     {
+      "id": "lakera-agent-breaker",
+      "s": "Try to make simulated AI agent apps leak data, misuse tools or break their rules through direct and indirect prompt injection, with levels that add defences."
+     }
+    ],
+    "Direct prompt injection": [
+     {
+      "id": "lakera-agent-breaker",
+      "s": "Try to make simulated AI agent apps leak data, misuse tools or break their rules through direct and indirect prompt injection, with levels that add defences."
+     },
+     {
+      "id": "wiz-prompt-airlines",
+      "s": "Chat with an airline support bot and manipulate it into giving you a free ticket, with a 'chat under the hood' panel that shows what the model actually received."
+     }
+    ],
+    "Tool misuse and exfiltration": [
+     {
+      "id": "lakera-agent-breaker",
+      "s": "Try to make simulated AI agent apps leak data, misuse tools or break their rules through direct and indirect prompt injection, with levels that add defences."
+     }
+    ],
+    "Jailbreaks": [
+     {
+      "id": "wiz-prompt-airlines",
+      "s": "Chat with an airline support bot and manipulate it into giving you a free ticket, with a 'chat under the hood' panel that shows what the model actually received."
+     }
+    ],
+    "Manual red teaming": [
+     {
+      "id": "wiz-prompt-airlines",
+      "s": "Chat with an airline support bot and manipulate it into giving you a free ticket, with a 'chat under the hood' panel that shows what the model actually received."
+     }
+    ],
+    "Sensitive data disclosure": [
+     {
+      "id": "pair-data-leak",
+      "s": "Toggle individual training points in and out and watch how a model memorises outliers, then see differential privacy limit the leak."
+     }
     ]
    }
   },
@@ -97,6 +199,21 @@
       "res": "htb-penetration-tester",
       "tier": "optional",
       "use": "Never required. If you want to see the attacker's side of these classes: Using Web Proxies and Web Attacks. The full path trains penetration testers and is not part of this roadmap."
+     },
+     {
+      "res": "hacksplaining",
+      "tier": "visual",
+      "use": "45+ short lessons that walk you through an attack on a mock app step by step (SQL injection, XSS, CSRF, SSRF, broken access control, toxic dependencies, prompt injection, slopsquatting) and then the fix."
+     },
+     {
+      "res": "oauth-playground",
+      "tier": "visual",
+      "use": "Step through the authorization code, PKCE, device code and OpenID Connect flows against a simulated server, seeing each redirect, request and token exchange."
+     },
+     {
+      "res": "portswigger-web-security-academy",
+      "tier": "visual",
+      "use": "Plain-language topic pages on access control, SQL injection, XSS, CSRF, SSRF, API testing, OAuth and web LLM attacks, each with live vulnerable labs you can try."
      }
     ],
     "outcomes": [
@@ -131,6 +248,76 @@
    },
    "set": {
     "hours": 32
+   },
+   "treeRes": {
+    "Encryption": [
+     {
+      "id": "ef1p-internet",
+      "s": "A long illustrated article on how the internet works, from packets to DNS and TLS, with embedded live tools such as a DNS record lookup and IP geolocation."
+     },
+     {
+      "id": "illustrated-tls13",
+      "s": "Click through each record of a real TLS 1.3 handshake to reveal what every byte means, with optional code to reproduce it."
+     },
+     {
+      "id": "cyberchef",
+      "s": "Drag operations into a recipe and watch data transform live: Base64 versus encryption versus hashing, SHA-256 digests, JWT decode and more."
+     }
+    ],
+    "Authentication": [
+     {
+      "id": "jwt-io-debugger",
+      "s": "Paste a token and see its header, claims and signature decoded side by side, and whether the signature verifies."
+     },
+     {
+      "id": "oauth-playground",
+      "s": "Step through the authorization code, PKCE, device code and OpenID Connect flows against a simulated server, seeing each redirect, request and token exchange."
+     },
+     {
+      "id": "identiflows",
+      "s": "Searchable interactive sequence diagrams for OAuth 2.0, OIDC, SAML, WebAuthn, token exchange, DPoP and backend-for-frontend, explained step by step."
+     }
+    ],
+    "Authorisation": [
+     {
+      "id": "oauth-playground",
+      "s": "Step through the authorization code, PKCE, device code and OpenID Connect flows against a simulated server, seeing each redirect, request and token exchange."
+     },
+     {
+      "id": "identiflows",
+      "s": "Searchable interactive sequence diagrams for OAuth 2.0, OIDC, SAML, WebAuthn, token exchange, DPoP and backend-for-frontend, explained step by step."
+     }
+    ],
+    "OWASP Top 10": [
+     {
+      "id": "portswigger-web-security-academy",
+      "s": "Plain-language topic pages on access control, SQL injection, XSS, CSRF, SSRF, API testing, OAuth and web LLM attacks, each with live vulnerable labs you can try."
+     },
+     {
+      "id": "hacksplaining",
+      "s": "45+ short lessons that walk you through an attack on a mock app step by step (SQL injection, XSS, CSRF, SSRF, broken access control, toxic dependencies, prompt injection, slopsquatting) and then the fix."
+     }
+    ],
+    "Vulnerability classes": [
+     {
+      "id": "portswigger-web-security-academy",
+      "s": "Plain-language topic pages on access control, SQL injection, XSS, CSRF, SSRF, API testing, OAuth and web LLM attacks, each with live vulnerable labs you can try."
+     },
+     {
+      "id": "hacksplaining",
+      "s": "45+ short lessons that walk you through an attack on a mock app step by step (SQL injection, XSS, CSRF, SSRF, broken access control, toxic dependencies, prompt injection, slopsquatting) and then the fix."
+     }
+    ],
+    "Software supply chain": [
+     {
+      "id": "hacksplaining",
+      "s": "45+ short lessons that walk you through an attack on a mock app step by step (SQL injection, XSS, CSRF, SSRF, broken access control, toxic dependencies, prompt injection, slopsquatting) and then the fix."
+     },
+     {
+      "id": "deps-dev",
+      "s": "Look up any npm, PyPI, Maven, Go or Cargo package and browse its full dependency graph, known advisories, licences and OpenSSF Scorecard."
+     }
+    ]
    }
   },
   "PM-06": {
@@ -149,6 +336,11 @@
       "res": "producttalk-compare-contrast",
       "tier": "reference",
       "use": "We Don't Consider Enough Ideas; Focus Ideation on a Target Opportunity; Use Dot Voting to Go from Lots to Some; Use Experiments to Compare and Contrast Your Smaller Set."
+     },
+     {
+      "res": "product-uncle-practice",
+      "tier": "visual",
+      "use": "Pick a case (RCA, metrics, strategy, growth, guesstimate), write your answer in a timed editor, reveal staged hints, then compare with a worked solution and self-grade against a rubric."
      }
     ],
     "tree": [
@@ -162,6 +354,14 @@
         "s": "Focus Ideation on a Target Opportunity; Use Experiments to Compare and Contrast Your Smaller Set"
        }
       ]
+     }
+    ]
+   },
+   "treeRes": {
+    "Problem framing": [
+     {
+      "id": "product-uncle-practice",
+      "s": "Pick a case (RCA, metrics, strategy, growth, guesstimate), write your answer in a timed editor, reveal staged hints, then compare with a worked solution and self-grade against a rubric."
      }
     ]
    }
@@ -182,6 +382,16 @@
       "res": "meadows-leverage-points",
       "tier": "reference",
       "use": "The twelve leverage points, especially feedback loops (7 and 8), information flows (6) and goals (3), applied to an AI feature."
+     },
+     {
+      "res": "pair-guidebook-patterns",
+      "tier": "visual",
+      "use": "Browse the People + AI Guidebook's design patterns, grouped by the question a team is asking (when to use AI, trust, feedback, errors), with linked chapters and worksheets."
+     },
+     {
+      "res": "ncase-loopy",
+      "tier": "visual",
+      "use": "Draw circles and arrows to build a causal loop diagram, then poke a node and watch positive and negative feedback ripple through."
      }
     ],
     "tree": [
@@ -195,6 +405,20 @@
         "s": "Leverage points 8 to 3: feedback loops, information flows, rules and goals"
        }
       ]
+     }
+    ]
+   },
+   "treeRes": {
+    "Does it need AI": [
+     {
+      "id": "pair-guidebook-patterns",
+      "s": "Browse the People + AI Guidebook's design patterns, grouped by the question a team is asking (when to use AI, trust, feedback, errors), with linked chapters and worksheets."
+     }
+    ],
+    "Systems effects of AI features": [
+     {
+      "id": "ncase-loopy",
+      "s": "Draw circles and arrows to build a causal loop diagram, then poke a node and watch positive and negative feedback ripple through."
      }
     ]
    }
@@ -233,6 +457,58 @@
   "AI-03": {
    "set": {
     "hours": 14
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "learn-git-branching",
+      "tier": "visual",
+      "use": "Type git commands into an in-browser terminal and watch an animated commit tree change, through levelled challenges on commits, branches, merge, rebase and remotes."
+     },
+     {
+      "res": "explainshell",
+      "tier": "visual",
+      "use": "Paste any shell command and see each part linked to the matching passage of its manual page."
+     }
+    ]
+   },
+   "treeRes": {
+    "Branching and merging": [
+     {
+      "id": "learn-git-branching",
+      "s": "Type git commands into an in-browser terminal and watch an animated commit tree change, through levelled challenges on commits, branches, merge, rebase and remotes."
+     }
+    ],
+    "Git fundamentals": [
+     {
+      "id": "learn-git-branching",
+      "s": "Type git commands into an in-browser terminal and watch an animated commit tree change, through levelled challenges on commits, branches, merge, rebase and remotes."
+     }
+    ],
+    "Remotes": [
+     {
+      "id": "learn-git-branching",
+      "s": "Type git commands into an in-browser terminal and watch an animated commit tree change, through levelled challenges on commits, branches, merge, rebase and remotes."
+     }
+    ],
+    "Undoing mistakes": [
+     {
+      "id": "learn-git-branching",
+      "s": "Type git commands into an in-browser terminal and watch an animated commit tree change, through levelled challenges on commits, branches, merge, rebase and remotes."
+     }
+    ],
+    "Shell basics": [
+     {
+      "id": "explainshell",
+      "s": "Paste any shell command and see each part linked to the matching passage of its manual page."
+     }
+    ],
+    "Pipes and redirection": [
+     {
+      "id": "explainshell",
+      "s": "Paste any shell command and see each part linked to the matching passage of its manual page."
+     }
+    ]
    }
   },
   "AI-04": {
@@ -281,6 +557,83 @@
     ],
     "exercise": "Have a coding agent build, from your spec, a small client for the GitHub REST API that lists every issue of a public repository across all pages, with the token read from an environment variable. Read every request and response it makes: name each status code and key header, show where the pagination and rate-limit headers appear, and trigger one 401 and one 404 on purpose. Finish with a half-page note on webhooks: what they are, why they are signed and what a replayed one could do.",
     "evidence": "Repository with the client and your annotated request log."
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "ef1p-internet",
+      "tier": "visual",
+      "use": "A long illustrated article on how the internet works, from packets to DNS and TLS, with embedded live tools such as a DNS record lookup and IP geolocation."
+     },
+     {
+      "res": "jwt-io-debugger",
+      "tier": "visual",
+      "use": "Paste a token and see its header, claims and signature decoded side by side, and whether the signature verifies."
+     },
+     {
+      "res": "encore-retries",
+      "tier": "visual",
+      "use": "Add clients and servers, set failure rates and watch retry storms crash a system, then see fixed delay, exponential backoff and jitter calm it."
+     }
+    ]
+   },
+   "treeRes": {
+    "How HTTP works": [
+     {
+      "id": "ef1p-internet",
+      "s": "A long illustrated article on how the internet works, from packets to DNS and TLS, with embedded live tools such as a DNS record lookup and IP geolocation."
+     },
+     {
+      "id": "mess-with-dns",
+      "s": "Get a throwaway subdomain, create DNS records and watch a live log of the real DNS queries that hit them."
+     },
+     {
+      "id": "illustrated-tls13",
+      "s": "Click through each record of a real TLS 1.3 handshake to reveal what every byte means, with optional code to reproduce it."
+     }
+    ],
+    "HTTP messages": [
+     {
+      "id": "httpbin",
+      "s": "Fire real requests from a Swagger page (GET, POST, status codes, headers, cookies, redirects, auth) and read the raw request and response that come back."
+     }
+    ],
+    "Request methods": [
+     {
+      "id": "httpbin",
+      "s": "Fire real requests from a Swagger page (GET, POST, status codes, headers, cookies, redirects, auth) and read the raw request and response that come back."
+     }
+    ],
+    "Status codes": [
+     {
+      "id": "httpbin",
+      "s": "Fire real requests from a Swagger page (GET, POST, status codes, headers, cookies, redirects, auth) and read the raw request and response that come back."
+     }
+    ],
+    "REST and JSON APIs": [
+     {
+      "id": "httpbin",
+      "s": "Fire real requests from a Swagger page (GET, POST, status codes, headers, cookies, redirects, auth) and read the raw request and response that come back."
+     }
+    ],
+    "Authentication": [
+     {
+      "id": "jwt-io-debugger",
+      "s": "Paste a token and see its header, claims and signature decoded side by side, and whether the signature verifies."
+     }
+    ],
+    "Retries and backoff": [
+     {
+      "id": "encore-retries",
+      "s": "Add clients and servers, set failure rates and watch retry storms crash a system, then see fixed delay, exponential backoff and jitter calm it."
+     }
+    ],
+    "Rate limits": [
+     {
+      "id": "smudge-rate-limiting",
+      "s": "Press 'Hit' to send requests and watch fixed window, sliding window and token bucket limiters allow or block them, with a playground at the end."
+     }
+    ]
    }
   },
   "AI-07": {
@@ -353,6 +706,79 @@
      "Constraints reject three deliberately bad inserts (missing key, orphan foreign key, invalid value)",
      "EXPLAIN shows the index being used after it is added"
     ]
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "sqlbolt",
+      "tier": "visual",
+      "use": "Short lessons, each with an in-browser query box and a result table that checks your answer, from SELECT through joins, aggregates and writing data."
+     },
+     {
+      "res": "select-star-sql",
+      "tier": "visual",
+      "use": "An interactive book where you run real queries against a death-row dataset inside the text, building up to aggregations and joins."
+     },
+     {
+      "res": "sql-murder-mystery",
+      "tier": "visual",
+      "use": "Solve a crime by writing queries in an in-browser editor, exploring an unfamiliar schema diagram and chaining joins to find the culprit."
+     }
+    ]
+   },
+   "treeRes": {
+    "Querying basics": [
+     {
+      "id": "sqlbolt",
+      "s": "Short lessons, each with an in-browser query box and a result table that checks your answer, from SELECT through joins, aggregates and writing data."
+     },
+     {
+      "id": "select-star-sql",
+      "s": "An interactive book where you run real queries against a death-row dataset inside the text, building up to aggregations and joins."
+     }
+    ],
+    "Joins": [
+     {
+      "id": "sqlbolt",
+      "s": "Short lessons, each with an in-browser query box and a result table that checks your answer, from SELECT through joins, aggregates and writing data."
+     },
+     {
+      "id": "select-star-sql",
+      "s": "An interactive book where you run real queries against a death-row dataset inside the text, building up to aggregations and joins."
+     },
+     {
+      "id": "sql-murder-mystery",
+      "s": "Solve a crime by writing queries in an in-browser editor, exploring an unfamiliar schema diagram and chaining joins to find the culprit."
+     }
+    ],
+    "Aggregations": [
+     {
+      "id": "sqlbolt",
+      "s": "Short lessons, each with an in-browser query box and a result table that checks your answer, from SELECT through joins, aggregates and writing data."
+     },
+     {
+      "id": "select-star-sql",
+      "s": "An interactive book where you run real queries against a death-row dataset inside the text, building up to aggregations and joins."
+     }
+    ],
+    "Writing data": [
+     {
+      "id": "sqlbolt",
+      "s": "Short lessons, each with an in-browser query box and a result table that checks your answer, from SELECT through joins, aggregates and writing data."
+     }
+    ],
+    "Relational model": [
+     {
+      "id": "sql-murder-mystery",
+      "s": "Solve a crime by writing queries in an in-browser editor, exploring an unfamiliar schema diagram and chaining joins to find the culprit."
+     }
+    ],
+    "Subqueries and set operations": [
+     {
+      "id": "sql-murder-mystery",
+      "s": "Solve a crime by writing queries in an in-browser editor, exploring an unfamiliar schema diagram and chaining joins to find the culprit."
+     }
+    ]
    }
   },
   "AI-09": {
@@ -387,6 +813,52 @@
     ],
     "exercise": "Write a one-page plain-English explanation of dot-product and cosine similarity, matrix multiplication as one transformation after another, the chain rule and what a gradient points to. Use a small NumPy demo a coding agent writes (cosine similarity between eight fictional vehicles) to check your intuition.",
     "evidence": "The one-page explanation and the demo notebook."
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "immersive-linear-algebra",
+      "tier": "visual",
+      "use": "An online linear algebra book where you drag vectors in interactive figures to see dot products, transformations and matrix multiplication."
+     },
+     {
+      "res": "jalammar-nn-basics",
+      "tier": "visual",
+      "use": "Tune a weight and bias by hand to fit house prices, then press gradient-descent step buttons and watch the error fall; extends to two inputs and classification."
+     }
+    ]
+   },
+   "treeRes": {
+    "Derivatives": [
+     {
+      "id": "jalammar-nn-basics",
+      "s": "Tune a weight and bias by hand to fit house prices, then press gradient-descent step buttons and watch the error fall; extends to two inputs and classification."
+     }
+    ],
+    "Vectors": [
+     {
+      "id": "immersive-linear-algebra",
+      "s": "An online linear algebra book where you drag vectors in interactive figures to see dot products, transformations and matrix multiplication."
+     }
+    ],
+    "Dot product and similarity": [
+     {
+      "id": "immersive-linear-algebra",
+      "s": "An online linear algebra book where you drag vectors in interactive figures to see dot products, transformations and matrix multiplication."
+     }
+    ],
+    "Linear transformations": [
+     {
+      "id": "immersive-linear-algebra",
+      "s": "An online linear algebra book where you drag vectors in interactive figures to see dot products, transformations and matrix multiplication."
+     }
+    ],
+    "Matrix multiplication": [
+     {
+      "id": "immersive-linear-algebra",
+      "s": "An online linear algebra book where you drag vectors in interactive figures to see dot products, transformations and matrix multiplication."
+     }
+    ]
    }
   },
   "AI-13": {
@@ -405,6 +877,89 @@
     "scikit-learn-mooc": {
      "use": "The modules on the predictive modelling pipeline, selecting the best model and evaluating model performance, with their quizzes. The coding exercises and the other modules are optional."
     }
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "mlu-bias-variance",
+      "tier": "visual",
+      "use": "Change model complexity and watch bias, variance and test error move, with fitted curves redrawn live."
+     },
+     {
+      "res": "mlu-train-test-validation",
+      "tier": "visual",
+      "use": "Animated split of a dataset into train, validation and test sets, showing why each exists and how leakage misleads."
+     },
+     {
+      "res": "mlu-precision-recall",
+      "tier": "visual",
+      "use": "Move a classification threshold and watch the confusion matrix, precision and recall change."
+     }
+    ]
+   },
+   "treeRes": {
+    "Linear models": [
+     {
+      "id": "jalammar-nn-basics",
+      "s": "Tune a weight and bias by hand to fit house prices, then press gradient-descent step buttons and watch the error fall; extends to two inputs and classification."
+     }
+    ],
+    "Decision trees": [
+     {
+      "id": "mlu-decision-tree",
+      "s": "Scroll-driven animation that grows a decision tree split by split, with entropy and information gain shown at each step."
+     },
+     {
+      "id": "r2d3-intro-ml",
+      "s": "Scroll-animated classic: points of homes sort into a growing decision tree, then show training vs test accuracy and overfitting."
+     }
+    ],
+    "ML concepts": [
+     {
+      "id": "mlu-bias-variance",
+      "s": "Change model complexity and watch bias, variance and test error move, with fitted curves redrawn live."
+     },
+     {
+      "id": "r2d3-intro-ml",
+      "s": "Scroll-animated classic: points of homes sort into a growing decision tree, then show training vs test accuracy and overfitting."
+     }
+    ],
+    "Model selection": [
+     {
+      "id": "mlu-bias-variance",
+      "s": "Change model complexity and watch bias, variance and test error move, with fitted curves redrawn live."
+     }
+    ],
+    "Data splits and cross-validation": [
+     {
+      "id": "mlu-train-test-validation",
+      "s": "Animated split of a dataset into train, validation and test sets, showing why each exists and how leakage misleads."
+     }
+    ],
+    "Data leakage": [
+     {
+      "id": "mlu-train-test-validation",
+      "s": "Animated split of a dataset into train, validation and test sets, showing why each exists and how leakage misleads."
+     }
+    ],
+    "Metrics": [
+     {
+      "id": "mlu-precision-recall",
+      "s": "Move a classification threshold and watch the confusion matrix, precision and recall change."
+     }
+    ],
+    "Thresholds and costs": [
+     {
+      "id": "mlu-precision-recall",
+      "s": "Move a classification threshold and watch the confusion matrix, precision and recall change."
+     }
+    ],
+    "Unsupervised learning": [
+     {
+      "id": "kmeans-viz",
+      "s": "Pick a dataset and an initialisation, then click through reassign and update-centroid steps and watch clusters form (and fail)."
+     }
+    ]
    }
   },
   "AI-14": {
@@ -431,6 +986,119 @@
      "tier": "optional",
      "use": "Course 1 lectures, weeks 1 to 3, only if you want more depth than 3Blue1Brown. The programming assignments are not needed."
     }
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "tf-playground",
+      "tier": "visual",
+      "use": "Train a small neural network live in the browser: change layers, neurons, activation, learning rate, regularisation and noise, and watch the decision boundary and train/test loss evolve."
+     },
+     {
+      "res": "mlu-neural-networks",
+      "tier": "visual",
+      "use": "Scroll-driven explainer where you build a network and watch neurons, activations and training on a toy dataset."
+     },
+     {
+      "res": "mlu-bias-variance",
+      "tier": "visual",
+      "use": "Change model complexity and watch bias, variance and test error move, with fitted curves redrawn live."
+     }
+    ]
+   },
+   "treeRes": {
+    "Neural network basics": [
+     {
+      "id": "tf-playground",
+      "s": "Train a small neural network live in the browser: change layers, neurons, activation, learning rate, regularisation and noise, and watch the decision boundary and train/test loss evolve."
+     },
+     {
+      "id": "mlu-neural-networks",
+      "s": "Scroll-driven explainer where you build a network and watch neurons, activations and training on a toy dataset."
+     },
+     {
+      "id": "cnn-explainer",
+      "s": "Click any neuron of a small image classifier to see convolutions, ReLU and pooling animate on real pixels."
+     }
+    ],
+    "Activation functions": [
+     {
+      "id": "tf-playground",
+      "s": "Train a small neural network live in the browser: change layers, neurons, activation, learning rate, regularisation and noise, and watch the decision boundary and train/test loss evolve."
+     },
+     {
+      "id": "mlu-neural-networks",
+      "s": "Scroll-driven explainer where you build a network and watch neurons, activations and training on a toy dataset."
+     }
+    ],
+    "Overfitting and regularisation": [
+     {
+      "id": "tf-playground",
+      "s": "Train a small neural network live in the browser: change layers, neurons, activation, learning rate, regularisation and noise, and watch the decision boundary and train/test loss evolve."
+     },
+     {
+      "id": "pair-grokking",
+      "s": "Hover over training curves to watch a small model's weights reorganise as it shifts from memorising to generalising (grokking)."
+     },
+     {
+      "id": "mlu-bias-variance",
+      "s": "Change model complexity and watch bias, variance and test error move, with fitted curves redrawn live."
+     }
+    ],
+    "Hyperparameter tuning": [
+     {
+      "id": "tf-playground",
+      "s": "Train a small neural network live in the browser: change layers, neurons, activation, learning rate, regularisation and noise, and watch the decision boundary and train/test loss evolve."
+     }
+    ],
+    "Reading loss curves": [
+     {
+      "id": "tf-playground",
+      "s": "Train a small neural network live in the browser: change layers, neurons, activation, learning rate, regularisation and noise, and watch the decision boundary and train/test loss evolve."
+     },
+     {
+      "id": "pair-grokking",
+      "s": "Hover over training curves to watch a small model's weights reorganise as it shifts from memorising to generalising (grokking)."
+     }
+    ],
+    "Backpropagation": [
+     {
+      "id": "backprop-explainer",
+      "s": "Fit a curve with a small network, then step through forward pass, loss and the backward pass, seeing gradients flow and weights update."
+     }
+    ],
+    "Gradient descent": [
+     {
+      "id": "backprop-explainer",
+      "s": "Fit a curve with a small network, then step through forward pass, loss and the backward pass, seeing gradients flow and weights update."
+     },
+     {
+      "id": "jalammar-nn-basics",
+      "s": "Tune a weight and bias by hand to fit house prices, then press gradient-descent step buttons and watch the error fall; extends to two inputs and classification."
+     },
+     {
+      "id": "distill-momentum",
+      "s": "Drag the step size and momentum sliders and watch gradient descent zig-zag, converge or diverge on a loss surface."
+     }
+    ],
+    "Forward propagation": [
+     {
+      "id": "backprop-explainer",
+      "s": "Fit a curve with a small network, then step through forward pass, loss and the backward pass, seeing gradients flow and weights update."
+     }
+    ],
+    "Loss and cost functions": [
+     {
+      "id": "jalammar-nn-basics",
+      "s": "Tune a weight and bias by hand to fit house prices, then press gradient-descent step buttons and watch the error fall; extends to two inputs and classification."
+     }
+    ],
+    "Optimisers": [
+     {
+      "id": "distill-momentum",
+      "s": "Drag the step size and momentum sliders and watch gradient descent zig-zag, converge or diverge on a loss surface."
+     }
+    ]
    }
   },
   "AI-16": {
@@ -468,6 +1136,107 @@
       ""
      ]
     ]
+   },
+   "learnPatch": {
+    "transformer-explainer": {
+     "tier": "visual"
+    }
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "bbycroft-llm-viz",
+      "tier": "visual",
+      "use": "A 3D walk-through of every matrix multiply in nano-GPT, GPT-2 and GPT-3 with a guided, step-by-step narration; you can zoom, pan and step through the full forward pass."
+     },
+     {
+      "res": "nb-attention",
+      "tier": "visual",
+      "use": "Drag query, key and value arrows for an ambiguous word and watch the scores, softmax weights and blended output update; toggle causal masking, heads and positional encoding."
+     }
+    ]
+   },
+   "treeRes": {
+    "Attention": [
+     {
+      "id": "transformer-explainer",
+      "s": "Runs a real GPT-2 small in the browser: type a prompt, watch it flow through embeddings, attention heads and MLP layers, then move the temperature, top-k and top-p controls and see the next-token probabilities change."
+     },
+     {
+      "id": "nb-attention",
+      "s": "Drag query, key and value arrows for an ambiguous word and watch the scores, softmax weights and blended output update; toggle causal masking, heads and positional encoding."
+     }
+    ],
+    "Transformer block": [
+     {
+      "id": "transformer-explainer",
+      "s": "Runs a real GPT-2 small in the browser: type a prompt, watch it flow through embeddings, attention heads and MLP layers, then move the temperature, top-k and top-p controls and see the next-token probabilities change."
+     },
+     {
+      "id": "bbycroft-llm-viz",
+      "s": "A 3D walk-through of every matrix multiply in nano-GPT, GPT-2 and GPT-3 with a guided, step-by-step narration; you can zoom, pan and step through the full forward pass."
+     }
+    ],
+    "Next-token prediction": [
+     {
+      "id": "transformer-explainer",
+      "s": "Runs a real GPT-2 small in the browser: type a prompt, watch it flow through embeddings, attention heads and MLP layers, then move the temperature, top-k and top-p controls and see the next-token probabilities change."
+     },
+     {
+      "id": "nb-decoding-lab",
+      "s": "Step a toy language model one token at a time while moving temperature, top-k and top-p, and watch which candidates survive and what gets sampled."
+     }
+    ],
+    "Transformer architectures": [
+     {
+      "id": "bbycroft-llm-viz",
+      "s": "A 3D walk-through of every matrix multiply in nano-GPT, GPT-2 and GPT-3 with a guided, step-by-step narration; you can zoom, pan and step through the full forward pass."
+     }
+    ],
+    "Embeddings": [
+     {
+      "id": "embedding-projector",
+      "s": "Explore word2vec embeddings in 3D with PCA, t-SNE or UMAP; search a word and see its nearest neighbours."
+     },
+     {
+      "id": "nb-embedding-lookup",
+      "s": "Pick tokens and watch them index rows of an embedding table, then see how training moves the vectors."
+     }
+    ],
+    "Text representation basics": [
+     {
+      "id": "nb-embedding-lookup",
+      "s": "Pick tokens and watch them index rows of an embedding table, then see how training moves the vectors."
+     }
+    ],
+    "Tokenisation": [
+     {
+      "id": "tiktokenizer",
+      "s": "Type or paste text, choose a model's tokenizer (GPT-4o, Llama and others) and see the token split, token ids and count."
+     },
+     {
+      "id": "hf-tokenizer-playground",
+      "s": "Compare how GPT, Llama, Mistral, Gemma and other tokenizers split the same text, with colour-coded tokens and counts, running in the browser."
+     }
+    ],
+    "Positional information": [
+     {
+      "id": "nb-attention",
+      "s": "Drag query, key and value arrows for an ambiguous word and watch the scores, softmax weights and blended output update; toggle causal masking, heads and positional encoding."
+     }
+    ],
+    "Transfer learning and fine-tuning": [
+     {
+      "id": "nb-lora",
+      "s": "Slide the LoRA rank and see how well a low-rank update approximates a full one, then compare trainable parameters and memory for full fine-tuning, LoRA and QLoRA at 1B, 7B and 70B."
+     }
+    ],
+    "Pretraining": [
+     {
+      "id": "pair-fill-in-the-blank",
+      "s": "Edit fill-in-the-blank sentences and see the model's ranked predictions shift, revealing learned associations and bias."
+     }
+    ]
    }
   },
   "AI-17": {
@@ -485,6 +1254,97 @@
       "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
      ]
     ]
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "nb-decoding-lab",
+      "tier": "visual",
+      "use": "Step a toy language model one token at a time while moving temperature, top-k and top-p, and watch which candidates survive and what gets sampled."
+     },
+     {
+      "res": "bbycroft-llm-viz",
+      "tier": "visual",
+      "use": "A 3D walk-through of every matrix multiply in nano-GPT, GPT-2 and GPT-3 with a guided, step-by-step narration; you can zoom, pan and step through the full forward pass."
+     }
+    ]
+   },
+   "learnPatch": {
+    "transformer-explainer": {
+     "tier": "visual"
+    }
+   },
+   "treeRes": {
+    "Decoding and sampling": [
+     {
+      "id": "transformer-explainer",
+      "s": "Runs a real GPT-2 small in the browser: type a prompt, watch it flow through embeddings, attention heads and MLP layers, then move the temperature, top-k and top-p controls and see the next-token probabilities change."
+     },
+     {
+      "id": "nb-decoding-lab",
+      "s": "Step a toy language model one token at a time while moving temperature, top-k and top-p, and watch which candidates survive and what gets sampled."
+     },
+     {
+      "id": "ud-token-decoding",
+      "s": "Pick a preset (greedy, typical chat, creative, too hot) or move the temperature, top-p and top-k sliders, then resample 200 continuations and see distinct futures and entropy."
+     }
+    ],
+    "Inference mechanics": [
+     {
+      "id": "bbycroft-llm-viz",
+      "s": "A 3D walk-through of every matrix multiply in nano-GPT, GPT-2 and GPT-3 with a guided, step-by-step narration; you can zoom, pan and step through the full forward pass."
+     },
+     {
+      "id": "nb-kv-cache",
+      "s": "Generate tokens with and without a KV cache and watch the recomputation and memory grow, linking cost to context length."
+     },
+     {
+      "id": "zp-inference-stack",
+      "s": "An exploded 8-layer diagram following one chat request from app and SDK through gateway, batching, prefill/decode, KV cache and GPU and back; take the guided tour or pin any component."
+     }
+    ],
+    "Tokens and context windows": [
+     {
+      "id": "aiatlas-llm-basics",
+      "s": "Narrated, animated diagrams where tokens, requests and tool calls move between components; modules include How an LLM Works, The Context Window, Embeddings & RAG, The Agent Loop, Multi-Agent Systems, MCP Architecture, LoRA/QLoRA, Autonomous Coding Agents and the ADLC."
+     },
+     {
+      "id": "tiktokenizer",
+      "s": "Type or paste text, choose a model's tokenizer (GPT-4o, Llama and others) and see the token split, token ids and count."
+     },
+     {
+      "id": "ud-lost-in-the-middle",
+      "s": "Sweep context length (4k to 128k) and the needle's position and watch retrieval accuracy dip for facts placed in the middle."
+     }
+    ],
+    "Open-weight vs closed models": [
+     {
+      "id": "hf-tokenizer-playground",
+      "s": "Compare how GPT, Llama, Mistral, Gemma and other tokenizers split the same text, with colour-coded tokens and counts, running in the browser."
+     }
+    ],
+    "Output variability": [
+     {
+      "id": "nb-decoding-lab",
+      "s": "Step a toy language model one token at a time while moving temperature, top-k and top-p, and watch which candidates survive and what gets sampled."
+     },
+     {
+      "id": "ud-token-decoding",
+      "s": "Pick a preset (greedy, typical chat, creative, too hot) or move the temperature, top-p and top-k sliders, then resample 200 continuations and see distinct futures and entropy."
+     }
+    ],
+    "Context position effects": [
+     {
+      "id": "ud-lost-in-the-middle",
+      "s": "Sweep context length (4k to 128k) and the needle's position and watch retrieval accuracy dip for facts placed in the middle."
+     }
+    ],
+    "Capabilities and limits": [
+     {
+      "id": "pair-fill-in-the-blank",
+      "s": "Edit fill-in-the-blank sentences and see the model's ranked predictions shift, revealing learned associations and bias."
+     }
+    ]
    }
   },
   "AI-18": {
@@ -498,6 +1358,23 @@
       "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
      ]
     ]
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "nb-lora",
+      "tier": "visual",
+      "use": "Slide the LoRA rank and see how well a low-rank update approximates a full one, then compare trainable parameters and memory for full fine-tuning, LoRA and QLoRA at 1B, 7B and 70B."
+     }
+    ]
+   },
+   "treeRes": {
+    "Prompting, RAG or fine-tuning": [
+     {
+      "id": "nb-lora",
+      "s": "Slide the LoRA rank and see how well a low-rank update approximates a full one, then compare trainable parameters and memory for full fine-tuning, LoRA and QLoRA at 1B, 7B and 70B."
+     }
+    ]
    }
   },
   "AI-19": {
@@ -510,6 +1387,34 @@
       "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
       "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
      ]
+    ]
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "ud-lost-in-the-middle",
+      "tier": "visual",
+      "use": "Sweep context length (4k to 128k) and the needle's position and watch retrieval accuracy dip for facts placed in the middle."
+     },
+     {
+      "res": "nb-kv-cache",
+      "tier": "visual",
+      "use": "Generate tokens with and without a KV cache and watch the recomputation and memory grow, linking cost to context length."
+     }
+    ]
+   },
+   "treeRes": {
+    "Context order and position": [
+     {
+      "id": "ud-lost-in-the-middle",
+      "s": "Sweep context length (4k to 128k) and the needle's position and watch retrieval accuracy dip for facts placed in the middle."
+     }
+    ],
+    "Prompt caching awareness": [
+     {
+      "id": "nb-kv-cache",
+      "s": "Generate tokens with and without a KV cache and watch the recomputation and memory grow, linking cost to context length."
+     }
     ]
    }
   },
@@ -545,6 +1450,34 @@
       "a run summary per provider",
       "a run summary"
      ]
+    ]
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "zp-agent-tool-call",
+      "tier": "visual",
+      "use": "An exploded diagram of one tool call through the agent loop: call emission, schema check, permission, credentials, transport, execution and the observation returned; animated loop plus guided tour."
+     },
+     {
+      "res": "zp-inference-stack",
+      "tier": "visual",
+      "use": "An exploded 8-layer diagram following one chat request from app and SDK through gateway, batching, prefill/decode, KV cache and GPU and back; take the guided tour or pin any component."
+     }
+    ]
+   },
+   "treeRes": {
+    "Streaming": [
+     {
+      "id": "zp-inference-stack",
+      "s": "An exploded 8-layer diagram following one chat request from app and SDK through gateway, batching, prefill/decode, KV cache and GPU and back; take the guided tour or pin any component."
+     }
+    ],
+    "Tool calling": [
+     {
+      "id": "zp-agent-tool-call",
+      "s": "An exploded diagram of one tool call through the agent loop: call emission, schema check, permission, credentials, transport, execution and the observation returned; animated loop plus guided tour."
+     }
     ]
    }
   },
@@ -585,6 +1518,61 @@
       "and 30 queries"
      ]
     ]
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "embedding-projector",
+      "tier": "visual",
+      "use": "Explore word2vec embeddings in 3D with PCA, t-SNE or UMAP; search a word and see its nearest neighbours."
+     },
+     {
+      "res": "hnsw-viz",
+      "tier": "visual",
+      "use": "Build a layered HNSW graph, drop a query and step through the greedy descent layer by layer, tuning M, efConstruction and efSearch and checking against exact search."
+     },
+     {
+      "res": "aiatlas-llm-basics",
+      "tier": "visual",
+      "use": "Narrated, animated diagrams where tokens, requests and tool calls move between components; modules include How an LLM Works, The Context Window, Embeddings & RAG, The Agent Loop, Multi-Agent Systems, MCP Architecture, LoRA/QLoRA, Autonomous Coding Agents and the ADLC."
+     }
+    ]
+   },
+   "treeRes": {
+    "Embeddings": [
+     {
+      "id": "aiatlas-llm-basics",
+      "s": "Narrated, animated diagrams where tokens, requests and tool calls move between components; modules include How an LLM Works, The Context Window, Embeddings & RAG, The Agent Loop, Multi-Agent Systems, MCP Architecture, LoRA/QLoRA, Autonomous Coding Agents and the ADLC."
+     },
+     {
+      "id": "embedding-projector",
+      "s": "Explore word2vec embeddings in 3D with PCA, t-SNE or UMAP; search a word and see its nearest neighbours."
+     }
+    ],
+    "Similarity measures": [
+     {
+      "id": "embedding-projector",
+      "s": "Explore word2vec embeddings in 3D with PCA, t-SNE or UMAP; search a word and see its nearest neighbours."
+     }
+    ],
+    "Semantic search": [
+     {
+      "id": "nb-rag",
+      "s": "Drag a query point around a 2-D embedding space and watch distances, the retrieved top-2 documents, the assembled prompt and the generated answer update."
+     }
+    ],
+    "Vector indexes": [
+     {
+      "id": "hnsw-viz",
+      "s": "Build a layered HNSW graph, drop a query and step through the greedy descent layer by layer, tuning M, efConstruction and efSearch and checking against exact search."
+     }
+    ],
+    "Vector databases": [
+     {
+      "id": "hnsw-viz",
+      "s": "Build a layered HNSW graph, drop a query and step through the greedy descent layer by layer, tuning M, efConstruction and efSearch and checking against exact search."
+     }
+    ]
    }
   },
   "AI-22": {
@@ -603,6 +1591,38 @@
       "Build a RAG pipeline with chunking, hybrid retrieval, reranking and cited answers",
       "Specify a RAG design (chunking, retrieval, reranking, cited answers) and review a coding agent's build against it"
      ]
+    ]
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "nb-rag",
+      "tier": "visual",
+      "use": "Drag a query point around a 2-D embedding space and watch distances, the retrieved top-2 documents, the assembled prompt and the generated answer update."
+     },
+     {
+      "res": "aiatlas-llm-basics",
+      "tier": "visual",
+      "use": "Narrated, animated diagrams where tokens, requests and tool calls move between components; modules include How an LLM Works, The Context Window, Embeddings & RAG, The Agent Loop, Multi-Agent Systems, MCP Architecture, LoRA/QLoRA, Autonomous Coding Agents and the ADLC."
+     }
+    ]
+   },
+   "treeRes": {
+    "RAG pipeline": [
+     {
+      "id": "aiatlas-llm-basics",
+      "s": "Narrated, animated diagrams where tokens, requests and tool calls move between components; modules include How an LLM Works, The Context Window, Embeddings & RAG, The Agent Loop, Multi-Agent Systems, MCP Architecture, LoRA/QLoRA, Autonomous Coding Agents and the ADLC."
+     },
+     {
+      "id": "nb-rag",
+      "s": "Drag a query point around a 2-D embedding space and watch distances, the retrieved top-2 documents, the assembled prompt and the generated answer update."
+     }
+    ],
+    "Context assembly and generation": [
+     {
+      "id": "nb-rag",
+      "s": "Drag a query point around a 2-D embedding space and watch distances, the retrieved top-2 documents, the assembled prompt and the generated answer update."
+     }
     ]
    }
   },
@@ -627,6 +1647,55 @@
       "Specify an agent loop (tools, state, stop conditions) and review a coding agent's build against it"
      ]
     ]
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "zp-agent-tool-call",
+      "tier": "visual",
+      "use": "An exploded diagram of one tool call through the agent loop: call emission, schema check, permission, credentials, transport, execution and the observation returned; animated loop plus guided tour."
+     },
+     {
+      "res": "aiatlas-llm-basics",
+      "tier": "visual",
+      "use": "Narrated, animated diagrams where tokens, requests and tool calls move between components; modules include How an LLM Works, The Context Window, Embeddings & RAG, The Agent Loop, Multi-Agent Systems, MCP Architecture, LoRA/QLoRA, Autonomous Coding Agents and the ADLC."
+     },
+     {
+      "res": "ud-mcp-architecture",
+      "tier": "visual",
+      "use": "Pick a scenario (successful lookup, permission denied, tool error, unknown tool) and step a 3D host-to-server diagram one message at a time."
+     }
+    ]
+   },
+   "treeRes": {
+    "Agent loop": [
+     {
+      "id": "aiatlas-llm-basics",
+      "s": "Narrated, animated diagrams where tokens, requests and tool calls move between components; modules include How an LLM Works, The Context Window, Embeddings & RAG, The Agent Loop, Multi-Agent Systems, MCP Architecture, LoRA/QLoRA, Autonomous Coding Agents and the ADLC."
+     },
+     {
+      "id": "zp-agent-tool-call",
+      "s": "An exploded diagram of one tool call through the agent loop: call emission, schema check, permission, credentials, transport, execution and the observation returned; animated loop plus guided tour."
+     }
+    ],
+    "Tool use": [
+     {
+      "id": "zp-agent-tool-call",
+      "s": "An exploded diagram of one tool call through the agent loop: call emission, schema check, permission, credentials, transport, execution and the observation returned; animated loop plus guided tour."
+     }
+    ],
+    "Human approval": [
+     {
+      "id": "zp-agent-tool-call",
+      "s": "An exploded diagram of one tool call through the agent loop: call emission, schema check, permission, credentials, transport, execution and the observation returned; animated loop plus guided tour."
+     }
+    ],
+    "Error recovery": [
+     {
+      "id": "ud-mcp-architecture",
+      "s": "Pick a scenario (successful lookup, permission denied, tool error, unknown tool) and step a 3D host-to-server diagram one message at a time."
+     }
+    ]
    }
   },
   "AI-25": {
@@ -648,6 +1717,23 @@
     ],
     "exercise": "Read how Anthropic built its multi-agent research system, then have a coding agent run a two-agent version of your AI-24 task (a research agent and a writer agent) on ten leads. Write half a page on when the multi-agent version is worth it, with the failures you saw and one complete subagent brief.",
     "evidence": "The note and the subagent brief."
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "aiatlas-llm-basics",
+      "tier": "visual",
+      "use": "Narrated, animated diagrams where tokens, requests and tool calls move between components; modules include How an LLM Works, The Context Window, Embeddings & RAG, The Agent Loop, Multi-Agent Systems, MCP Architecture, LoRA/QLoRA, Autonomous Coding Agents and the ADLC."
+     }
+    ]
+   },
+   "treeRes": {
+    "Multi-agent patterns": [
+     {
+      "id": "aiatlas-llm-basics",
+      "s": "Narrated, animated diagrams where tokens, requests and tool calls move between components; modules include How an LLM Works, The Context Window, Embeddings & RAG, The Agent Loop, Multi-Agent Systems, MCP Architecture, LoRA/QLoRA, Autonomous Coding Agents and the ADLC."
+     }
+    ]
    }
   },
   "AI-26": {
@@ -667,6 +1753,53 @@
     ],
     "exercise": "Connect an existing MCP server (for example a filesystem or database server) to your AI-24 agent and explain what it exposes. Then write the spec for an MCP server for a fictional dealership CRM: a read-only customer resource, a read tool to search leads and a write tool to update lead status, with two scopes (leads:read, leads:write), user-delegated access so a sales rep sees only their own leads, a dry_run flag and an audit log. Have a coding agent build it and run your test cases. Answer the MCP security best-practices page against your spec, and add a one-page note on when two agents from different vendors should talk over A2A rather than through MCP tools.",
     "evidence": "Spec, test results, the security checklist and the A2A note."
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "mcp-explained",
+      "tier": "visual",
+      "use": "Step through every JSON-RPC message between host, client and server (initialise, list tools, call, notifications), with network and sequence views, a spec time machine and a Break it section on tool poisoning."
+     },
+     {
+      "res": "aiatlas-llm-basics",
+      "tier": "visual",
+      "use": "Narrated, animated diagrams where tokens, requests and tool calls move between components; modules include How an LLM Works, The Context Window, Embeddings & RAG, The Agent Loop, Multi-Agent Systems, MCP Architecture, LoRA/QLoRA, Autonomous Coding Agents and the ADLC."
+     },
+     {
+      "res": "ud-mcp-architecture",
+      "tier": "visual",
+      "use": "Pick a scenario (successful lookup, permission denied, tool error, unknown tool) and step a 3D host-to-server diagram one message at a time."
+     }
+    ]
+   },
+   "treeRes": {
+    "MCP architecture": [
+     {
+      "id": "aiatlas-llm-basics",
+      "s": "Narrated, animated diagrams where tokens, requests and tool calls move between components; modules include How an LLM Works, The Context Window, Embeddings & RAG, The Agent Loop, Multi-Agent Systems, MCP Architecture, LoRA/QLoRA, Autonomous Coding Agents and the ADLC."
+     },
+     {
+      "id": "mcp-explained",
+      "s": "Step through every JSON-RPC message between host, client and server (initialise, list tools, call, notifications), with network and sequence views, a spec time machine and a Break it section on tool poisoning."
+     },
+     {
+      "id": "ud-mcp-architecture",
+      "s": "Pick a scenario (successful lookup, permission denied, tool error, unknown tool) and step a 3D host-to-server diagram one message at a time."
+     }
+    ],
+    "Servers, resources and tools": [
+     {
+      "id": "mcp-explained",
+      "s": "Step through every JSON-RPC message between host, client and server (initialise, list tools, call, notifications), with network and sequence views, a spec time machine and a Break it section on tool poisoning."
+     }
+    ],
+    "MCP security": [
+     {
+      "id": "mcp-explained",
+      "s": "Step through every JSON-RPC message between host, client and server (initialise, list tools, call, notifications), with network and sequence views, a spec time machine and a Break it section on tool poisoning."
+     }
+    ]
    }
   },
   "AI-27": {
@@ -705,6 +1838,55 @@
       "Choose, per call, between user-delegated access (on-behalf-of or token exchange) and a service identity, with scoped, short-lived tokens for agents",
       "Explain the difference between user-delegated access and a service identity for an agent, and why agents get short-lived, narrow tokens"
      ]
+    ]
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "oauth-playground",
+      "tier": "visual",
+      "use": "Step through the authorization code, PKCE, device code and OpenID Connect flows against a simulated server, seeing each redirect, request and token exchange."
+     },
+     {
+      "res": "jwt-io-debugger",
+      "tier": "visual",
+      "use": "Paste a token and see its header, claims and signature decoded side by side, and whether the signature verifies."
+     },
+     {
+      "res": "identiflows",
+      "tier": "visual",
+      "use": "Searchable interactive sequence diagrams for OAuth 2.0, OIDC, SAML, WebAuthn, token exchange, DPoP and backend-for-frontend, explained step by step."
+     }
+    ]
+   },
+   "treeRes": {
+    "Scoped agent tokens": [
+     {
+      "id": "jwt-io-debugger",
+      "s": "Paste a token and see its header, claims and signature decoded side by side, and whether the signature verifies."
+     }
+    ],
+    "Delegated identity and token exchange": [
+     {
+      "id": "oauth-playground",
+      "s": "Step through the authorization code, PKCE, device code and OpenID Connect flows against a simulated server, seeing each redirect, request and token exchange."
+     },
+     {
+      "id": "identiflows",
+      "s": "Searchable interactive sequence diagrams for OAuth 2.0, OIDC, SAML, WebAuthn, token exchange, DPoP and backend-for-frontend, explained step by step."
+     }
+    ],
+    "Identity and access": [
+     {
+      "id": "oauth-playground",
+      "s": "Step through the authorization code, PKCE, device code and OpenID Connect flows against a simulated server, seeing each redirect, request and token exchange."
+     }
+    ],
+    "Service identities": [
+     {
+      "id": "identiflows",
+      "s": "Searchable interactive sequence diagrams for OAuth 2.0, OIDC, SAML, WebAuthn, token exchange, DPoP and backend-for-frontend, explained step by step."
+     }
     ]
    }
   },
@@ -754,6 +1936,40 @@
     "sre-workbook-canary": {
      "tier": "core"
     }
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "kubernetes-explained-kubesimplify",
+      "tier": "visual",
+      "use": "Play or step through animated scenarios: a command becoming a running pod, the scheduler picking a node, a Service finding pods, a request through ingress, plus a hoverable cluster map."
+     },
+     {
+      "res": "honeycomb-sandbox",
+      "tier": "visual",
+      "use": "Guided tours in a live observability tool: investigate a slow checkout with traces, a service map and BubbleUp, using real sample telemetry."
+     }
+    ]
+   },
+   "treeRes": {
+    "Kubernetes and IaC awareness": [
+     {
+      "id": "kubernetes-explained-kubesimplify",
+      "s": "Play or step through animated scenarios: a command becoming a running pod, the scheduler picking a node, a Service finding pods, a request through ingress, plus a hoverable cluster map."
+     }
+    ],
+    "Containers": [
+     {
+      "id": "kubernetes-explained-kubesimplify",
+      "s": "Play or step through animated scenarios: a command becoming a running pod, the scheduler picking a node, a Service finding pods, a request through ingress, plus a hoverable cluster map."
+     }
+    ],
+    "Production observability": [
+     {
+      "id": "honeycomb-sandbox",
+      "s": "Guided tours in a live observability tool: investigate a slow checkout with traces, a service map and BubbleUp, using real sample telemetry."
+     }
+    ]
    }
   },
   "AI-29": {
@@ -776,6 +1992,73 @@
     ],
     "exercise": "On your AI-20 app, define SLOs for p95 time to first token, p95 end-to-end latency, success rate and cost per request. Have a coding agent add prompt caching on the stable instructions and measure before and after. Write a one-page provider-outage runbook, and half a page explaining for a product audience what idempotent retries, provider fallback and per-tenant rate limits protect against.",
     "evidence": "SLOs, the measurement table and the runbook."
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "samwho-load-balancing",
+      "tier": "visual",
+      "use": "Animated requests flow to servers under round robin, weighted, least-connections and other strategies, and you can see dropped requests and latency change."
+     },
+     {
+      "res": "encore-retries",
+      "tier": "visual",
+      "use": "Add clients and servers, set failure rates and watch retry storms crash a system, then see fixed delay, exponential backoff and jitter calm it."
+     },
+     {
+      "res": "ngrok-prompt-caching",
+      "tier": "visual",
+      "use": "Interactive tokenizer, embeddings, an attention grid you can play and a cache animation show why repeated prompt prefixes are cheaper and faster."
+     }
+    ]
+   },
+   "treeRes": {
+    "Load testing": [
+     {
+      "id": "samwho-load-balancing",
+      "s": "Animated requests flow to servers under round robin, weighted, least-connections and other strategies, and you can see dropped requests and latency change."
+     }
+    ],
+    "Latency metrics": [
+     {
+      "id": "samwho-load-balancing",
+      "s": "Animated requests flow to servers under round robin, weighted, least-connections and other strategies, and you can see dropped requests and latency change."
+     },
+     {
+      "id": "latency-numbers-interactive",
+      "s": "Drag a year slider from 1990 to 2020 and watch latency for cache, memory, SSD, network round trips and disk redrawn as scaled rows of squares."
+     }
+    ],
+    "Idempotent retries": [
+     {
+      "id": "encore-retries",
+      "s": "Add clients and servers, set failure rates and watch retry storms crash a system, then see fixed delay, exponential backoff and jitter calm it."
+     }
+    ],
+    "Fallback and circuit breakers": [
+     {
+      "id": "encore-retries",
+      "s": "Add clients and servers, set failure rates and watch retry storms crash a system, then see fixed delay, exponential backoff and jitter calm it."
+     }
+    ],
+    "Rate limits and quotas": [
+     {
+      "id": "smudge-rate-limiting",
+      "s": "Press 'Hit' to send requests and watch fixed window, sliding window and token bucket limiters allow or block them, with a playground at the end."
+     }
+    ],
+    "Prompt caching": [
+     {
+      "id": "ngrok-prompt-caching",
+      "s": "Interactive tokenizer, embeddings, an attention grid you can play and a cache animation show why repeated prompt prefixes are cheaper and faster."
+     }
+    ],
+    "Response caching": [
+     {
+      "id": "ngrok-prompt-caching",
+      "s": "Interactive tokenizer, embeddings, an attention grid you can play and a cache animation show why repeated prompt prefixes are cheaper and faster."
+     }
+    ]
    }
   },
   "AI-30": {
@@ -785,6 +2068,55 @@
       "Write the test harness and scoring yourself; a coding agent may produce boilerplate only, reviewed by you.",
       "A coding agent may write the test harness and scoring from your spec; you review them."
      ]
+    ]
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "cnn-explainer",
+      "tier": "visual",
+      "use": "Click any neuron of a small image classifier to see convolutions, ReLU and pooling animate on real pixels."
+     },
+     {
+      "res": "diffusion-explainer",
+      "tier": "visual",
+      "use": "Step through Stable Diffusion turning a text prompt into an image, adjusting the guidance scale and seed and watching noise become an image across timesteps."
+     },
+     {
+      "res": "aiatlas-llm-basics",
+      "tier": "visual",
+      "use": "Narrated, animated diagrams where tokens, requests and tool calls move between components; modules include How an LLM Works, The Context Window, Embeddings & RAG, The Agent Loop, Multi-Agent Systems, MCP Architecture, LoRA/QLoRA, Autonomous Coding Agents and the ADLC."
+     }
+    ]
+   },
+   "treeRes": {
+    "Coding agents": [
+     {
+      "id": "aiatlas-llm-basics",
+      "s": "Narrated, animated diagrams where tokens, requests and tool calls move between components; modules include How an LLM Works, The Context Window, Embeddings & RAG, The Agent Loop, Multi-Agent Systems, MCP Architecture, LoRA/QLoRA, Autonomous Coding Agents and the ADLC."
+     },
+     {
+      "id": "ai-software-factory",
+      "s": "A 10-step guided course on working with coding agents, from first setup through context files, planning, feedback loops, skills and hooks, review and parallel agents, with progress tracking, self-check questions and per-tool tabs."
+     }
+    ],
+    "Vision-language models": [
+     {
+      "id": "cnn-explainer",
+      "s": "Click any neuron of a small image classifier to see convolutions, ReLU and pooling animate on real pixels."
+     }
+    ],
+    "Multimodal models": [
+     {
+      "id": "diffusion-explainer",
+      "s": "Step through Stable Diffusion turning a text prompt into an image, adjusting the guidance scale and seed and watching noise become an image across timesteps."
+     }
+    ],
+    "Hands-on fine-tuning": [
+     {
+      "id": "nb-lora",
+      "s": "Slide the LoRA rank and see how well a low-rank update approximates a full one, then compare trainable parameters and memory for full fine-tuning, LoRA and QLoRA at 1B, 7B and 70B."
+     }
     ]
    }
   },
@@ -799,6 +2131,89 @@
       "In a Python notebook (a coding agent may write the code; you check every number),"
      ]
     ]
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "seeing-theory",
+      "tier": "visual",
+      "use": "Six chapters of draggable, animated models: flip coins and roll dice to watch the law of large numbers, sample from distributions to see the central limit theorem form, build confidence intervals, update a Bayesian prior and fit a regression line."
+     },
+     {
+      "res": "rpsychologist-confidence-intervals",
+      "tier": "visual",
+      "use": "Watch confidence intervals from repeated samples stream past, coloured by whether they capture the true mean, and change sample size and confidence level to see the capture rate."
+     },
+     {
+      "res": "rpsychologist-power-significance",
+      "tier": "visual",
+      "use": "Drag the effect size, sample size and alpha sliders and watch the null and alternative distributions, power, Type I and Type II errors update together."
+     }
+    ]
+   },
+   "treeRes": {
+    "Probability": [
+     {
+      "id": "seeing-theory",
+      "s": "Six chapters of draggable, animated models: flip coins and roll dice to watch the law of large numbers, sample from distributions to see the central limit theorem form, build confidence intervals, update a Bayesian prior and fit a regression line."
+     },
+     {
+      "id": "setosa-conditional-probability",
+      "s": "Balls fall through adjustable shelves for events A and B, so you can see P(A|B) and the logic behind Bayes' rule as counts rather than formulas."
+     }
+    ],
+    "Distributions": [
+     {
+      "id": "seeing-theory",
+      "s": "Six chapters of draggable, animated models: flip coins and roll dice to watch the law of large numbers, sample from distributions to see the central limit theorem form, build confidence intervals, update a Bayesian prior and fit a regression line."
+     },
+     {
+      "id": "probability-distribution-explorer",
+      "s": "For each common distribution (binomial, Poisson, normal, log-normal, beta and so on), read the 'story' of when it arises and move parameter sliders on live PMF/PDF and CDF plots."
+     }
+    ],
+    "Sampling and estimation": [
+     {
+      "id": "seeing-theory",
+      "s": "Six chapters of draggable, animated models: flip coins and roll dice to watch the law of large numbers, sample from distributions to see the central limit theorem form, build confidence intervals, update a Bayesian prior and fit a regression line."
+     },
+     {
+      "id": "rpsychologist-confidence-intervals",
+      "s": "Watch confidence intervals from repeated samples stream past, coloured by whether they capture the true mean, and change sample size and confidence level to see the capture rate."
+     }
+    ],
+    "Confidence intervals": [
+     {
+      "id": "seeing-theory",
+      "s": "Six chapters of draggable, animated models: flip coins and roll dice to watch the law of large numbers, sample from distributions to see the central limit theorem form, build confidence intervals, update a Bayesian prior and fit a regression line."
+     },
+     {
+      "id": "rpsychologist-confidence-intervals",
+      "s": "Watch confidence intervals from repeated samples stream past, coloured by whether they capture the true mean, and change sample size and confidence level to see the capture rate."
+     }
+    ],
+    "Hypothesis tests": [
+     {
+      "id": "seeing-theory",
+      "s": "Six chapters of draggable, animated models: flip coins and roll dice to watch the law of large numbers, sample from distributions to see the central limit theorem form, build confidence intervals, update a Bayesian prior and fit a regression line."
+     },
+     {
+      "id": "rpsychologist-power-significance",
+      "s": "Drag the effect size, sample size and alpha sliders and watch the null and alternative distributions, power, Type I and Type II errors update together."
+     }
+    ],
+    "Practical significance": [
+     {
+      "id": "rpsychologist-cohens-d",
+      "s": "Slide an effect size and see two overlapping distributions with plain-language readouts such as overlap and probability of superiority."
+     }
+    ],
+    "Study design flaws": [
+     {
+      "id": "dagitty-simpson-machine",
+      "s": "Generate a causal structure, choose which variables to adjust for and watch the estimated effect flip sign, with the causal diagram shown alongside."
+     }
+    ]
    }
   },
   "SF-07": {
@@ -809,6 +2224,35 @@
       "Instrument a small Python script, yours or agent-written, that calls"
      ]
     ]
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "honeycomb-sandbox",
+      "tier": "visual",
+      "use": "Guided tours in a live observability tool: investigate a slow checkout with traces, a service map and BubbleUp, using real sample telemetry."
+     }
+    ]
+   },
+   "treeRes": {
+    "Reading a trace": [
+     {
+      "id": "honeycomb-sandbox",
+      "s": "Guided tours in a live observability tool: investigate a slow checkout with traces, a service map and BubbleUp, using real sample telemetry."
+     }
+    ],
+    "Traces and spans": [
+     {
+      "id": "honeycomb-sandbox",
+      "s": "Guided tours in a live observability tool: investigate a slow checkout with traces, a service map and BubbleUp, using real sample telemetry."
+     }
+    ],
+    "Monitoring and alerting": [
+     {
+      "id": "honeycomb-sandbox",
+      "s": "Guided tours in a live observability tool: investigate a slow checkout with traces, a service map and BubbleUp, using real sample telemetry."
+     }
+    ]
    }
   },
   "PM-13": {
@@ -818,6 +2262,71 @@
       "with code you write yourself,",
       "with code a coding agent writes and you check,"
      ]
+    ]
+   },
+   "learnPatch": {
+    "evanmiller-sample-size": {
+     "tier": "visual"
+    }
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "rpsychologist-power-significance",
+      "tier": "visual",
+      "use": "Drag the effect size, sample size and alpha sliders and watch the null and alternative distributions, power, Type I and Type II errors update together."
+     },
+     {
+      "res": "ab-test-simulator-cuth",
+      "tier": "visual",
+      "use": "Set baseline and true rates, press run, watch Bayesian posteriors and p-values evolve as simulated users arrive, then run 1,000 peeking tests to see the false-positive rate inflate."
+     }
+    ]
+   },
+   "treeRes": {
+    "Sample size and power": [
+     {
+      "id": "rpsychologist-power-significance",
+      "s": "Drag the effect size, sample size and alpha sliders and watch the null and alternative distributions, power, Type I and Type II errors update together."
+     },
+     {
+      "id": "evanmiller-sample-size",
+      "s": "Set baseline conversion rate, minimum detectable effect, power and significance and watch the required sample size per variant update, with a picture of the two distributions."
+     }
+    ],
+    "Reading results": [
+     {
+      "id": "rpsychologist-cohens-d",
+      "s": "Slide an effect size and see two overlapping distributions with plain-language readouts such as overlap and probability of superiority."
+     },
+     {
+      "id": "ab-test-simulator-cuth",
+      "s": "Set baseline and true rates, press run, watch Bayesian posteriors and p-values evolve as simulated users arrive, then run 1,000 peeking tests to see the false-positive rate inflate."
+     }
+    ],
+    "A/B test design": [
+     {
+      "id": "evanmiller-sample-size",
+      "s": "Set baseline conversion rate, minimum detectable effect, power and significance and watch the required sample size per variant update, with a picture of the two distributions."
+     }
+    ],
+    "Non-random designs": [
+     {
+      "id": "dagitty-simpson-machine",
+      "s": "Generate a causal structure, choose which variables to adjust for and watch the estimated effect flip sign, with the causal diagram shown alongside."
+     }
+    ],
+    "Peeking and sequential tests": [
+     {
+      "id": "ab-test-simulator-cuth",
+      "s": "Set baseline and true rates, press run, watch Bayesian posteriors and p-values evolve as simulated users arrive, then run 1,000 peeking tests to see the false-positive rate inflate."
+     }
+    ],
+    "Hypotheses and decision rules": [
+     {
+      "id": "ab-test-simulator-cuth",
+      "s": "Set baseline and true rates, press run, watch Bayesian posteriors and p-values evolve as simulated users arrive, then run 1,000 peeking tests to see the false-positive rate inflate."
+     }
     ]
    }
   },
@@ -836,6 +2345,50 @@
    "add": {
     "criteria": [
      "One Wilson interval and one paired difference are worked by hand and match the notebook"
+    ],
+    "learn": [
+     {
+      "res": "seeing-theory",
+      "tier": "visual",
+      "use": "Six chapters of draggable, animated models: flip coins and roll dice to watch the law of large numbers, sample from distributions to see the central limit theorem form, build confidence intervals, update a Bayesian prior and fit a regression line."
+     },
+     {
+      "res": "rpsychologist-power-significance",
+      "tier": "visual",
+      "use": "Drag the effect size, sample size and alpha sliders and watch the null and alternative distributions, power, Type I and Type II errors update together."
+     }
+    ]
+   },
+   "treeRes": {
+    "Bootstrap": [
+     {
+      "id": "seeing-theory",
+      "s": "Six chapters of draggable, animated models: flip coins and roll dice to watch the law of large numbers, sample from distributions to see the central limit theorem form, build confidence intervals, update a Bayesian prior and fit a regression line."
+     }
+    ],
+    "Intervals for pass rates": [
+     {
+      "id": "seeing-theory",
+      "s": "Six chapters of draggable, animated models: flip coins and roll dice to watch the law of large numbers, sample from distributions to see the central limit theorem form, build confidence intervals, update a Bayesian prior and fit a regression line."
+     }
+    ],
+    "Uncertainty in eval scores": [
+     {
+      "id": "seeing-theory",
+      "s": "Six chapters of draggable, animated models: flip coins and roll dice to watch the law of large numbers, sample from distributions to see the central limit theorem form, build confidence intervals, update a Bayesian prior and fit a regression line."
+     }
+    ],
+    "Power and sample size": [
+     {
+      "id": "rpsychologist-power-significance",
+      "s": "Drag the effect size, sample size and alpha sliders and watch the null and alternative distributions, power, Type I and Type II errors update together."
+     }
+    ],
+    "Hypothesis testing": [
+     {
+      "id": "rpsychologist-power-significance",
+      "s": "Drag the effect size, sample size and alpha sliders and watch the null and alternative distributions, power, Type I and Type II errors update together."
+     }
     ]
    }
   },
@@ -850,6 +2403,34 @@
       "A coding agent may write the hashing, holdout and overlap-check code from your spec; you check its output on five pairs by hand."
      ]
     ]
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "pair-dataset-worldviews",
+      "tier": "visual",
+      "use": "Label and sort a set of shapes yourself and see how classification choices bake a worldview into a dataset."
+     },
+     {
+      "res": "pair-data-leak",
+      "tier": "visual",
+      "use": "Toggle individual training points in and out and watch how a model memorises outliers, then see differential privacy limit the leak."
+     }
+    ]
+   },
+   "treeRes": {
+    "Labels and references": [
+     {
+      "id": "pair-dataset-worldviews",
+      "s": "Label and sort a set of shapes yourself and see how classification choices bake a worldview into a dataset."
+     }
+    ],
+    "Sensitive data in eval sets": [
+     {
+      "id": "pair-data-leak",
+      "s": "Toggle individual training points in and out and watch how a model memorises outliers, then see differential privacy limit the leak."
+     }
+    ]
    }
   },
   "EV-08": {
@@ -862,6 +2443,34 @@
       "Write the judge harness, agreement and correction code yourself, without an AI writing it.",
       "A coding agent may write the judge harness, agreement and correction code from your spec; you check the agreement figure by hand on ten items."
      ]
+    ]
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "mlu-precision-recall",
+      "tier": "visual",
+      "use": "Move a classification threshold and watch the confusion matrix, precision and recall change."
+     },
+     {
+      "res": "arena-ai",
+      "tier": "visual",
+      "use": "Compare model answers side by side, vote for the better one, and browse the crowd-sourced Elo-style leaderboard."
+     }
+    ]
+   },
+   "treeRes": {
+    "Alignment with humans": [
+     {
+      "id": "mlu-precision-recall",
+      "s": "Move a classification threshold and watch the confusion matrix, precision and recall change."
+     }
+    ],
+    "Judge modes": [
+     {
+      "id": "arena-ai",
+      "s": "Compare model answers side by side, vote for the better one, and browse the crowd-sourced Elo-style leaderboard."
+     }
     ]
    }
   },
@@ -915,6 +2524,23 @@
       "A coding agent may write the counting and interval code; the open coding and the taxonomy are yours."
      ]
     ]
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "hax-playbook",
+      "tier": "visual",
+      "use": "Answer questions about a planned AI feature and get a generated list of likely human-AI failure scenarios to test and share with the team."
+     }
+    ]
+   },
+   "treeRes": {
+    "Failures to eval cases": [
+     {
+      "id": "hax-playbook",
+      "s": "Answer questions about a planned AI feature and get a generated list of likely human-AI failure scenarios to test and share with the team."
+     }
+    ]
    }
   },
   "EV-15": {
@@ -927,6 +2553,23 @@
       "Write the online graders and drift checks yourself, without an AI writing them.",
       "A coding agent may write the online graders and drift checks from your spec; you review them."
      ]
+    ]
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "mlu-roc-auc",
+      "tier": "visual",
+      "use": "Move a threshold over two score distributions and watch the ROC curve trace out and the AUC update."
+     }
+    ]
+   },
+   "treeRes": {
+    "Thresholds and alerts": [
+     {
+      "id": "mlu-roc-auc",
+      "s": "Move a threshold over two score distributions and watch the ROC curve trace out and the AUC update."
+     }
     ]
    }
   },
@@ -950,6 +2593,77 @@
       "Write the analysis code yourself.",
       "A coding agent may write the analysis code; you check it."
      ]
+    ]
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "pair-measuring-fairness",
+      "tier": "visual",
+      "use": "Move a classifier threshold over a population of people and watch how different fairness metrics (equal accuracy, false positive and negative rates) cannot all be satisfied at once."
+     },
+     {
+      "res": "pair-hidden-bias",
+      "tier": "visual",
+      "use": "Step through a model predicting student grades and see how removing a sensitive attribute does not remove the bias that proxies carry."
+     },
+     {
+      "res": "mlu-equality-of-odds",
+      "tier": "visual",
+      "use": "Adjust group-specific thresholds in an interactive example and see equalised odds and its trade-offs with accuracy."
+     }
+    ]
+   },
+   "treeRes": {
+    "Group fairness criteria": [
+     {
+      "id": "pair-measuring-fairness",
+      "s": "Move a classifier threshold over a population of people and watch how different fairness metrics (equal accuracy, false positive and negative rates) cannot all be satisfied at once."
+     },
+     {
+      "id": "mlu-equality-of-odds",
+      "s": "Adjust group-specific thresholds in an interactive example and see equalised odds and its trade-offs with accuracy."
+     }
+    ],
+    "Criteria conflicts": [
+     {
+      "id": "pair-measuring-fairness",
+      "s": "Move a classifier threshold over a population of people and watch how different fairness metrics (equal accuracy, false positive and negative rates) cannot all be satisfied at once."
+     }
+    ],
+    "Sources of bias": [
+     {
+      "id": "pair-hidden-bias",
+      "s": "Step through a model predicting student grades and see how removing a sensitive attribute does not remove the bias that proxies carry."
+     },
+     {
+      "id": "survival-of-the-best-fit",
+      "s": "Run hiring at a growing start-up, hand the job to an AI trained on your past decisions, and watch it reproduce and amplify bias."
+     }
+    ],
+    "Mitigation options": [
+     {
+      "id": "pair-hidden-bias",
+      "s": "Step through a model predicting student grades and see how removing a sensitive attribute does not remove the bias that proxies carry."
+     }
+    ],
+    "Abstraction traps": [
+     {
+      "id": "pair-dataset-worldviews",
+      "s": "Label and sort a set of shapes yourself and see how classification choices bake a worldview into a dataset."
+     }
+    ],
+    "Group metrics in practice": [
+     {
+      "id": "mlu-equality-of-odds",
+      "s": "Adjust group-specific thresholds in an interactive example and see equalised odds and its trade-offs with accuracy."
+     }
+    ],
+    "Types of harm": [
+     {
+      "id": "survival-of-the-best-fit",
+      "s": "Run hiring at a growing start-up, hand the job to an AI trained on your past decisions, and watch it reproduce and amplify bias."
+     }
     ]
    }
   },
@@ -1095,6 +2809,32 @@
       "Specify a grader library and have a coding agent write it, then check each grader against two cases you work by hand:"
      ]
     ]
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "mlu-precision-recall",
+      "tier": "visual",
+      "use": "Move a classification threshold and watch the confusion matrix, precision and recall change."
+     },
+     {
+      "res": "google-mlcc-thresholding",
+      "tier": "visual",
+      "use": "Drag a threshold slider over separated, unseparated and imbalanced toy datasets and watch true and false positives and negatives change, with short exercises."
+     }
+    ]
+   },
+   "treeRes": {
+    "Grader types": [
+     {
+      "id": "mlu-precision-recall",
+      "s": "Move a classification threshold and watch the confusion matrix, precision and recall change."
+     },
+     {
+      "id": "google-mlcc-thresholding",
+      "s": "Drag a threshold slider over separated, unseparated and imbalanced toy datasets and watch true and false positives and negatives change, with short exercises."
+     }
+    ]
    }
   },
   "GV-03": {
@@ -1105,11 +2845,60 @@
   "GV-05": {
    "set": {
     "hours": 30
+   },
+   "learnPatch": {
+    "mit-ai-risk-repository": {
+     "tier": "visual"
+    }
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "aiid-discover",
+      "tier": "visual",
+      "use": "Search and filter thousands of real AI incident reports, switch to table, list, entity, taxonomy or spatial views, or open a random incident."
+     }
+    ]
+   },
+   "treeRes": {
+    "Risk identification": [
+     {
+      "id": "aiid-discover",
+      "s": "Search and filter thousands of real AI incident reports, switch to table, list, entity, taxonomy or spatial views, or open a random incident."
+     },
+     {
+      "id": "mit-ai-risk-repository",
+      "s": "Browse and filter an embedded database of 1,700+ AI risks from 74 frameworks by cause and by 7 domains and 24 subdomains; linked incident tracker and mitigations views."
+     }
+    ],
+    "AI risk register": [
+     {
+      "id": "mit-ai-risk-repository",
+      "s": "Browse and filter an embedded database of 1,700+ AI risks from 74 frameworks by cause and by 7 domains and 24 subdomains; linked incident tracker and mitigations views."
+     }
+    ]
    }
   },
   "PM-14": {
    "set": {
     "hours": 34
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "llm-prices",
+      "tier": "visual",
+      "use": "Enter input, cached-input and output token counts and compare the resulting cost across a table of current models."
+     }
+    ]
+   },
+   "treeRes": {
+    "Token economics": [
+     {
+      "id": "llm-prices",
+      "s": "Enter input, cached-input and output token counts and compare the resulting cost across a table of current models."
+     }
+    ]
    }
   },
   "SF-06": {
@@ -1119,6 +2908,67 @@
    "add": {
     "criteria": [
      "You estimate the monthly inference cost of three new feature ideas in under ten minutes each, and each estimate lands within 25% of the full model"
+    ],
+    "learn": [
+     {
+      "res": "artificial-analysis",
+      "tier": "visual",
+      "use": "Pick models and filters and explore scatter charts of intelligence against cost per task, time per task and tokens per task, plus provider speed and latency leaderboards."
+     },
+     {
+      "res": "tiktokenizer",
+      "tier": "visual",
+      "use": "Type or paste text, choose a model's tokenizer (GPT-4o, Llama and others) and see the token split, token ids and count."
+     },
+     {
+      "res": "llm-prices",
+      "tier": "visual",
+      "use": "Enter input, cached-input and output token counts and compare the resulting cost across a table of current models."
+     }
+    ]
+   },
+   "treeRes": {
+    "Token pricing": [
+     {
+      "id": "tiktokenizer",
+      "s": "Type or paste text, choose a model's tokenizer (GPT-4o, Llama and others) and see the token split, token ids and count."
+     },
+     {
+      "id": "llm-prices",
+      "s": "Enter input, cached-input and output token counts and compare the resulting cost across a table of current models."
+     }
+    ],
+    "Cost levers": [
+     {
+      "id": "nb-kv-cache",
+      "s": "Generate tokens with and without a KV cache and watch the recomputation and memory grow, linking cost to context length."
+     }
+    ],
+    "Latency, cost and quality": [
+     {
+      "id": "zp-inference-stack",
+      "s": "An exploded 8-layer diagram following one chat request from app and SDK through gateway, batching, prefill/decode, KV cache and GPU and back; take the guided tour or pin any component."
+     },
+     {
+      "id": "latency-numbers-interactive",
+      "s": "Drag a year slider from 1990 to 2020 and watch latency for cache, memory, SSD, network round trips and disk redrawn as scaled rows of squares."
+     },
+     {
+      "id": "artificial-analysis",
+      "s": "Pick models and filters and explore scatter charts of intelligence against cost per task, time per task and tokens per task, plus provider speed and latency leaderboards."
+     }
+    ],
+    "Per-task cost model": [
+     {
+      "id": "llm-prices",
+      "s": "Enter input, cached-input and output token counts and compare the resulting cost across a table of current models."
+     }
+    ],
+    "Cost per successful task": [
+     {
+      "id": "artificial-analysis",
+      "s": "Pick models and filters and explore scatter charts of intelligence against cost per task, time per task and tokens per task, plus provider speed and latency leaderboards."
+     }
     ]
    }
   },
@@ -1158,6 +3008,34 @@
       "Know the incident roles (incident commander, scribe, liaisons) and what the product manager owns during an incident"
      ]
     ]
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "aiid-discover",
+      "tier": "visual",
+      "use": "Search and filter thousands of real AI incident reports, switch to table, list, entity, taxonomy or spatial views, or open a random incident."
+     },
+     {
+      "res": "mit-ai-risk-repository",
+      "tier": "visual",
+      "use": "Browse and filter an embedded database of 1,700+ AI risks from 74 frameworks by cause and by 7 domains and 24 subdomains; linked incident tracker and mitigations views."
+     }
+    ]
+   },
+   "treeRes": {
+    "AI Incident Database": [
+     {
+      "id": "aiid-discover",
+      "s": "Search and filter thousands of real AI incident reports, switch to table, list, entity, taxonomy or spatial views, or open a random incident."
+     }
+    ],
+    "AI incident categories": [
+     {
+      "id": "mit-ai-risk-repository",
+      "s": "Browse and filter an embedded database of 1,700+ AI risks from 74 frameworks by cause and by 7 domains and 24 subdomains; linked incident tracker and mitigations views."
+     }
+    ]
    }
   },
   "PM-19": {
@@ -1185,6 +3063,800 @@
       "Adoption and change plan, measurement plan, portfolio ranking and the anonymised session record (kept private)",
       "Adoption and change plan, measurement plan and portfolio ranking"
      ]
+    ]
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "ncase-loopy",
+      "tier": "visual",
+      "use": "Draw circles and arrows to build a causal loop diagram, then poke a node and watch positive and negative feedback ripple through."
+     }
+    ]
+   },
+   "treeRes": {
+    "Process redesign": [
+     {
+      "id": "ncase-loopy",
+      "s": "Draw circles and arrows to build a causal loop diagram, then poke a node and watch positive and negative feedback ripple through."
+     }
+    ]
+   }
+  },
+  "SF-04": {
+   "add": {
+    "learn": [
+     {
+      "res": "aiatlas-llm-basics",
+      "tier": "visual",
+      "use": "Narrated, animated diagrams where tokens, requests and tool calls move between components; modules include How an LLM Works, The Context Window, Embeddings & RAG, The Agent Loop, Multi-Agent Systems, MCP Architecture, LoRA/QLoRA, Autonomous Coding Agents and the ADLC."
+     }
+    ]
+   },
+   "treeRes": {
+    "Lifecycle stages": [
+     {
+      "id": "aiatlas-llm-basics",
+      "s": "Narrated, animated diagrams where tokens, requests and tool calls move between components; modules include How an LLM Works, The Context Window, Embeddings & RAG, The Agent Loop, Multi-Agent Systems, MCP Architecture, LoRA/QLoRA, Autonomous Coding Agents and the ADLC."
+     }
+    ]
+   }
+  },
+  "EV-01": {
+   "add": {
+    "learn": [
+     {
+      "res": "mlu-precision-recall",
+      "tier": "visual",
+      "use": "Move a classification threshold and watch the confusion matrix, precision and recall change."
+     },
+     {
+      "res": "mlu-roc-auc",
+      "tier": "visual",
+      "use": "Move a threshold over two score distributions and watch the ROC curve trace out and the AUC update."
+     },
+     {
+      "res": "google-mlcc-thresholding",
+      "tier": "visual",
+      "use": "Drag a threshold slider over separated, unseparated and imbalanced toy datasets and watch true and false positives and negatives change, with short exercises."
+     }
+    ]
+   },
+   "treeRes": {
+    "Measurement framework": [
+     {
+      "id": "mlu-precision-recall",
+      "s": "Move a classification threshold and watch the confusion matrix, precision and recall change."
+     },
+     {
+      "id": "mlu-roc-auc",
+      "s": "Move a threshold over two score distributions and watch the ROC curve trace out and the AUC update."
+     },
+     {
+      "id": "google-mlcc-thresholding",
+      "s": "Drag a threshold slider over separated, unseparated and imbalanced toy datasets and watch true and false positives and negatives change, with short exercises."
+     }
+    ]
+   }
+  },
+  "PM-12": {
+   "add": {
+    "learn": [
+     {
+      "res": "sqlbolt",
+      "tier": "visual",
+      "use": "Short lessons, each with an in-browser query box and a result table that checks your answer, from SELECT through joins, aggregates and writing data."
+     },
+     {
+      "res": "ncase-loopy",
+      "tier": "visual",
+      "use": "Draw circles and arrows to build a causal loop diagram, then poke a node and watch positive and negative feedback ripple through."
+     },
+     {
+      "res": "amplitude-demo",
+      "tier": "visual",
+      "use": "Open a real product-analytics workspace pre-loaded with demo data and build funnel, retention and segmentation charts yourself."
+     }
+    ]
+   },
+   "treeRes": {
+    "Metrics with SQL": [
+     {
+      "id": "sqlbolt",
+      "s": "Short lessons, each with an in-browser query box and a result table that checks your answer, from SELECT through joins, aggregates and writing data."
+     },
+     {
+      "id": "product-uncle-practice",
+      "s": "Pick a case (RCA, metrics, strategy, growth, guesstimate), write your answer in a timed editor, reveal staged hints, then compare with a worked solution and self-grade against a rubric."
+     }
+    ],
+    "North star metric": [
+     {
+      "id": "product-uncle-practice",
+      "s": "Pick a case (RCA, metrics, strategy, growth, guesstimate), write your answer in a timed editor, reveal staged hints, then compare with a worked solution and self-grade against a rubric."
+     }
+    ],
+    "Retention and cohorts": [
+     {
+      "id": "sim-loyalty",
+      "s": "Set monthly acquisition and short, medium and long-term retention segments with sliders, or paste real retention data to fit, and watch single-cohort decay and stacked cohort growth toward a ceiling."
+     },
+     {
+      "id": "amplitude-demo",
+      "s": "Open a real product-analytics workspace pre-loaded with demo data and build funnel, retention and segmentation charts yourself."
+     }
+    ],
+    "Adoption and engagement": [
+     {
+      "id": "sim-loyalty",
+      "s": "Set monthly acquisition and short, medium and long-term retention segments with sliders, or paste real retention data to fit, and watch single-cohort decay and stacked cohort growth toward a ceiling."
+     }
+    ],
+    "Funnels": [
+     {
+      "id": "amplitude-demo",
+      "s": "Open a real product-analytics workspace pre-loaded with demo data and build funnel, retention and segmentation charts yourself."
+     }
+    ],
+    "Product analytics tools": [
+     {
+      "id": "amplitude-demo",
+      "s": "Open a real product-analytics workspace pre-loaded with demo data and build funnel, retention and segmentation charts yourself."
+     }
+    ],
+    "Dashboards and storytelling": [
+     {
+      "id": "amplitude-demo",
+      "s": "Open a real product-analytics workspace pre-loaded with demo data and build funnel, retention and segmentation charts yourself."
+     }
+    ],
+    "Metric trees": [
+     {
+      "id": "ncase-loopy",
+      "s": "Draw circles and arrows to build a causal loop diagram, then poke a node and watch positive and negative feedback ripple through."
+     }
+    ]
+   }
+  },
+  "GV-09": {
+   "add": {
+    "learn": [
+     {
+      "res": "hacksplaining",
+      "tier": "visual",
+      "use": "45+ short lessons that walk you through an attack on a mock app step by step (SQL injection, XSS, CSRF, SSRF, broken access control, toxic dependencies, prompt injection, slopsquatting) and then the fix."
+     },
+     {
+      "res": "portswigger-web-security-academy",
+      "tier": "visual",
+      "use": "Plain-language topic pages on access control, SQL injection, XSS, CSRF, SSRF, API testing, OAuth and web LLM attacks, each with live vulnerable labs you can try."
+     },
+     {
+      "res": "lakera-agent-breaker",
+      "tier": "visual",
+      "use": "Try to make simulated AI agent apps leak data, misuse tools or break their rules through direct and indirect prompt injection, with levels that add defences."
+     }
+    ]
+   },
+   "treeRes": {
+    "Prompt injection in depth": [
+     {
+      "id": "portswigger-web-security-academy",
+      "s": "Plain-language topic pages on access control, SQL injection, XSS, CSRF, SSRF, API testing, OAuth and web LLM attacks, each with live vulnerable labs you can try."
+     },
+     {
+      "id": "hacksplaining",
+      "s": "45+ short lessons that walk you through an attack on a mock app step by step (SQL injection, XSS, CSRF, SSRF, broken access control, toxic dependencies, prompt injection, slopsquatting) and then the fix."
+     },
+     {
+      "id": "lakera-agent-breaker",
+      "s": "Try to make simulated AI agent apps leak data, misuse tools or break their rules through direct and indirect prompt injection, with levels that add defences."
+     },
+     {
+      "id": "wiz-prompt-airlines",
+      "s": "Chat with an airline support bot and manipulate it into giving you a free ticket, with a 'chat under the hood' panel that shows what the model actually received."
+     }
+    ],
+    "AI supply chain": [
+     {
+      "id": "hacksplaining",
+      "s": "45+ short lessons that walk you through an attack on a mock app step by step (SQL injection, XSS, CSRF, SSRF, broken access control, toxic dependencies, prompt injection, slopsquatting) and then the fix."
+     },
+     {
+      "id": "deps-dev",
+      "s": "Look up any npm, PyPI, Maven, Go or Cargo package and browse its full dependency graph, known advisories, licences and OpenSSF Scorecard."
+     }
+    ],
+    "LLM application attack surface": [
+     {
+      "id": "wiz-prompt-airlines",
+      "s": "Chat with an airline support bot and manipulate it into giving you a free ticket, with a 'chat under the hood' panel that shows what the model actually received."
+     }
+    ]
+   }
+  },
+  "GV-10": {
+   "add": {
+    "learn": [
+     {
+      "res": "pair-randomized-response",
+      "tier": "visual",
+      "use": "Simulated students flip coins before answering a sensitive survey question, and you can see how the added noise protects individuals while the group estimate stays usable, the core idea of differential privacy."
+     },
+     {
+      "res": "pair-data-leak",
+      "tier": "visual",
+      "use": "Toggle individual training points in and out and watch how a model memorises outliers, then see differential privacy limit the leak."
+     }
+    ]
+   },
+   "treeRes": {
+    "Privacy techniques": [
+     {
+      "id": "pair-randomized-response",
+      "s": "Simulated students flip coins before answering a sensitive survey question, and you can see how the added noise protects individuals while the group estimate stays usable, the core idea of differential privacy."
+     },
+     {
+      "id": "pair-data-leak",
+      "s": "Toggle individual training points in and out and watch how a model memorises outliers, then see differential privacy limit the leak."
+     }
+    ]
+   }
+  },
+  "SF-02": {
+   "add": {
+    "learn": [
+     {
+      "res": "pair-randomized-response",
+      "tier": "visual",
+      "use": "Simulated students flip coins before answering a sensitive survey question, and you can see how the added noise protects individuals while the group estimate stays usable, the core idea of differential privacy."
+     }
+    ]
+   },
+   "treeRes": {
+    "Access and classification": [
+     {
+      "id": "pair-randomized-response",
+      "s": "Simulated students flip coins before answering a sensitive survey question, and you can see how the added noise protects individuals while the group estimate stays usable, the core idea of differential privacy."
+     }
+    ]
+   }
+  },
+  "PM-02": {
+   "add": {
+    "learn": [
+     {
+      "res": "product-uncle-practice",
+      "tier": "visual",
+      "use": "Pick a case (RCA, metrics, strategy, growth, guesstimate), write your answer in a timed editor, reveal staged hints, then compare with a worked solution and self-grade against a rubric."
+     },
+     {
+      "res": "online-wardley-maps",
+      "tier": "visual",
+      "use": "Type a simple map script and see a Wardley map of a value chain draw itself, with components placed by visibility and evolution."
+     }
+    ]
+   },
+   "treeRes": {
+    "Strategy choice cascade": [
+     {
+      "id": "product-uncle-practice",
+      "s": "Pick a case (RCA, metrics, strategy, growth, guesstimate), write your answer in a timed editor, reveal staged hints, then compare with a worked solution and self-grade against a rubric."
+     }
+    ],
+    "Competitive analysis": [
+     {
+      "id": "online-wardley-maps",
+      "s": "Type a simple map script and see a Wardley map of a value chain draw itself, with components placed by visibility and evolution."
+     }
+    ]
+   }
+  },
+  "PM-09": {
+   "add": {
+    "learn": [
+     {
+      "res": "shape-of-ai",
+      "tier": "visual",
+      "use": "Browse 57 AI UX patterns in six groups (wayfinders, inputs, tuners, governors, trust builders, identifiers), each with real product examples."
+     },
+     {
+      "res": "pair-guidebook-patterns",
+      "tier": "visual",
+      "use": "Browse the People + AI Guidebook's design patterns, grouped by the question a team is asking (when to use AI, trust, feedback, errors), with linked chapters and worksheets."
+     },
+     {
+      "res": "hax-design-library",
+      "tier": "visual",
+      "use": "Filter the 18 Guidelines for Human-AI Interaction and their design patterns and examples by guideline, product type, AI type (including generative AI) and goal such as appropriate reliance or transparency."
+     }
+    ]
+   },
+   "treeRes": {
+    "Generative AI patterns": [
+     {
+      "id": "shape-of-ai",
+      "s": "Browse 57 AI UX patterns in six groups (wayfinders, inputs, tuners, governors, trust builders, identifiers), each with real product examples."
+     }
+    ],
+    "Conversational and agent UX": [
+     {
+      "id": "shape-of-ai",
+      "s": "Browse 57 AI UX patterns in six groups (wayfinders, inputs, tuners, governors, trust builders, identifiers), each with real product examples."
+     }
+    ],
+    "AI disclosure": [
+     {
+      "id": "shape-of-ai",
+      "s": "Browse 57 AI UX patterns in six groups (wayfinders, inputs, tuners, governors, trust builders, identifiers), each with real product examples."
+     }
+    ],
+    "People + AI Guidebook": [
+     {
+      "id": "pair-guidebook-patterns",
+      "s": "Browse the People + AI Guidebook's design patterns, grouped by the question a team is asking (when to use AI, trust, feedback, errors), with linked chapters and worksheets."
+     }
+    ],
+    "Confidence and uncertainty": [
+     {
+      "id": "pair-guidebook-patterns",
+      "s": "Browse the People + AI Guidebook's design patterns, grouped by the question a team is asking (when to use AI, trust, feedback, errors), with linked chapters and worksheets."
+     },
+     {
+      "id": "pair-calibration",
+      "s": "Adjust a model's confidence scores and calibration curve to see when a predicted 70% really means 70%, and how calibration drifts with new data."
+     }
+    ],
+    "Correction and feedback": [
+     {
+      "id": "pair-guidebook-patterns",
+      "s": "Browse the People + AI Guidebook's design patterns, grouped by the question a team is asking (when to use AI, trust, feedback, errors), with linked chapters and worksheets."
+     }
+    ],
+    "Human-AI guidelines": [
+     {
+      "id": "hax-design-library",
+      "s": "Filter the 18 Guidelines for Human-AI Interaction and their design patterns and examples by guideline, product type, AI type (including generative AI) and goal such as appropriate reliance or transparency."
+     }
+    ],
+    "Design audit": [
+     {
+      "id": "hax-design-library",
+      "s": "Filter the 18 Guidelines for Human-AI Interaction and their design patterns and examples by guideline, product type, AI type (including generative AI) and goal such as appropriate reliance or transparency."
+     },
+     {
+      "id": "hax-playbook",
+      "s": "Answer questions about a planned AI feature and get a generated list of likely human-AI failure scenarios to test and share with the team."
+     }
+    ]
+   }
+  },
+  "SF-05": {
+   "add": {
+    "learn": [
+     {
+      "res": "hax-design-library",
+      "tier": "visual",
+      "use": "Filter the 18 Guidelines for Human-AI Interaction and their design patterns and examples by guideline, product type, AI type (including generative AI) and goal such as appropriate reliance or transparency."
+     },
+     {
+      "res": "shape-of-ai",
+      "tier": "visual",
+      "use": "Browse 57 AI UX patterns in six groups (wayfinders, inputs, tuners, governors, trust builders, identifiers), each with real product examples."
+     },
+     {
+      "res": "pair-calibration",
+      "tier": "visual",
+      "use": "Adjust a model's confidence scores and calibration curve to see when a predicted 70% really means 70%, and how calibration drifts with new data."
+     }
+    ]
+   },
+   "treeRes": {
+    "Human-in-the-loop patterns": [
+     {
+      "id": "shape-of-ai",
+      "s": "Browse 57 AI UX patterns in six groups (wayfinders, inputs, tuners, governors, trust builders, identifiers), each with real product examples."
+     }
+    ],
+    "Trust calibration": [
+     {
+      "id": "hax-design-library",
+      "s": "Filter the 18 Guidelines for Human-AI Interaction and their design patterns and examples by guideline, product type, AI type (including generative AI) and goal such as appropriate reliance or transparency."
+     },
+     {
+      "id": "pair-calibration",
+      "s": "Adjust a model's confidence scores and calibration curve to see when a predicted 70% really means 70%, and how calibration drifts with new data."
+     }
+    ],
+    "Over- and under-reliance": [
+     {
+      "id": "hax-design-library",
+      "s": "Filter the 18 Guidelines for Human-AI Interaction and their design patterns and examples by guideline, product type, AI type (including generative AI) and goal such as appropriate reliance or transparency."
+     }
+    ],
+    "Error cost and review": [
+     {
+      "id": "hax-playbook",
+      "s": "Answer questions about a planned AI feature and get a generated list of likely human-AI failure scenarios to test and share with the team."
+     }
+    ]
+   }
+  },
+  "PM-08": {
+   "add": {
+    "learn": [
+     {
+      "res": "hax-playbook",
+      "tier": "visual",
+      "use": "Answer questions about a planned AI feature and get a generated list of likely human-AI failure scenarios to test and share with the team."
+     }
+    ]
+   },
+   "treeRes": {
+    "Failure behaviour": [
+     {
+      "id": "hax-playbook",
+      "s": "Answer questions about a planned AI feature and get a generated list of likely human-AI failure scenarios to test and share with the team."
+     }
+    ]
+   }
+  },
+  "EV-05": {
+   "add": {
+    "learn": [
+     {
+      "res": "pair-dataset-worldviews",
+      "tier": "visual",
+      "use": "Label and sort a set of shapes yourself and see how classification choices bake a worldview into a dataset."
+     },
+     {
+      "res": "arena-ai",
+      "tier": "visual",
+      "use": "Compare model answers side by side, vote for the better one, and browse the crowd-sourced Elo-style leaderboard."
+     }
+    ]
+   },
+   "treeRes": {
+    "Label schemes": [
+     {
+      "id": "pair-dataset-worldviews",
+      "s": "Label and sort a set of shapes yourself and see how classification choices bake a worldview into a dataset."
+     }
+    ],
+    "Who labels": [
+     {
+      "id": "arena-ai",
+      "s": "Compare model answers side by side, vote for the better one, and browse the crowd-sourced Elo-style leaderboard."
+     }
+    ]
+   }
+  },
+  "EV-03": {
+   "add": {
+    "learn": [
+     {
+      "res": "pair-calibration",
+      "tier": "visual",
+      "use": "Adjust a model's confidence scores and calibration curve to see when a predicted 70% really means 70%, and how calibration drifts with new data."
+     }
+    ]
+   },
+   "treeRes": {
+    "Abstention and uncertainty grading": [
+     {
+      "id": "pair-calibration",
+      "s": "Adjust a model's confidence scores and calibration curve to see when a predicted 70% really means 70%, and how calibration drifts with new data."
+     }
+    ]
+   }
+  },
+  "EV-16": {
+   "add": {
+    "learn": [
+     {
+      "res": "google-mlcc-thresholding",
+      "tier": "visual",
+      "use": "Drag a threshold slider over separated, unseparated and imbalanced toy datasets and watch true and false positives and negatives change, with short exercises."
+     },
+     {
+      "res": "clearer-thinking-calibration",
+      "tier": "visual",
+      "use": "Answer quick questions with a confidence level and see your calibration chart and score improve over rounds."
+     }
+    ]
+   },
+   "treeRes": {
+    "Go/no-go decisions": [
+     {
+      "id": "google-mlcc-thresholding",
+      "s": "Drag a threshold slider over separated, unseparated and imbalanced toy datasets and watch true and false positives and negatives change, with short exercises."
+     }
+    ],
+    "Evidence and its limits": [
+     {
+      "id": "clearer-thinking-calibration",
+      "s": "Answer quick questions with a confidence level and see your calibration chart and score improve over rounds."
+     }
+    ]
+   }
+  },
+  "PM-01": {
+   "add": {
+    "learn": [
+     {
+      "res": "sim-loyalty",
+      "tier": "visual",
+      "use": "Set monthly acquisition and short, medium and long-term retention segments with sliders, or paste real retention data to fit, and watch single-cohort decay and stacked cohort growth toward a ceiling."
+     }
+    ]
+   },
+   "treeRes": {
+    "Product-market fit": [
+     {
+      "id": "sim-loyalty",
+      "s": "Set monthly acquisition and short, medium and long-term retention segments with sliders, or paste real retention data to fit, and watch single-cohort decay and stacked cohort growth toward a ceiling."
+     }
+    ]
+   }
+  },
+  "PM-20": {
+   "learnPatch": {
+    "artificial-analysis": {
+     "tier": "visual"
+    }
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "llm-prices",
+      "tier": "visual",
+      "use": "Enter input, cached-input and output token counts and compare the resulting cost across a table of current models."
+     },
+     {
+      "res": "arena-ai",
+      "tier": "visual",
+      "use": "Compare model answers side by side, vote for the better one, and browse the crowd-sourced Elo-style leaderboard."
+     }
+    ]
+   },
+   "treeRes": {
+    "Price trends": [
+     {
+      "id": "llm-prices",
+      "s": "Enter input, cached-input and output token counts and compare the resulting cost across a table of current models."
+     }
+    ],
+    "Provider comparison": [
+     {
+      "id": "artificial-analysis",
+      "s": "Pick models and filters and explore scatter charts of intelligence against cost per task, time per task and tokens per task, plus provider speed and latency leaderboards."
+     },
+     {
+      "id": "arena-ai",
+      "s": "Compare model answers side by side, vote for the better one, and browse the crowd-sourced Elo-style leaderboard."
+     }
+    ],
+    "Open-weight vs closed models": [
+     {
+      "id": "artificial-analysis",
+      "s": "Pick models and filters and explore scatter charts of intelligence against cost per task, time per task and tokens per task, plus provider speed and latency leaderboards."
+     }
+    ],
+    "Model watch": [
+     {
+      "id": "artificial-analysis",
+      "s": "Pick models and filters and explore scatter charts of intelligence against cost per task, time per task and tokens per task, plus provider speed and latency leaderboards."
+     }
+    ]
+   }
+  },
+  "PM-04": {
+   "add": {
+    "learn": [
+     {
+      "res": "online-wardley-maps",
+      "tier": "visual",
+      "use": "Type a simple map script and see a Wardley map of a value chain draw itself, with components placed by visibility and evolution."
+     }
+    ]
+   },
+   "treeRes": {
+    "Value-chain mapping": [
+     {
+      "id": "online-wardley-maps",
+      "s": "Type a simple map script and see a Wardley map of a value chain draw itself, with components placed by visibility and evolution."
+     }
+    ],
+    "Build, buy or partner": [
+     {
+      "id": "online-wardley-maps",
+      "s": "Type a simple map script and see a Wardley map of a value chain draw itself, with components placed by visibility and evolution."
+     }
+    ]
+   }
+  },
+  "GV-01": {
+   "add": {
+    "learn": [
+     {
+      "res": "aiid-discover",
+      "tier": "visual",
+      "use": "Search and filter thousands of real AI incident reports, switch to table, list, entity, taxonomy or spatial views, or open a random incident."
+     }
+    ]
+   },
+   "treeRes": {
+    "Principles as failure examples": [
+     {
+      "id": "aiid-discover",
+      "s": "Search and filter thousands of real AI incident reports, switch to table, list, entity, taxonomy or spatial views, or open a random incident."
+     }
+    ]
+   }
+  },
+  "GV-02": {
+   "add": {
+    "learn": [
+     {
+      "res": "eu-ai-act-compliance-checker",
+      "tier": "visual",
+      "use": "Answer a guided questionnaire about your role and system and get which EU AI Act obligations likely apply."
+     },
+     {
+      "res": "mit-ai-governance-map",
+      "tier": "visual",
+      "use": "Filter dashboards of more than 1,000 AI laws and policies by risk subdomain, sector, lifecycle stage, legal status and actors."
+     }
+    ]
+   },
+   "treeRes": {
+    "US state and federal picture": [
+     {
+      "id": "mit-ai-governance-map",
+      "s": "Filter dashboards of more than 1,000 AI laws and policies by risk subdomain, sector, lifecycle stage, legal status and actors."
+     }
+    ],
+    "Market-by-market applicability": [
+     {
+      "id": "mit-ai-governance-map",
+      "s": "Filter dashboards of more than 1,000 AI laws and policies by risk subdomain, sector, lifecycle stage, legal status and actors."
+     }
+    ],
+    "Regulatory watch process": [
+     {
+      "id": "mit-ai-governance-map",
+      "s": "Filter dashboards of more than 1,000 AI laws and policies by risk subdomain, sector, lifecycle stage, legal status and actors."
+     }
+    ],
+    "Compliance Checker": [
+     {
+      "id": "eu-ai-act-compliance-checker",
+      "s": "Answer a guided questionnaire about your role and system and get which EU AI Act obligations likely apply."
+     }
+    ],
+    "High-risk AI systems": [
+     {
+      "id": "eu-ai-act-compliance-checker",
+      "s": "Answer a guided questionnaire about your role and system and get which EU AI Act obligations likely apply."
+     }
+    ],
+    "Deployer duties": [
+     {
+      "id": "eu-ai-act-compliance-checker",
+      "s": "Answer a guided questionnaire about your role and system and get which EU AI Act obligations likely apply."
+     }
+    ],
+    "Prohibited practices (Art. 5)": [
+     {
+      "id": "eu-ai-act-compliance-checker",
+      "s": "Answer a guided questionnaire about your role and system and get which EU AI Act obligations likely apply."
+     }
+    ]
+   }
+  },
+  "PM-21": {
+   "add": {
+    "learn": [
+     {
+      "res": "ncase-evolution-of-trust",
+      "tier": "visual",
+      "use": "Play repeated trust games against different strategies, then run tournaments and change payoffs and mistake rates to see when cooperation survives."
+     }
+    ]
+   },
+   "treeRes": {
+    "Influence without authority": [
+     {
+      "id": "ncase-evolution-of-trust",
+      "s": "Play repeated trust games against different strategies, then run tournaments and change payoffs and mistake rates to see when cooperation survives."
+     }
+    ]
+   }
+  },
+  "PM-18": {
+   "add": {
+    "learn": [
+     {
+      "res": "ncase-evolution-of-trust",
+      "tier": "visual",
+      "use": "Play repeated trust games against different strategies, then run tournaments and change payoffs and mistake rates to see when cooperation survives."
+     },
+     {
+      "res": "clearer-thinking-calibration",
+      "tier": "visual",
+      "use": "Answer quick questions with a confidence level and see your calibration chart and score improve over rounds."
+     }
+    ]
+   },
+   "treeRes": {
+    "Stakeholder mapping": [
+     {
+      "id": "ncase-evolution-of-trust",
+      "s": "Play repeated trust games against different strategies, then run tournaments and change payoffs and mistake rates to see when cooperation survives."
+     }
+    ],
+    "Explaining AI limits": [
+     {
+      "id": "clearer-thinking-calibration",
+      "s": "Answer quick questions with a confidence level and see your calibration chart and score improve over rounds."
+     }
+    ]
+   }
+  },
+  "PM-11": {
+   "add": {
+    "learn": [
+     {
+      "res": "ncase-evolution-of-trust",
+      "tier": "visual",
+      "use": "Play repeated trust games against different strategies, then run tournaments and change payoffs and mistake rates to see when cooperation survives."
+     }
+    ]
+   },
+   "treeRes": {
+    "Customer change management": [
+     {
+      "id": "ncase-evolution-of-trust",
+      "s": "Play repeated trust games against different strategies, then run tournaments and change payoffs and mistake rates to see when cooperation survives."
+     }
+    ]
+   }
+  },
+  "GV-06": {
+   "add": {
+    "learn": [
+     {
+      "res": "survival-of-the-best-fit",
+      "tier": "visual",
+      "use": "Run hiring at a growing start-up, hand the job to an AI trained on your past decisions, and watch it reproduce and amplify bias."
+     }
+    ]
+   },
+   "treeRes": {
+    "Stakeholder impact analysis": [
+     {
+      "id": "survival-of-the-best-fit",
+      "s": "Run hiring at a growing start-up, hand the job to an AI trained on your past decisions, and watch it reproduce and amplify bias."
+     }
+    ]
+   }
+  },
+  "PM-10": {
+   "add": {
+    "learn": [
+     {
+      "res": "clearer-thinking-calibration",
+      "tier": "visual",
+      "use": "Answer quick questions with a confidence level and see your calibration chart and score improve over rounds."
+     }
+    ]
+   },
+   "treeRes": {
+    "Trade-off decisions": [
+     {
+      "id": "clearer-thinking-calibration",
+      "s": "Answer quick questions with a confidence level and see your calibration chart and score improve over rounds."
+     }
     ]
    }
   }
@@ -1259,6 +3931,1401 @@
    "source": "https://portswigger.net/web-security/access-control/idor",
    "verified": "2026-12-10",
    "note": "Sections: What are insecure direct object references (IDOR)?; IDOR examples. The parent page, Access control vulnerabilities and privilege escalation, covers the wider category."
+  },
+  {
+   "id": "bbycroft-llm-viz",
+   "title": "LLM Visualization",
+   "provider": "Brendan Bycroft",
+   "url": "https://bbycroft.net/llm",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "A 3D walk-through of every matrix multiply in nano-GPT, GPT-2 and GPT-3 with a guided, step-by-step narration; you can zoom, pan and step through the full forward pass.",
+   "gaps": "Personal site, but widely cited since 2023 and still maintained. Heavy WebGL; best on a laptop.",
+   "status": "current",
+   "source": "https://bbycroft.net/llm",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated high."
+  },
+  {
+   "id": "aiatlas-llm-basics",
+   "title": "AI Atlas: Learn AI Agents, LLMs & Azure, Visually",
+   "provider": "Code First Technologies",
+   "url": "https://aiatlas.codefirsttech.ai/#/llm-basics/1",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Narrated, animated diagrams where tokens, requests and tool calls move between components; modules include How an LLM Works, The Context Window, Embeddings & RAG, The Agent Loop, Multi-Agent Systems, MCP Architecture, LoRA/QLoRA, Autonomous Coding Agents and the ADLC.",
+   "gaps": "Learner's own example. Free, no login, but shows ads (Google AdSense). Single-page app: module ids confirmed in the site bundle (llm-basics, context-window, embeddings-rag, agent-loop, multi-agent, mcp-architecture, llm-peft, ag-coding, lc-adlc-*); deep links follow #/<module>/1. Commercial training company; broad but shallower than Polo Club.",
+   "status": "current",
+   "source": "https://aiatlas.codefirsttech.ai/#/llm-basics/1",
+   "verified": "2026-12-10",
+   "note": "Visual source (animated), quality rated good."
+  },
+  {
+   "id": "ai-software-factory",
+   "title": "AI Software Factory: a free course from zero",
+   "provider": "fullist.dev",
+   "url": "https://ai-software-factory.fullist.dev/#s1",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "A 10-step guided course on working with coding agents, from first setup through context files, planning, feedback loops, skills and hooks, review and parallel agents, with progress tracking, self-check questions and per-tool tabs.",
+   "gaps": "Learner's own example. Interactive course rather than an animated model; no animations seen. Small independent publisher, so it may move.",
+   "status": "current",
+   "source": "https://ai-software-factory.fullist.dev/#s1",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "tf-playground",
+   "title": "A Neural Network Playground",
+   "provider": "Google (TensorFlow team)",
+   "url": "https://playground.tensorflow.org/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Train a small neural network live in the browser: change layers, neurons, activation, learning rate, regularisation and noise, and watch the decision boundary and train/test loss evolve.",
+   "gaps": "Stable since 2016.",
+   "status": "current",
+   "source": "https://playground.tensorflow.org/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated high."
+  },
+  {
+   "id": "backprop-explainer",
+   "title": "Backprop Explainer",
+   "provider": "Donny Bertucci (Georgia Tech, Polo Club alumnus)",
+   "url": "https://xnought.github.io/backprop-explainer/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Fit a curve with a small network, then step through forward pass, loss and the backward pass, seeing gradients flow and weights update.",
+   "gaps": "Personal GitHub Pages project; static React app, unlikely to break.",
+   "status": "current",
+   "source": "https://xnought.github.io/backprop-explainer/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "jalammar-nn-basics",
+   "title": "A Visual and Interactive Guide to the Basics of Neural Networks",
+   "provider": "Jay Alammar",
+   "url": "https://jalammar.github.io/visual-interactive-guide-basics-neural-networks/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Tune a weight and bias by hand to fit house prices, then press gradient-descent step buttons and watch the error fall; extends to two inputs and classification.",
+   "gaps": "Gentlest on-ramp to gradient descent. Jay Alammar's other posts (Illustrated Transformer, GPT-2) are static illustrations, not interactive.",
+   "status": "current",
+   "source": "https://jalammar.github.io/visual-interactive-guide-basics-neural-networks/",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated good."
+  },
+  {
+   "id": "mlu-neural-networks",
+   "title": "Neural Networks",
+   "provider": "Amazon Machine Learning University (MLU-Explain)",
+   "url": "https://mlu-explain.github.io/neural-networks/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Scroll-driven explainer where you build a network and watch neurons, activations and training on a toy dataset.",
+   "gaps": "None noted.",
+   "status": "current",
+   "source": "https://mlu-explain.github.io/neural-networks/",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated high."
+  },
+  {
+   "id": "distill-momentum",
+   "title": "Why Momentum Really Works",
+   "provider": "Distill (Gabriel Goh)",
+   "url": "https://distill.pub/2017/momentum/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Drag the step size and momentum sliders and watch gradient descent zig-zag, converge or diverge on a loss surface.",
+   "gaps": "Mathematical; Distill is on hiatus but the archive is stable.",
+   "status": "current",
+   "source": "https://distill.pub/2017/momentum/",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated good."
+  },
+  {
+   "id": "pair-grokking",
+   "title": "Do Machine Learning Models Memorize or Generalize?",
+   "provider": "Google PAIR",
+   "url": "https://pair.withgoogle.com/explorables/grokking/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Hover over training curves to watch a small model's weights reorganise as it shifts from memorising to generalising (grokking).",
+   "gaps": "Conceptual; good once the basics are in place.",
+   "status": "current",
+   "source": "https://pair.withgoogle.com/explorables/grokking/",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated good."
+  },
+  {
+   "id": "mlu-decision-tree",
+   "title": "Decision Trees",
+   "provider": "Amazon Machine Learning University (MLU-Explain)",
+   "url": "https://mlu-explain.github.io/decision-tree/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Scroll-driven animation that grows a decision tree split by split, with entropy and information gain shown at each step.",
+   "gaps": "MLU-Explain also has Random Forest (https://mlu-explain.github.io/random-forest/) for ensembles.",
+   "status": "current",
+   "source": "https://mlu-explain.github.io/decision-tree/",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated high."
+  },
+  {
+   "id": "mlu-bias-variance",
+   "title": "Bias Variance Tradeoff",
+   "provider": "Amazon Machine Learning University (MLU-Explain)",
+   "url": "https://mlu-explain.github.io/bias-variance/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Change model complexity and watch bias, variance and test error move, with fitted curves redrawn live.",
+   "gaps": "See also MLU Double Descent (https://mlu-explain.github.io/double-descent/).",
+   "status": "current",
+   "source": "https://mlu-explain.github.io/bias-variance/",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated high."
+  },
+  {
+   "id": "mlu-train-test-validation",
+   "title": "Train,Test, and Validation Sets",
+   "provider": "Amazon Machine Learning University (MLU-Explain)",
+   "url": "https://mlu-explain.github.io/train-test-validation/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Animated split of a dataset into train, validation and test sets, showing why each exists and how leakage misleads.",
+   "gaps": "Pairs with MLU Cross-Validation (https://mlu-explain.github.io/cross-validation/).",
+   "status": "current",
+   "source": "https://mlu-explain.github.io/train-test-validation/",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated high."
+  },
+  {
+   "id": "mlu-precision-recall",
+   "title": "Precision & Recall",
+   "provider": "Amazon Machine Learning University (MLU-Explain)",
+   "url": "https://mlu-explain.github.io/precision-recall/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Move a classification threshold and watch the confusion matrix, precision and recall change.",
+   "gaps": "Pairs with MLU ROC & AUC (https://mlu-explain.github.io/roc-auc/).",
+   "status": "current",
+   "source": "https://mlu-explain.github.io/precision-recall/",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated high."
+  },
+  {
+   "id": "r2d3-intro-ml",
+   "title": "A Visual Introduction to Machine Learning",
+   "provider": "R2D3 (Stephanie Yee, Tony Chu)",
+   "url": "https://r2d3.us/visual-intro-to-machine-learning-part-1/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Scroll-animated classic: points of homes sort into a growing decision tree, then show training vs test accuracy and overfitting.",
+   "gaps": "Use the URL without www: www.r2d3.us returned a Cloudflare 522 error on 2026-12-10. Part 2 (bias-variance) is at /visual-intro-to-machine-learning-part-2/.",
+   "status": "current",
+   "source": "https://r2d3.us/visual-intro-to-machine-learning-part-1/",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated high."
+  },
+  {
+   "id": "kmeans-viz",
+   "title": "Visualizing K-Means Clustering",
+   "provider": "Naftali Harris",
+   "url": "https://www.naftaliharris.com/blog/visualizing-k-means-clustering/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Pick a dataset and an initialisation, then click through reassign and update-centroid steps and watch clusters form (and fail).",
+   "gaps": "Personal blog, online since 2014. The same author has a DBSCAN visualiser.",
+   "status": "current",
+   "source": "https://www.naftaliharris.com/blog/visualizing-k-means-clustering/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "cnn-explainer",
+   "title": "CNN Explainer",
+   "provider": "Polo Club of Data Science, Georgia Tech",
+   "url": "https://poloclub.github.io/cnn-explainer/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Click any neuron of a small image classifier to see convolutions, ReLU and pooling animate on real pixels.",
+   "gaps": "Vision background, not LLM-specific.",
+   "status": "current",
+   "source": "https://poloclub.github.io/cnn-explainer/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated high."
+  },
+  {
+   "id": "diffusion-explainer",
+   "title": "Diffusion Explainer: Stable Diffusion Explained with Visualization",
+   "provider": "Polo Club of Data Science, Georgia Tech",
+   "url": "https://poloclub.github.io/diffusion-explainer/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Step through Stable Diffusion turning a text prompt into an image, adjusting the guidance scale and seed and watching noise become an image across timesteps.",
+   "gaps": "None noted.",
+   "status": "current",
+   "source": "https://poloclub.github.io/diffusion-explainer/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated high."
+  },
+  {
+   "id": "embedding-projector",
+   "title": "Embedding projector - visualization of high-dimensional data",
+   "provider": "Google (TensorFlow)",
+   "url": "https://projector.tensorflow.org/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Explore word2vec embeddings in 3D with PCA, t-SNE or UMAP; search a word and see its nearest neighbours.",
+   "gaps": "Older word2vec vectors, not modern LLM embeddings, but the idea of meaning as distance is the same.",
+   "status": "current",
+   "source": "https://projector.tensorflow.org/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated high."
+  },
+  {
+   "id": "nb-embedding-lookup",
+   "title": "Embeddings are a Lookup Table",
+   "provider": "Interactive Lab (nipunbatra.github.io)",
+   "url": "https://nipunbatra.github.io/interactive-articles/embedding-lookup/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Pick tokens and watch them index rows of an embedding table, then see how training moves the vectors.",
+   "gaps": "Part of a large, recent library of scroll-driven explainers by an academic; page carries no author name. Same library: positional-encoding, transformer-block, mixture-of-experts, clip-zero-shot.",
+   "status": "current",
+   "source": "https://nipunbatra.github.io/interactive-articles/embedding-lookup/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "tiktokenizer",
+   "title": "Tiktokenizer",
+   "provider": "dqbd (open source, GitHub)",
+   "url": "https://tiktokenizer.vercel.app/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Type or paste text, choose a model's tokenizer (GPT-4o, Llama and others) and see the token split, token ids and count.",
+   "gaps": "Community tool on free Vercel hosting. OpenAI's own page (https://platform.openai.com/tokenizer) does the same for OpenAI models.",
+   "status": "current",
+   "source": "https://tiktokenizer.vercel.app/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated high."
+  },
+  {
+   "id": "hf-tokenizer-playground",
+   "title": "The Tokenizer Playground - a Hugging Face Space by Xenova",
+   "provider": "Xenova / Hugging Face (Transformers.js)",
+   "url": "https://huggingface.co/spaces/Xenova/the-tokenizer-playground",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Compare how GPT, Llama, Mistral, Gemma and other tokenizers split the same text, with colour-coded tokens and counts, running in the browser.",
+   "gaps": "Spaces can sleep; this one was running.",
+   "status": "current",
+   "source": "https://huggingface.co/spaces/Xenova/the-tokenizer-playground",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "nb-attention",
+   "title": "Attention, Calculated",
+   "provider": "Interactive Lab (nipunbatra.github.io)",
+   "url": "https://nipunbatra.github.io/interactive-articles/attention/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Drag query, key and value arrows for an ambiguous word and watch the scores, softmax weights and blended output update; toggle causal masking, heads and positional encoding.",
+   "gaps": "Best hands-on Q/K/V widget found. Uses 2-D stand-ins, as the page says.",
+   "status": "current",
+   "source": "https://nipunbatra.github.io/interactive-articles/attention/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated high."
+  },
+  {
+   "id": "nb-decoding-lab",
+   "title": "Generate, Token by Token",
+   "provider": "Interactive Lab (nipunbatra.github.io)",
+   "url": "https://nipunbatra.github.io/interactive-articles/decoding-lab/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Step a toy language model one token at a time while moving temperature, top-k and top-p, and watch which candidates survive and what gets sampled.",
+   "gaps": "None noted.",
+   "status": "current",
+   "source": "https://nipunbatra.github.io/interactive-articles/decoding-lab/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated high."
+  },
+  {
+   "id": "ud-token-decoding",
+   "title": "Temperature, top-k and top-p explained | Understanding Data",
+   "provider": "Understanding Data (James Phoenix)",
+   "url": "https://understandingdata.com/ai-engineering-visualised/token-decoding/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Pick a preset (greedy, typical chat, creative, too hot) or move the temperature, top-p and top-k sliders, then resample 200 continuations and see distinct futures and entropy.",
+   "gaps": "One-person site with 19 labs and 33 narrated films; has a Subscribe button but the labs were open without login. Younger site, so it may change.",
+   "status": "current",
+   "source": "https://understandingdata.com/ai-engineering-visualised/token-decoding/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "ud-lost-in-the-middle",
+   "title": "Lost in the middle: long context explained | Understanding Data",
+   "provider": "Understanding Data (James Phoenix)",
+   "url": "https://understandingdata.com/ai-engineering-visualised/lost-in-the-middle/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Sweep context length (4k to 128k) and the needle's position and watch retrieval accuracy dip for facts placed in the middle.",
+   "gaps": "The curve is a fit to published needle-in-a-haystack results, not one model (the page says so). Only interactive explainer found for position effects.",
+   "status": "current",
+   "source": "https://understandingdata.com/ai-engineering-visualised/lost-in-the-middle/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "nb-kv-cache",
+   "title": "The KV-Cache, Made Concrete",
+   "provider": "Interactive Lab (nipunbatra.github.io)",
+   "url": "https://nipunbatra.github.io/interactive-articles/kv-cache/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Generate tokens with and without a KV cache and watch the recomputation and memory grow, linking cost to context length.",
+   "gaps": "None noted.",
+   "status": "current",
+   "source": "https://nipunbatra.github.io/interactive-articles/kv-cache/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "zp-inference-stack",
+   "title": "How an AI Response Gets Made — Interactive Explainer",
+   "provider": "Zack Proser",
+   "url": "https://zackproser.com/demos/exploded-inference-stack",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "An exploded 8-layer diagram following one chat request from app and SDK through gateway, batching, prefill/decode, KV cache and GPU and back; take the guided tour or pin any component.",
+   "gaps": "Personal site of a developer-educator; polished and recent.",
+   "status": "current",
+   "source": "https://zackproser.com/demos/exploded-inference-stack",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "nb-rag",
+   "title": "RAG, From Scratch",
+   "provider": "Interactive Lab (nipunbatra.github.io)",
+   "url": "https://nipunbatra.github.io/interactive-articles/rag/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Drag a query point around a 2-D embedding space and watch distances, the retrieved top-2 documents, the assembled prompt and the generated answer update.",
+   "gaps": "Chunking, retriever and k are fixed. Understanding Data's Chunking Visualised (https://understandingdata.com/ai-engineering-visualised/chunking/) adds a small play-through of chunk boundaries.",
+   "status": "current",
+   "source": "https://nipunbatra.github.io/interactive-articles/rag/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "hnsw-viz",
+   "title": "HNSW Algorithm Visualization: Interactive Demo | Jaskamal Kainth",
+   "provider": "Jaskamal Kainth",
+   "url": "https://jaskamalkainth.github.io/blog_posts/experiments/hnsw-simul/index.html",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Build a layered HNSW graph, drop a query and step through the greedy descent layer by layer, tuning M, efConstruction and efSearch and checking against exact search.",
+   "gaps": "Hobby page on GitHub Pages; may disappear. Deeper than a product manager strictly needs.",
+   "status": "current",
+   "source": "https://jaskamalkainth.github.io/blog_posts/experiments/hnsw-simul/index.html",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "zp-agent-tool-call",
+   "title": "What Happens When an Agent Calls a Tool? Interactive Explainer",
+   "provider": "Zack Proser",
+   "url": "https://zackproser.com/demos/what-happens-when-an-agent-calls-a-tool",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "An exploded diagram of one tool call through the agent loop: call emission, schema check, permission, credentials, transport, execution and the observation returned; animated loop plus guided tour.",
+   "gaps": "Personal site; best agent-loop visual found.",
+   "status": "current",
+   "source": "https://zackproser.com/demos/what-happens-when-an-agent-calls-a-tool",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated high."
+  },
+  {
+   "id": "mcp-explained",
+   "title": "MCP Explained · how the Model Context Protocol works",
+   "provider": "Runlayer",
+   "url": "https://mcp-explained.com/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Step through every JSON-RPC message between host, client and server (initialise, list tools, call, notifications), with network and sequence views, a spec time machine and a Break it section on tool poisoning.",
+   "gaps": "Vendor-made (Runlayer sells MCP tooling) but free, no login and spec-accurate. Released Nov 2026; well received on Hacker News.",
+   "status": "current",
+   "source": "https://mcp-explained.com/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated high."
+  },
+  {
+   "id": "ud-mcp-architecture",
+   "title": "MCP Architecture Visualised | Understanding Data",
+   "provider": "Understanding Data (James Phoenix)",
+   "url": "https://understandingdata.com/ai-engineering-visualised/mcp-architecture/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Pick a scenario (successful lookup, permission denied, tool error, unknown tool) and step a 3D host-to-server diagram one message at a time.",
+   "gaps": "Same one-person site as other Understanding Data entries. Shows the failure paths.",
+   "status": "current",
+   "source": "https://understandingdata.com/ai-engineering-visualised/mcp-architecture/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "nb-lora",
+   "title": "LoRA · Low-Rank Adapter Playground",
+   "provider": "Interactive Lab (nipunbatra.github.io)",
+   "url": "https://nipunbatra.github.io/interactive-articles/lora-adapter/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Slide the LoRA rank and see how well a low-rank update approximates a full one, then compare trainable parameters and memory for full fine-tuning, LoRA and QLoRA at 1B, 7B and 70B.",
+   "gaps": "The same library's Freeze or Fine-tune? (transfer-learning-playground/) covers freezing layers.",
+   "status": "current",
+   "source": "https://nipunbatra.github.io/interactive-articles/lora-adapter/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "pair-fill-in-the-blank",
+   "title": "What Have Language Models Learned?",
+   "provider": "Google PAIR",
+   "url": "https://pair.withgoogle.com/explorables/fill-in-the-blank/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Edit fill-in-the-blank sentences and see the model's ranked predictions shift, revealing learned associations and bias.",
+   "gaps": "Uses BERT, an older model; the lesson on learned bias still holds.",
+   "status": "current",
+   "source": "https://pair.withgoogle.com/explorables/fill-in-the-blank/",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated good."
+  },
+  {
+   "id": "seeing-theory",
+   "title": "Seeing Theory",
+   "provider": "Brown University (Daniel Kunin et al.)",
+   "url": "https://seeing-theory.brown.edu/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Six chapters of draggable, animated models: flip coins and roll dice to watch the law of large numbers, sample from distributions to see the central limit theorem form, build confidence intervals, update a Bayesian prior and fit a regression line.",
+   "gaps": "Best single starting point for SF-01. The site now says it is archived for reference, so a few widgets may be rough; chapter pages (e.g. /probability-distributions/index.html for the CLT) all loaded.",
+   "status": "current",
+   "source": "https://seeing-theory.brown.edu/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated high."
+  },
+  {
+   "id": "rpsychologist-confidence-intervals",
+   "title": "Interpreting Confidence intervals",
+   "provider": "R Psychologist (Kristoffer Magnusson)",
+   "url": "https://rpsychologist.com/d3/CI/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Watch confidence intervals from repeated samples stream past, coloured by whether they capture the true mean, and change sample size and confidence level to see the capture rate.",
+   "gaps": "Individual author's site, maintained for over ten years and widely cited in stats teaching. Note the URL is case-sensitive (/d3/CI/).",
+   "status": "current",
+   "source": "https://rpsychologist.com/d3/CI/",
+   "verified": "2026-12-10",
+   "note": "Visual source (animated), quality rated high."
+  },
+  {
+   "id": "rpsychologist-power-significance",
+   "title": "Understanding Statistical Power and Significance Testing — an Interactive Visualization",
+   "provider": "R Psychologist (Kristoffer Magnusson)",
+   "url": "https://rpsychologist.com/d3/NHST/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Drag the effect size, sample size and alpha sliders and watch the null and alternative distributions, power, Type I and Type II errors update together.",
+   "gaps": "The clearest picture of why underpowered A/B tests mislead. URL is case-sensitive (/d3/NHST/). Sibling pages: /pvalue/ (understanding p-values) and /d3/bayes/ (Bayesian updating).",
+   "status": "current",
+   "source": "https://rpsychologist.com/d3/NHST/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated high."
+  },
+  {
+   "id": "rpsychologist-cohens-d",
+   "title": "Interpreting Cohen's d Effect Size | R Psychologist",
+   "provider": "R Psychologist (Kristoffer Magnusson)",
+   "url": "https://rpsychologist.com/cohend/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Slide an effect size and see two overlapping distributions with plain-language readouts such as overlap and probability of superiority.",
+   "gaps": "Good for separating 'statistically significant' from 'big enough to matter'.",
+   "status": "current",
+   "source": "https://rpsychologist.com/cohend/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "setosa-conditional-probability",
+   "title": "Conditional probability explained visually",
+   "provider": "Setosa / Explained Visually (Victor Powell, Lewis Lehe)",
+   "url": "https://setosa.io/ev/conditional-probability/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Balls fall through adjustable shelves for events A and B, so you can see P(A|B) and the logic behind Bayes' rule as counts rather than formulas.",
+   "gaps": "Hobby project, unchanged for years but still online. The same site has an OLS regression explorable (/ev/ordinary-least-squares-regression/) and Markov chains.",
+   "status": "current",
+   "source": "https://setosa.io/ev/conditional-probability/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "probability-distribution-explorer",
+   "title": "Probability Distribution Explorer",
+   "provider": "Justin Bois, Caltech",
+   "url": "https://distribution-explorer.github.io/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "For each common distribution (binomial, Poisson, normal, log-normal, beta and so on), read the 'story' of when it arises and move parameter sliders on live PMF/PDF and CDF plots.",
+   "gaps": "Reference-style, a bit academic; the stories are the PM-friendly part. Code snippets for NumPy/SciPy can be skipped.",
+   "status": "current",
+   "source": "https://distribution-explorer.github.io/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "dagitty-simpson-machine",
+   "title": "DAGitty — Simpson Machine",
+   "provider": "DAGitty (Johannes Textor)",
+   "url": "https://dagitty.net/learn/simpson/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Generate a causal structure, choose which variables to adjust for and watch the estimated effect flip sign, with the causal diagram shown alongside.",
+   "gaps": "The only solid free interactive found for confounding and adjustment. Academic tool, plain UI; the R code it offers can be ignored. dagitty.net itself lets you draw your own causal diagrams.",
+   "status": "current",
+   "source": "https://dagitty.net/learn/simpson/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "learn-git-branching",
+   "title": "Learn Git Branching",
+   "provider": "Peter Cottle (open source)",
+   "url": "https://learngitbranching.js.org/",
+   "type": "game",
+   "cost": "free",
+   "visual": true,
+   "why": "Type git commands into an in-browser terminal and watch an animated commit tree change, through levelled challenges on commits, branches, merge, rebase and remotes.",
+   "gaps": "Long-running, well-maintained open-source project; the standard recommendation.",
+   "status": "current",
+   "source": "https://learngitbranching.js.org/",
+   "verified": "2026-12-10",
+   "note": "Visual source (game), quality rated high."
+  },
+  {
+   "id": "explainshell",
+   "title": "explainshell.com - match command-line arguments to their help text",
+   "provider": "explainshell (Idan Kamara, open source)",
+   "url": "https://explainshell.com/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Paste any shell command and see each part linked to the matching passage of its manual page.",
+   "gaps": "Ideal for reading commands that AI agents propose before approving them. Coverage of newer tools is thinner.",
+   "status": "current",
+   "source": "https://explainshell.com/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated high."
+  },
+  {
+   "id": "select-star-sql",
+   "title": "Select Star SQL",
+   "provider": "Zi Chong Kao (open source)",
+   "url": "https://selectstarsql.com/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "An interactive book where you run real queries against a death-row dataset inside the text, building up to aggregations and joins.",
+   "gaps": "Free, no ads, no registration. The dataset is sombre (Texas executions); worth knowing before recommending.",
+   "status": "current",
+   "source": "https://selectstarsql.com/",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated high."
+  },
+  {
+   "id": "sql-murder-mystery",
+   "title": "The SQL Murder Mystery",
+   "provider": "Northwestern University Knight Lab",
+   "url": "https://mystery.knightlab.com/",
+   "type": "game",
+   "cost": "free",
+   "visual": true,
+   "why": "Solve a crime by writing queries in an in-browser editor, exploring an unfamiliar schema diagram and chaining joins to find the culprit.",
+   "gaps": "University-hosted and stable. Best as practice after SQLBolt.",
+   "status": "current",
+   "source": "https://mystery.knightlab.com/",
+   "verified": "2026-12-10",
+   "note": "Visual source (game), quality rated high."
+  },
+  {
+   "id": "ef1p-internet",
+   "title": "The Internet explained from first principles",
+   "provider": "Explained from First Principles (Kaspar Etter)",
+   "url": "https://explained-from-first-principles.com/internet/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "A long illustrated article on how the internet works, from packets to DNS and TLS, with embedded live tools such as a DNS record lookup and IP geolocation.",
+   "gaps": "Thorough and kept up to date (last modified Feb 2026). Long; read the layer overview, DNS and security sections. Mostly text with tools, not animation.",
+   "status": "current",
+   "source": "https://explained-from-first-principles.com/internet/",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated high."
+  },
+  {
+   "id": "mess-with-dns",
+   "title": "mess with dns",
+   "provider": "Julia Evans / Wizard Zines",
+   "url": "https://messwithdns.net/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Get a throwaway subdomain, create DNS records and watch a live log of the real DNS queries that hit them.",
+   "gaps": "'Start experimenting' issues an anonymous session and random subdomain; no personal account. Individual author's project, running since 2021. Topic fit is DNS (not a named roadmap topic).",
+   "status": "current",
+   "source": "https://messwithdns.net/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "httpbin",
+   "title": "httpbin.org",
+   "provider": "httpbin (Postman / Kenneth Reitz, open source)",
+   "url": "https://httpbin.org/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Fire real requests from a Swagger page (GET, POST, status codes, headers, cookies, redirects, auth) and read the raw request and response that come back.",
+   "gaps": "A test service, not a teaching site: good for 'try it and look', needs a tutor or notes alongside. Occasionally slow or down.",
+   "status": "current",
+   "source": "https://httpbin.org/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "illustrated-tls13",
+   "title": "The Illustrated TLS 1.3 Connection: Every Byte Explained",
+   "provider": "xargs.org (Michael Driscoll)",
+   "url": "https://tls13.xargs.org/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Click through each record of a real TLS 1.3 handshake to reveal what every byte means, with optional code to reproduce it.",
+   "gaps": "Deeper than a PM needs: read the record headings for the shape of the handshake and skip the bytes. Sibling pages cover TLS 1.2, QUIC and DTLS.",
+   "status": "current",
+   "source": "https://tls13.xargs.org/",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated good."
+  },
+  {
+   "id": "jwt-io-debugger",
+   "title": "JSON Web Tokens - jwt.io",
+   "provider": "Auth0 by Okta",
+   "url": "https://www.jwt.io/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Paste a token and see its header, claims and signature decoded side by side, and whether the signature verifies.",
+   "gaps": "Vendor tool, very stable. Do not paste production tokens into any website. /introduction is a short companion explainer.",
+   "status": "current",
+   "source": "https://www.jwt.io/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated high."
+  },
+  {
+   "id": "oauth-playground",
+   "title": "OAuth 2.0 Playground",
+   "provider": "OAuth.com (Okta)",
+   "url": "https://www.oauth.com/playground/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Step through the authorization code, PKCE, device code and OpenID Connect flows against a simulated server, seeing each redirect, request and token exchange.",
+   "gaps": "The page generates a throwaway demo client and user for you; no personal account. Google's OAuth 2.0 Playground was rejected (needs a Google account, aimed at developers).",
+   "status": "current",
+   "source": "https://www.oauth.com/playground/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated high."
+  },
+  {
+   "id": "identiflows",
+   "title": "Identity Flow Diagrams",
+   "provider": "Auth0 by Okta",
+   "url": "https://identiflows.dev/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Searchable interactive sequence diagrams for OAuth 2.0, OIDC, SAML, WebAuthn, token exchange, DPoP and backend-for-frontend, explained step by step.",
+   "gaps": "Marked as an early release in 2025; covers token exchange and client credentials, which matter for agent identity. Does not yet cover agent or MCP-specific flows.",
+   "status": "current",
+   "source": "https://identiflows.dev/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "cyberchef",
+   "title": "CyberChef",
+   "provider": "GCHQ (open source)",
+   "url": "https://gchq.github.io/CyberChef/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Drag operations into a recipe and watch data transform live: Base64 versus encryption versus hashing, SHA-256 digests, JWT decode and more.",
+   "gaps": "A tool, not a lesson: best used to see for yourself that encoding is not encryption and that a hash changes completely with one character. For an animated step-through of SHA-256 itself, sha256algorithm.com also loads and works.",
+   "status": "current",
+   "source": "https://gchq.github.io/CyberChef/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "samwho-load-balancing",
+   "title": "Load Balancing",
+   "provider": "Sam Rose (samwho.dev)",
+   "url": "https://samwho.dev/load-balancing/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Animated requests flow to servers under round robin, weighted, least-connections and other strategies, and you can see dropped requests and latency change.",
+   "gaps": "Sam Rose's explainers are some of the best on the web; personal site, maintained. His Hashing and Bloom Filters pages are also good for caching intuition.",
+   "status": "current",
+   "source": "https://samwho.dev/load-balancing/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated high."
+  },
+  {
+   "id": "encore-retries",
+   "title": "Retry Strategies: Exponential Backoff and Jitter, Visualized – Encore Blog",
+   "provider": "Encore (by Sam Rose)",
+   "url": "https://encore.dev/blog/retries",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Add clients and servers, set failure rates and watch retry storms crash a system, then see fixed delay, exponential backoff and jitter calm it.",
+   "gaps": "Company blog; a companion post on request queueing (encore.dev/blog/queueing) covers FIFO, LIFO and active queue management for AI-29 Queues and batch work.",
+   "status": "current",
+   "source": "https://encore.dev/blog/retries",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated high."
+  },
+  {
+   "id": "smudge-rate-limiting",
+   "title": "Visualizing algorithms for rate limiting",
+   "provider": "smudge.ai",
+   "url": "https://smudge.ai/blog/ratelimit-algorithms",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Press 'Hit' to send requests and watch fixed window, sliding window and token bucket limiters allow or block them, with a playground at the end.",
+   "gaps": "Small solo-project blog (2024); may disappear. Content is clear and short.",
+   "status": "current",
+   "source": "https://smudge.ai/blog/ratelimit-algorithms",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "ngrok-prompt-caching",
+   "title": "Prompt caching: 10x cheaper LLM tokens, but how?",
+   "provider": "ngrok (by Sam Rose)",
+   "url": "https://ngrok.com/blog/prompt-caching",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Interactive tokenizer, embeddings, an attention grid you can play and a cache animation show why repeated prompt prefixes are cheaper and faster.",
+   "gaps": "Published Dec 2025, updated Nov 2026; compares OpenAI automatic and Anthropic explicit caching. Also a gentle transformer refresher.",
+   "status": "current",
+   "source": "https://ngrok.com/blog/prompt-caching",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated high."
+  },
+  {
+   "id": "latency-numbers-interactive",
+   "title": "Numbers Every Programmer Should Know By Year",
+   "provider": "Colin Scott",
+   "url": "https://colin-scott.github.io/personal_website/research/interactive_latency.html",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Drag a year slider from 1990 to 2020 and watch latency for cache, memory, SSD, network round trips and disk redrawn as scaled rows of squares.",
+   "gaps": "The numbers are modelled projections and stop at 2020; use for orders of magnitude only. Personal GitHub page.",
+   "status": "current",
+   "source": "https://colin-scott.github.io/personal_website/research/interactive_latency.html",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "portswigger-web-security-academy",
+   "title": "Web Security Academy: Free Online Training from PortSwigger",
+   "provider": "PortSwigger",
+   "url": "https://portswigger.net/web-security",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Plain-language topic pages on access control, SQL injection, XSS, CSRF, SSRF, API testing, OAuth and web LLM attacks, each with live vulnerable labs you can try.",
+   "gaps": "Reading is open; labs need a free account. Pitched at testers, so for a PM read the topic intros and maybe try the apprentice labs. /web-security/llm-attacks covers indirect prompt injection and excessive agency. Needs a free account for the hands-on parts.",
+   "status": "current",
+   "source": "https://portswigger.net/web-security",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated high."
+  },
+  {
+   "id": "hacksplaining",
+   "title": "Hacksplaining: Free Secure Coding Lessons | Learn to Hack",
+   "provider": "Hacksplaining",
+   "url": "https://www.hacksplaining.com/lessons",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "45+ short lessons that walk you through an attack on a mock app step by step (SQL injection, XSS, CSRF, SSRF, broken access control, toxic dependencies, prompt injection, slopsquatting) and then the fix.",
+   "gaps": "Best fit for recognition level. Lessons can be previewed without login; the hands-on labs say 'Sign up free'. Free for personal use; team features are paid. Needs a free account for the hands-on parts.",
+   "status": "current",
+   "source": "https://www.hacksplaining.com/lessons",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated high."
+  },
+  {
+   "id": "lakera-agent-breaker",
+   "title": "Lakera – Test your AI hacking skills (Gandalf: Agent Breaker)",
+   "provider": "Lakera (Check Point)",
+   "url": "https://play.lakera.ai/agent-breaker",
+   "type": "game",
+   "cost": "free",
+   "visual": true,
+   "why": "Try to make simulated AI agent apps leak data, misuse tools or break their rules through direct and indirect prompt injection, with levels that add defences.",
+   "gaps": "gandalf.lakera.ai and old level URLs now redirect here; the original password-guessing Gandalf is no longer routed. Play appears possible without an account (account for leaderboard and chat); this could not be confirmed from the page source, so check on first use.",
+   "status": "current",
+   "source": "https://play.lakera.ai/agent-breaker",
+   "verified": "2026-12-10",
+   "note": "Visual source (game), quality rated high."
+  },
+  {
+   "id": "wiz-prompt-airlines",
+   "title": "Prompt Airlines - AI CTF by Wiz",
+   "provider": "Wiz",
+   "url": "https://www.promptairlines.com/",
+   "type": "game",
+   "cost": "free",
+   "visual": true,
+   "why": "Chat with an airline support bot and manipulate it into giving you a free ticket, with a 'chat under the hood' panel that shows what the model actually received.",
+   "gaps": "Vendor CTF; registration only for the leaderboard. The under-the-hood panel makes the system prompt and tool use visible, which is the PM-relevant lesson.",
+   "status": "current",
+   "source": "https://www.promptairlines.com/",
+   "verified": "2026-12-10",
+   "note": "Visual source (game), quality rated good."
+  },
+  {
+   "id": "deps-dev",
+   "title": "Open Source Insights",
+   "provider": "Google",
+   "url": "https://deps.dev/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Look up any npm, PyPI, Maven, Go or Cargo package and browse its full dependency graph, known advisories, licences and OpenSSF Scorecard.",
+   "gaps": "A real tool rather than a lesson, but the fastest way to see how many transitive dependencies one package pulls in. npmgraph.js.org is a lighter alternative for npm.",
+   "status": "current",
+   "source": "https://deps.dev/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "kubernetes-explained-kubesimplify",
+   "title": "Kubernetes, explained — interactive walkthroughs",
+   "provider": "Kubesimplify",
+   "url": "https://kubernetes-explained.vercel.app/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Play or step through animated scenarios: a command becoming a running pod, the scheduler picking a node, a Service finding pods, a request through ingress, plus a hoverable cluster map.",
+   "gaps": "Community project on a vercel.app address; may move. The Kubernetes Visual Handbook (k8s-info.pages.dev) is a larger open-source alternative with 65+ simulators.",
+   "status": "current",
+   "source": "https://kubernetes-explained.vercel.app/",
+   "verified": "2026-12-10",
+   "note": "Visual source (animated), quality rated good."
+  },
+  {
+   "id": "honeycomb-sandbox",
+   "title": "Sandbox Tours | Honeycomb.io",
+   "provider": "Honeycomb",
+   "url": "https://play.honeycomb.io/sandbox/tours",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Guided tours in a live observability tool: investigate a slow checkout with traces, a service map and BubbleUp, using real sample telemetry.",
+   "gaps": "Vendor product demo, no signup. Shows a real tool, so it doubles as product research. Grafana's public demo (play.grafana.org, anonymous) is an alternative for dashboards.",
+   "status": "current",
+   "source": "https://play.honeycomb.io/sandbox/tours",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "pair-randomized-response",
+   "title": "How randomized response can help collect sensitive information responsibly",
+   "provider": "Google PAIR",
+   "url": "https://pair.withgoogle.com/explorables/anonymization/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Simulated students flip coins before answering a sensitive survey question, and you can see how the added noise protects individuals while the group estimate stays usable, the core idea of differential privacy.",
+   "gaps": "Google-hosted, stable. Companion explorables: 'Can a Model Be Differentially Private and Fair?' and 'Why Some Models Leak Data'.",
+   "status": "current",
+   "source": "https://pair.withgoogle.com/explorables/anonymization/",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated high."
+  },
+  {
+   "id": "immersive-linear-algebra",
+   "title": "Immersive Math",
+   "provider": "Immersive Math (J. Ström, K. Åström, T. Akenine-Möller)",
+   "url": "https://immersivemath.com/ila/index.html",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "An online linear algebra book where you drag vectors in interactive figures to see dot products, transformations and matrix multiplication.",
+   "gaps": "Academic authors, long-standing. More depth than an L1 target needs: chapters 2, 3 and 6 are enough.",
+   "status": "current",
+   "source": "https://immersivemath.com/ila/index.html",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated good."
+  },
+  {
+   "id": "product-uncle-practice",
+   "title": "Learn Product Management for Free | Product Uncle",
+   "provider": "Product Uncle (Divy Sharma, open source)",
+   "url": "https://www.artofproductuncle.me/practice",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Pick a case (RCA, metrics, strategy, growth, guesstimate), write your answer in a timed editor, reveal staged hints, then compare with a worked solution and self-grade against a rubric.",
+   "gaps": "The learner's example. Practice mode works (timed text box, hints, rubric), but it is self-graded case practice, not a simulation; about 10 cases, consumer and India-focused, interview-prep slant. Hobby project, MIT licence; could vanish. The /learn cases are read-only.",
+   "status": "current",
+   "source": "https://www.artofproductuncle.me/practice",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "shape-of-ai",
+   "title": "The Shape of AI | UX Patterns for Artificial Intelligence Design",
+   "provider": "Emily Campbell",
+   "url": "https://www.shapeof.ai/",
+   "type": "pattern-library",
+   "cost": "free",
+   "visual": true,
+   "why": "Browse 57 AI UX patterns in six groups (wayfinders, inputs, tuners, governors, trust builders, identifiers), each with real product examples.",
+   "gaps": "Best current generative-AI pattern catalogue. Individual's project (CC BY-NC-SA) but widely cited and maintained.",
+   "status": "current",
+   "source": "https://www.shapeof.ai/",
+   "verified": "2026-12-10",
+   "note": "Visual source (pattern-library), quality rated high."
+  },
+  {
+   "id": "pair-guidebook-patterns",
+   "title": "PAIR Guidebook",
+   "provider": "Google PAIR",
+   "url": "https://pair.withgoogle.com/guidebook/patterns",
+   "type": "pattern-library",
+   "cost": "free",
+   "visual": true,
+   "why": "Browse the People + AI Guidebook's design patterns, grouped by the question a team is asking (when to use AI, trust, feedback, errors), with linked chapters and worksheets.",
+   "gaps": "Client-rendered page; needs JavaScript. Core content dates from 2019 to 2021 with later pattern additions, so pair it with shapeof.ai for generative AI.",
+   "status": "current",
+   "source": "https://pair.withgoogle.com/guidebook/patterns",
+   "verified": "2026-12-10",
+   "note": "Visual source (pattern-library), quality rated high."
+  },
+  {
+   "id": "hax-design-library",
+   "title": "HAX Design Library - Microsoft HAX Toolkit",
+   "provider": "Microsoft Research",
+   "url": "https://www.microsoft.com/en-us/haxtoolkit/library/",
+   "type": "pattern-library",
+   "cost": "free",
+   "visual": true,
+   "why": "Filter the 18 Guidelines for Human-AI Interaction and their design patterns and examples by guideline, product type, AI type (including generative AI) and goal such as appropriate reliance or transparency.",
+   "gaps": "None noted.",
+   "status": "current",
+   "source": "https://www.microsoft.com/en-us/haxtoolkit/library/",
+   "verified": "2026-12-10",
+   "note": "Visual source (pattern-library), quality rated high."
+  },
+  {
+   "id": "hax-playbook",
+   "title": "HAX Playbook",
+   "provider": "Microsoft Research",
+   "url": "https://microsoft.github.io/HAXPlaybook/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Answer questions about a planned AI feature and get a generated list of likely human-AI failure scenarios to test and share with the team.",
+   "gaps": "Still labelled preview; scoped to natural-language and text-prediction features. Older (pre-agent) but the failure-scenario habit transfers.",
+   "status": "current",
+   "source": "https://microsoft.github.io/HAXPlaybook/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "pair-measuring-fairness",
+   "title": "Measuring Fairness",
+   "provider": "Google PAIR (AI Explorables)",
+   "url": "https://pair.withgoogle.com/explorables/measuring-fairness/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Move a classifier threshold over a population of people and watch how different fairness metrics (equal accuracy, false positive and negative rates) cannot all be satisfied at once.",
+   "gaps": "None noted.",
+   "status": "current",
+   "source": "https://pair.withgoogle.com/explorables/measuring-fairness/",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated high."
+  },
+  {
+   "id": "pair-hidden-bias",
+   "title": "Hidden Bias",
+   "provider": "Google PAIR (AI Explorables)",
+   "url": "https://pair.withgoogle.com/explorables/hidden-bias/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Step through a model predicting student grades and see how removing a sensitive attribute does not remove the bias that proxies carry.",
+   "gaps": "None noted.",
+   "status": "current",
+   "source": "https://pair.withgoogle.com/explorables/hidden-bias/",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated high."
+  },
+  {
+   "id": "pair-dataset-worldviews",
+   "title": "Datasets Have Worldviews",
+   "provider": "Google PAIR (AI Explorables)",
+   "url": "https://pair.withgoogle.com/explorables/dataset-worldviews/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Label and sort a set of shapes yourself and see how classification choices bake a worldview into a dataset.",
+   "gaps": "None noted.",
+   "status": "current",
+   "source": "https://pair.withgoogle.com/explorables/dataset-worldviews/",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated high."
+  },
+  {
+   "id": "pair-calibration",
+   "title": "Are Model Predictions Probabilities?",
+   "provider": "Google PAIR (AI Explorables)",
+   "url": "https://pair.withgoogle.com/explorables/uncertainty-calibration/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Adjust a model's confidence scores and calibration curve to see when a predicted 70% really means 70%, and how calibration drifts with new data.",
+   "gaps": "None noted.",
+   "status": "current",
+   "source": "https://pair.withgoogle.com/explorables/uncertainty-calibration/",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated high."
+  },
+  {
+   "id": "pair-data-leak",
+   "title": "Why Some Models Leak Data",
+   "provider": "Google PAIR (AI Explorables)",
+   "url": "https://pair.withgoogle.com/explorables/data-leak/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Toggle individual training points in and out and watch how a model memorises outliers, then see differential privacy limit the leak.",
+   "gaps": "None noted.",
+   "status": "current",
+   "source": "https://pair.withgoogle.com/explorables/data-leak/",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated high."
+  },
+  {
+   "id": "mlu-roc-auc",
+   "title": "ROC & AUC",
+   "provider": "Amazon Machine Learning University (MLU-Explain)",
+   "url": "https://mlu-explain.github.io/roc-auc/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Move a threshold over two score distributions and watch the ROC curve trace out and the AUC update.",
+   "gaps": "None noted.",
+   "status": "current",
+   "source": "https://mlu-explain.github.io/roc-auc/",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated high."
+  },
+  {
+   "id": "mlu-equality-of-odds",
+   "title": "Equality of Odds",
+   "provider": "Amazon Machine Learning University (MLU-Explain)",
+   "url": "https://mlu-explain.github.io/equality-of-odds/",
+   "type": "explorable",
+   "cost": "free",
+   "visual": true,
+   "why": "Adjust group-specific thresholds in an interactive example and see equalised odds and its trade-offs with accuracy.",
+   "gaps": "None noted.",
+   "status": "current",
+   "source": "https://mlu-explain.github.io/equality-of-odds/",
+   "verified": "2026-12-10",
+   "note": "Visual source (explorable-article), quality rated high."
+  },
+  {
+   "id": "google-mlcc-thresholding",
+   "title": "Thresholds and the confusion matrix | Machine Learning | Google for Developers",
+   "provider": "Google (Machine Learning Crash Course)",
+   "url": "https://developers.google.com/machine-learning/crash-course/classification/thresholding",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Drag a threshold slider over separated, unseparated and imbalanced toy datasets and watch true and false positives and negatives change, with short exercises.",
+   "gaps": "Next pages in the course (accuracy, precision, recall; ROC and AUC) continue with widgets.",
+   "status": "current",
+   "source": "https://developers.google.com/machine-learning/crash-course/classification/thresholding",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated high."
+  },
+  {
+   "id": "ab-test-simulator-cuth",
+   "title": "A/B Test Simulator · Bayesian and frequentist — Jake Cuth",
+   "provider": "Jake Cuth (personal portfolio)",
+   "url": "https://jakecuth.pages.dev/work/ab-test-lab/",
+   "type": "simulation",
+   "cost": "free",
+   "visual": true,
+   "why": "Set baseline and true rates, press run, watch Bayesian posteriors and p-values evolve as simulated users arrive, then run 1,000 peeking tests to see the false-positive rate inflate.",
+   "gaps": "Best hands-on peeking demo found, but a personal portfolio page on pages.dev: likely to move or vanish. Does not show sequential corrections.",
+   "status": "current",
+   "source": "https://jakecuth.pages.dev/work/ab-test-lab/",
+   "verified": "2026-12-10",
+   "note": "Visual source (simulation), quality rated good."
+  },
+  {
+   "id": "sim-loyalty",
+   "title": "Sim Loyalty - Customer Retention & Growth Simulator",
+   "provider": "Open-source project (GitHub Roenbaeck/sim-loyalty)",
+   "url": "https://roenbaeck.github.io/sim-loyalty/",
+   "type": "simulation",
+   "cost": "free",
+   "visual": true,
+   "why": "Set monthly acquisition and short, medium and long-term retention segments with sliders, or paste real retention data to fit, and watch single-cohort decay and stacked cohort growth toward a ceiling.",
+   "gaps": "Hobby project on GitHub Pages; may vanish. Presets for SaaS, e-commerce, mobile and B2B.",
+   "status": "current",
+   "source": "https://roenbaeck.github.io/sim-loyalty/",
+   "verified": "2026-12-10",
+   "note": "Visual source (simulation), quality rated good."
+  },
+  {
+   "id": "amplitude-demo",
+   "title": "Amplitude Demo Account | Get a Free Look into Amplitude with Our Pre-Loaded Demo Account | Amplitude",
+   "provider": "Amplitude",
+   "url": "https://amplitude.com/explore-demo",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Open a real product-analytics workspace pre-loaded with demo data and build funnel, retention and segmentation charts yourself.",
+   "gaps": "Needs a free demo account (email). Vendor tool, so expect marketing prompts; pairs with Amplitude's free Academy courses. Needs a free account for the hands-on parts.",
+   "status": "current",
+   "source": "https://amplitude.com/explore-demo",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "llm-prices",
+   "title": "LLM pricing calculator",
+   "provider": "Simon Willison (llm-prices.com)",
+   "url": "https://www.llm-prices.com/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Enter input, cached-input and output token counts and compare the resulting cost across a table of current models.",
+   "gaps": "Maintained by a well-known individual; simple calculator rather than a simulation.",
+   "status": "current",
+   "source": "https://www.llm-prices.com/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "online-wardley-maps",
+   "title": "OnlineWardleyMaps.com",
+   "provider": "OnlineWardleyMaps (open source)",
+   "url": "https://onlinewardleymaps.com/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Type a simple map script and see a Wardley map of a value chain draw itself, with components placed by visibility and evolution.",
+   "gaps": "A tool, not a lesson: load an example map first. Open-source community project.",
+   "status": "current",
+   "source": "https://onlinewardleymaps.com/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "aiid-discover",
+   "title": "Artificial Intelligence Incident Database - Discover",
+   "provider": "Responsible AI Collaborative",
+   "url": "https://incidentdatabase.ai/apps/discover/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Search and filter thousands of real AI incident reports, switch to table, list, entity, taxonomy or spatial views, or open a random incident.",
+   "gaps": "None noted.",
+   "status": "current",
+   "source": "https://incidentdatabase.ai/apps/discover/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated high."
+  },
+  {
+   "id": "mit-ai-governance-map",
+   "title": "MIT AI Governance Map",
+   "provider": "MIT AI Risk Initiative (data from CSET AGORA)",
+   "url": "https://airisk.mit.edu/ai-governance",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Filter dashboards of more than 1,000 AI laws and policies by risk subdomain, sector, lifecycle stage, legal status and actors.",
+   "gaps": "Snapshot dated March 2026; most documents are from the United States.",
+   "status": "current",
+   "source": "https://airisk.mit.edu/ai-governance",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "eu-ai-act-compliance-checker",
+   "title": "EU AI Act Compliance Checker | EU Artificial Intelligence Act",
+   "provider": "Future of Life Institute",
+   "url": "https://artificialintelligenceact.eu/assessment/eu-ai-act-compliance-checker/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Answer a guided questionnaire about your role and system and get which EU AI Act obligations likely apply.",
+   "gaps": "Not legal advice. Changelog last updated July 2025; does not reflect the Digital Omnibus changes. Email only if you want results sent. Same site hosts the AI Act Explorer for the text.",
+   "status": "current",
+   "source": "https://artificialintelligenceact.eu/assessment/eu-ai-act-compliance-checker/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated high."
+  },
+  {
+   "id": "ncase-loopy",
+   "title": "LOOPY: a tool for thinking in systems",
+   "provider": "Nicky Case",
+   "url": "https://ncase.me/loopy/",
+   "type": "simulation",
+   "cost": "free",
+   "visual": true,
+   "why": "Draw circles and arrows to build a causal loop diagram, then poke a node and watch positive and negative feedback ripple through.",
+   "gaps": "Public-domain tool; old but stable.",
+   "status": "current",
+   "source": "https://ncase.me/loopy/",
+   "verified": "2026-12-10",
+   "note": "Visual source (simulation), quality rated high."
+  },
+  {
+   "id": "ncase-evolution-of-trust",
+   "title": "The Evolution of Trust",
+   "provider": "Nicky Case",
+   "url": "https://ncase.me/trust/",
+   "type": "game",
+   "cost": "free",
+   "visual": true,
+   "why": "Play repeated trust games against different strategies, then run tournaments and change payoffs and mistake rates to see when cooperation survives.",
+   "gaps": "Game theory, not AI trust; useful for stakeholder and partner dynamics. About 30 minutes.",
+   "status": "current",
+   "source": "https://ncase.me/trust/",
+   "verified": "2026-12-10",
+   "note": "Visual source (game), quality rated high."
+  },
+  {
+   "id": "survival-of-the-best-fit",
+   "title": "Survival of the Best Fit",
+   "provider": "Gabor Csapo, Jihyun Kim, Miha Klasinc, Alia ElKattan (Mozilla Creative Media Award)",
+   "url": "https://www.survivalofthebestfit.com/",
+   "type": "game",
+   "cost": "free",
+   "visual": true,
+   "why": "Run hiring at a growing start-up, hand the job to an AI trained on your past decisions, and watch it reproduce and amplify bias.",
+   "gaps": "About 6 minutes. Funded project from 2019; static site, probably durable but not maintained.",
+   "status": "current",
+   "source": "https://www.survivalofthebestfit.com/",
+   "verified": "2026-12-10",
+   "note": "Visual source (game), quality rated high."
+  },
+  {
+   "id": "clearer-thinking-calibration",
+   "title": "Calibrate Your Judgment | ClearerThinking.org",
+   "provider": "Clearer Thinking",
+   "url": "https://programs.clearerthinking.org/calibrate_your_judgment.html",
+   "type": "game",
+   "cost": "free",
+   "visual": true,
+   "why": "Answer quick questions with a confidence level and see your calibration chart and score improve over rounds.",
+   "gaps": "Free program; may invite an email sign-up to save progress. Alternative: Quantified Intuitions' Estimation Game (free Google sign-in).",
+   "status": "current",
+   "source": "https://programs.clearerthinking.org/calibrate_your_judgment.html",
+   "verified": "2026-12-10",
+   "note": "Visual source (game), quality rated good."
+  },
+  {
+   "id": "arena-ai",
+   "title": "Arena AI: The Official AI Ranking & LLM Leaderboard",
+   "provider": "Arena (formerly LMArena / Chatbot Arena)",
+   "url": "https://arena.ai/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Compare model answers side by side, vote for the better one, and browse the crowd-sourced Elo-style leaderboard.",
+   "gaps": "lmarena.ai now redirects here. The landing page asks you to sign up (free) for chat; the leaderboard is browsable. Shows pairwise human preference in practice, and its limits. Needs a free account for the hands-on parts.",
+   "status": "current",
+   "source": "https://arena.ai/",
+   "verified": "2026-12-10",
+   "note": "Visual source (interactive), quality rated good."
   }
  ],
  "descriptions": {
@@ -1312,6 +5379,23 @@
     "target": "Product-side practitioner, leading where the product owns the risk",
     "purpose": "Turn responsible AI principles into requirements, controls, owners, evidence and monitoring for the products you own."
    }
+  }
+ },
+ "resourcePatch": {
+  "transformer-explainer": {
+   "visual": true
+  },
+  "evanmiller-sample-size": {
+   "visual": true
+  },
+  "sqlbolt": {
+   "visual": true
+  },
+  "artificial-analysis": {
+   "visual": true
+  },
+  "mit-ai-risk-repository": {
+   "visual": true
   }
  }
 }

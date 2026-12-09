@@ -39,6 +39,18 @@ function patchItems(items, patches, label, errors) {
       }
     }
     for (const [field, add] of Object.entries(o.add || {})) n[field] = typeof n[field] === 'string' ? [n[field], ...add].join(' ') : [...(n[field] || []), ...add];
+    if (o.treeRes) {
+      // Attach resources to a topic anywhere in the tree, found by its title.
+      const found = new Set();
+      const walk = (nodes) => nodes.map((t) => {
+        const extra = o.treeRes[t.t];
+        if (extra) found.add(t.t);
+        const next = extra ? { ...t, res: [...(t.res || []), ...extra] } : t;
+        return next.kids ? { ...next, kids: walk(next.kids) } : next;
+      });
+      n.tree = walk(n.tree || []);
+      for (const k of Object.keys(o.treeRes)) if (!found.has(k)) errors.push(`overrides ${x.id}: topic "${k}" not found`);
+    }
     return n;
   });
 }
@@ -74,7 +86,7 @@ export function mergeLadder(cur, lad, ov) {
     }),
     projects: patched.projects,
     competencies: all,
-    resources: [...cur.resources, ...lad.resources, ...(ov?.resources || [])],
+    resources: [...cur.resources, ...lad.resources, ...(ov?.resources || [])].map((r) => (ov?.resourcePatch?.[r.id] ? { ...r, ...ov.resourcePatch[r.id] } : r)),
     rungIds: lad.rungs.map((r) => r.id),
     overrideErrors: patched.errors,
   };
