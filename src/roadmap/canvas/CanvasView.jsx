@@ -58,12 +58,13 @@ function ZoomControls({ onFitAll, onFitPhase, onFitFocus }) {
   );
 }
 
-function Canvas({ ctx, selected, states, visible, currentPhase, inspectorWidth }) {
+function Canvas({ ctx, selected, selectedTopic, states, visible, currentPhase, inspectorWidth }) {
   const { idx, progress, openItem, filters, setFilters } = ctx;
   const rf = useReactFlow();
   const [hover, setHover] = useState(null);
   const [lod, setLod] = useState('near');
-  const topicMode = progress.prefs.topicMode || 'branches';
+  const path = progress.prefs.path || 'all';
+  const detail = progress.prefs.detail?.[path] ?? (path === 'all' ? 1 : 3);
   const showDeps = progress.prefs.deps !== false;
   const filtering = isFiltering(filters);
   const focus = hover || selected;
@@ -75,7 +76,7 @@ function Canvas({ ctx, selected, states, visible, currentPhase, inspectorWidth }
     return () => m.removeEventListener('change', on);
   }, []);
 
-  const layout = useMemo(() => buildLayout(idx, { topicMode, pillars: filters.pillars, narrow, currentPhase }), [idx, topicMode, filters.pillars, narrow, currentPhase]);
+  const layout = useMemo(() => buildLayout(idx, { path, detail, pillars: filters.pillars, narrow, currentPhase }), [idx, path, detail, filters.pillars, narrow, currentPhase]);
   const byId = useMemo(() => new Map(layout.nodes.map((n) => [n.id, n])), [layout]);
   const nextUp = useMemo(() => recommendations(idx, progress, 1)[0]?.id, [idx, progress]);
 
@@ -105,6 +106,12 @@ function Canvas({ ctx, selected, states, visible, currentPhase, inspectorWidth }
     rf.setCenter(n.position.x + (n.width || SIZES.comp) / 2 + shift, n.position.y + (n.height || 100) / 2, { zoom: z, duration: 400 });
   }, [byId, rf, inspectorWidth]);
 
+  // Frame a competency block: the card plus its topics and sub-topic boxes, as large as fits.
+  const fitBlock = useCallback((id, duration = 400) => {
+    const ids = layout.nodes.filter((n) => n.id === id || n.data?.comp === id).map((n) => ({ id: n.id }));
+    if (ids.length) rf.fitView({ nodes: ids, padding: 0.12, maxZoom: 0.95, minZoom: 0.35, duration });
+  }, [layout, rf]);
+
   // Keyboard focus moved to a card: bring it into view if it is outside the visible area.
   const onFocusNode = useCallback((id) => {
     const el = document.querySelector(`.react-flow__node[data-id="${CSS.escape(id)}"]`);
@@ -113,8 +120,8 @@ function Canvas({ ctx, selected, states, visible, currentPhase, inspectorWidth }
     if (area && box && (box.top < area.top + 48 || box.bottom > area.bottom || box.left < area.left || box.right > area.right)) centreOn(id);
   }, [centreOn]);
 
-  const value = useMemo(() => ({ idx, progress, states, rel, visible, filtering, openItem, selected, setHover, nextUp, currentPhase, onFocusNode }),
-    [idx, progress, states, rel, visible, filtering, openItem, selected, nextUp, currentPhase, onFocusNode]);
+  const value = useMemo(() => ({ idx, progress, states, rel, visible, filtering, openItem, selected, selectedTopic, setHover, nextUp, currentPhase, onFocusNode }),
+    [idx, progress, states, rel, visible, filtering, openItem, selected, selectedTopic, nextUp, currentPhase, onFocusNode]);
 
   const fitPhase = useCallback((id, duration = 500) => {
     const b = layout.phaseBounds[id];
@@ -134,17 +141,28 @@ function Canvas({ ctx, selected, states, visible, currentPhase, inspectorWidth }
     if (started.current) return;
     started.current = true;
     setTimeout(() => {
-      if (selected) { setTimeout(() => centreOn(selected, 0.95), 80); return; }
+      if (selected) { setTimeout(() => fitBlock(selected, 0), 80); return; }
+      const target = nextUp && byId.has(nextUp) ? nextUp : layout.nodes.find((n) => n.type === 'comp')?.id;
+      if (target && !narrow) { fitBlock(target, 0); return; }
       const ms = byId.get(`ms-${currentPhase}`);
-      if (ms) rf.setCenter(ms.position.x + ms.width / 2 + (narrow ? 170 : 0), ms.position.y + (narrow ? 400 : 380), { zoom: narrow ? 0.66 : 0.92 });
+      if (narrow) {
+        const first = layout.nodes.find((n) => n.type === 'comp');
+        if (first) rf.setCenter(first.position.x + 120, first.position.y + 160, { zoom: 0.7 });
+      } else if (ms) rf.setCenter(ms.position.x + ms.width / 2, ms.position.y + 380, { zoom: 0.92 });
     }, 0);
-  }, [selected, centreOn, byId, currentPhase, rf, narrow]);
+  }, [selected, fitBlock, nextUp, byId, currentPhase, rf, narrow, layout]);
+
+  useEffect(() => {
+    if (!selectedTopic || !started.current || !byId.has(selectedTopic)) return undefined;
+    const t = setTimeout(() => centreOn(selectedTopic), 80);
+    return () => clearTimeout(t);
+  }, [selectedTopic, centreOn, byId]);
 
   useEffect(() => {
     if (!selected || !started.current) return undefined;
-    const t = setTimeout(() => centreOn(selected), 80); // after the docked inspector has resized the canvas
+    const t = setTimeout(() => fitBlock(selected), 80); // after the docked inspector has resized the canvas
     return () => clearTimeout(t);
-  }, [selected, centreOn]);
+  }, [selected, fitBlock]);
 
   const onMove = useCallback((_, vp) => {
     const next = narrow ? 'near' : vp.zoom < 0.5 ? 'far' : vp.zoom < 0.75 ? 'mid' : 'near';
@@ -155,7 +173,7 @@ function Canvas({ ctx, selected, states, visible, currentPhase, inspectorWidth }
 
   return (
     <div className={s.workspace}>
-      <Sidebar ctx={ctx} states={states} visible={visible} onPhase={fitPhase} onFly={(id) => centreOn(id, 0.95)} currentPhase={currentPhase} />
+      <Sidebar ctx={ctx} states={states} visible={visible} onPhase={fitPhase} onFly={(id) => centreOn(id, 0.95)} currentPhase={currentPhase} path={path} detail={detail} />
       <div className={`${s.canvasArea} ${lod === 'far' ? s.lodFar : lod === 'mid' ? s.lodMid : ''}`}>
         <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
           <defs>
@@ -176,6 +194,7 @@ function Canvas({ ctx, selected, states, visible, currentPhase, inspectorWidth }
             edgesFocusable={false}
             elementsSelectable={false}
             disableKeyboardA11y
+            onlyRenderVisibleElements
             panOnScroll
             panOnDrag
             zoomOnPinch
@@ -195,7 +214,7 @@ function Canvas({ ctx, selected, states, visible, currentPhase, inspectorWidth }
                 className={s.minimap}
                 style={{ width: 200, height: 140 }}
                 nodeBorderRadius={6}
-                nodeColor={(n) => (n.type === 'comp' ? (states[n.id] === 'done' ? '#15803D' : '#B9BCC2') : n.type === 'topic' ? PILLAR_FILL[n.data.pillar] : n.type === 'project' ? '#2446DB' : n.type === 'leaf' ? 'transparent' : '#14161B')}
+                nodeColor={(n) => (n.type === 'comp' ? (states[n.id] === 'done' ? '#15803D' : '#8E939C') : n.type === 'topic' ? PILLAR_FILL[n.data.pillar] : n.type === 'project' ? '#2446DB' : n.type === 'tnode' ? '#CFCFC8' : '#14161B')}
                 maskColor="rgba(120, 124, 132, 0.18)"
                 ariaLabel="Minimap of the whole roadmap"
               />

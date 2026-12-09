@@ -40,7 +40,24 @@ export function indexCurriculum(cur) {
     if (!list.includes(p)) list.push(p);
   }
   for (const list of projectsOf.values()) list.sort();
-  return { ...cur, byId, resById, projById, dependents, usedBy, projectsOf };
+  // Topic trees: every node gets its competency, parent, depth and the resources that teach it
+  // (its own, or inherited from the nearest ancestor). resTopics is the reverse index.
+  const topicById = new Map();
+  const resTopics = new Map(cur.resources.map((r) => [r.id, []]));
+  for (const c of cur.competencies) {
+    const tree = c.tree?.length ? c.tree : (c.topics || []).map((t) => ({ t, type: 'concept', id: `${c.id}/${t.toLowerCase().replace(/[^a-z0-9]+/g, '-')}` }));
+    c.treeResolved = tree;
+    const walk = (list, depth, parent, inherited) => {
+      for (const n of list) {
+        const res = n.res?.length ? n.res : inherited;
+        topicById.set(n.id, { ...n, comp: c.id, depth, parent, resolvedRes: res, own: Boolean(n.res?.length) });
+        for (const r of n.res || []) resTopics.get(r.id)?.push(n.id);
+        if (n.kids?.length) walk(n.kids, depth + 1, n.id, res);
+      }
+    };
+    walk(tree, 1, null, c.learn.filter((l) => l.tier === 'core').map((l) => ({ id: l.res, s: l.use })));
+  }
+  return { ...cur, byId, resById, projById, dependents, usedBy, projectsOf, topicById, resTopics };
 }
 
 export const statusOf = (progress, id) => progress.comps[id]?.status || 'not-started';

@@ -72,6 +72,7 @@ Built by `node resume/build.mjs` from `src/content`; never edit the PDFs or the 
 - **Rejected:** dark backgrounds with neon and terminal styling (July 2026); the "Quiet Gallery" serif direction (superseded); a card-heavy About redesign (November 2026).
 - **Current direction, "Launch":** warm near-white, one cobalt accent (#2446DB), Schibsted Grotesk and Inter, a dark mode, and the rope agent on every page.
 - When a design misses, offer two or three distinct directions with previews and let him pick.
+- **/roadmap detail (9 Dec 2026):** he wants roadmap.sh granularity: every concept, skill, tool and standard as its own node, in levels and sub-levels, never grouped under a resource. He dislikes anything shrunk to fit when there is room: size nodes to their text, use the space, and open at a readable zoom. Each pillar has its own path as well as the combined map, and resources and topics link both ways.
 - **/roadmap main screen (9 Dec 2026):** a plain grid of cards read as weak. He wants a visual, roadmap.sh-style map at enterprise quality: easy to see, walk through and understand. He picked the vertical spine (phases as milestones, pillars as topics, competencies branching left and right, projects as checkpoints) over a swimlane flow and a guided stepper.
 - Take inspiration from tools he uses (Azure DevOps boards, for example) but never copy their content or any employer data.
 

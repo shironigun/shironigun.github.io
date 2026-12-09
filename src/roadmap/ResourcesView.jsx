@@ -1,20 +1,22 @@
 import { useMemo, useState } from 'react';
 import { currentPhase } from './logic';
 import { TIER_NAME } from './ui';
-import { Select } from './controls';
+import { Select, Segmented } from './controls';
+import ResourceMap from './canvas/ResourceMap';
 import v from './Views.module.css';
 
 const TIER_RANK = { core: 0, recommended: 1, optional: 2, alternative: 3 };
 const COST = { free: 'Free', pro: 'Pro', paid: 'Paid' };
 
 // Resources as a data table: one toolbar, sticky header, filters for what matters now.
-export default function ResourcesView({ ctx }) {
+export default function ResourcesView({ ctx, states }) {
   const { idx, progress, openItem } = ctx;
   const [q, setQ] = useState('');
   const [scope, setScope] = useState(progress.focus.length ? 'focus' : 'phase');
   const [cost, setCost] = useState('');
   const [tier, setTier] = useState('');
   const [done, setDone] = useState('');
+  const [mode, setMode] = useState('map');
   const phase = currentPhase(idx, progress);
 
   const rows = useMemo(() => idx.resources.map((r) => {
@@ -40,12 +42,13 @@ export default function ResourcesView({ ctx }) {
   rows.forEach(({ r }) => { counts[r.cost] += 1; });
 
   return (
-    <div className={v.page}>
+    <div className={`${v.page} ${mode === 'map' ? v.pageWide : ''}`}>
       <header className={v.pageHead}>
         <div>
           <h1 className={v.pageTitle}>Resources</h1>
-          <p className={v.pageSub}>{rows.length} resources: {counts.free} free, {counts.pro} in DeepLearning.AI Pro, {counts.paid} paid. Core items are always free or Pro; paid ones are optional and name a free alternative.</p>
+          <p className={v.pageSub}>{rows.length} resources: {counts.free} free, {counts.pro} in DeepLearning.AI Pro, {counts.paid} paid. On the map, each resource fans out into the topics, skills and tools it teaches; open a topic to see every resource that covers it.</p>
         </div>
+        <Segmented label="View" value={mode} onChange={setMode} options={[{ value: 'map', label: 'Map' }, { value: 'table', label: 'Table' }]} />
       </header>
       <div className={v.toolbarRow} role="search">
         <label className={v.toolbarSearch}>
@@ -58,7 +61,7 @@ export default function ResourcesView({ ctx }) {
         <Select compact hideLabel label="Completed" value={done} onChange={setDone} options={[{ value: '', label: 'Done or not' }, { value: 'no', label: 'Not completed' }, { value: 'yes', label: 'Completed' }]} />
         <span className={v.toolbarCount} role="status">{list.length} shown</span>
       </div>
-      {list.length === 0 ? (
+      {mode === 'map' ? <ResourceMap ctx={ctx} scope={scope} cost={cost} states={states} /> : list.length === 0 ? (
         <div className={v.emptyBox}>
           <p className={v.emptyTitle}>No resources match</p>
           <p>{scope === 'focus' && !progress.focus.length ? 'Nothing is in your focus yet.' : 'Try fewer filters.'}</p>

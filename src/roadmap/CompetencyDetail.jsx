@@ -30,6 +30,24 @@ export function StepTracker({ steps, compact }) {
   );
 }
 
+const TYPE_TAG = { skill: 'Skill', tool: 'Tool', framework: 'Framework', standard: 'Standard', law: 'Law', practice: 'Practice' };
+function TreeList({ list, progress, openItem, depth = 1 }) {
+  return (
+    <ul className={`${v.tree} ${depth > 1 ? v.treeSub : ''}`}>
+      {list.map((n) => (
+        <li key={n.id}>
+          <button type="button" className={v.treeItem} onClick={() => openItem('t', n.id)}>
+            {progress.topics?.[n.id] ? <span className={v.treeDone} aria-label="learned">✓</span> : <span className={v.treeDot} aria-hidden="true" />}
+            <span>{n.t}</span>
+            {TYPE_TAG[n.type] && <span className={v.chipType}>{TYPE_TAG[n.type]}</span>}
+          </button>
+          {n.kids?.length > 0 && <TreeList list={n.kids} progress={progress} openItem={openItem} depth={depth + 1} />}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function CompetencyDetail({ ctx, id, back }) {
   const { idx, progress, openItem } = ctx;
   const c = idx.byId.get(id);
@@ -139,7 +157,12 @@ export default function CompetencyDetail({ ctx, id, back }) {
             <p>{c.why}</p>
             <h3 className={v.h3}>You will be able to</h3>
             <ul className={v.list}>{c.outcomes.map((o) => <li key={o}>{o}</li>)}</ul>
-            {c.topics?.length > 0 && (<><h3 className={v.h3}>Topics</h3><div className={v.topicTags}>{c.topics.map((t) => <span key={t}>{t}</span>)}</div></>)}
+            {c.treeResolved?.length > 0 && (
+              <>
+                <h3 className={v.h3}>Topics, skills and tools</h3>
+                <TreeList list={c.treeResolved} progress={progress} openItem={openItem} />
+              </>
+            )}
             {c.levels && <p className={v.muted}>Built up over time: {Object.entries(c.levels).map(([ph, lv]) => `L${lv} by the end of phase ${ph}`).join(', ')}, L{c.target} at the end.</p>}
           </>
         )}

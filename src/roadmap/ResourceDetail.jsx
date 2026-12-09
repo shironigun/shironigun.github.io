@@ -39,6 +39,29 @@ export default function ResourceDetail({ ctx, id, back }) {
         <p>{r.why}</p>
         {r.gaps && (<><h3 className={v.h3}>What it does not cover</h3><p>{r.gaps}</p></>)}
         {r.note && <div className={v.lockNote} role="note"><p><strong>Note:</strong> {r.note}</p></div>}
+        {(() => {
+          const ts = (idx.resTopics.get(id) || []).map((x) => idx.topicById.get(x)).filter(Boolean);
+          if (!ts.length) return null;
+          const by = new Map();
+          for (const t of ts) { if (!by.has(t.comp)) by.set(t.comp, []); by.get(t.comp).push(t); }
+          return (
+            <>
+              <h3 className={v.h3}>What it teaches <span className={v.count}>{ts.length} topics, skills and tools</span></h3>
+              {[...by.entries()].map(([comp, list]) => (
+                <div key={comp} className={v.teachGroup}>
+                  <p className={v.teachComp}><button type="button" className={v.linkBtn} onClick={() => openItem('c', comp)}>{comp} · {idx.byId.get(comp).title}</button></p>
+                  <div className={v.chips}>
+                    {list.map((t) => (
+                      <button key={t.id} type="button" className={v.topicChip} onClick={() => openItem('t', t.id)} title={t.res?.find((x) => x.id === id)?.s || ''}>
+                        {progress.topics?.[t.id] && <span aria-hidden="true">✓ </span>}{t.t}{t.type !== 'concept' && <span className={v.chipType}>{t.type}</span>}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </>
+          );
+        })()}
         <h3 className={v.h3}>Used for</h3>
         <ul className={v.useList}>
           {uses.map((u) => (

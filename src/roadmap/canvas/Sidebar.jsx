@@ -25,7 +25,10 @@ function Section({ title, children, defaultOpen = true }) {
   );
 }
 
-export default function Sidebar({ ctx, states, visible, onPhase, onFly, currentPhase }) {
+const PATHS = [{ value: 'all', label: 'Combined' }, { value: 'PM', label: 'Product' }, { value: 'AI', label: 'Applied AI' }, { value: 'EV', label: 'Evaluation' }, { value: 'GV', label: 'Governance' }];
+const DETAIL = [{ value: '0', label: 'Competencies' }, { value: '1', label: 'Main topics' }, { value: '3', label: 'Every level' }];
+
+export default function Sidebar({ ctx, states, visible, onPhase, onFly, currentPhase, path, detail }) {
   const { idx, progress, filters: f, setFilters, openItem, openSearch } = ctx;
   const [collapsed, setCollapsed] = useState(() => window.matchMedia('(max-width: 900px)').matches);
   const set = (patch) => setFilters({ ...f, ...patch });
@@ -50,6 +53,28 @@ export default function Sidebar({ ctx, states, visible, onPhase, onFly, currentP
             <p className={s.statsLine}>{all.demonstrated} of {all.total} demonstrated · Phase {currentPhase} of {idx.phases.length}</p>
             <div className={s.meter} role="img" aria-label={`${all.demonstrated} of ${all.total} demonstrated`}><span style={{ width: `${(all.demonstrated / all.total) * 100}%` }} /></div>
             <p className={s.statsSub}>About {idx.meta.hours.toLocaleString()} h in total · {idx.meta.months} months at 13-20 h a week</p>
+          </div>
+
+          <div className={s.pathBox}>
+            <p className={s.pathLabel}>Path</p>
+            <div className={s.pathGrid} role="radiogroup" aria-label="Roadmap path">
+              {PATHS.map((p) => (
+                <button key={p.value} type="button" role="radio" aria-checked={path === p.value} tabIndex={path === p.value ? 0 : -1}
+                  className={`${s.pathBtn} ${p.value !== 'all' ? s['p_' + p.value] : ''}`}
+                  onClick={() => update((d) => { d.prefs.path = p.value; })}
+                  onKeyDown={(e) => {
+                    if (!['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+                    e.preventDefault();
+                    const i = PATHS.findIndex((x) => x.value === path);
+                    const n = PATHS[(i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : PATHS.length - 1)) % PATHS.length];
+                    update((d) => { d.prefs.path = n.value; });
+                  }}>
+                  {p.value !== 'all' && <span className={s.pillarBarV} aria-hidden="true" />}{p.label}
+                </button>
+              ))}
+            </div>
+            <Segmented label="Detail" value={String(detail)} onChange={(v) => update((d) => { d.prefs.detail = { ...(d.prefs.detail || {}), [path]: Number(v) }; })} options={DETAIL} />
+            <p className={s.sideNote}>{path === 'all' ? 'All four pillars and the shared foundations, phase by phase.' : 'This pillar on its own, with the shared foundations it builds on. Sections are its skill groups.'}</p>
           </div>
 
           <button type="button" className={s.searchBtn} onClick={openSearch}>
@@ -143,8 +168,6 @@ export default function Sidebar({ ctx, states, visible, onPhase, onFly, currentP
           )}
 
           <Section title="Display" defaultOpen={false}>
-            <Segmented label="Topics" value={progress.prefs.topicMode || 'branches'} onChange={(v) => update((d) => { d.prefs.topicMode = v; })}
-              options={[{ value: 'branches', label: 'As branches' }, { value: 'inline', label: 'In cards' }, { value: 'hidden', label: 'Hidden' }]} />
             <Switch checked={progress.prefs.deps !== false} onChange={(v) => update((d) => { d.prefs.deps = v; })}>Draw dependency lines on hover</Switch>
             <p className={s.sideNote}>Prefer a list? Use <button type="button" className="link-quiet" onClick={() => update((d) => { d.prefs.layout = 'grid'; })}>the list layout</button>, which suits screen readers.</p>
           </Section>

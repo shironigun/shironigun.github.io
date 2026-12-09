@@ -32,8 +32,8 @@ const INSPECTOR = 520;
 function readUrl() {
   const q = new URLSearchParams(window.location.search);
   const view = VIEWS.some((x) => x.id === q.get('view')) ? q.get('view') : q.get('c') ? 'map' : 'today';
-  const open = q.get('c') ? { kind: 'c', id: q.get('c') } : q.get('p') ? { kind: 'p', id: q.get('p') } : q.get('r') ? { kind: 'r', id: q.get('r') } : null;
-  const valid = open && ((open.kind === 'c' && idx.byId.has(open.id)) || (open.kind === 'p' && idx.projById.has(open.id)) || (open.kind === 'r' && idx.resById.has(open.id)));
+  const open = q.get('c') ? { kind: 'c', id: q.get('c') } : q.get('p') ? { kind: 'p', id: q.get('p') } : q.get('r') ? { kind: 'r', id: q.get('r') } : q.get('t') ? { kind: 't', id: q.get('t') } : null;
+  const valid = open && ((open.kind === 'c' && idx.byId.has(open.id)) || (open.kind === 'p' && idx.projById.has(open.id)) || (open.kind === 'r' && idx.resById.has(open.id)) || (open.kind === 't' && idx.topicById.has(open.id)));
   return { view, open: valid ? open : null };
 }
 
@@ -47,7 +47,7 @@ function writeUrl({ view, open }, push) {
 }
 
 const EMPTY_FILTERS = { q: '', pillars: [], priority: '', target: '', state: '', phase: '' };
-const titleOf = (o) => (o.kind === 'c' ? idx.byId.get(o.id)?.title : o.kind === 'p' ? idx.projById.get(o.id)?.name : idx.resById.get(o.id)?.title);
+const titleOf = (o) => (o.kind === 'c' ? idx.byId.get(o.id)?.title : o.kind === 'p' ? idx.projById.get(o.id)?.name : o.kind === 't' ? idx.topicById.get(o.id)?.t : idx.resById.get(o.id)?.title);
 
 export default function RoadmapRoute() {
   const progress = useProgress();
@@ -97,6 +97,7 @@ export default function RoadmapRoute() {
   const phase = currentPhase(idx, progress);
   const canvas = loc.view === 'map' && progress.prefs.layout !== 'grid';
   const selected = loc.open?.kind === 'c' ? loc.open.id : null;
+  const selectedTopic = loc.open?.kind === 't' ? loc.open.id : null;
   const docked = wide && Boolean(loc.open);
 
   // Keyboard shortcuts: / or Ctrl K search; T M P R switch views (not while typing).
@@ -114,7 +115,7 @@ export default function RoadmapRoute() {
 
   const onPick = (r) => {
     setSearch(false);
-    if (r.kind === 'c') go({ view: 'map', open: { kind: 'c', id: r.id } });
+    if (r.kind === 'c' || r.kind === 't') go({ view: 'map', open: { kind: r.kind, id: r.id } });
     else openItem(r.kind, r.id);
   };
 
@@ -126,10 +127,10 @@ export default function RoadmapRoute() {
         <div className={`${v.body} ${docked ? v.bodyDocked : ''}`} style={{ '--inspector': `${INSPECTOR}px` }}>
           <main id="roadmap-main" tabIndex={-1} className={canvas ? v.mainCanvas : v.main}>
             {loc.view === 'today' && <TodayView ctx={ctx} />}
-            {canvas && <CanvasView ctx={ctx} selected={selected} states={states} visible={visible} currentPhase={phase} inspectorWidth={0} />}
+            {canvas && <CanvasView ctx={ctx} selected={selected} selectedTopic={selectedTopic} states={states} visible={visible} currentPhase={phase} inspectorWidth={0} />}
             {loc.view === 'map' && !canvas && <MapView ctx={ctx} selected={selected} />}
             {loc.view === 'projects' && <ProjectsView ctx={ctx} />}
-            {loc.view === 'resources' && <ResourcesView ctx={ctx} />}
+            {loc.view === 'resources' && <ResourcesView ctx={ctx} states={states} />}
           </main>
           <Drawer ctx={ctx} open={loc.open} onClose={close} docked={docked} back={back} />
         </div>

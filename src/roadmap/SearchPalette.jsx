@@ -26,15 +26,14 @@ export default function SearchPalette({ ctx, onClose, onPick }) {
     const out = [];
     for (const c of idx.competencies) {
       if (hit(`${c.id} ${c.title} ${c.group}`)) out.push({ kind: 'c', id: c.id, group: 'Competencies', title: c.title, sub: `${c.id} · ${pillarName(idx, c.pillar)} · Phase ${c.phase}` });
-      else {
-        const t = (c.topics || []).find((x) => hit(x));
-        if (t) out.push({ kind: 'c', id: c.id, group: 'Topics', title: t, sub: `in ${c.title} (${c.id})` });
-      }
+    }
+    for (const t of idx.topicById.values()) {
+      if (hit(t.t)) out.push({ kind: 't', id: t.id, group: 'Topics, skills and tools', title: t.t, sub: `${t.type === 'concept' ? 'Topic' : t.type[0].toUpperCase() + t.type.slice(1)} in ${idx.byId.get(t.comp).title}` });
     }
     for (const p of idx.projects) if (hit(`${p.id} ${p.name} ${p.summary}`)) out.push({ kind: 'p', id: p.id, group: 'Projects', title: p.name, sub: `Project ${p.id.slice(1)} · Phase ${p.phase}` });
     for (const r of idx.resources) if (hit(`${r.title} ${r.provider}`)) out.push({ kind: 'r', id: r.id, group: 'Resources', title: r.title, sub: `${r.provider} · ${r.cost === 'free' ? 'Free' : r.cost === 'pro' ? 'DeepLearning.AI Pro' : 'Paid'}` });
-    const order = ['Competencies', 'Topics', 'Projects', 'Resources'];
-    return out.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group)).slice(0, 40);
+    const order = ['Competencies', 'Topics, skills and tools', 'Projects', 'Resources'];
+    return out.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group)).slice(0, 60);
   }, [q, idx, progress.focus]);
 
   useEffect(() => setActive(0), [q]);

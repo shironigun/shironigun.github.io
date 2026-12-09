@@ -56,7 +56,7 @@ const TopicNode = memo(({ data }) => {
   return (
     <div className={`${s.topic} ${s[`p_${data.pillar}`]} ${(rel || filtering) ? s.dimSoft : ''}`} style={{ width: data.w }}>
       <Handles />
-      <span className={s.topicName}>{pillarName(idx, data.pillar)}</span>
+      <span className={s.topicName}>{data.label || pillarName(idx, data.pillar)}</span>
       <span className={s.topicCount}>{done}/{data.ids.length}</span>
     </div>
   );
@@ -72,7 +72,7 @@ const CompNode = memo(({ data }) => {
   const focus = progress.focus.includes(c.id);
   const relText = r === 'needs' ? ' Required first.' : r === 'helps' ? ' Helps first.' : r === 'unlocks' ? ' Unlocked by the focused competency.' : '';
   return (
-    <div className={`${s.compWrap} ${s[`p_${c.pillar}`]} ${dim ? s.dim : ''}`} style={{ width: 280 }}>
+    <div className={`${s.compWrap} ${s[`p_${c.pillar}`]} ${dim ? s.dim : ''}`} style={{ width: 320 }}>
       <Handles />
       {(focus || nextUp === c.id) && <span className={`${s.flag} ${focus ? s.flagFocus : s.flagNext}`}>{focus ? 'In focus' : 'Next up'}</span>}
       <button
@@ -104,24 +104,76 @@ const CompNode = memo(({ data }) => {
   );
 });
 
-const LeafNode = memo(({ data }) => {
-  const { states, rel, visible, filtering, openItem, setHover } = useContext(CanvasContext);
-  const done = states[data.comp] === 'done';
+const TYPE_TAG = { skill: 'Skill', tool: 'Tool', framework: 'Framework', standard: 'Standard', law: 'Law', practice: 'Practice' };
+
+// A node of a competency's topic tree (or a competency group on the resources map).
+const TNode = memo(({ data }) => {
+  const { idx, progress, states, rel, visible, filtering, openItem, setHover, selectedTopic } = useContext(CanvasContext);
+  const t = data.topic ? idx.topicById.get(data.topic) : null;
+  const label = data.label || t?.t || '';
+  const done = data.topic ? Boolean(progress.topics?.[data.topic]) || states[data.comp] === 'done' : false;
   const dim = (filtering && !visible.has(data.comp)) || (rel && !rel[data.comp]);
+  const tag = t?.type && TYPE_TAG[t.type];
+  const open = () => (data.topic ? openItem('t', data.topic) : openItem('c', data.comp));
   return (
-    <div className={`${s.leafWrap} ${s[`p_${data.pillar}`]} ${dim ? s.dim : ''}`} style={{ width: 216 }}>
+    <div className={[s.tWrap, s['p_' + data.pillar], dim ? s.dim : ''].join(' ')} style={{ width: data.w }}>
       <Handles />
       <button
         type="button"
         tabIndex={-1}
-        aria-hidden="true"
-        className={`${s.leaf} ${done ? s.leafDone : ''} ${data.side === 'left' ? s.leafLeft : ''}`}
-        onClick={() => openItem('c', data.comp)}
+        className={[s.tnode, s['d' + data.depth], data.group ? s.tGroup : '', done ? s.tDone : '', data.side === 'left' ? s.tLeft : '', selectedTopic && selectedTopic === data.topic ? s.tSelected : ''].join(' ')}
+        onClick={open}
         onMouseEnter={() => setHover(data.comp)}
         onMouseLeave={() => setHover(null)}
-        title={data.text}
+        aria-label={label + (tag ? ', ' + tag : '') + (done ? ', done' : '')}
       >
-        <span className={s.leafText}>{data.text}</span>
+        {tag && <span className={[s.tTag, s['tag_' + t.type]].join(' ')}>{tag}</span>}
+        <span className={s.tText}>{label}</span>
+        {done && <span className={s.tCheck} aria-hidden="true">✓</span>}
+      </button>
+    </div>
+  );
+});
+
+// A main topic's sub-topics as one box of chips (level 2 chips, level 3 as smaller chips after them).
+const TCluster = memo(({ data }) => {
+  const { progress, states, rel, visible, filtering, openItem, setHover, selectedTopic } = useContext(CanvasContext);
+  const dim = (filtering && !visible.has(data.comp)) || (rel && !rel[data.comp]);
+  const compDone = states[data.comp] === 'done';
+  return (
+    <div className={[s.cWrap, s['p_' + data.pillar], dim ? s.dim : ''].join(' ')} style={{ width: data.w, height: data.h }}>
+      <Handles />
+      <div className={[s.cluster, data.side === 'left' ? s.clusterLeft : ''].join(' ')} onMouseEnter={() => setHover(data.comp)} onMouseLeave={() => setHover(null)}>
+        {data.items.map((it) => {
+          const tag = TYPE_TAG[it.type];
+          const done = compDone || Boolean(progress.topics?.[it.id]);
+          return (
+            <button key={it.id} type="button" tabIndex={-1} style={{ width: it.w }}
+              className={[s.chip, it.depth === 3 ? s.chip3 : s.chip2, done ? s.chipDone : '', selectedTopic === it.id ? s.tSelected : ''].join(' ')}
+              onClick={() => openItem('t', it.id)} title={it.t} aria-label={it.t + (tag ? ', ' + tag : '') + (done ? ', done' : '')}>
+              {tag && <span className={[s.tTag, s['tag_' + it.type]].join(' ')}>{tag}</span>}
+              <span className={s.chipText}>{it.t}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+});
+
+// A resource on the resources map: it fans out into the topics it teaches.
+const ResourceNode = memo(({ data }) => {
+  const { idx, progress, openItem } = useContext(CanvasContext);
+  const r = idx.resById.get(data.res);
+  const done = Boolean(progress.resources[r.id]);
+  const cost = r.cost === 'free' ? 'Free' : r.cost === 'pro' ? 'DeepLearning.AI Pro' : r.price ? 'Paid · ' + r.price : 'Paid';
+  return (
+    <div className={s.resWrap} style={{ width: data.w }}>
+      <Handles />
+      <button type="button" className={[s.resNode, done ? s.resNodeDone : ''].join(' ')} onClick={() => openItem('r', r.id)}>
+        <span className={s.resKind}>{r.type} · {cost}{done ? ' · completed' : ''}</span>
+        <span className={s.resTitle}>{r.title}</span>
+        <span className={s.resMeta}>{r.provider} · teaches {data.count} topic{data.count === 1 ? '' : 's'}</span>
       </button>
     </div>
   );
@@ -162,4 +214,4 @@ const DestinationNode = memo(({ data }) => {
   );
 });
 
-export const nodeTypes = { milestone: MilestoneNode, topic: TopicNode, comp: CompNode, leaf: LeafNode, project: ProjectNode, destination: DestinationNode };
+export const nodeTypes = { milestone: MilestoneNode, topic: TopicNode, comp: CompNode, tnode: TNode, tcluster: TCluster, resource: ResourceNode, project: ProjectNode, destination: DestinationNode };

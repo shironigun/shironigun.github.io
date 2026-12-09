@@ -13,11 +13,12 @@ const empty = () => ({
   curriculum: null,
   comps: {},
   resources: {},
+  topics: {},
   projects: {},
   focus: [],
   sessions: [],
   pillarBaseline: {},
-  prefs: { dls: 'selective', layout: 'canvas', deps: true, topicMode: 'branches', helpSeen: false },
+  prefs: { dls: 'selective', layout: 'canvas', deps: true, topicMode: 'branches', helpSeen: false, path: 'all', detail: {} },
   meta: { onboarded: false, weeklyHours: 15, lastExported: null },
   archived: {},
   updated: null,
@@ -51,6 +52,10 @@ export function sanitize(raw, cur) {
   }
   for (const [id, e] of Object.entries(raw.archived || {})) if (!out.comps[id] && !compIds.has(id)) out.archived[id] = e;
   for (const [id, v] of Object.entries(raw.resources || {})) if (resIds.has(id) && v === true) out.resources[id] = true;
+  const topicIds = new Set();
+  const walk = (list) => { for (const n of list || []) { if (n.id) topicIds.add(n.id); walk(n.kids); } };
+  cur.competencies.forEach((c) => walk(c.tree));
+  for (const [id, v] of Object.entries(raw.topics || {})) if (v === true && topicIds.has(id)) out.topics[id] = true;
   for (const [id, e] of Object.entries(raw.projects || {})) {
     if (!projIds.has(id) || !e) continue;
     out.projects[id] = {
@@ -72,6 +77,8 @@ export function sanitize(raw, cur) {
   out.prefs.deps = raw.prefs?.deps !== false;
   out.prefs.topicMode = ['branches', 'inline', 'hidden'].includes(raw.prefs?.topicMode) ? raw.prefs.topicMode : 'branches';
   out.prefs.helpSeen = raw.prefs?.helpSeen === true;
+  out.prefs.path = ['all', 'PM', 'AI', 'EV', 'GV'].includes(raw.prefs?.path) ? raw.prefs.path : 'all';
+  for (const [k, v] of Object.entries(raw.prefs?.detail || {})) if (['all', 'PM', 'AI', 'EV', 'GV'].includes(k) && [0, 1, 3].includes(v)) out.prefs.detail[k] = v;
   out.meta.onboarded = raw.meta?.onboarded === true;
   out.meta.weeklyHours = Number.isFinite(raw.meta?.weeklyHours) ? Math.min(40, Math.max(2, Math.round(raw.meta.weeklyHours))) : 15;
   out.meta.lastExported = iso(raw.meta?.lastExported);

@@ -283,4 +283,81 @@
 
 /* React Flow sets pointer-events: none on nodes that are neither draggable nor selectable.
    Cards, topic leaves, projects and pillar hubs must stay clickable and hoverable. */
-:global(.react-flow__node-comp), :global(.react-flow__node-leaf), :global(.react-flow__node-project) { pointer-events: all !important; cursor: pointer; }
+:global(.react-flow__node-comp), :global(.react-flow__node-tnode), :global(.react-flow__node-tcluster), :global(.react-flow__node-resource), :global(.react-flow__node-project) { pointer-events: all !important; cursor: pointer; }
+
+/* ─── v4: bigger, roomier, every topic as a node ─── */
+.comp { padding: 16px 16px 14px; gap: 10px; }
+.compTitle { font-size: 16px; line-height: 22px; -webkit-line-clamp: 3; }
+.compMeta { font-size: 13px; }
+.topic { height: 48px; font-size: 16px; padding: 0 14px 0 18px; }
+.msName { font-size: 30px; }
+
+.tWrap { transition: opacity 0.18s; }
+.tnode {
+  width: 100%; height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 500; color: var(--ink); text-align: left; white-space: nowrap;
+  background: var(--card); border: 1px solid color-mix(in srgb, var(--pc) 34%, var(--card-line)); transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.tnode:hover { border-color: var(--pc); background: color-mix(in srgb, var(--pc) 7%, var(--card)); }
+.tnode:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.d1 { font-weight: 600; background: color-mix(in srgb, var(--pc) 9%, var(--card)); border-color: color-mix(in srgb, var(--pc) 45%, var(--card-line)); }
+.d2 { font-size: 13.5px; }
+.d3 { font-size: 13px; color: var(--graphite); background: var(--paper); border-style: dashed; }
+.tGroup { font-weight: 700; background: color-mix(in srgb, var(--pc) 14%, var(--card)); border-color: var(--pc); }
+.tLeft { flex-direction: row-reverse; text-align: right; }
+.tText { overflow: visible; }
+.tDone { background: color-mix(in srgb, var(--rm-ok) 10%, var(--card)); border-color: color-mix(in srgb, var(--rm-ok) 45%, transparent); }
+.tCheck { color: var(--rm-ok); font-weight: 800; }
+.tSelected { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--cobalt); }
+.tTag { flex: none; font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; background: var(--sunken); color: var(--graphite); }
+.tag_tool { background: #E6F0EE; color: #0F5F58; }
+.tag_framework { background: #EEF1FD; color: #1A33A6; }
+.tag_standard { background: #EEF2F6; color: #2F4A63; }
+.tag_law { background: #FDF3E3; color: #7A4A00; }
+.tag_practice { background: #F1F1EC; color: #4E525A; }
+.tag_skill { background: #EAF4EE; color: #13633F; }
+:global(:root[data-theme='dark']) .tag_tool { background: rgba(79, 209, 192, 0.16); color: #7FE0D2; }
+:global(:root[data-theme='dark']) .tag_framework { background: rgba(143, 163, 255, 0.18); color: #B4C2FF; }
+:global(:root[data-theme='dark']) .tag_standard { background: rgba(127, 196, 224, 0.16); color: #A8D8EE; }
+:global(:root[data-theme='dark']) .tag_law { background: rgba(232, 168, 78, 0.16); color: #F2C487; }
+:global(:root[data-theme='dark']) .tag_practice, :global(:root[data-theme='dark']) .tag_skill { background: rgba(255, 255, 255, 0.08); color: #D5D8DE; }
+:global(.rm-tline .react-flow__edge-path) { stroke-width: 1.3; opacity: 0.55; }
+:global(.rm-d2 .react-flow__edge-path), :global(.rm-d3 .react-flow__edge-path) { opacity: 0.4; stroke-dasharray: 3 3; }
+
+.resWrap { position: relative; }
+.resNode {
+  width: 100%; height: 132px; display: grid; gap: 6px; align-content: center; padding: 14px 18px; border-radius: 12px; cursor: pointer;
+  font: inherit; text-align: left; color: var(--ink); background: var(--card); border: 2px solid var(--cobalt);
+}
+.resNode:hover { background: var(--cobalt-wash); }
+.resNode:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+.resNodeDone { border-color: var(--rm-ok); }
+.resKind { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--cobalt-text); }
+.resTitle { font-family: var(--font-display); font-size: 17px; font-weight: 700; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.resMeta { font-size: 13px; color: var(--graphite); }
+.resMapArea { position: relative; height: calc(100dvh - 260px); min-height: 520px; border: 1px solid var(--hairline); border-radius: 12px; overflow: hidden; }
+
+.pathBox { display: grid; gap: 10px; padding: 4px 0 12px; border-bottom: 1px solid var(--hairline); margin-bottom: 4px; }
+.pathLabel { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--graphite); }
+.pathGrid { display: grid; gap: 4px; }
+.pathBtn { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--hairline); background: var(--surface); font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; text-align: left; }
+.pathBtn:hover { border-color: var(--graphite); }
+.pathBtn[aria-checked='true'] { border-color: var(--cobalt); background: var(--cobalt-wash); color: var(--cobalt-text); }
+.pathBtn:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 1px; }
+
+/* Sub-topic boxes */
+.cWrap { transition: opacity 0.18s; }
+.cluster {
+  width: 100%; height: 100%; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; padding: 10px;
+  border-radius: 10px; background: color-mix(in srgb, var(--pc) 5%, var(--paper)); border: 1px solid color-mix(in srgb, var(--pc) 22%, var(--card-line));
+}
+.clusterLeft { justify-content: flex-end; }
+.chip {
+  height: 28px; max-width: 100%; display: inline-flex; align-items: center; gap: 6px; padding: 0 9px; border-radius: 6px; cursor: pointer;
+  font: inherit; color: var(--ink); background: var(--card); border: 1px solid color-mix(in srgb, var(--pc) 30%, var(--card-line)); white-space: nowrap;
+}
+.chip:hover { border-color: var(--pc); background: color-mix(in srgb, var(--pc) 8%, var(--card)); }
+.chip2 { font-size: 13px; font-weight: 500; }
+.chip3 { font-size: 12.5px; color: var(--graphite); border-style: dashed; background: transparent; }
+.chipDone { border-color: color-mix(in srgb, var(--rm-ok) 50%, transparent); background: color-mix(in srgb, var(--rm-ok) 10%, var(--card)); }
+.chipText { overflow: hidden; text-overflow: ellipsis; }
