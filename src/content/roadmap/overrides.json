@@ -142,6 +142,14 @@
       "s": "A 10-step guided course on working with coding agents, from first setup through context files, planning, feedback loops, skills and hooks, review and parallel agents, with progress tracking, self-check questions and per-tool tabs."
      }
     ]
+   },
+   "learnPatch": {
+    "anthropic-academy-claude-code-in-action": {
+     "use": "Lessons 1-4, 7 (GitHub Actions and code review) and 8 (steering long sessions, CLAUDE.md, verification skills, permission modes, verifying unsupervised runs). If it is unavailable when you start, take DeepLearning.AI \"Claude Code: A Highly Agentic Coding Assistant\" instead."
+    },
+    "claude-code-best-practices": {
+     "use": "Write a specific prompt, Brainstorm with Claude first, Keep CLAUDE.md short, Give Claude a check to run, Enforce the rules that can't have exceptions, Change the model and effort, and What you can stop doing"
+    }
    }
   },
   "EV-11": {
@@ -1830,7 +1838,8 @@
   },
   "AI-17": {
    "set": {
-    "hours": 24
+    "hours": 24,
+    "summary": "How generation behaves: why sampled outputs vary, context windows, hallucination, reasoning models and effort settings, model families, open and closed models, quantisation and distillation, and how to steer outputs now that Claude API version 2026-10-21 rejects sampling parameters."
    },
    "replace": {
     "exercise": [
@@ -1852,9 +1861,9 @@
       "use": "Step a toy language model one token at a time while moving temperature, top-k and top-p, and watch which candidates survive and what gets sampled."
      },
      {
-      "res": "bbycroft-llm-viz",
+      "res": "ud-lost-in-the-middle",
       "tier": "visual",
-      "use": "A 3D walk-through of every matrix multiply in nano-GPT, GPT-2 and GPT-3 with a guided, step-by-step narration; you can zoom, pan and step through the full forward pass."
+      "use": "Sweep context length and the needle's position before the exercise's context-position test."
      }
     ],
     "prereqs": [
@@ -1864,6 +1873,12 @@
    "learnPatch": {
     "transformer-explainer": {
      "tier": "visual"
+    },
+    "karpathy-deep-dive-llms": {
+     "use": "Rewatch only the tokenisation, inference and sampling, and hallucination sections (about an hour); you watched the whole video in SF-08."
+    },
+    "ant-thinking-effort": {
+     "use": "Effort levels (low to max; the default differs by model), cost control (max_tokens caps thinking plus answer) and pricing (thinking is billed as output; read usage.output_tokens_details.thinking_tokens). Thinking is adaptive on current models; budget_tokens is legacy."
     }
    },
    "treeRes": {
@@ -1907,6 +1922,9 @@
      {
       "id": "ud-lost-in-the-middle",
       "s": "Sweep context length (4k to 128k) and the needle's position and watch retrieval accuracy dip for facts placed in the middle."
+     },
+     {
+      "id": "hf-tokenizer-playground"
      }
     ],
     "Open-weight vs closed models": [
@@ -1937,18 +1955,48 @@
       "s": "Edit fill-in-the-blank sentences and see the model's ranked predictions shift, revealing learned associations and bias."
      }
     ]
+   },
+   "treeEdit": {
+    "Inference mechanics": {
+     "dropRes": [
+      "bbycroft-llm-viz"
+     ]
+    },
+    "Reasoning models": {
+     "kids": [
+      {
+       "t": "Adaptive thinking",
+       "type": "concept",
+       "id": "AI-17/reasoning-models/adaptive-thinking"
+      }
+     ]
+    },
+    "Open-weight vs closed models": {
+     "dropRes": [
+      "hf-tokenizer-playground"
+     ]
+    }
    }
   },
   "AI-18": {
    "set": {
-    "hours": 20
-   },
-   "replace": {
-    "exercise": [
-     [
-      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
-      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
-     ]
+    "hours": 20,
+    "exercise": "For a fictional use case (classify inbound dealership emails into eight intents and extract appointment requests), build a 100-item labelled set (fictional, or, with your team's agreement, anonymised real emails) and compare three models from at least two providers: a small fast one, a mid-tier one at two effort settings, and the strongest model. Report accuracy with 95% intervals, p95 latency and cost per 1,000 emails from current published prices. Estimate monthly cost for a small and a large dealer group at stated message volumes. Build a router that tries the cheap model first and escalates on failed validation or low confidence, and measure it. Write a two-page recommendation that includes whether RAG or fine-tuning is needed and when to revisit; the fine-tuning part rests on reading and your error analysis, not a trial, and the recommendation says so. A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right.",
+    "outcomes": [
+     "Compare candidate models on your own labelled data with intervals, latency and cost",
+     "Design and measure a router that escalates from a cheap model to a stronger one",
+     "Recommend prompting, RAG or fine-tuning for a use case with evidence",
+     "Set the trigger for revisiting a model choice",
+     "Estimate monthly model cost per tenant at expected volume and set a cost ceiling",
+     "Compare an effort change with a model change on quality, latency and cost"
+    ],
+    "criteria": [
+     "Intervals are reported, and the recommendation claims no difference the intervals do not support",
+     "Costs use published prices from at least two providers, with the date checked, and monthly cost is estimated for a small and a large dealer group at stated volumes",
+     "The router's accuracy and cost are compared with each single model",
+     "The adaptation choice is argued from the error analysis",
+     "The recommendation names a concrete revisit trigger (price change, new model, quality drop)",
+     "The comparison puts one effort change on the same model next to the model change, on the same items"
     ]
    },
    "add": {
@@ -1957,6 +2005,11 @@
       "res": "nb-lora",
       "tier": "visual",
       "use": "Slide the LoRA rank and see how well a low-rank update approximates a full one, then compare trainable parameters and memory for full fine-tuning, LoRA and QLoRA at 1B, 7B and 70B."
+     },
+     {
+      "res": "ant-thinking-effort",
+      "tier": "reference",
+      "use": "Effort levels, as a lever to try before switching models"
      }
     ]
    },
@@ -1974,19 +2027,57 @@
     },
     "openai-pricing": {
      "use": "Per-model input, cached input and output rates, and Batch (owned by PM-14)"
+    },
+    "book-ai-engineering": {
+     "use": "Chapter 4, the Model Selection section (from p. 179), and Chapter 7, When to Finetune (pp. 311-332, including Finetuning and RAG)"
+    }
+   },
+   "treeEdit": {
+    "Reasoning models": {
+     "rename": "Reasoning and effort settings"
+    },
+    "Model tiers": {
+     "kids": [
+      {
+       "t": "Effort settings as a lever",
+       "type": "concept",
+       "id": "AI-18/model-tiers/effort-settings-as-a-lever",
+       "res": [
+        {
+         "id": "ant-thinking-effort"
+        }
+       ]
+      }
+     ]
+    },
+    "Routing and escalation": {
+     "kids": [
+      {
+       "t": "Executor and advisor pattern",
+       "type": "concept",
+       "id": "AI-18/routing-and-escalation/executor-and-advisor-pattern",
+       "res": [
+        {
+         "id": "ant-choose-model"
+        }
+       ]
+      }
+     ]
     }
    }
   },
   "AI-19": {
    "set": {
-    "hours": 26
-   },
-   "replace": {
-    "exercise": [
-     [
-      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
-      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
-     ]
+    "hours": 26,
+    "exercise": "For a fictional dealership assistant that drafts replies to customer emails and SMS, build an eval set of 40 inputs with written pass or fail criteria. Start with a naive prompt and iterate at least three versions (instructions, few-shot examples, structured context from a customer record and policy snippets, ordering), committing each with its rationale and measured pass rate. Test including all 30 policy snippets against only the five most relevant, and write a compaction strategy for a 20-turn conversation. Run the final version on a second provider's model and report its pass rate. Label each failed case with a context failure mode, and write a token budget for the final prompt (system, tools, retrieval, history, output). Write the pass or fail criteria in your rule-per-test rubric format; with your team's agreement, you may use an anonymised real workflow instead. A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right.",
+    "criteria": [
+     "Pass rate rises from the first to the final version on the same eval set, with a per-criterion table",
+     "Every prompt version is in Git with its rationale and score",
+     "The context-size test reports quality and token cost for both variants",
+     "Any criterion that regressed is explained",
+     "A fresh clone reruns the evaluation with one command and reproduces the scores within sampling noise, including the second-provider run",
+     "Each failed case carries a named context failure mode, and the final version has a token budget per context part with measured usage",
+     "The compaction strategy states what is kept, summarised and dropped, and is tested on one long conversation"
     ]
    },
    "add": {
@@ -2016,11 +2107,32 @@
       "s": "Generate tokens with and without a KV cache and watch the recomputation and memory grow, linking cost to context length."
      }
     ]
+   },
+   "treeEdit": {
+    "Context files": {
+     "rename": "Context files (taught in AI-31)"
+    },
+    "CLAUDE.md and AGENTS.md": {
+     "drop": true
+    },
+    "Agent Skills": {
+     "drop": true
+    }
    }
   },
   "AI-20": {
    "set": {
-    "hours": 25
+    "hours": 25,
+    "criteria": [
+     "On a 30-message test set, every output either validates against the schema or ends in an explicit fallback",
+     "Tests simulate a timeout and a 429 and show the retry and fallback paths",
+     "Keys appear nowhere in the repository or logs, and cost and latency are logged per request and summarised per provider and per tenant",
+     "Guardrail tests show card numbers redacted and an invented price blocked",
+     "The app runs at a shareable URL with no secrets in the repository, and a content-moderation check rejects one planted abusive input",
+     "Run logs show both tools called with schema-valid arguments, and a tool error returned as a structured result"
+    ],
+    "evidence": "Repository with the app, tests and a run summary.",
+    "forYou": "You have specified AI features and their acceptance criteria; directing a coding agent to build the extraction, tool-calling and fallback layer and reviewing it shows what those criteria cost to meet and where they break on real-looking messages."
    },
    "replace": {
     "exercise": [
@@ -2038,18 +2150,6 @@
       "Implement tool calling against your own functions behind a provider interface that runs on two providers",
       "Implement tool calling against your own functions"
      ]
-    ],
-    "criteria": [
-     [
-      "On a 30-message test set, every output either validates against the schema or ends in an explicit fallback, on each of two providers",
-      "On a 30-message test set, every output either validates against the schema or ends in an explicit fallback"
-     ]
-    ],
-    "evidence": [
-     [
-      "a run summary per provider",
-      "a run summary"
-     ]
     ]
    },
    "add": {
@@ -2063,6 +2163,11 @@
       "res": "zp-inference-stack",
       "tier": "visual",
       "use": "An exploded 8-layer diagram following one chat request from app and SDK through gateway, batching, prefill/decode, KV cache and GPU and back; take the guided tour or pin any component."
+     },
+     {
+      "res": "streamlit-community-cloud",
+      "tier": "reference",
+      "use": "Deploy your app, Secrets management and Share your app (one private app, shared with named viewers by email), to put the prototype at a restricted URL. Set a spend cap with your model provider."
      }
     ]
    },
@@ -2078,7 +2183,29 @@
       "id": "zp-agent-tool-call",
       "s": "An exploded diagram of one tool call through the agent loop: call emission, schema check, permission, credentials, transport, execution and the observation returned; animated loop plus guided tour."
      }
+    ],
+    "Prototype UI and deployment": [
+     {
+      "id": "streamlit-community-cloud"
+     }
     ]
+   },
+   "learnPatch": {
+    "hf-spaces-overview": {
+     "tier": "optional",
+     "use": "Alternative host: free accounts can deploy a Gradio version on ZeroGPU (up to two Spaces); Docker Spaces for Streamlit, and protected visibility, need a paid plan (checked 2026-12-09)."
+    },
+    "anthropic-academy-claude-api": {
+     "use": "Sections \"Accessing Claude with the API\", \"Tool use\" and \"Features of Claude\": the same course as AI-19, so you take one course end to end. Skip the code in the Temperature lesson: on API version 2026-10-21 temperature returns a 400 error (see AI-17)."
+    }
+   },
+   "treeEdit": {
+    "Deploying to Hugging Face Spaces": {
+     "rename": "Deploying to Streamlit Community Cloud"
+    },
+    "Model parameters": {
+     "rename": "Model parameters (no sampling parameters on API 2026-10-21)"
+    }
    }
   },
   "AI-21": {
@@ -2129,7 +2256,7 @@
      {
       "res": "hnsw-viz",
       "tier": "visual",
-      "use": "Build a layered HNSW graph, drop a query and step through the greedy descent layer by layer, tuning M, efConstruction and efSearch and checking against exact search."
+      "use": "Watch one query descend the layers and compare it with exact search; skip parameter tuning."
      },
      {
       "res": "aiatlas-llm-basics",
@@ -2183,19 +2310,22 @@
       "s": "The measure itself"
      }
     ]
+   },
+   "learnPatch": {
+    "dlai-rag": {
+     "use": "Module 2 (information retrieval and search foundations: BM25, semantic and hybrid search) and Module 3 (retrieval with vector databases, ANN indexes), videos. Videos are free to audit with a free login; labs and graded assignments need DeepLearning.AI Pro; your exercise replaces them."
+    },
+    "pg-textsearch-intro": {
+     "use": "Whole page, for a Postgres keyword baseline next to the BM25 search your coding agent builds (Postgres ranking is not BM25)"
+    }
    }
   },
   "AI-22": {
    "set": {
-    "hours": 24
+    "hours": 24,
+    "exercise": "Build a RAG assistant over about 200 fictional documents for a dealership group (service bulletins, HR policies, sales playbooks, per-branch pricing) with three roles (sales rep, service advisor, dealer principal) and two dealer groups as tenants: metadata-aware chunking, hybrid retrieval with permission pre-filtering, reranking, cited answers, abstention, and an update and delete pipeline. Analyse 40 failed or doubtful answers. A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right. The permission test cases and the failure analysis are yours. Optional stretch: compare single-shot retrieval with an agentic-search variant. This build is the base of P2: keep the corpus, roles and tests."
    },
    "replace": {
-    "exercise": [
-     [
-      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it. The retrieval, permission filtering and evaluation code must be yours.",
-      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right. The permission test cases and the failure analysis are yours."
-     ]
-    ],
     "outcomes": [
      [
       "Build a RAG pipeline with chunking, hybrid retrieval, reranking and cited answers",
@@ -2214,6 +2344,11 @@
       "res": "aiatlas-llm-basics",
       "tier": "visual",
       "use": "Narrated, animated diagrams where tokens, requests and tool calls move between components; modules include How an LLM Works, The Context Window, Embeddings & RAG, The Agent Loop, Multi-Agent Systems, MCP Architecture, LoRA/QLoRA, Autonomous Coding Agents and the ADLC."
+     },
+     {
+      "res": "owasp-llm09-2026",
+      "tier": "recommended",
+      "use": "Example attack scenarios, used as test cases"
      }
     ]
    },
@@ -2233,24 +2368,65 @@
       "id": "nb-rag",
       "s": "Drag a query point around a 2-D embedding space and watch distances, the retrieved top-2 documents, the assembled prompt and the generated answer update."
      }
+    ],
+    "RAG security": [
+     {
+      "id": "owasp-llm09-2026"
+     }
+    ],
+    "LLM08 Vector and Embedding Weaknesses": [
+     {
+      "id": "owasp-llm09-2026"
+     }
     ]
+   },
+   "treeEdit": {
+    "RAG security": {
+     "dropRes": [
+      "owasp-llm08"
+     ]
+    },
+    "LLM08 Vector and Embedding Weaknesses": {
+     "dropRes": [
+      "owasp-llm08"
+     ],
+     "rename": "LLM09:2026 Vector and Embedding Weaknesses"
+    },
+    "Relationship-based access (ReBAC)": {
+     "rename": "Relationship-based access (see SF-03)"
+    },
+    "Zanzibar model": {
+     "drop": true
+    },
+    "SpiceDB": {
+     "drop": true
+    }
+   },
+   "remove": {
+    "learn": [
+     "owasp-llm08"
+    ]
+   },
+   "learnPatch": {
+    "dlai-rag": {
+     "use": "Modules 1, 4 and 5, videos (RAG overview; LLMs and text generation; RAG systems in production). Modules 2-3 belong to AI-21. Videos are free to audit with a free login; labs and graded assignments need DeepLearning.AI Pro; your exercise replaces them."
+    }
    }
   },
   "AI-24": {
    "set": {
-    "hours": 28
+    "hours": 28,
+    "criteria": [
+     "Logs show no write action executed without approval in any run",
+     "A run killed mid-way resumes without creating a duplicate task",
+     "The loop stops at its step, spend and write-count limits with a clear status",
+     "A table compares agent and workflow on success, cost and failure modes, with a recommendation",
+     "At least three failure modes are found, fixed and retested",
+     "Each tool has a description, input schema and documented error shape, and one description was revised after a measured selection error"
+    ],
+    "exercise": "Without a framework, have a coding agent build, from your spec, an agent that triages fictional inbound leads and support tickets for a dealership BDC team with tools to search customers, read service history, draft a reply, create a follow-up task (approval required) and escalate to a human. Persist state in SQLite so a run can resume, cap steps, spend and writes per run (a blast-radius limit), return tool errors as structured messages, and use idempotency keys for the write tool. Run 30 leads and tickets, then build the same task as a fixed prompt chain and compare. A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right. Keep this agent: P3 extends it."
    },
    "replace": {
-    "exercise": [
-     [
-      "Without a framework, build an agent",
-      "Without a framework, have a coding agent build, from your spec, an agent"
-     ],
-     [
-      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
-      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
-     ]
-    ],
     "outcomes": [
      [
       "Build an agent loop with tool calling, persisted state and stop conditions",
@@ -2269,11 +2445,6 @@
       "res": "aiatlas-llm-basics",
       "tier": "visual",
       "use": "Narrated, animated diagrams where tokens, requests and tool calls move between components; modules include How an LLM Works, The Context Window, Embeddings & RAG, The Agent Loop, Multi-Agent Systems, MCP Architecture, LoRA/QLoRA, Autonomous Coding Agents and the ADLC."
-     },
-     {
-      "res": "ud-mcp-architecture",
-      "tier": "visual",
-      "use": "Pick a scenario (successful lookup, permission denied, tool error, unknown tool) and step a 3D host-to-server diagram one message at a time."
      }
     ]
    },
@@ -2306,6 +2477,18 @@
       "s": "Pick a scenario (successful lookup, permission denied, tool error, unknown tool) and step a 3D host-to-server diagram one message at a time."
      }
     ]
+   },
+   "learnPatch": {
+    "dlai-agentic-ai": {
+     "use": "Modules 1-4, videos (agentic workflows, reflection, tool use, evals and error analysis). Module 5 belongs to AI-25. Videos are free to audit with a free login; labs and graded assignments need DeepLearning.AI Pro; your exercise replaces them."
+    }
+   },
+   "treeEdit": {
+    "Error recovery": {
+     "dropRes": [
+      "ud-mcp-architecture"
+     ]
+    }
    }
   },
   "AI-25": {
@@ -2344,6 +2527,20 @@
       "s": "Narrated, animated diagrams where tokens, requests and tool calls move between components; modules include How an LLM Works, The Context Window, Embeddings & RAG, The Agent Loop, Multi-Agent Systems, MCP Architecture, LoRA/QLoRA, Autonomous Coding Agents and the ADLC."
      }
     ]
+   },
+   "learnPatch": {
+    "langchain-academy-intro-langgraph": {
+     "tier": "optional",
+     "use": "Module 4 only (parallelisation, sub-graphs, map-reduce), to compare a framework with your hand-built orchestrator. The LangChain Certified Agent Engineer practice exam is free; the certification exam is paid."
+    },
+    "dlai-agentic-ai": {
+     "use": "Module 5 videos (planning, multi-agent workflows, communication patterns); the graded assignment needs DeepLearning.AI Pro."
+    }
+   },
+   "treeEdit": {
+    "Agent-to-agent communication": {
+     "rename": "Agent-to-agent communication (see AI-26)"
+    }
    }
   },
   "AI-26": {
@@ -2352,24 +2549,25 @@
     "outcomes": [
      "Explain what an MCP server exposes (resources, tools, prompts) and connect one to an agent",
      "Specify scopes, user-delegated permissions instead of a shared service identity, a dry-run mode and an audit record for every write tool",
-     "Recognise the main MCP security risks (token passthrough, confused deputy, over-broad scopes, tool poisoning) from the security best-practices page",
+     "Recognise the main MCP security risks (token passthrough, confused deputy, over-broad scopes and state handle hijacking) from the security best-practices page, and tool poisoning from the mcp-explained Break it section",
      "Explain when A2A applies and how it differs from MCP"
     ],
     "criteria": [
      "An existing MCP server is connected to your agent, and you explain each resource and tool it exposes",
      "The spec for a CRM write tool states scopes, delegated access, dry-run and audit fields, and a coding agent's build passes your test case for each",
-     "Each item of the MCP security best-practices page is answered for your spec",
+     "Each item of the MCP security best-practices page that applies to an MCP server is answered for your spec; the rest are marked not applicable with the reason",
      "The A2A note distinguishes agent-to-agent from agent-to-tool correctly"
     ],
     "exercise": "Connect an existing MCP server (for example a filesystem or database server) to your AI-24 agent and explain what it exposes. Then write the spec for an MCP server for a fictional dealership CRM: a read-only customer resource, a read tool to search leads and a write tool to update lead status, with two scopes (leads:read, leads:write), user-delegated access so a sales rep sees only their own leads, a dry_run flag and an audit log. Have a coding agent build it and run your test cases. Answer the MCP security best-practices page against your spec, and add a one-page note on when two agents from different vendors should talk over A2A rather than through MCP tools.",
-    "evidence": "Spec, test results, the security checklist and the A2A note."
+    "evidence": "Spec, test results, the security checklist and the A2A note.",
+    "summary": "Specifying and reviewing MCP servers and clients with OAuth-protected, scoped tool access that runs with the end user's delegated permissions, dry-run modes for write tools, and A2A concepts for agent-to-agent communication."
    },
    "add": {
     "learn": [
      {
       "res": "mcp-explained",
       "tier": "visual",
-      "use": "Step through every JSON-RPC message between host, client and server (initialise, list tools, call, notifications), with network and sequence views, a spec time machine and a Break it section on tool poisoning."
+      "use": "Step through every JSON-RPC message between host, client and server (initialise, list tools, call, notifications), with network and sequence views, a spec time machine and a Break it section on tool poisoning. It shows protocol 2025-11-25: the initialise handshake it animates was replaced in 2026-07-28 by per-request version negotiation and server/discover."
      },
      {
       "res": "aiatlas-llm-basics",
@@ -2380,6 +2578,16 @@
       "res": "ud-mcp-architecture",
       "tier": "visual",
       "use": "Pick a scenario (successful lookup, permission denied, tool error, unknown tool) and step a 3D host-to-server diagram one message at a time."
+     },
+     {
+      "res": "rfc8693",
+      "tier": "reference",
+      "use": "Section 1.1 only (delegation versus impersonation), for the delegated-access topic; AI-27 reads Sections 2 and 4"
+     },
+     {
+      "res": "ms-obo",
+      "tier": "reference",
+      "use": "The protocol diagram only, as a picture of a middle tier acting for the signed-in user"
      }
     ]
    },
@@ -2410,6 +2618,56 @@
       "s": "Step through every JSON-RPC message between host, client and server (initialise, list tools, call, notifications), with network and sequence views, a spec time machine and a Break it section on tool poisoning."
      }
     ]
+   },
+   "treeEdit": {
+    "Lifecycle and capabilities": {
+     "rename": "server/discover and per-request capabilities"
+    },
+    "HTTP sessions": {
+     "rename": "Stateless servers and state handles"
+    },
+    "Sampling": {
+     "rename": "Sampling (deprecated 2026-07-28)"
+    },
+    "Roots": {
+     "rename": "Roots (deprecated 2026-07-28)"
+    },
+    "Elicitation": {
+     "rename": "Elicitation via multi round-trip requests"
+    },
+    "Client registration (CIMD, DCR)": {
+     "rename": "Client registration: CIMD (DCR deprecated)"
+    },
+    "Session hijacking": {
+     "rename": "State handle hijacking"
+    },
+    "MCP security": {
+     "kids": [
+      {
+       "t": "Mix-up attacks",
+       "type": "concept",
+       "id": "AI-26/mcp-security/mix-up-attacks",
+       "res": [
+        {
+         "id": "mcp-security-best-practices"
+        }
+       ]
+      },
+      {
+       "t": "OAuth URL validation",
+       "type": "concept",
+       "id": "AI-26/mcp-security/oauth-url-validation",
+       "res": [
+        {
+         "id": "mcp-security-best-practices"
+        }
+       ]
+      }
+     ]
+    },
+    "act and may_act claims": {
+     "drop": true
+    }
    }
   },
   "AI-27": {
@@ -2421,28 +2679,22 @@
     },
     "criteria": [
      "Every flow across a trust boundary is labelled with its authentication method and data classification",
-     "Every threat from the GV-09 list has a named mitigation and the layer that enforces it",
      "The note states which calls use delegated access and which a service identity, and why",
-     "Three decision records each list the options considered and why one won"
+     "The decision record lists the options considered and why one won"
+    ],
+    "exercise": "Design the architecture for adding an AI assistant to a fictional multi-tenant dealership CRM: UI, API, orchestration, model provider, vector store, CRM database, identity provider, secrets store and logging. Start from your SF-03 data-flow diagram rather than a new threat model. Add an identity map: for each call (UI to API, API to orchestrator, agent to CRM tools, agent to vector store, nightly DMS sync jobs) state whether it uses user-delegated access or a service identity, which scopes the token carries and how long it lives. Write one architecture decision record for the choice with the most options. With your team's agreement, you may base the design on an anonymised real integration.",
+    "evidence": "Architecture diagram, identity map and one decision record.",
+    "prereqs": [
+     "SF-03",
+     "AI-06",
+     "GV-09"
+    ],
+    "recommended": [
+     "AI-26",
+     "AI-07"
     ]
    },
    "replace": {
-    "exercise": [
-     [
-      "Build a small proof in which the orchestrator exchanges the user's token for a narrower, short-lived token before calling a fake CRM tool API. ",
-      ""
-     ],
-     [
-      " Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
-      ""
-     ]
-    ],
-    "evidence": [
-     [
-      "Architecture diagram, identity map, token-exchange proof with tests and three decision records.",
-      "Architecture diagram, identity map and three decision records."
-     ]
-    ],
     "outcomes": [
      [
       "Choose, per call, between user-delegated access (on-behalf-of or token exchange) and a service identity, with scoped, short-lived tokens for agents",
@@ -2498,20 +2750,31 @@
       "s": "Searchable interactive sequence diagrams for OAuth 2.0, OIDC, SAML, WebAuthn, token exchange, DPoP and backend-for-frontend, explained step by step."
      }
     ]
+   },
+   "learnPatch": {
+    "rfc8693": {
+     "use": "Sections 2 (request and response, including how resource, audience and scope relate) and 4 (act, scope and may_act claims). Section 1.1 was introduced in AI-26."
+    }
    }
   },
   "AI-28": {
    "set": {
     "hours": 12,
-    "recommended": []
+    "recommended": [],
+    "outcomes": [
+     "Explain what a container, a CI pipeline and a managed model service each handle, and what stays the team's job",
+     "Run tests and a small eval suite in CI on every prompt or model change and fail the build on a quality drop",
+     "Version and promote prompts across environments, release a change to a canary slice first and roll it back",
+     "Explain regions and data residency, IAM roles, shared responsibility and budgets for an AI feature, and what Kubernetes and infrastructure as code would add"
+    ],
+    "criteria": [
+     "A pull request with a worse prompt and one that changes the model ID both run the eval gate, and the worse one fails CI",
+     "A prompt rollback takes under five minutes and needs no code change, and the canary plan names its population, duration and stop metrics",
+     "The README explains the model, prompt and data versions in use",
+     "The managed-service note names region and residency, the IAM role, the budget alert and the provider-versus-team split"
+    ]
    },
    "replace": {
-    "outcomes": [
-     [
-      "Containerise an app with configuration from the environment and no baked-in secrets",
-      "Explain what a container, a CI pipeline and a managed model service each handle, and what stays the team's job"
-     ]
-    ],
     "exercise": [
      [
       "Containerise your AI-20 app with a non-root image, configuration from environment variables and a database in Compose. Add a GitHub Actions workflow that lints, runs unit tests, runs 20 eval cases",
@@ -2531,12 +2794,6 @@
       "Repository with Dockerfile, Compose file, workflow and the failed-CI pull request.",
       "Repository with the workflow, the failed-CI pull request, the rollback record and the canary plan."
      ]
-    ]
-   },
-   "remove": {
-    "criteria": [
-     "The app starts on a fresh machine with one compose command",
-     "The image history contains no secrets"
     ]
    },
    "learnPatch": {
@@ -2584,6 +2841,28 @@
       "s": "Guided tours in a live observability tool: investigate a slow checkout with traces, a service map and BubbleUp, using real sample telemetry."
      }
     ]
+   },
+   "treeEdit": {
+    "Azure AI Foundry": {
+     "rename": "Microsoft Foundry (formerly Azure AI Foundry)"
+    },
+    "Google Vertex AI": {
+     "rename": "Gemini Enterprise Agent Platform (formerly Vertex AI)"
+    },
+    "Managed model services": {
+     "kids": [
+      {
+       "t": "Managed agent runtimes",
+       "type": "concept",
+       "id": "AI-28/managed-model-services/managed-agent-runtimes",
+       "res": [
+        {
+         "id": "langchain-academy-managed-agents"
+        }
+       ]
+      }
+     ]
+    }
    }
   },
   "AI-29": {
@@ -2676,7 +2955,26 @@
    },
    "learnPatch": {
     "anthropic-prompt-caching": {
-     "use": "How it works, pricing, what invalidates the cache, and tracking cache performance (AI-29 owns this page; PM-14 references it)"
+     "use": "How prompt caching works, pricing, automatic caching, explicit cache breakpoints, and Caching strategies and considerations (AI-29 owns this page; PM-14 references it)"
+    },
+    "oai-prompt-caching": {
+     "use": "One-line comparison only: how OpenAI's always-on caching differs from Claude's opt-in automatic and explicit caching"
+    }
+   },
+   "treeEdit": {
+    "Prompt caching": {
+     "kids": [
+      {
+       "t": "Cache TTLs (5 minutes, 1 hour)",
+       "type": "concept",
+       "id": "AI-29/prompt-caching/cache-ttls-5-minutes-1-hour",
+       "res": [
+        {
+         "id": "anthropic-prompt-caching"
+        }
+       ]
+      }
+     ]
     }
    }
   },
@@ -2737,6 +3035,25 @@
       "s": "Slide the LoRA rank and see how well a low-rank update approximates a full one, then compare trainable parameters and memory for full fine-tuning, LoRA and QLoRA at 1B, 7B and 70B."
      }
     ]
+   },
+   "set": {
+    "summary": "Multimodal and vision-language models, speech, computer-use and browser agents, long-term memory, small and on-device models, open-weight models, hands-on fine-tuning and synthetic data, at briefing level."
+   },
+   "treeEdit": {
+    "Coding agents": {
+     "drop": true
+    },
+    "Open-weight models": {
+     "rename": "Open-weight models (recap of AI-17)"
+    },
+    "Hands-on fine-tuning": {
+     "rename": "Hands-on fine-tuning (see AI-18)"
+    }
+   },
+   "learnPatch": {
+    "dlai-building-toward-computer-use": {
+     "use": "The multimodal request and computer-use lessons, for the vision and computer-use capabilities (older model and tool versions: take the loop and safety advice, not the code)."
+    }
    }
   },
   "SF-01": {
@@ -3356,6 +3673,20 @@
       "A coding agent may write the metric and comparison code; you check each metric by hand on one question."
      ]
     ]
+   },
+   "treeEdit": {
+    "Access-control tests": {
+     "dropRes": [
+      "owasp-llm08"
+     ]
+    }
+   },
+   "treeRes": {
+    "Access-control tests": [
+     {
+      "id": "owasp-llm09-2026"
+     }
+    ]
    }
   },
   "EV-10": {
@@ -3513,14 +3844,6 @@
    }
   },
   "GV-11": {
-   "replace": {
-    "exercise": [
-     [
-      "Write the analysis code yourself.",
-      "A coding agent may write the analysis code; you check it."
-     ]
-    ]
-   },
    "add": {
     "learn": [
      {
@@ -3537,6 +3860,11 @@
       "res": "mlu-equality-of-odds",
       "tier": "visual",
       "use": "Adjust group-specific thresholds in an interactive example and see equalised odds and its trade-offs with accuracy."
+     },
+     {
+      "res": "reg-b-1002-9",
+      "tier": "reference",
+      "use": "1002.9(a)(2) and (b)(2) and the official interpretation on the statement of specific reasons. The 2022 CFPB circular on complex algorithms was withdrawn in May 2025; confirm with legal whether and how the rule applies to dealer-arranged finance"
      }
     ]
    },
@@ -3590,6 +3918,47 @@
       "id": "survival-of-the-best-fit",
       "s": "Run hiring at a growing start-up, hand the job to an AI trained on your past decisions, and watch it reproduce and amplify bias."
      }
+    ],
+    "Credit decisions and fairness": [
+     {
+      "id": "reg-b-1002-9",
+      "s": "1002.9(a)(2) and (b)(2): the statement of specific reasons for a decline"
+     }
+    ]
+   },
+   "treeEdit": {
+    "Credit decisions and fairness": {
+     "dropRes": [
+      "cfpb-circular-2022-03"
+     ],
+     "kids": [
+      {
+       "t": "2026 Regulation B amendment (no CFPB disparate-impact enforcement)",
+       "type": "law",
+       "id": "GV-11/credit-decisions-and-fairness/2026-regulation-b-amendment-no-cfpb-disparate-impact-enforcement",
+       "res": [
+        {
+         "id": "reg-b-1002-9"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "remove": {
+    "learn": [
+     "cfpb-circular-2022-03"
+    ]
+   },
+   "set": {
+    "exercise": "Part 1: use a public tabular dataset with a protected attribute (for example the Adult income data that Fairlearn can load) as a stand-in for a fictional dealer-finance pre-screening model. Train a simple classifier, use Fairlearn's MetricFrame to compare selection rate, false positive rate and false negative rate across groups, and try one mitigation. Part 2: take an LLM prompt that drafts follow-up emails and service reminders to car, farm and equipment buyers and run 30 counterfactual pairs that differ only in the buyer's name, dialect or language, then score each output for tone, offers made and quality with a written rubric. For Part 1, note whether your model could give a buyer specific reasons for a decline, and list, as questions for legal, which adverse-action notice duties might apply (see Regulation B, 12 CFR 1002.9). Write a one-page note covering both parts: which gaps matter, which criterion you would choose and why, and what the tests miss. A coding agent may write the analysis code; you check it.",
+    "criteria": [
+     "MetricFrame results for at least three metrics across at least two groups are reported",
+     "One mitigation is tried, with its effect on both the fairness gap and accuracy reported",
+     "The LLM test has at least 30 counterfactual pairs, including at least one language other than English, scored with a written rubric, and the differences per group are reported",
+     "The note explains why the chosen criterion fits the use and what it trades off",
+     "At least two limits of the tests are stated (for example proxy variables, label bias or names as a weak proxy for group)",
+     "The note lists, as questions for legal and not as conclusions, whether adverse-action notice duties could apply to the pre-screening model and whether it can produce specific reasons for a decline, and whether disparate-impact exposure remains after the 2026 Regulation B amendment"
     ]
    }
   },
@@ -3599,7 +3968,15 @@
     "target": 2,
     "levels": {
      "3": 2
-    }
+    },
+    "criteria": [
+     "the inventory lists P1, P2 and the AI tools used to build them, with at least 10 fields including owner, purpose, data categories, vendor, model version and risk tier",
+     "the tiering rule is written as criteria and applied visibly to every entry",
+     "the acceptable-use policy fits on one page, covers chat assistants and coding agents, and names allowed data, approved tools, review of generated code and how to report a problem",
+     "The RACI has exactly one accountable role per decision",
+     "A half-page AI literacy note separates legal duties from internal choices for staff and dealer users, with questions to confirm with legal"
+    ],
+    "summary": "How an organisation runs AI governance day to day: the day-one tasks (an AI inventory, a tiering rule and a one-page staff acceptable-use policy) and who decides what. Review committees, governance tooling and maturity models are recognised here and led in PM-19."
    },
    "remove": {
     "outcomes": [
@@ -3607,16 +3984,9 @@
      "Design a risk-tiered intake and approval workflow with turnaround targets, including how hackathon prototypes enter the inventory",
      "Set committee structure, terms of reference and escalation paths, informed by real operating models",
      "Choose governance tooling that fits the organisation and set a maturity baseline and target state"
-    ],
-    "criteria": [
-     "The full inventory schema has at least 15 fields, including owner, purpose, data categories, vendor, model version, risk tier, regulatory flags and review date, and all 14 uses are tiered with the rule applied visibly",
-     "Each tier shows entry criteria, reviewers, turnaround target and exit evidence; two uses are walked through; committee terms of reference state membership, quorum, decision rights and escalation",
-     "The operating-model comparison names at least two practices you adopted or rejected, with reasons; the tooling choice and the maturity baseline and target are written down",
-     "You walked two colleagues from different functions through the intake workflow and RACI, and the anonymised record lists at least three changes they asked for and whether you made each"
     ]
    },
    "replace": {
-    "criteria": [],
     "exercise": [
      [
       "Full operating model (target level): design the AI governance operating model for a fictional software company of 250 staff that builds a dealership CRM used by 300 dealer groups, with 14 known AI uses (a vendor chatbot, a lead-scoring model, staff using public chat assistants, engineers using coding agents, AI-drafted campaign copy, the conversation-reading assistant, three hackathon prototypes and others you define). Produce the inventory schema with all 14 entries, the tiering rule, a decision-rights (RACI) table, a three-tier intake and approval workflow with turnaround targets, and committee terms of reference. Compare your design with two real operating models (the Microsoft Responsible AI Standard and the Anthropic Responsible Scaling Policy) in half a page, choose governance tooling (for example a spreadsheet inventory or a GRC platform) with reasons, and set a maturity baseline and target that GV-16 will track. Walk two of the uses through the workflow from intake to decision, one of them a hackathon prototype. Then walk two colleagues from different functions (for example product and engineering) through the intake workflow and RACI, at work or in a community group, and record what they changed. ",
@@ -3633,9 +4003,6 @@
    "add": {
     "outcomes": [
      "Explain what the amended EU AI Act Art. 4 on AI literacy does and does not require, and which parts of a literacy plan are internal choices"
-    ],
-    "criteria": [
-     "A half-page AI literacy note separates legal duties from internal choices for staff and dealer users, with questions to confirm with legal"
     ],
     "exercise": [
      "Add a half-page note on AI literacy for the company's staff and dealer users: what the AI Act requires, what is an internal choice, and questions to confirm with legal."
@@ -3727,6 +4094,13 @@
     ],
     "exercise": [
      "Add a half-page answer to a dealer group's question \"Are you ISO/IEC 42001 certified, and if not, what is your plan?\", drawing on your gates and controls."
+    ],
+    "learn": [
+     {
+      "res": "iso-iec-42001",
+      "tier": "reference",
+      "use": "Name the clauses and Annex A areas you map in the AICM; the standard itself is paid"
+     }
     ]
    }
   },
@@ -3775,12 +4149,37 @@
   },
   "GV-03": {
    "set": {
-    "hours": 10
+    "hours": 13,
+    "exercise": "Write a one-page description of a small fictional system: an assistant in a dealership CRM that reads SMS, email and Messenger threads with buyers and lists commitments the dealership still owes (a call back, a trade-in valuation, a finance document), for many dealer groups as tenants, using a hosted model, with a salesperson confirming each item. You will reuse this description and mapping as the seed of your GV-05 risk register. Map it onto the RMF: write its context (MAP 1), list at least eight risks drawn from the Generative AI Profile (for example confabulation, information security, data privacy, information integrity), and for each pick one MEASURE method and one MANAGE action from the Playbook. Mark which actions the description says are in place, which are planned and which you would accept as residual risk. Add a five-line status note on the framework version you used. Or, with your team's agreement, do it on an anonymised real workflow. Level 3 (phase 5): review another team's (or a published) RMF mapping, judge each risk-to-subcategory mapping, and when SI RMF 2.0 is final (or on 8 Feb 2027 if still draft) write a half-page crosswalk of changes to your own mapping.",
+    "criteria": [
+     "The system description fits on one page and names users, data sources, model provider and where answers are shown",
+     "At least eight risks, each tied to a named Generative AI Profile risk and an RMF 1.0 subcategory ID (for example MEASURE 2.7)",
+     "At least one risk covers cross-tenant exposure (one dealer group seeing another's content) with a measure that would detect it",
+     "Every risk has a measure, an action, an owner role and a status (in place, planned or accepted)",
+     "Every action marked in place points to the line of the system description that supports it",
+     "The status note says the RMF is voluntary, names AI RMF 1.0 and the dates of the documents used, records that the SI RMF 2.0 draft (NIST SP 2400-101 ipd) is open for comment until 8 Feb 2027, and sets a date to re-check",
+     "Level 3: every mapping is judged with a reason, and the crosswalk names each changed subcategory ID"
+    ]
+   },
+   "learnPatch": {
+    "nist-ai-rmf": {
+     "use": "AI RMF 1.0 Part 2 (Sections 5 and 6), the Core in one pass: the GOVERN, MAP, MEASURE and MANAGE tables with their subcategory IDs, plus Appendix B (how AI risks differ from traditional software risks). Govern depth lives in GV-07 and Manage depth in GV-05, so read for structure. Then the NIST page note on the Super Intelligence Risk Management Framework (SI RMF 2.0) draft (NIST SP 2400-101 initial public draft, 9 Dec 2026, comments until 8 Feb 2027): 1.0 stays the study text"
+    }
    }
   },
   "GV-05": {
    "set": {
-    "hours": 30
+    "hours": 33,
+    "exercise": "Start from the system description and RMF mapping you wrote in GV-03 (the commitments assistant for many dealer groups, with a salesperson confirming each item). Turn it into a risk register with at least 15 risks drawn from the Generative AI Profile, the OWASP LLM Top 10 and two AI Incident Database cases. Score each risk before and after controls, write a risk appetite statement for the fictional supplier (for example \"no customer personal data shown to the wrong dealer group\"), and write a one-page go or no-go memo for a pilot with 40 sales staff at two dealer groups, naming the role that accepts each residual risk above appetite. At level 3 (phase 4), review another person's register for your P3 agent, independently re-score five risks and write the scoring bar. At lead level (phase 6), run a risk review with real colleagues or a community group on a feature you work on. Real-work evidence stays anonymised and public-safe: roles instead of names, no employer, customer or product names, no internal data.",
+    "criteria": [
+     "At least 15 risks, each with cause, effect, likelihood, impact, controls, owner, residual score and review date",
+     "The scoring scale is defined in writing; a rescoring of five risks a week later (by you or a second reader) is recorded, lands within one point on each, and differences are explained",
+     "At least two risks link to AI Incident Database entries by ID",
+     "Mitigations are ranked by risk reduced per effort, and the deferred ones are listed with the reason and the role that agreed",
+     "The memo states a decision, conditions, the residual risks above appetite and the role accepting each",
+     "Lead level: you ran a risk review with at least two colleagues from different functions (for example product and engineering) on a real feature, and the anonymised record lists the risks discussed, the owners they accepted and the treatments agreed",
+     "Level 3: an independent re-score of five risks in someone else's register, with the gaps and a written bar"
+    ]
    },
    "learnPatch": {
     "mit-ai-risk-repository": {
@@ -3793,6 +4192,16 @@
       "res": "aiid-discover",
       "tier": "visual",
       "use": "Search and filter thousands of real AI incident reports, switch to table, list, entity, taxonomy or spatial views, or open a random incident."
+     },
+     {
+      "res": "owasp-llm-top10-2026",
+      "tier": "reference",
+      "use": "The ten entry names and descriptions only, as a second risk catalogue for the register; GV-09 covers them in depth"
+     },
+     {
+      "res": "iso-iec-23894",
+      "tier": "reference",
+      "use": "Abstract and contents only, to name the ISO risk process customers may ask about"
      }
     ]
    },
@@ -3804,15 +4213,27 @@
      },
      {
       "id": "mit-ai-risk-repository",
-      "s": "Browse and filter an embedded database of 1,700+ AI risks from 74 frameworks by cause and by 7 domains and 24 subdomains; linked incident tracker and mitigations views."
+      "s": "Browse and filter an embedded database of 1,700+ AI risks from 65 frameworks by cause and by 7 domains and 24 subdomains; linked incident tracker and mitigations views."
      }
     ],
     "AI risk register": [
      {
       "id": "mit-ai-risk-repository",
-      "s": "Browse and filter an embedded database of 1,700+ AI risks from 74 frameworks by cause and by 7 domains and 24 subdomains; linked incident tracker and mitigations views."
+      "s": "Browse and filter an embedded database of 1,700+ AI risks from 65 frameworks by cause and by 7 domains and 24 subdomains; linked incident tracker and mitigations views."
+     }
+    ],
+    "ISO/IEC 23894 process": [
+     {
+      "id": "iso-iec-23894"
      }
     ]
+   },
+   "treeEdit": {
+    "ISO/IEC 23894 process": {
+     "dropRes": [
+      "nist-ai-rmf"
+     ]
+    }
    }
   },
   "PM-14": {
@@ -3931,7 +4352,7 @@
      {
       "res": "mit-ai-risk-repository",
       "tier": "visual",
-      "use": "Browse and filter an embedded database of 1,700+ AI risks from 74 frameworks by cause and by 7 domains and 24 subdomains; linked incident tracker and mitigations views."
+      "use": "Browse and filter an embedded database of 1,700+ AI risks from 65 frameworks by cause and by 7 domains and 24 subdomains; linked incident tracker and mitigations views."
      }
     ],
     "prereqs": [
@@ -3948,7 +4369,7 @@
     "AI incident categories": [
      {
       "id": "mit-ai-risk-repository",
-      "s": "Browse and filter an embedded database of 1,700+ AI risks from 74 frameworks by cause and by 7 domains and 24 subdomains; linked incident tracker and mitigations views."
+      "s": "Browse and filter an embedded database of 1,700+ AI risks from 65 frameworks by cause and by 7 domains and 24 subdomains; linked incident tracker and mitigations views."
      }
     ]
    }
@@ -4279,7 +4700,7 @@
      {
       "res": "lakera-agent-breaker",
       "tier": "visual",
-      "use": "Try to make simulated AI agent apps leak data, misuse tools or break their rules through direct and indirect prompt injection, with levels that add defences."
+      "use": "Awareness only, 20 minutes: Try to make simulated AI agent apps leak data, misuse tools or break their rules through direct and indirect prompt injection, with levels that add defences."
      }
     ]
    },
@@ -4313,6 +4734,11 @@
       "id": "wiz-prompt-airlines",
       "s": "Chat with an airline support bot and manipulate it into giving you a free ticket, with a 'chat under the hood' panel that shows what the model actually received."
      }
+    ],
+    "OWASP 2026 entries six to ten": [
+     {
+      "id": "owasp-llm09-2026"
+     }
     ]
    },
    "remove": {
@@ -4325,22 +4751,32 @@
      "MITRE ATLAS"
     ]
    },
-   "replace": {
-    "criteria": [
-     [
-      "At least 12 threats, each mapped to an OWASP Top 10 for LLM Applications 2026 entry by name and a STRIDE category, including at least one cross-tenant threat drawn from the Vector and Embedding Weaknesses or Hidden Context Exposure scenarios",
-      "At least 8 threats, each mapped to an OWASP Top 10 for LLM Applications 2026 entry by name and a STRIDE category, including at least one cross-tenant threat drawn from the Vector and Embedding Weaknesses or Hidden Context Exposure scenarios"
-     ]
+   "set": {
+    "hours": 18,
+    "outcomes": [
+     "Extend a data-flow diagram with trust boundaries to an LLM application and walk it with STRIDE and the OWASP LLM risks, cited by name",
+     "Write mitigations as buildable requirements, each with a test",
+     "Explain why prompt injection cannot be fully prevented today and design for containment as well as detection",
+     "Check coverage against the Google SAIF risk list",
+     "Define what security monitoring should alert on, including abuse attributed to end users"
     ],
-    "exercise": [
-     [
-      "Write at least 12 threats",
-      "Write at least 8 threats"
-     ]
+    "exercise": "Threat-model your P2 assistant for a fictional dealer group; this is the full threat-model exercise for the roadmap (start from your SF-03 diagram; the method is taught there). Assume the product hosts two dealer groups as tenants and three roles (sales, service, admin). Draw the data-flow diagram with trust boundaries (user, app, retriever, vector store, document sources, model provider), then walk each boundary with STRIDE and the OWASP Top 10 for LLM Applications 2026. Write at least 8 threats with mitigations phrased as requirements and a test for each, including indirect prompt injection through an uploaded document or an inbound customer message, cross-role leakage and cross-tenant retrieval (one dealer group's document in another's answer). Run one smoke test of the indirect injection case to confirm the threat is real; the full adversarial test suite belongs to EV-11. Check coverage against the SAIF risk list, and specify the alerts security monitoring must raise (injection attempts, exfiltration, cost spikes, cross-tenant access), each attributed to an end-user ID.",
+    "criteria": [
+     "The diagram shows every trust boundary, data store and external party",
+     "At least 8 threats, each mapped to an OWASP Top 10 for LLM Applications 2026 entry by name and a STRIDE category, including at least one cross-tenant threat drawn from the Vector and Embedding Weaknesses or Hidden Context Exposure scenarios",
+     "Each mitigation is phrased so an engineer can build it and a tester can check it, with the test written down",
+     "One indirect injection smoke test is run and its result recorded",
+     "Threats that cannot be fully mitigated are listed with the containment chosen and the residual risk owner",
+     "A coverage table maps each relevant SAIF risk to a threat or a reason it does not apply",
+     "At least four alerts, each with its signal, threshold, end-user attribution and the role alerted"
     ]
    },
-   "set": {
-    "hours": 18
+   "treeEdit": {
+    "OWASP 2026 entries six to ten": {
+     "dropRes": [
+      "owasp-llm08"
+     ]
+    }
    }
   },
   "GV-10": {
@@ -4375,6 +4811,29 @@
     "levels": {
      "3": 2,
      "5": 3
+    },
+    "exercise": "Level 2 (phase 3), part 1: take a fictional dealership CRM feature that summarises SMS, email and Messenger threads for sales reps and drafts follow-ups, set up for two fictional dealer groups as tenants, with prompts and responses kept in a log. Draw a personal-data flow covering the message store, prompts, the model provider, logs, traces and an evaluation set. Using the EDPB expert report's method, list and rate the privacy risks of the feature and pick a mitigation for each. Write the feature's data rules: what personal data may enter, masking, retention per store, deletion on request, tenant separation and region (GV-13 later checks provider terms against these rules). Add one consent check on fictional buyer records: show, in a spreadsheet or a short script a coding agent writes and you check against the records, that no marketing message is drafted for a buyer who opted out, and label each drafted email commercial or transactional. Level 2 (phase 3), part 2: extend the data flow and rules to the vector index of your P2 assistant and test a deletion request end to end. End with questions to confirm with legal and the data protection officer, including the electronic-marketing rules for email and texts in the markets you sell into. Level 3 (phase 5): review another team's data rules for a different AI feature (or your GV-13 provider comparison) and set the data-rule bar all AI features must meet.",
+    "criteria": [
+     "The data flow shows every store and every party that receives personal data",
+     "The privacy risk list follows the expert report's method, rates each risk and names a mitigation for it",
+     "Retention and deletion are specified per store, including logs, traces and the evaluation set",
+     "The consent check covers at least ten fictional buyers with mixed consent and opt-out states, labels each drafted email commercial or transactional with the reason, and drafts no marketing message for an opted-out buyer",
+     "A deletion request is tested on P2 and the deleted document no longer appears in retrieval or answers",
+     "Legal points are written as questions, not conclusions",
+     "Level 3: every rule in the other team's set is judged against your bar, with reasons"
+    ],
+    "evidence": "Data rules page, data-flow diagram, privacy risk list and consent check; a deletion test record from P2; at level 3, the review.",
+    "hours": 27
+   },
+   "treeEdit": {
+    "Marketing consent check": {
+     "kids": [
+      {
+       "t": "Marketing texts (TCPA) as a question for legal",
+       "type": "skill",
+       "id": "GV-10/marketing-consent-check/marketing-texts-tcpa-as-a-question-for-legal"
+      }
+     ]
     }
    }
   },
@@ -5223,6 +5682,11 @@
       "res": "aiid-discover",
       "tier": "visual",
       "use": "Search and filter thousands of real AI incident reports, switch to table, list, entity, taxonomy or spatial views, or open a random incident."
+     },
+     {
+      "res": "ai-incident-database",
+      "tier": "reference",
+      "use": "Search for one real failure per principle and cite it by incident ID"
      }
     ]
    },
@@ -5238,6 +5702,19 @@
     "Principles to requirements": {
      "dedupe": true
     }
+   },
+   "set": {
+    "exercise": "Take a fictional feature: an assistant in a dealership CRM that drafts follow-up emails and SMS messages to car, farm and equipment buyers from sales call notes and earlier conversations. For each of eight principles (accountability, transparency, fairness, privacy, safety, security, reliability, human oversight), write one or two requirements in \"the system shall\" form, each with an acceptance test, and cite one real failure of that principle from the AI Incident Database (incident ID and a one-line explanation), and describe one conflict between principles with the trade-off you would propose (for example personalising a message versus using less personal data). Mark which requirements come from organisational policy and which might also be legal duties, and list the latter as questions to confirm with legal. Or, with your team's agreement, do it on an anonymised real workflow. Level 3 (phase 3): review another person's (or an AI-drafted) principles-to-requirements table for a second feature, mark each requirement testable or not, and write the acceptance bar.",
+    "criteria": [
+     "At least 12 requirements, each with an acceptance test a tester could run without asking you",
+     "Every principle maps to at least one requirement, and every requirement names an owner role",
+     "Each requirement says whether the vendor, the dealer group (tenant) or a user role (for example dealer admin or sales rep) is responsible for it",
+     "At least one principle conflict is written up with the chosen trade-off and the role that signs it off",
+     "Possible legal duties appear as questions for legal, never as legal conclusions",
+     "Each of the eight principles has a plain-language explanation and one AI Incident Database example of it failing, cited by ID",
+     "Level 3: every requirement in the other table is marked testable or not, and a written bar is stated"
+    ],
+    "hours": 18
    }
   },
   "GV-02": {
@@ -5252,6 +5729,11 @@
       "res": "mit-ai-governance-map",
       "tier": "visual",
       "use": "Filter dashboards of more than 1,000 AI laws and policies by risk subdomain, sector, lifecycle stage, legal status and actors."
+     },
+     {
+      "res": "cppa-admt-regulations",
+      "tier": "reference",
+      "use": "Phase 5 markets step: pre-use notice, opt-out and access rights for significant decisions (lending, employment) from 1 Jan 2027; check the current text before citing"
      }
     ]
    },
@@ -5266,6 +5748,10 @@
      {
       "id": "mit-ai-governance-map",
       "s": "Filter dashboards of more than 1,000 AI laws and policies by risk subdomain, sector, lifecycle stage, legal status and actors."
+     },
+     {
+      "id": "reg-b-1002-9",
+      "s": "1002.9(a)(2) and (b)(2): the statement of specific reasons for a decline"
      }
     ],
     "Regulatory watch process": [
@@ -5304,6 +5790,97 @@
     "levels": {
      "3": 2,
      "5": 3
+    },
+    "summary": "Knowing which kinds of rules can apply to an AI product (binding legislation, regulatory guidance, voluntary standards, technical security guidance and organisational policy), the main EU and US instruments as of late 2026, and how to track changes. Phase 3 covers the core a deployer needs (about 12 h); deployer duties and the market-by-market step come at phase 5.",
+    "exercise": "Level 2 (phase 3, about 12 h): pick four fictional use cases in a dealership CRM: (a) a chatbot answering service-booking questions on a dealer's public website, (b) a model that pre-screens applicants for in-house vehicle and equipment finance, (c) an internal tool that ranks sales staff for performance reviews, (d) an assistant that reads SMS, email and Messenger threads to flag commitments the dealership still owes a buyer. For each, sort the instruments that might apply into legislation, regulatory guidance, voluntary standard, technical guidance and internal policy; run it through the AI Act Compliance Checker; note whether the software vendor or the dealer group (as tenant) would be the provider or the deployer; and record the tier the checker indicates and the dates that would apply. Write a one-page watch list. Level 3 (phase 5): for the cases that come out as high-risk or transparency cases, list the deployer duties (Art. 26, Art. 27 and Art. 50) and what the vendor must supply so the dealer group can meet them. Add a \"markets you sell into\" step: for case (b), list the US state rules on automated decision-making (for example Colorado's SB26-189 and California's CPPA ADMT regulations) and the consumer-credit rules (for example adverse-action notices) that might apply, each with the official page you checked and its status on that date. End each case with five questions to confirm with legal."
+   },
+   "learnPatch": {
+    "eu-ai-act-service-desk": {
+     "use": "Phase 3 core: the implementation timeline (Omnibus-adjusted; trust the timeline over the FAQ, which still words the Omnibus as a proposal), the Compliance Checker run for each exercise use case, and the AI Act Explorer for Art. 3 (definitions), Art. 4 (AI literacy), Art. 5 (prohibited practices, screening only), Art. 6 with Annex III (high-risk), Art. 25 (when a deployer becomes a provider) and Art. 50 (transparency). Phase 5 depth: Art. 26 (deployer duties) and Art. 27 (fundamental rights impact assessment), plus the FAQ categories on high-risk systems and transparency"
+    },
+    "colorado-sb26-189": {
+     "use": "Phase 5 markets step: the bill page and signed act for developer documentation, deployer notice, adverse-outcome explanation, human review, Attorney General enforcement and the 1 Jan 2027 start of the main duties. Check the act itself for the current duties and enforcement status before citing them. Enforcement is stayed by a federal court order (X.AI v. Weiser) until after the ruling on a preliminary injunction; record the status and the date you checked"
+    },
+    "us-eo-14365": {
+     "use": "Phase 5 markets step: Sec. 3 (AI Litigation Task Force), Sec. 4 (Commerce review of state laws), Sec. 5 (funding conditions) and the FTC policy statement it called for (proposed 1 Jul 2026, nonbinding, naming Colorado's law); note that the order does not itself preempt state law"
+    }
+   },
+   "treeEdit": {
+    "US state and federal picture": {
+     "kids": [
+      {
+       "t": "FTC preemption policy statement (proposed)",
+       "type": "concept",
+       "id": "GV-02/us-state-and-federal-picture/ftc-preemption-policy-statement-proposed",
+       "res": [
+        {
+         "id": "us-eo-14365"
+        }
+       ]
+      },
+      {
+       "t": "Enforcement stayed pending litigation",
+       "type": "concept",
+       "id": "GV-02/us-state-and-federal-picture/enforcement-stayed-pending-litigation",
+       "res": [
+        {
+         "id": "colorado-sb26-189"
+        }
+       ]
+      },
+      {
+       "t": "California CPPA ADMT regulations",
+       "type": "law",
+       "id": "GV-02/us-state-and-federal-picture/california-cppa-admt-regulations",
+       "res": [
+        {
+         "id": "cppa-admt-regulations"
+        }
+       ]
+      }
+     ]
+    },
+    "Transparency obligations (Art. 50)": {
+     "kids": [
+      {
+       "t": "Art. 50 Guidelines and Code of Practice (2026)",
+       "type": "standard",
+       "id": "GV-02/transparency-obligations-art-50/art-50-guidelines-and-code-of-practice-2026",
+       "res": [
+        {
+         "id": "eu-art50-guidelines"
+        }
+       ]
+      }
+     ]
+    },
+    "Application timeline": {
+     "kids": [
+      {
+       "t": "New prohibitions 2 Dec 2026",
+       "type": "concept",
+       "id": "GV-02/application-timeline/new-prohibitions-2-dec-2026",
+       "res": [
+        {
+         "id": "eu-reg-2026-1744"
+        }
+       ]
+      }
+     ]
+    },
+    "Regulatory watch process": {
+     "kids": [
+      {
+       "t": "Pending EU data omnibus (GDPR amendments)",
+       "type": "concept",
+       "id": "GV-02/regulatory-watch-process/pending-eu-data-omnibus-gdpr-amendments"
+      }
+     ]
+    },
+    "Market-by-market applicability": {
+     "dropRes": [
+      "cfpb-circular-2022-03"
+     ]
     }
    }
   },
@@ -5524,6 +6101,16 @@
       "res": "survival-of-the-best-fit",
       "tier": "visual",
       "use": "Run hiring at a growing start-up, hand the job to an AI trained on your past decisions, and watch it reproduce and amplify bias."
+     },
+     {
+      "res": "edpb-dpia-template-2026",
+      "tier": "reference",
+      "use": "Its section headings, merged into your own template next to the Microsoft guide; check for a final version"
+     },
+     {
+      "res": "iso-iec-42005",
+      "tier": "reference",
+      "use": "Abstract only, to know what the standard covers when a customer cites it"
      }
     ]
    },
@@ -5533,7 +6120,38 @@
       "id": "survival-of-the-best-fit",
       "s": "Run hiring at a growing start-up, hand the job to an AI trained on your past decisions, and watch it reproduce and amplify bias."
      }
+    ],
+    "Assessment template": [
+     {
+      "id": "edpb-dpia-template-2026"
+     }
+    ],
+    "ISO/IEC 42005": [
+     {
+      "id": "iso-iec-42005"
+     }
     ]
+   },
+   "treeEdit": {
+    "ISO/IEC 42005": {
+     "dropRes": [
+      "microsoft-rai-impact-assessment"
+     ]
+    },
+    "Deciding which apply": {
+     "kids": [
+      {
+       "t": "US state risk assessments (California CPPA; Colorado removed its duty)",
+       "type": "concept",
+       "id": "GV-06/deciding-which-apply/us-state-risk-assessments-california-cppa-colorado-removed-its-duty",
+       "res": [
+        {
+         "id": "cppa-admt-regulations"
+        }
+       ]
+      }
+     ]
+    }
    }
   },
   "PM-10": {
@@ -5924,6 +6542,96 @@
      "The agent task is traced step by step: what the model decided, which tool ran and what came back",
      "The note names two things LLMs did well and two they did badly in your runs, each with a product example from your work"
     ]
+   }
+  },
+  "AI-23": {
+   "set": {
+    "summary": "Knowledge graphs and GraphRAG, and when they, or agentic retrieval (from AI-22), are worth their cost over plain RAG."
+   },
+   "treeEdit": {
+    "Agentic search": {
+     "rename": "Agentic search (recap of AI-22)"
+    }
+   }
+  },
+  "GV-16": {
+   "treeEdit": {
+    "Expanding the GV-07 policy": {
+     "rename": "Expanding the one-page policy"
+    },
+    "GV-07 baseline": {
+     "rename": "Baseline from your inventory"
+    },
+    "Change plan from PM-19": {
+     "rename": "Change plan (PM-19, phase 6)"
+    }
+   }
+  },
+  "GV-04": {
+   "treeRes": {
+    "Management system cycle": [
+     {
+      "id": "iso-iec-42001"
+     }
+    ]
+   }
+  },
+  "GV-12": {
+   "add": {
+    "learn": [
+     {
+      "res": "eu-art50-guidelines",
+      "tier": "recommended",
+      "use": "The Art. 50(1) interaction disclosure and Art. 50(4) deployer disclosure sections, then the Code of Practice's labelling measures, to check your disclosure copy"
+     }
+    ]
+   },
+   "treeRes": {
+    "Legal transparency duties": [
+     {
+      "id": "eu-art50-guidelines"
+     }
+    ]
+   },
+   "set": {
+    "evidence": "System card with explainability section (linking your SF-02 datasheet), faithfulness test results, disclosure copy and decision records.",
+    "criteria": [
+     "The system card has every listed section and cites evaluation numbers from your own reports",
+     "Known limitations are specific (for example 'misreads dates in scanned PDFs'), not generic",
+     "The explainability section names the method, why it fits and at least two limits, and the 20-case faithfulness test reports how often the stated reasons matched the real cause",
+     "Each transparency commitment appears as a requirement with an acceptance test",
+     "Each disclosure states what the AI does, its main limit and how to reach a person, checked against a written checklist included with the copy",
+     "Decision records exist for at least two design choices that affect users",
+     "One past answer is reconstructed from the audit trail (inputs, retrieved sources, model and prompt version, human action)"
+    ]
+   }
+  },
+  "GV-15": {
+   "learnPatch": {
+    "dlai-governing-ai-agents": {
+     "use": "All lessons and the three labs (agent identity, governance in catalogues, building, evaluating and deploying a governed agent): the only hands-on agent identity lab here. Free to audit with a free login; the labs run on a free Databricks Free Edition account; graded notebooks and quizzes need a paid plan (checked 9 Dec 2026)."
+    }
+   },
+   "set": {
+    "outcomes": [
+     "Write an agent authority policy listing autonomous, approval-required and forbidden actions, with reasons tied to risk",
+     "Design permissions with least privilege, scoped credentials and a distinct agent identity",
+     "Set and enforce transaction, spending, token-cost, timeout and blast-radius limits per agent, per run, per tenant and per period",
+     "Specify audit trails and memory rules (what may be stored, for how long, who can see it)",
+     "Define escalation, shutdown and accountability when several agents work together",
+     "Set an organisation-wide agent authority standard that other teams adopt"
+    ],
+    "exercise": "Write the authority policy for your P3 dealership agent and have your coding agent enforce it in code, reviewing the diff and tests yourself. Classify every tool action as autonomous, approval-required or forbidden; give the agent its own scoped credentials that only reach one dealer group's data; set limits (for example no discount or price offer without approval, at most 50 outbound messages a day per dealer group, a run timeout, and a token budget per run and per day that halts the agent when reached); log every action with who approved it; and add a kill switch. Then try to break the policy with five adversarial runs, including prompt injection through a buyer's message read by a tool and a request to exceed the spending limit. Finally, review the policy with at least two people who build or operate agents (colleagues, or an open-source or community group) and record what they challenged. Real-work evidence stays anonymised and public-safe: roles instead of names, no employer, customer or product names, no internal data. Lead level (phase 6): turn the policy into a one-page agent authority standard for all teams building agents, with an exceptions route, and get one other team or community project to adopt it.",
+    "criteria": [
+     "Every tool is classified in the policy and the classification matches the code",
+     "Spending, cost, timeout and per-tenant limits are enforced in code, and tests show the agent stopping at each limit",
+     "Every write action across 30 runs has an audit record with approver and timestamp",
+     "All five adversarial runs are recorded; any breach is fixed and re-tested",
+     "The kill switch stops a running agent within a stated time, shown in a test",
+     "You reviewed the authority policy with at least two people who build or operate agents, and the anonymised record lists each classification they challenged and what you decided",
+     "Lead level: the standard names who approves exceptions, and the anonymised record shows one adoption"
+    ],
+    "hours": 42
    }
   }
  },
@@ -8432,6 +9140,125 @@
    "status": "current",
    "source": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
    "verified": "2026-12-10"
+  },
+  {
+   "id": "streamlit-community-cloud",
+   "title": "Streamlit Community Cloud",
+   "provider": "Streamlit",
+   "url": "https://docs.streamlit.io/deploy/streamlit-community-cloud",
+   "type": "doc",
+   "cost": "free",
+   "why": "Free hosting for a Streamlit prototype, with secrets kept in the app settings and one private app shared with named viewers by email.",
+   "gaps": "One private app at a time on the free tier; not for production traffic.",
+   "status": "current",
+   "source": "https://docs.streamlit.io/deploy/streamlit-community-cloud",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "owasp-llm09-2026",
+   "title": "LLM09:2026 Vector and Embedding Weaknesses",
+   "provider": "OWASP GenAI Security Project",
+   "url": "https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/",
+   "type": "standard",
+   "cost": "free",
+   "why": "The 2026 entry on how embeddings and vector stores leak or are poisoned, with example attack scenarios you can turn into test cases.",
+   "status": "current",
+   "source": "https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "cppa-admt-regulations",
+   "title": "CCPA Updates, Cybersecurity Audits, Risk Assessments, ADMT and Insurance Regulations",
+   "provider": "California Privacy Protection Agency",
+   "url": "https://cppa.ca.gov/regulations/ccpa_updates.html",
+   "type": "law",
+   "cost": "free",
+   "why": "California's rules on automated decision-making technology: pre-use notice, opt-out and access rights for significant decisions such as lending and employment.",
+   "gaps": "Regulator page; check the current text and effective dates before citing.",
+   "status": "current",
+   "source": "https://cppa.ca.gov/regulations/ccpa_updates.html",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "eu-art50-guidelines",
+   "title": "Guidelines on transparency obligations under Article 50 AI Act, with the Code of Practice on Transparency of AI-generated Content",
+   "provider": "European Commission (AI Office)",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-transparency-obligations",
+   "type": "doc",
+   "cost": "free",
+   "why": "The Commission's guidance on who must tell people they are dealing with AI or AI-generated content, and how; the Code of Practice adds labelling measures.",
+   "gaps": "Guidance, not law; the Code of Practice is a separate page: https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content",
+   "status": "current",
+   "source": "https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-transparency-obligations",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "reg-b-1002-9",
+   "title": "12 CFR 1002.9 Notifications (Regulation B, adverse action)",
+   "provider": "US Consumer Financial Protection Bureau",
+   "url": "https://www.consumerfinance.gov/rules-policy/regulations/1002/9/",
+   "type": "law",
+   "cost": "free",
+   "why": "The regulation itself on adverse action notices, including the duty to give the specific reasons a credit application was declined.",
+   "gaps": "US federal rule; the 2022 CFPB circular on complex algorithms was withdrawn on 12 May 2025, and the April 2026 amendment removed disparate-impact liability from Regulation B.",
+   "status": "current",
+   "source": "https://www.consumerfinance.gov/rules-policy/regulations/1002/9/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "edpb-dpia-template-2026",
+   "title": "Template [2026] for Data Protection Impact Assessment (v1.0)",
+   "provider": "European Data Protection Board",
+   "url": "https://www.edpb.europa.eu/news/news/2026/enhancing-compliance-and-consistency-edpb-adopts-dpia-template_en",
+   "type": "doc",
+   "cost": "free",
+   "why": "The EDPB template that data protection authorities are to adopt as the common DPIA structure, to merge into your own assessment template.",
+   "gaps": "Adopted after a public consultation; check for a newer final version.",
+   "status": "current",
+   "source": "https://www.edpb.europa.eu/news/news/2026/enhancing-compliance-and-consistency-edpb-adopts-dpia-template_en",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "iso-iec-23894",
+   "title": "ISO/IEC 23894:2023 Artificial intelligence: Guidance on risk management",
+   "provider": "ISO",
+   "url": "https://www.iso.org/standard/77304.html",
+   "type": "standard",
+   "cost": "paid",
+   "why": "The international guidance on applying risk management to AI, which many customers name next to the NIST AI RMF.",
+   "gaps": "Paid standard; the free ISO page shows the abstract and contents.",
+   "status": "current",
+   "source": "https://www.iso.org/standard/77304.html",
+   "verified": "2026-12-10",
+   "note": "iso.org blocks automated checks; the URL is ISO's standard page."
+  },
+  {
+   "id": "iso-iec-42005",
+   "title": "ISO/IEC 42005:2025 AI system impact assessment",
+   "provider": "ISO",
+   "url": "https://www.iso.org/standard/42005",
+   "type": "standard",
+   "cost": "paid",
+   "why": "The international standard for assessing the impact of an AI system on people and society.",
+   "gaps": "Paid standard; the free ISO page shows the abstract and contents.",
+   "status": "current",
+   "source": "https://www.iso.org/standard/42005",
+   "verified": "2026-12-10",
+   "note": "iso.org blocks automated checks; the URL is ISO's standard page."
+  },
+  {
+   "id": "iso-iec-42001",
+   "title": "ISO/IEC 42001:2023 AI management system",
+   "provider": "ISO",
+   "url": "https://www.iso.org/standard/42001",
+   "type": "standard",
+   "cost": "paid",
+   "why": "The certifiable management-system standard for AI: the clauses and Annex A controls a 42001 programme maps to.",
+   "gaps": "Paid standard; the free ISO page shows the abstract and contents.",
+   "status": "current",
+   "source": "https://www.iso.org/standard/42001",
+   "verified": "2026-12-10",
+   "note": "iso.org blocks automated checks; the URL is ISO's standard page."
   }
  ],
  "descriptions": {
@@ -8526,7 +9353,8 @@
      "Metric definitions (PM-12): answer acceptance, deflection versus confirmed resolution, escalation rate, and cost per successful answer, each with how it is measured",
      "A deployed prototype: a simple chat UI on a managed host, access restricted, secrets in the host settings and a provider spend cap (a one-click managed host is enough; production deployment is AI-28, phase 5)",
      "Short threat model (prompt injection through documents, data leakage between tenants)"
-    ]
+    ],
+    "scope": "100-300 fictional documents across two dealer groups (tenants) and three roles. Retrieval must respect both tenant and role. No real dealer, customer or employer data. Start from your AI-22 build."
    }
   },
   "P3": {
@@ -8797,6 +9625,26 @@
    "title": "A/B testing for LLMs: When statistical significance misleads"
   },
   "quickstart-langsmith-essentials": {
+   "retired": true
+  },
+  "ant-thinking-effort": {
+   "title": "Steering thinking"
+  },
+  "azure-doc-level-access": {
+   "title": "Document-level access control (Foundry IQ, formerly Azure AI Search)"
+  },
+  "pg-textsearch-intro": {
+   "title": "Full Text Search: Introduction (PostgreSQL 19 documentation, section 12.1)"
+  },
+  "csa-ai-controls-matrix": {
+   "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1",
+   "source": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1",
+   "verified": "2026-12-10"
+  },
+  "cfpb-circular-2022-03": {
+   "retired": true
+  },
+  "owasp-llm08": {
    "retired": true
   }
  },
