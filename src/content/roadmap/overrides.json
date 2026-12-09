@@ -74,6 +74,9 @@
       "tier": "visual",
       "use": "A 10-step guided course on working with coding agents, from first setup through context files, planning, feedback loops, skills and hooks, review and parallel agents, with progress tracking, self-check questions and per-tool tabs."
      }
+    ],
+    "prereqs": [
+     "AI-07"
     ]
    },
    "treeRes": {
@@ -457,7 +460,10 @@
      "No secrets or machine-specific paths are in the repository, and the pre-commit hook blocks a planted fake key",
      "You explain one failed CI run from its log: the step, the cause and the fix"
     ],
-    "phase": 2
+    "phase": 2,
+    "levels": {
+     "2": 2
+    }
    },
    "replace": {
     "exercise": [
@@ -536,6 +542,14 @@
       "id": "explainshell",
       "s": "Paste any shell command and see each part linked to the matching passage of its manual page."
      }
+    ]
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Using two clones of your AI-02 repository",
+      "Using two clones of a repository holding your AI-01 script"
+     ]
     ]
    }
   },
@@ -1417,6 +1431,14 @@
       "s": "Slide the LoRA rank and see how well a low-rank update approximates a full one, then compare trainable parameters and memory for full fine-tuning, LoRA and QLoRA at 1B, 7B and 70B."
      }
     ]
+   },
+   "learnPatch": {
+    "anthropic-pricing": {
+     "use": "Per-model input and output rates, cache and batch multipliers (owned by PM-14; use it here for cost per task)"
+    },
+    "openai-pricing": {
+     "use": "Per-model input, cached input and output rates, and Batch (owned by PM-14)"
+    }
    }
   },
   "AI-19": {
@@ -1991,6 +2013,9 @@
       "tier": "visual",
       "use": "Guided tours in a live observability tool: investigate a slow checkout with traces, a service map and BubbleUp, using real sample telemetry."
      }
+    ],
+    "prereqs": [
+     "AI-19"
     ]
    },
    "treeRes": {
@@ -2101,6 +2126,11 @@
       "s": "Interactive tokenizer, embeddings, an attention grid you can play and a cache animation show why repeated prompt prefixes are cheaper and faster."
      }
     ]
+   },
+   "learnPatch": {
+    "anthropic-prompt-caching": {
+     "use": "How it works, pricing, what invalidates the cache, and tracking cache performance (AI-29 owns this page; PM-14 references it)"
+    }
    }
   },
   "AI-30": {
@@ -2566,6 +2596,11 @@
       "Specify the harness, graders, thresholds and CI gate yourself; a coding agent may write the configuration and workflow, and you review every change."
      ]
     ]
+   },
+   "add": {
+    "prereqs": [
+     "EV-05"
+    ]
    }
   },
   "EV-14": {
@@ -2638,6 +2673,11 @@
       "Write the analysis code yourself, without an AI writing it.",
       "A coding agent may write the analysis code; you check its main figure by hand."
      ]
+    ]
+   },
+   "add": {
+    "prereqs": [
+     "PM-09"
     ]
    }
   },
@@ -2780,7 +2820,18 @@
       "tier": "optional",
       "use": "Whole course, as a ready-made literacy framework to adapt for each role"
      }
+    ],
+    "prereqs": [
+     "AI-31"
     ]
+   },
+   "learnPatch": {
+    "csa-ai-controls-matrix": {
+     "use": "The governance, risk and compliance domain, as a coverage check of the control objectives an operating model must cover (GV-08 maps controls to ISO/IEC 42001)"
+    },
+    "uk-ai-playbook": {
+     "use": "'Using AI safely and responsibly' > Governance: AI governance board, ethics committee, creating an AI systems inventory, governance structures for teams and managing risk, as a worked public example. Its ten principles are a model for the one-page staff policy; the full policy suite is under Staff acceptable-use policy in this competency"
+    }
    }
   },
   "GV-08": {
@@ -2869,6 +2920,9 @@
       "tier": "visual",
       "use": "Drag a threshold slider over separated, unseparated and imbalanced toy datasets and watch true and false positives and negatives change, with short exercises."
      }
+    ],
+    "prereqs": [
+     "AI-19"
     ]
    },
    "treeRes": {
@@ -3044,6 +3098,9 @@
       "tier": "visual",
       "use": "Browse and filter an embedded database of 1,700+ AI risks from 74 frameworks by cause and by 7 domains and 24 subdomains; linked incident tracker and mitigations views."
      }
+    ],
+    "prereqs": [
+     "PM-18"
     ]
    },
    "treeRes": {
@@ -3079,6 +3136,10 @@
      [
       " Then run the readiness assessment or the portfolio scoring with at least three colleagues or community members and revise the plan.",
       ""
+     ],
+     [
+      "(GV-16 owns the literacy programme)",
+      "(GV-07 owns the literacy programme)"
      ]
     ],
     "evidence": [
@@ -3159,6 +3220,11 @@
       "id": "google-mlcc-thresholding",
       "s": "Drag a threshold slider over separated, unseparated and imbalanced toy datasets and watch true and false positives and negatives change, with short exercises."
      }
+    ]
+   },
+   "remove": {
+    "recommended": [
+     "SF-01"
     ]
    }
   },
@@ -3796,6 +3862,12 @@
    "learnPatch": {
     "artificial-analysis": {
      "tier": "visual"
+    },
+    "anthropic-pricing": {
+     "use": "Reread your PM-14 notes for data residency, Batch and tool costs when you build the comparison."
+    },
+    "openai-pricing": {
+     "use": "Reread your PM-14 notes for processing tiers and regional pricing."
     }
    },
    "add": {
@@ -4125,6 +4197,9 @@
       "tier": "reference",
       "use": "SSO: 'The basics: what SSO is and why you should care', 'Learning the lingo: SAML, SPs, IdPs, and assorted acronyms', 'Best practices ...' > 'UX'. SCIM: 'The developer’s guide to Directory Sync and SCIM' (https://workos.com/guide/the-developers-guide-to-scim): 'What is Directory Sync is and why you should care?', 'SCIM: the System for Cross Identity Management', 'Directory Sync vs. JIT provisioning: activating your users'. For a product-only quick read: 'What is SCIM Provisioning? Everything You Need to Know in 5 Minutes' (https://workos.com/blog/what-is-scim-provisioning-everything-you-need-to-know-in-5-minutes), esp. 'SCIM will help you win sales'."
      }
+    ],
+    "prereqs": [
+     "PM-14"
     ]
    }
   },
