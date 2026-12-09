@@ -1,4 +1,4 @@
-# /roadmap: career ladder brainstorm (draft approved in direction, 10 Dec 2026)
+# /roadmap: career ladder (built, 10 Dec 2026)
 
 Hand-off note for continuing this design in a new session. Nothing here is built yet. Shape decided, research done ([levels](research/roadmap-ladder-levels.md), [postings](research/roadmap-ladder-postings.md), all sources accessed 9 Dec 2026). The draft ladder below waits for his approval.
 
@@ -101,6 +101,9 @@ Each rung lists the evidence promotions are decided on (from the research): APM,
 ## Next steps
 1. Done 10 Dec: he agreed lower rungs need not touch every area (governance starts thin), and approved evidence-based governance trims.
 2. Then: add `ladder` (rungs, titles, codes, YoE, owns, show, rule) and four LD competencies to `curriculum.json`, a Ladder view in `src/roadmap/`, and a "required at rung" chip on each competency. Record the decision in `docs/decisions.md`.
+
+## Built (10 Dec 2026)
+Shipped to the session branch as the Ladder view. Changes from the draft above: three leadership competencies, not four (hiring and coaching is PM-21); Senior asks GV-05 at L3, not L4, and governance up to L2 otherwise; PM-04 and PM-20 do not rise above their L3 target at Director (LD-02 covers portfolio decisions). See the site guide and decisions.md.
 
 ## Earlier next steps (kept for history)
 1. Research (factual, cited, dated): tech-giant PM levelling (Google, Meta, Microsoft, Amazon, Apple; levels.fyi equivalences), real job postings at each rung for AI PM, AI evaluation and AI governance roles, and the titles used at each rung.

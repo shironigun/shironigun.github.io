@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { pillarName } from './ui';
 import p from './Panel.module.css';
+import { ladder } from './data';
 
 // Shared parts of the right-hand panel, modelled on roadmap.sh's node panel: a slim bar with the
 // path back and a status switch, a large title, one short paragraph, then boxed resource lists.
@@ -142,7 +143,7 @@ export function useDescription(id) {
   const [map, setMap] = useState(descCache);
   useEffect(() => {
     let live = true;
-    descPromise ||= import('../content/roadmap/descriptions.json').then((m) => { descCache = m.default || m; return descCache; });
+    descPromise ||= import('../content/roadmap/descriptions.json').then((m) => { descCache = { ...(m.default || m), ...ladder.descriptions }; return descCache; });
     descPromise.then((d) => { if (live) setMap(d); }).catch(() => { if (live) setMap({}); });
     return () => { live = false; };
   }, []);
