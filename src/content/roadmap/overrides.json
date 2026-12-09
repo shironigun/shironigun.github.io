@@ -214,6 +214,16 @@
       "res": "portswigger-web-security-academy",
       "tier": "visual",
       "use": "Plain-language topic pages on access control, SQL injection, XSS, CSRF, SSRF, API testing, OAuth and web LLM attacks, each with live vulnerable labs you can try."
+     },
+     {
+      "res": "owasp-api-security-top10-2023",
+      "tier": "reference",
+      "use": "The list page: API1:2023 Broken Object Level Authorization ... API6:2023 Unrestricted Access to Sensitive Business Flows ... API10:2023 Unsafe Consumption of APIs. API1, API5 (Broken Function Level Authorization) and API6 are the most product-relevant."
+     },
+     {
+      "res": "portswigger-academy-all-topics",
+      "tier": "reference",
+      "use": "Topic index: 'Server-side topics' (Authentication, Access control, Business logic vulnerabilities, API testing), 'Client-side topics' (Cross-site request forgery (CSRF), Clickjacking), 'Advanced topics' (Web LLM attacks, MCP server vulnerabilities, OAuth authentication). Read the explainer pages; labs are optional."
      }
     ],
     "outcomes": [
@@ -241,6 +251,14 @@
        {
         "id": "portswigger-idor",
         "s": "Broken access control, worked through one example"
+       },
+       {
+        "id": "owasp-api-security-top10-2023",
+        "s": "API1 to API10, especially object-level and function-level authorisation and sensitive business flows"
+       },
+       {
+        "id": "portswigger-academy-all-topics",
+        "s": "One plain-language page per class, including web LLM attacks"
        }
       ]
      }
@@ -322,7 +340,7 @@
   },
   "PM-06": {
    "set": {
-    "hours": 27
+    "hours": 36
    },
    "add": {
     "outcomes": [
@@ -341,6 +359,11 @@
       "res": "product-uncle-practice",
       "tier": "visual",
       "use": "Pick a case (RCA, metrics, strategy, growth, guesstimate), write your answer in a timed editor, reveal staged hints, then compare with a worked solution and self-grade against a rubric."
+     },
+     {
+      "res": "anthropic-pm-ai-exponential",
+      "tier": "reference",
+      "use": "Whole article: why a spec that reads well can fall apart the first time you build against it, and how prototypes come before specs."
      }
     ],
     "tree": [
@@ -363,6 +386,26 @@
       "id": "product-uncle-practice",
       "s": "Pick a case (RCA, metrics, strategy, growth, guesstimate), write your answer in a timed editor, reveal staged hints, then compare with a worked solution and self-grade against a rubric."
      }
+    ]
+   },
+   "replace": {
+    "outcomes": [
+     [
+      "Build a throwaway prototype (no-code mock-up, clickable wireframe or a coding agent working from a short spec) and test it with users",
+      "Build a working prototype with a coding agent from a one-page spec within a day, and put it in front of users before anyone writes a full spec"
+     ]
+    ],
+    "criteria": [
+     [
+      "The prototype spec is included and dated files or a session log show the build took under two days",
+      "The prototype spec is included, and dated files or a session log show the build took under one day"
+     ]
+    ],
+    "exercise": [
+     [
+      "(a no-code tool is fine; a coding agent is optional)",
+      "(with a coding agent, from a one-page spec; a no-code tool is the fallback)"
+     ]
     ]
    }
   },
@@ -3369,6 +3412,101 @@
       "res": "hax-design-library",
       "tier": "visual",
       "use": "Filter the 18 Guidelines for Human-AI Interaction and their design patterns and examples by guideline, product type, AI type (including generative AI) and goal such as appropriate reliance or transparency."
+     },
+     {
+      "res": "nng-usability-testing-101",
+      "tier": "reference",
+      "use": "Read 'Why Run a Usability Test?', 'Elements of Usability Testing' (Facilitator, Tasks, Participant), 'Types of Usability Testing' (Qualitative vs. Quantitative, Remote vs. In-Person Testing, Usability Testing and AI) and 'Cost of Usability Testing'. Then 'Why You Only Need to Test with 5 Users' (https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/): 'Iterative Design', 'Why Not Test With a Single User?', 'When To Test More Users'."
+     },
+     {
+      "res": "nng-usability-test-checklist",
+      "tier": "reference",
+      "use": "Work through the nine steps: 1. Define Goals for the Study ... 5. Write Tasks that Match the Goals of the Study, 6. Conduct a Pilot Study ... 8. Write a Test Plan, 9. Motivate Team Members to Observe Sessions. Add 'Thinking Aloud: The #1 Usability Tool' (https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/: 'Defining Thinking Aloud Testing', 'Benefits of Think-Aloud', 'Downsides of Think-Aloud') and 'Turn User Goals into Task Scenarios for Usability Testing' (https://www.nngroup.com/articles/task-scenarios-usability-testing/)."
+     },
+     {
+      "res": "nng-ten-usability-heuristics",
+      "tier": "reference",
+      "use": "All ten headings, '1: Visibility of System Status' to '10: Help and Documentation'; use them as the vocabulary for design critique. Then 'Design Critiques: Encourage a Positive Culture to Improve Products' (https://www.nngroup.com/articles/design-critiques/): 'What Is a Critique?', 'Facilitating a Critique', 'Presenting in a Design Critique', 'Critique Pitfalls'."
+     },
+     {
+      "res": "smashing-agentic-ai-ux-patterns",
+      "tier": "reference",
+      "use": "Read 'Core UX Patterns For Agentic Systems': 1. The Intent Preview, 2. The Autonomy Dial: Calibrating Trust With Progressive Authorization, 3. The Explainable Rationale, 4. The Confidence Signal, 5. The Action Audit & Undo: The Ultimate Safety Net, 6. The Escalation Pathway; then 'Designing for Repair and Redress' and 'A Checklist for Governance'."
+     },
+     {
+      "res": "anthropic-safe-trustworthy-agents",
+      "tier": "reference",
+      "use": "Read 'Principles for trustworthy agents' > 'Keeping humans in control while enabling agent autonomy' and 'Transparency in agent behavior'."
+     },
+     {
+      "res": "figma-design-for-beginners-2025",
+      "tier": "optional",
+      "use": "Read 'Course overview', 'Course requirements' and 'Course resources', then follow the video lessons and the 'Figma Design for beginners' Community file."
+     }
+    ],
+    "outcomes": [
+     "Plan and run a moderated usability test with tasks, a pilot and thinking aloud, and turn findings into prioritised fixes",
+     "Critique a design with the ten usability heuristics and work with a designer in a Figma file",
+     "Design the controls of an agent that acts for a user: plan preview, autonomy level, progress, pause, undo and escalation"
+    ],
+    "criteria": [
+     "A test plan has goals, five tasks and a pilot; five sessions are run and findings are ranked by severity",
+     "A heuristic critique of one screen names at least five issues by heuristic and is discussed with a designer or peer in Figma comments",
+     "The agent design shows an intent preview, an autonomy setting, progress, pause, undo and escalation for one write action"
+    ],
+    "exercise": [
+     "Separately, run a five-user think-aloud test of one screen in a product you use, planned with the NN/g checklist, and critique it with the ten heuristics in Figma comments. Then design the controls for an agent that books service appointments for a customer: intent preview, autonomy level, progress, pause, undo and escalation."
+    ],
+    "topics": [
+     "Usability testing",
+     "Design critique",
+     "Agent controls"
+    ],
+    "tree": [
+     {
+      "t": "Usability testing",
+      "type": "skill",
+      "id": "PM-09/usability-testing",
+      "res": [
+       {
+        "id": "nng-usability-testing-101",
+        "s": "Elements and types of usability testing"
+       },
+       {
+        "id": "nng-usability-test-checklist",
+        "s": "The nine planning steps"
+       }
+      ]
+     },
+     {
+      "t": "Design critique",
+      "type": "skill",
+      "id": "PM-09/design-critique",
+      "res": [
+       {
+        "id": "nng-ten-usability-heuristics",
+        "s": "The ten heuristics as critique vocabulary"
+       },
+       {
+        "id": "figma-design-for-beginners-2025",
+        "s": "Enough Figma to comment on and navigate a file"
+       }
+      ]
+     },
+     {
+      "t": "Agent controls",
+      "type": "practice",
+      "id": "PM-09/agent-controls",
+      "res": [
+       {
+        "id": "smashing-agentic-ai-ux-patterns",
+        "s": "Intent preview, autonomy dial, action audit and undo, escalation"
+       },
+       {
+        "id": "anthropic-safe-trustworthy-agents",
+        "s": "Keeping humans in control while enabling agent autonomy"
+       }
+      ]
      }
     ]
    },
@@ -3429,6 +3567,9 @@
       "s": "Answer questions about a planned AI feature and get a generated list of likely human-AI failure scenarios to test and share with the team."
      }
     ]
+   },
+   "set": {
+    "hours": 45
    }
   },
   "SF-05": {
@@ -3489,6 +3630,50 @@
       "res": "hax-playbook",
       "tier": "visual",
       "use": "Answer questions about a planned AI feature and get a generated list of likely human-AI failure scenarios to test and share with the team."
+     },
+     {
+      "res": "openai-model-spec-2026-10-29",
+      "tier": "reference",
+      "use": "Read 'Overview' (incl. 'Structure of the document', 'Red-line principles'), 'Definitions', 'Be faithful to human intent' > 'The chain of command' (incl. 'Act within an agreed-upon scope of autonomy', 'Ignore untrusted data by default'), and 'Be honest and transparent' ('Do not lie', \"Don't be sycophantic\", 'Express uncertainty'). Note each rule's authority level label (Root, System, Developer, User, Guideline)."
+     },
+     {
+      "res": "anthropic-claude-constitution",
+      "tier": "reference",
+      "use": "Start with 'Read a summary of the constitution', then 'Overview' > \"Claude's core values\", 'Being helpful' (\"Claude's three types of principals\", 'How to treat operators and users', 'Handling conflicts between operators and users'), and 'Being broadly ethical' > 'Instructable behaviors'."
+     },
+     {
+      "res": "braintrust-evals-are-the-new-prd",
+      "tier": "reference",
+      "use": "Read 'What an eval actually is', 'Translating PRDs into evals', 'A concrete example', 'Common mistakes' and 'The PM's new job description'."
+     }
+    ],
+    "outcomes": [
+     "Write the intended behaviour of an AI feature as a spec (scope, tone, refusals, escalation, what it must never do) and turn each rule into evaluation cases"
+    ],
+    "criteria": [
+     "The behaviour spec has at least ten rules, each linked to at least two evaluation cases, and one rule is shown failing before a prompt change and passing after"
+    ],
+    "exercise": [
+     "Add a behaviour spec for the assistant, modelled on the structure of a published model spec, and turn each rule into evaluation cases."
+    ],
+    "topics": [
+     "Behaviour specification"
+    ],
+    "tree": [
+     {
+      "t": "Behaviour specification",
+      "type": "practice",
+      "id": "PM-08/behaviour-specification",
+      "res": [
+       {
+        "id": "openai-model-spec-2026-10-29",
+        "s": "Overview; the chain of command; scope of autonomy"
+       },
+       {
+        "id": "braintrust-evals-are-the-new-prd",
+        "s": "Translating PRDs into evals"
+       }
+      ]
      }
     ]
    },
@@ -3499,6 +3684,9 @@
       "s": "Answer questions about a planned AI feature and get a generated list of likely human-AI failure scenarios to test and share with the team."
      }
     ]
+   },
+   "set": {
+    "hours": 36
    }
   },
   "EV-05": {
@@ -3810,6 +3998,51 @@
       "res": "ncase-evolution-of-trust",
       "tier": "visual",
       "use": "Play repeated trust games against different strategies, then run tournaments and change payoffs and mistake rates to see when cooperation survives."
+     },
+     {
+      "res": "x-dunford-quickstart-positioning",
+      "tier": "reference",
+      "use": "Read 'Defining positioning', 'Positioning as context setting', 'A positioning statement can't help you', 'The 5 components of positioning', 'A customer-centric methodology' and 'Common mistakes'."
+     },
+     {
+      "res": "pragmatic-engineer-fdes",
+      "tier": "reference",
+      "use": "Read '1. What's a Forward Deployed Engineer?', '3. The FDE role at OpenAI' (Customer-facing-FDE work structure) and '6. How FDEs differ from Solutions Engineers (SE) and Agent Engineers'."
+     },
+     {
+      "res": "a16z-trading-margin-for-moat",
+      "tier": "reference",
+      "use": "Read 'The implementation necessity', 'Agents become active coworkers', 'Agent onboarding can learn from human onboarding' and 'Best practices for teams building their first services team'."
+     }
+    ],
+    "outcomes": [
+     "Write the positioning for an AI feature (competitive alternatives, unique attributes, value, target customers, market category) and turn it into launch messaging and a demo script",
+     "Explain forward-deployed product work and when a team should embed with an enterprise customer"
+    ],
+    "criteria": [
+     "The positioning covers all five components, and the demo script was run once with a customer-facing colleague or peer, whose questions are logged"
+    ],
+    "exercise": [
+     "Add positioning for the assistant using the five components, a launch message and a ten-minute demo script, and run the demo once with a customer-facing colleague or peer."
+    ],
+    "topics": [
+     "Positioning and messaging"
+    ],
+    "tree": [
+     {
+      "t": "Positioning and messaging",
+      "type": "skill",
+      "id": "PM-11/positioning-and-messaging",
+      "res": [
+       {
+        "id": "x-dunford-quickstart-positioning",
+        "s": "The 5 components of positioning"
+       },
+       {
+        "id": "pragmatic-engineer-fdes",
+        "s": "The FDE role at OpenAI"
+       }
+      ]
      }
     ]
    },
@@ -3820,6 +4053,9 @@
       "s": "Play repeated trust games against different strategies, then run tournaments and change payoffs and mistake rates to see when cooperation survives."
      }
     ]
+   },
+   "set": {
+    "hours": 32
    }
   },
   "GV-06": {
@@ -3856,6 +4092,26 @@
      {
       "id": "clearer-thinking-calibration",
       "s": "Answer quick questions with a confidence level and see your calibration chart and score improve over rounds."
+     }
+    ]
+   }
+  },
+  "PM-16": {
+   "set": {
+    "hours": 33
+   },
+   "add": {
+    "outcomes": [
+     "Explain SSO (SAML, OIDC) and SCIM provisioning to an enterprise buyer, and specify what an AI feature needs from them"
+    ],
+    "criteria": [
+     "The admin settings spec states SSO, SCIM deprovisioning and audit-log export behaviour for the AI feature"
+    ],
+    "learn": [
+     {
+      "res": "workos-sso-and-scim-guides",
+      "tier": "reference",
+      "use": "SSO: 'The basics: what SSO is and why you should care', 'Learning the lingo: SAML, SPs, IdPs, and assorted acronyms', 'Best practices ...' > 'UX'. SCIM: 'The developer’s guide to Directory Sync and SCIM' (https://workos.com/guide/the-developers-guide-to-scim): 'What is Directory Sync is and why you should care?', 'SCIM: the System for Cross Identity Management', 'Directory Sync vs. JIT provisioning: activating your users'. For a product-only quick read: 'What is SCIM Provisioning? Everything You Need to Know in 5 Minutes' (https://workos.com/blog/what-is-scim-provisioning-everything-you-need-to-know-in-5-minutes), esp. 'SCIM will help you win sales'."
      }
     ]
    }
@@ -5326,12 +5582,359 @@
    "source": "https://arena.ai/",
    "verified": "2026-12-10",
    "note": "Visual source (interactive), quality rated good."
+  },
+  {
+   "id": "anthropic-pm-ai-exponential",
+   "title": "Product management on the AI exponential",
+   "provider": "Anthropic",
+   "url": "https://claude.com/resources/articles/product-management-on-the-ai-exponential",
+   "type": "article",
+   "cost": "free",
+   "why": "How an Anthropic PM works when prototypes are cheap: build against the idea before the spec hardens.",
+   "gaps": "One team's practice, not a method.",
+   "status": "current",
+   "source": "https://claude.com/resources/articles/product-management-on-the-ai-exponential",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "lenny-jules-walter-product-sense",
+   "title": "How to develop product sense",
+   "provider": "Lenny's Newsletter (guest author Jules Walter)",
+   "url": "https://www.lennysnewsletter.com/p/product-sense",
+   "type": "article",
+   "cost": "free",
+   "why": "The standard free reference (15 Mar 2022, audience: everyone, ~3,600 words). Gives a definition plus concrete repeatable exercises, including the product-deconstruction habit that doubles as teardown practice.",
+   "gaps": "Pre-AI; nothing on model behaviour, non-determinism or AI feasibility. Pair with the AI product sense posts.",
+   "status": "current",
+   "source": "https://www.lennysnewsletter.com/p/product-sense",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "lenny-ai-product-sense-part-2",
+   "title": "Building AI product sense, part 2",
+   "provider": "Lenny's Newsletter (Marily Nika)",
+   "url": "https://www.lennysnewsletter.com/p/building-ai-product-sense-part-2",
+   "type": "article",
+   "cost": "free",
+   "why": "The most practical AI-specific product-sense routine found: short weekly rituals that make you push a model into failure modes and set quality bars. Dated 10 Feb 2026.",
+   "gaps": "Post is marked paid (audience only_paid); everything after the start of 'What good guardrails look like in practice' is paywalled. Treat the full read as optional paid.",
+   "status": "current",
+   "source": "https://www.lennysnewsletter.com/p/building-ai-product-sense-part-2",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "aced-product-sense-interview",
+   "title": "Product Sense Interview Prep (2026 Guide)",
+   "provider": "Aced (formerly Exponent)",
+   "url": "https://www.aced.io/blog/product-sense-interview",
+   "type": "article",
+   "cost": "free",
+   "why": "Current 2026 guide with a rubric that now includes prototyping ability, and company question lists for Meta, Google, DeepMind, Perplexity, Discord and OpenAI.",
+   "gaps": "Vendor content that upsells paid courses and mocks. Old tryexponent.com/blog URLs redirect to aced.io; cite the aced.io URL.",
+   "status": "current",
+   "source": "https://www.aced.io/blog/product-sense-interview",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "lenny-how-to-build-ai-product-sense",
+   "title": "How to build AI product sense",
+   "provider": "Lenny's Newsletter (Tal Raviv and Aman Khan)",
+   "url": "https://www.lennysnewsletter.com/p/how-to-build-ai-product-sense",
+   "type": "interactive",
+   "cost": "free",
+   "why": "Hands-on: builds AI product sense by using a coding agent on everyday PM work and watching model behaviour and tool calls. Dated 3 Feb 2026.",
+   "gaps": "Marked paid (audience only_paid); the rest of Step 7 is behind the paywall. The Cursor Pro credit offer is for paid subscribers only. Needs a Cursor install (free tier exists).",
+   "status": "current",
+   "source": "https://www.lennysnewsletter.com/p/how-to-build-ai-product-sense",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "shreyas-product-sense-ai-age",
+   "title": "Why Product Sense is the only product skill that will matter in the AI age",
+   "provider": "Shreyas Doshi (Shreyas Free Newsletter, Substack)",
+   "url": "https://shreyasdoshi.substack.com/p/why-product-sense-is-the-only-product",
+   "type": "article",
+   "cost": "free",
+   "why": "Free (audience everyone, 5 Mar 2026), from the most-cited voice on product sense; explains why the skill gains value as AI does more of the building.",
+   "gaps": "An argument, not a how-to; his structured method sits in the paid Maven course 'World-class Product Sense in Practice' (optional, paid). No headings to cite.",
+   "status": "current",
+   "source": "https://shreyasdoshi.substack.com/p/why-product-sense-is-the-only-product",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "aced-ai-pm-interview-questions",
+   "title": "AI Product Manager Interview Questions (2026 Guide)",
+   "provider": "Aced (formerly Exponent)",
+   "url": "https://www.aced.io/blog/ai-product-manager-interview-questions",
+   "type": "article",
+   "cost": "free",
+   "why": "One free page that covers all four rounds the roadmap asks for (product sense, execution/analytical, technical AI, strategy/behavioural) specifically for AI PM roles.",
+   "gaps": "Breadth over depth; execution section is short. Company details are candidate-reported.",
+   "status": "current",
+   "source": "https://www.aced.io/blog/ai-product-manager-interview-questions",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "prepfully-meta-product-sense-with-ai",
+   "title": "Meta Product Manager Interviews: The New Product Sense with AI round",
+   "provider": "Prepfully",
+   "url": "https://prepfully.com/interview-guides/meta-pm-product-sense-with-ai",
+   "type": "article",
+   "cost": "free",
+   "why": "The most specific free write-up of Meta's new round; focuses on how you work with the AI tool, which is what the round assesses.",
+   "gaps": "Not official Meta material; format and eligibility are candidate-reported and vary across prep sites. Paid coaching upsell.",
+   "status": "current",
+   "source": "https://prepfully.com/interview-guides/meta-pm-product-sense-with-ai",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "learnui-portfolio-case-study",
+   "title": "Writing a Great UX/UI Portfolio Case Study: A How-To",
+   "provider": "Learn UI Design (Erik Kennedy)",
+   "url": "https://www.learnui.design/blog/great-ux-ui-portfolio-case-study.html",
+   "type": "article",
+   "cost": "free",
+   "why": "Clear structure that transfers to a PM case study: lead with outcome, show decisions and results rather than process diary.",
+   "gaps": "Written for designers; adapt for PM (add problem framing, metrics, trade-offs and what you owned vs the team). No PM-specific free guide of equal quality was found.",
+   "status": "current",
+   "source": "https://www.learnui.design/blog/great-ux-ui-portfolio-case-study.html",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "openai-model-spec-2026-10-29",
+   "title": "Model Spec (2026/10/29)",
+   "provider": "OpenAI",
+   "url": "https://model-spec.openai.com/2026-10-29.html",
+   "type": "standard",
+   "cost": "free",
+   "why": "The latest public behaviour spec (model-spec.openai.com redirects to the 29 Oct 2026 version); a model of how to write behaviour rules with explicit priority levels and examples.",
+   "gaps": "Long; cite the dated URL because the root URL redirects to whatever is newest. Pair with 'Inside our approach to the Model Spec' (https://openai.com/index/our-approach-to-the-model-spec/: 'Interpretive aids: decision rubrics and concrete examples', 'How we write and implement the Model Spec', 'What makes good Spec content').",
+   "status": "current",
+   "source": "https://model-spec.openai.com/2026-10-29.html",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "anthropic-claude-constitution",
+   "title": "Claude’s Constitution",
+   "provider": "Anthropic",
+   "url": "https://www.anthropic.com/constitution",
+   "type": "standard",
+   "cost": "free",
+   "why": "Anthropic's published behaviour document; the principals and instructable-behaviours sections map directly onto how a product (operator) shapes model behaviour.",
+   "gaps": "Explains values and reasoning more than testable rules; you must turn it into checkable criteria yourself. 'Claude's character' (https://www.anthropic.com/research/claude-character) is a short companion.",
+   "status": "current",
+   "source": "https://www.anthropic.com/constitution",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "braintrust-evals-are-the-new-prd",
+   "title": "Evals are the new PRD",
+   "provider": "Braintrust (blog)",
+   "url": "https://www.braintrust.dev/blog/evals-are-the-new-prd",
+   "type": "article",
+   "cost": "free",
+   "why": "The only free long-form piece found that walks a PRD into evals step by step under that exact framing.",
+   "gaps": "Vendor blog (eval tooling). The Lenny source for the phrase is the podcast 'Why AI evals are the hottest new skill for product builders | Hamel Husain & Shreya Shankar' (https://www.lennysnewsletter.com/p/why-ai-evals-are-the-hottest-new-skill): episode free, chapter 'Why evals are the new PRDs for AI products'; the written notes/transcript are paywalled. Hamel's free 'AI Evals: Everything You Need to Know' (https://hamel.dev/blog/posts/evals-faq/) is the deeper follow-up, e.g. 'Q: Should product managers and engineers collaborate on error analysis? How?'.",
+   "status": "current",
+   "source": "https://www.braintrust.dev/blog/evals-are-the-new-prd",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "nng-usability-testing-101",
+   "title": "Usability Testing 101",
+   "provider": "Nielsen Norman Group",
+   "url": "https://www.nngroup.com/articles/usability-testing-101/",
+   "type": "article",
+   "cost": "free",
+   "why": "Canonical primer, freshly updated (republished 27 Nov 2026) with a new 'Usability Testing and AI' section.",
+   "gaps": "Overview only; pair with the planning checklist and think-aloud articles for how to run one. The 5-users article is from 2000 (updated Feb 2024) and applies to qualitative tests only.",
+   "status": "current",
+   "source": "https://www.nngroup.com/articles/usability-testing-101/",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "nng-usability-test-checklist",
+   "title": "Checklist for Planning Usability Studies",
+   "provider": "Nielsen Norman Group",
+   "url": "https://www.nngroup.com/articles/usability-test-checklist/",
+   "type": "article",
+   "cost": "free",
+   "why": "Turns the 101 into a runnable plan; together with think-aloud and task-writing it covers 'how to run a test'.",
+   "gaps": "Three separate pages; the checklist was last updated Feb 2024.",
+   "status": "current",
+   "source": "https://www.nngroup.com/articles/usability-test-checklist/",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "nng-ten-usability-heuristics",
+   "title": "10 Usability Heuristics for User Interface Design",
+   "provider": "Nielsen Norman Group",
+   "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+   "type": "article",
+   "cost": "free",
+   "why": "Interaction-design basics plus how to give and run critique, both from NN/g and both free (heuristics updated Aug 2026; critiques updated Mar 2026).",
+   "gaps": "Neither covers day-to-day PM-designer working agreements; no AI-specific heuristics.",
+   "status": "current",
+   "source": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "smashing-agentic-ai-ux-patterns",
+   "title": "Designing For Agentic AI: Practical UX Patterns For Control, Consent, And Accountability",
+   "provider": "Smashing Magazine (Victor Yocco)",
+   "url": "https://www.smashingmagazine.com/2026/02/designing-agentic-ai-practical-ux-patterns/",
+   "type": "article",
+   "cost": "free",
+   "why": "Most direct free match to the brief: plan preview, permissions/progressive authorisation, undo and escalation in one current (Feb 2026) article.",
+   "gaps": "Little on long-running async work, progress reporting or hand-back; pair with Shape of AI 'Action plan' / 'Stream of Thought'.",
+   "status": "current",
+   "source": "https://www.smashingmagazine.com/2026/02/designing-agentic-ai-practical-ux-patterns/",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "anthropic-safe-trustworthy-agents",
+   "title": "Our framework for developing safe and trustworthy agents",
+   "provider": "Anthropic",
+   "url": "https://www.anthropic.com/news/our-framework-for-developing-safe-and-trustworthy-agents",
+   "type": "article",
+   "cost": "free",
+   "why": "Short, first-party statement on permissions, check-ins before high-stakes actions and visibility into agent plans, from a lab that ships agents.",
+   "gaps": "Principles, not UI patterns. Google PAIR 'Feedback + Control' chapter (https://pair.withgoogle.com/chapter/feedback-controls/, '③ Balance control & automation') is a good free companion.",
+   "status": "current",
+   "source": "https://www.anthropic.com/news/our-framework-for-developing-safe-and-trustworthy-agents",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "figma-design-for-beginners-2025",
+   "title": "Course overview: Figma Design for beginners (2025)",
+   "provider": "Figma (Figma Learn - Help Center)",
+   "url": "https://help.figma.com/hc/en-us/articles/30848209492887-Course-overview-Figma-Design-for-beginners-2025",
+   "type": "course",
+   "cost": "free",
+   "why": "Official, free video course (published May 2025) that runs on the free Starter plan; enough for a PM to read, comment on and tweak designer files.",
+   "gaps": "Needs a free Figma account (login) to follow along. Aimed at making designs, not at PM-designer collaboration or Dev Mode handoff.",
+   "status": "current",
+   "source": "https://help.figma.com/hc/en-us/articles/30848209492887-Course-overview-Figma-Design-for-beginners-2025",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "x-dunford-quickstart-positioning",
+   "title": "A quickstart guide to positioning",
+   "provider": "Lenny's Newsletter (by April Dunford)",
+   "url": "https://www.lennysnewsletter.com/p/positioning",
+   "type": "article",
+   "cost": "free",
+   "why": "Dunford's own free condensed method (26 Jan 2021, audience everyone). Same piece on her Substack with an extra example section: https://aprildunford.substack.com/p/a-quickstart-guide-to-positioning ('An Example - Janna Systems').",
+   "gaps": "Not AI-specific; the full method is in her book 'Obviously Awesome' (optional, paid) and her paid Lenny post 'A guide to advanced B2B positioning' (Mar 2026).",
+   "status": "current",
+   "source": "https://www.lennysnewsletter.com/p/positioning",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "pragmatic-engineer-fdes",
+   "title": "What are Forward Deployed Engineers, and why are they so in demand?",
+   "provider": "The Pragmatic Engineer (Gergely Orosz)",
+   "url": "https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers",
+   "type": "article",
+   "cost": "free",
+   "why": "Free full deep-dive (12 Aug 2025, audience everyone) with how OpenAI actually runs its FDE team, which is the most concrete public description found.",
+   "gaps": "Engineer-oriented; says little about the product manager's part. OpenAI's own FDE job posts exist but are volatile and location-specific, so not recommended as a stable link.",
+   "status": "current",
+   "source": "https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "a16z-trading-margin-for-moat",
+   "title": "Trading Margin for Moat: Why the Forward Deployed Engineer Is the Hottest Job in Startups",
+   "provider": "Andreessen Horowitz (a16z)",
+   "url": "https://a16z.com/services-led-growth/",
+   "type": "article",
+   "cost": "free",
+   "why": "Explains why AI products need forward-deployed, services-led go-to-market and how it ties to sales; strong context for customer-facing PM work.",
+   "gaps": "Investor view, startup-centric. URL slug ('services-led-growth') differs from the title. Companion: 'The Palantirization of everything' (https://a16z.com/the-palantirization-of-everything/), esp. '3. Make FDEs part of product, not just delivery'.",
+   "status": "current",
+   "source": "https://a16z.com/services-led-growth/",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "workos-sso-and-scim-guides",
+   "title": "The developer’s guide to SSO",
+   "provider": "WorkOS Guides",
+   "url": "https://workos.com/guide/the-developers-guide-to-sso",
+   "type": "article",
+   "cost": "free",
+   "why": "Plain-English, free, enterprise-sales aware; covers why enterprise buyers require SSO and SCIM.",
+   "gaps": "Vendor content that steers to WorkOS. Titles say 'developer's guide' but the opening sections are product-readable. SAML detail: 'What is SAML and how does it work?' (https://workos.com/guide/what-is-saml-and-how-does-it-work).",
+   "status": "current",
+   "source": "https://workos.com/guide/the-developers-guide-to-sso",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "owasp-api-security-top10-2023",
+   "title": "OWASP Top 10 API Security Risks – 2023",
+   "provider": "OWASP API Security Project",
+   "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/",
+   "type": "standard",
+   "cost": "free",
+   "why": "Still the current API edition. The owasp.org URL now redirects to https://api-security.owasp.org/editions/2023/en/0x11-t10/ (either works).",
+   "gaps": "2023 edition; no newer API list found.",
+   "status": "current",
+   "source": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
+  },
+  {
+   "id": "portswigger-academy-all-topics",
+   "title": "All Web Security Academy topics",
+   "provider": "PortSwigger Web Security Academy",
+   "url": "https://portswigger.net/web-security/all-topics",
+   "type": "interactive",
+   "cost": "free",
+   "why": "Free, current (now includes 'Web LLM attacks' and 'MCP server vulnerabilities'), explanations readable without doing labs. Browser title: 'All Web Security Academy topics | Web Security Academy - PortSwigger'.",
+   "gaps": "Labs and progress tracking need a free account; certification is paid (optional).",
+   "status": "current",
+   "source": "https://portswigger.net/web-security/all-topics",
+   "verified": "2026-12-10",
+   "note": "Added in the 10 Dec re-audit."
   }
  ],
  "descriptions": {
   "PM-06/several-solutions-per-opportunity": "Generating several different solutions for one target opportunity and comparing them, which beats asking whether a single idea is good.",
   "PM-07/systems-effects-of-ai-features": "An AI feature changes the system around it: usage feeds data, data shapes the model, the model shapes trust and behaviour. Map those loops and watch for second-order effects.",
-  "SF-03/vulnerability-classes": "The recurring ways web features and APIs go wrong, at recognition level: broken access control (reading or changing someone else's data, or calling a function you should not), broken authentication and sessions, injection, cross-site scripting and request forgery, server-side request forgery, insecure defaults, business-logic abuse and vulnerable components. The OWASP Top 10 and API Security Top 10 are the checklists. A product manager spots which classes a feature is exposed to and writes the requirement that rules each out; engineers and testers prove it."
+  "SF-03/vulnerability-classes": "The recurring ways web features and APIs go wrong, at recognition level: broken access control (reading or changing someone else's data, or calling a function you should not), broken authentication and sessions, injection, cross-site scripting and request forgery, server-side request forgery, insecure defaults, business-logic abuse and vulnerable components. The OWASP Top 10 and API Security Top 10 are the checklists. A product manager spots which classes a feature is exposed to and writes the requirement that rules each out; engineers and testers prove it.",
+  "PM-22/product-critique": "Taking a product apart to see who it serves, the job it does for them and where it falls short, then saying what you would change first and why. Doing this often is how product sense is built.",
+  "PM-22/ai-failure-modes": "The ways an AI feature goes wrong, sorted into answers that are obviously wrong, inputs that are ambiguous, and cases that are unexpectedly hard. Naming them early tells you what to test and what to design around.",
+  "PM-22/minimum-viable-quality": "The quality bar an AI feature must clear before release: what is acceptable, what would delight, and the failures that block shipping whatever else is true.",
+  "PM-22/product-sense-cases": "Timed exercises, used in PM interviews, in which you clarify a vague prompt, pick a user and problem, generate and choose solutions and define success.",
+  "PM-22/ai-assisted-product-work": "Working a product problem with an AI model or coding agent beside you: prototyping quickly while checking its output and noticing when it is guessing.",
+  "PM-22/portfolio-case-study": "A short write-up of one piece of work that leads with the result and shows the decisions you made and their trade-offs, rather than every step of the process.",
+  "PM-08/behaviour-specification": "A written description of how an AI feature should behave: its scope, tone, what it refuses, when it hands over to a person and what it must never do. Each rule becomes evaluation cases, which is why evals are called the new PRD.",
+  "PM-09/usability-testing": "Watching real people try to do real tasks with a design while thinking aloud, to find where it confuses them. Five users find most problems in one round.",
+  "PM-09/design-critique": "Structured feedback on a design against shared principles, such as the ten usability heuristics, given in a way that helps the designer improve it.",
+  "PM-09/agent-controls": "The interface that keeps a person in charge of an agent acting for them: showing the plan before it acts, choosing how much it may do alone, showing progress, and letting them pause, undo or hand over.",
+  "PM-11/positioning-and-messaging": "Positioning says what a product is, who it is for and why it beats the alternatives customers would otherwise use. Launch messaging and demos are built on it."
  },
  "projects": {
   "P1": {
@@ -5397,5 +6000,182 @@
   "mit-ai-risk-repository": {
    "visual": true
   }
- }
+ },
+ "newCompetencies": [
+  {
+   "id": "PM-22",
+   "pillar": "PM",
+   "group": "Discovery and opportunity",
+   "title": "AI product sense and craft",
+   "summary": "Judging what will be valuable for users and feasible with AI: critiquing products, mapping how an AI feature fails, setting its quality bar, and showing that judgement in interviews and a portfolio.",
+   "why": "Hiring loops now test it directly: Meta added a Product Sense with AI interview, its first major change to the PM loop in over five years, in which candidates work a product problem with AI in real time.",
+   "outcomes": [
+    "Critique an existing AI product: who it serves, the job it does, where it fails and what you would change first",
+    "Map an AI feature's failure modes (obviously wrong, ambiguous, unexpectedly difficult) and set its quality bar: acceptable, delightful and do-not-ship",
+    "Work a product-sense case end to end in 30 minutes: clarify, choose a user and a problem, generate solutions, pick one and define success",
+    "Use a coding agent during a case to prototype an idea, and notice when the model is guessing",
+    "Write a portfolio case study that shows decisions and results, not process"
+   ],
+   "target": 3,
+   "priority": "E",
+   "levels": {
+    "2": 2,
+    "4": 3
+   },
+   "related": [
+    "PM-06",
+    "PM-07",
+    "PM-09",
+    "AI-31"
+   ],
+   "hours": 28,
+   "learn": [
+    {
+     "res": "lenny-jules-walter-product-sense",
+     "tier": "core",
+     "use": "Read 'What exactly is product sense?' and all four parts of 'Building product sense' (1. Observe people interacting with products; 2. Deconstruct everyday products; 3. Learn from great product thinkers; 4. Be curious about changes in technology and your domain), then 'How to tell if you're getting better at product sense'."
+    },
+    {
+     "res": "lenny-ai-product-sense-part-2",
+     "tier": "recommended",
+     "use": "Free preview (~2,900 words): 'Map the failure modes (and the intended behavior)' with Ritual 1 (obviously wrong), Ritual 2 (ambiguous) and Ritual 3 (unexpectedly difficult); 'Define a minimum viable quality (MVQ)' (Acceptable bar, Delight bar, Do-not-ship bar, 'Five strategic context factors...', 'Estimating the cost envelope'); 'Design guardrails where behavior breaks'. The page stops at 'What good guardrails look like in practice'."
+    },
+    {
+     "res": "aced-product-sense-interview",
+     "tier": "recommended",
+     "use": "Use 'The Product Sense Framework (6 Steps)' (Step 1 Clarify and Set Assumptions ... Step 6 MVP and Showing the Product), 'Handling Trade-Offs', 'Meta's AI Product Sense Round' and 'Product Sense Interview Rubric' (Business acumen, User-centricity, Product taste, Prototyping ability, Communication and collaboration). Page title tag reads 'How to Improve Your Product Sense'."
+    },
+    {
+     "res": "lenny-how-to-build-ai-product-sense",
+     "tier": "optional",
+     "use": "Free preview (~3,800 words): Step 1 'Download Cursor' to Step 6 'Inspect your agent's tool calls' (incl. 'Wait, then what's the \"MCP\" I keep hearing about?'), and the opening of Step 7 'Put everything into practice by building your personal OS inside Cursor'. Use Steps 5 and 6 for the AI product sense exercises."
+    },
+    {
+     "res": "shreyas-product-sense-ai-age",
+     "tier": "reference",
+     "use": "Whole essay (~4,000 words, no subheadings); read it for the 'working backwards' argument about what product work AI absorbs and what remains."
+    },
+    {
+     "res": "aced-ai-pm-interview-questions",
+     "tier": "reference",
+     "use": "Use 'AI Product Sense Questions' (incl. 'How to Answer a Novel-Technology Prompt', 'Vibe Coding in the Interview'), 'AI Technical Questions' (incl. 'RAG vs. fine-tuning vs. prompting', 'Concepts Worth Knowing Cold'), 'Analytical & Execution Questions' and 'Company-Specific AI PM Interview Questions' (OpenAI, Anthropic, Meta ...). For deeper execution/analytical practice add '52 Real Product Manager Interview Questions (2026 Guide)' (https://www.aced.io/blog/top-product-manager-interview-questions): 'Analytical and Execution Questions' > 'How to define success metrics', 'How to diagnose a metric drop', 'How to answer conflicting-metrics questions'."
+    },
+    {
+     "res": "prepfully-meta-product-sense-with-ai",
+     "tier": "reference",
+     "use": "Read 'What to expect in the Meta \"Product Sense with AI\" interview', 'What good AI collaboration looks like in a Product Sense interview', 'How to prepare for the Product Sense with AI interview' and 'tl;dr - 4 tips for acing the Meta Product Sense with AI interview'."
+    },
+    {
+     "res": "learnui-portfolio-case-study",
+     "tier": "reference",
+     "use": "Follow the five sections in order: 'Start with the end', 'Frame the project', 'Show your decisions (not your process)', 'Show the results of your decisions', 'Give the reader 2 clear next steps'. Browser title: 'How to write a UX portfolio case study (+4 common mistakes)'."
+    },
+    {
+     "res": "product-uncle-practice",
+     "tier": "visual",
+     "use": "Timed product-sense cases: write an answer against the clock, reveal hints one at a time, then grade yourself against a worked answer and rubric."
+    }
+   ],
+   "exercise": "Over four weeks, tear down five products you use, at least three with AI features, in half a page each. Pick one AI feature (for example a reply suggester in a dealership CRM), map its failure modes with the three rituals from \"Building AI product sense, part 2\" and write its quality bar. Run three timed product-sense cases from a published question list, one of them with a coding agent beside you in the style of Meta's Product Sense with AI round, and score each against the guide's rubric. Finish with one portfolio case study from your own work or a project here, anonymised.",
+   "criteria": [
+    "Five product teardowns, at least three of AI products, each naming the user, the job, two failure modes and one change with its reason",
+    "One AI feature has a failure-mode map with examples of all three kinds and a written quality bar with do-not-ship conditions",
+    "Three timed product-sense cases, at least one with a coding agent, each scored against a published rubric, and the weakest rubric area improves in the next case",
+    "One portfolio case study of under 1,000 words leads with the result and shows two decisions with their trade-offs"
+   ],
+   "evidence": "Five teardowns, the failure-mode map and quality bar, three scored case write-ups and the case study.",
+   "projects": [],
+   "topics": [
+    "Product critique",
+    "AI failure modes",
+    "Minimum viable quality",
+    "Product-sense cases",
+    "AI-assisted product work",
+    "Portfolio case study"
+   ],
+   "forYou": "From the testing side you already see every way a feature breaks. This turns that into product judgement you can show: what is worth building, the bar it must clear, and why.",
+   "industry": "AI product postings ask PMs to prototype and judge quality themselves, and interviewers watch whether a candidate notices when the model is guessing.",
+   "phase": 2,
+   "prereqs": [
+    "PM-05"
+   ],
+   "recommended": [],
+   "tree": [
+    {
+     "t": "Product critique",
+     "type": "skill",
+     "id": "PM-22/product-critique",
+     "res": [
+      {
+       "id": "lenny-jules-walter-product-sense",
+       "s": "Building product sense: observe people, deconstruct everyday products"
+      }
+     ]
+    },
+    {
+     "t": "AI failure modes",
+     "type": "concept",
+     "id": "PM-22/ai-failure-modes",
+     "res": [
+      {
+       "id": "lenny-ai-product-sense-part-2",
+       "s": "Map the failure modes: obviously wrong, ambiguous, unexpectedly difficult"
+      }
+     ]
+    },
+    {
+     "t": "Minimum viable quality",
+     "type": "concept",
+     "id": "PM-22/minimum-viable-quality",
+     "res": [
+      {
+       "id": "lenny-ai-product-sense-part-2",
+       "s": "Define a minimum viable quality: acceptable, delight and do-not-ship bars"
+      }
+     ]
+    },
+    {
+     "t": "Product-sense cases",
+     "type": "practice",
+     "id": "PM-22/product-sense-cases",
+     "res": [
+      {
+       "id": "aced-product-sense-interview",
+       "s": "The six-step framework and the rubric"
+      },
+      {
+       "id": "product-uncle-practice",
+       "s": "Timed practice cases with hints and a worked answer"
+      }
+     ]
+    },
+    {
+     "t": "AI-assisted product work",
+     "type": "practice",
+     "id": "PM-22/ai-assisted-product-work",
+     "res": [
+      {
+       "id": "prepfully-meta-product-sense-with-ai",
+       "s": "What good AI collaboration looks like in the round"
+      },
+      {
+       "id": "lenny-how-to-build-ai-product-sense",
+       "s": "Steps 1-6: build and inspect a small agent"
+      }
+     ]
+    },
+    {
+     "t": "Portfolio case study",
+     "type": "practice",
+     "id": "PM-22/portfolio-case-study",
+     "res": [
+      {
+       "id": "learnui-portfolio-case-study",
+       "s": "Start with the end; show decisions, not process"
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

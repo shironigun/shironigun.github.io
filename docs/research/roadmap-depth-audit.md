@@ -32,3 +32,18 @@ Breadth was not the problem. The map's topic trees (roadmap.sh-level detail) sta
 ## Still open
 - 2,634 h is still two and a half years or more. The ladder is the real plan: AI PM needs about 1,200 h.
 - The private fragments still hold the old depth; fold the overrides in on the main machine.
+
+## Second pass (10 Dec, same day)
+His feedback: IDOR was only an example, read the intent; re-audit everything for overkill and weak areas; add interactive visual sources. An independent re-audit ([roadmap-depth-reaudit.md](roadmap-depth-reaudit.md)) checked the roadmap against 2025-2026 AI PM postings and hiring commentary.
+
+**Built:**
+- Security as vulnerability classes, not one example: SF-03 covers every class in the OWASP Top 10:2025 and the API Security Top 10:2023 at recognition level (spot it in a spec, write the requirement that rules it out), with PortSwigger's topic index and Hacksplaining as visual sources. LLM and agent classes stay in GV-09 and EV-11; offensive courses stay optional.
+- Overkill cut (specify and review instead of build): AI-02, AI-04, AI-06, AI-08, AI-12, AI-16 (to Understand), AI-20, AI-21 (Understand), AI-22, AI-24, AI-25 (Understand), AI-26, AI-27 (Understand), AI-28, AI-29 (Understand), SF-01, SF-06. Governance to practitioner depth: GV-07 and GV-08 to Apply, GV-16 to Understand, GV-13 to Apply, trims to GV-03, GV-05 and GV-14. PM-19 to Evaluate. AI-31 back to Evaluate (the Lead level added in the first pass was not supported).
+- Gaps filled: a new competency PM-22 AI product sense and craft (Evaluate, 28 h, phase 2), which also holds interview and portfolio practice; prototype-led discovery in PM-06; behaviour specification in PM-08; usability testing, design critique and agent controls in PM-09; positioning and forward-deployed work in PM-11; SSO and SCIM in PM-16; a cost-estimation drill in SF-06.
+- Visual sources: 98 free interactive or animated sources from three research passes (AI and LLMs, foundations and security, product, evaluation and governance), every URL fetched on 10 Dec. A new Visual group in the competency Learn tab (up to three, free only) and a Visual box in the topic panel.
+
+**Departed from the re-audit:** SF-06 was not merged into PM-14 (removing a competency would lose saved progress and break references; the duplication was trimmed instead). Interview readiness went into PM-22 rather than a competency of its own.
+
+**Result:** 3,066 h before today, 2,414 h now (27-43 months at 13-20 h a week). Associate PM rung 763 h to 528 h; AI PM rung 1,511 h to 1,130 h. 91 competencies.
+
+**Still weak, no good source found:** interactive material for discovery, prioritisation, strategy, stakeholder communication and LLM-judge or agent evaluation; 28 competencies have no visual source. The hour figures are judgement, not measurement.

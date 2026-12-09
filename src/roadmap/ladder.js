@@ -57,7 +57,7 @@ function patchItems(items, patches, label, errors) {
 
 export function applyOverrides(cur, ov) {
   const errors = [];
-  const competencies = patchItems(cur.competencies, ov?.competencies, 'competency', errors);
+  const competencies = patchItems([...cur.competencies, ...(ov?.newCompetencies || [])], ov?.competencies, 'competency', errors);
   const projects = patchItems(cur.projects || [], ov?.projects, 'project', errors);
   const pillars = patchItems(cur.pillars || [], ov?.pillars, 'pillar', errors);
   return { competencies, projects, pillars, meta: { ...cur.meta, ...(ov?.meta?.set || {}) }, errors };
