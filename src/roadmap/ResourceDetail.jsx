@@ -1,16 +1,16 @@
 import { ExternalIcon } from '../components/Icons';
 import { update } from './store';
 import { CostBadge, TIER_NAME } from './ui';
-import s from './Roadmap.module.css';
+import { Checkbox } from './controls';
+import v from './Views.module.css';
 
 const PRO = { verified: 'Verified included in DeepLearning.AI Pro', unverified: 'Availability unverified', external: 'External or separately paid' };
 
-export default function ResourceDetail({ ctx, id }) {
+export default function ResourceDetail({ ctx, id, back }) {
   const { idx, progress, openItem } = ctx;
   const r = idx.resById.get(id);
   const uses = idx.usedBy.get(id) || [];
   const done = Boolean(progress.resources[id]);
-
   const rows = [
     ['Provider', r.provider],
     ['Type', r.type],
@@ -19,46 +19,41 @@ export default function ResourceDetail({ ctx, id }) {
     ['Prerequisites', r.prereqs],
     ['Status', r.status && r.status !== 'current' ? r.status : null],
     ['Last verified', r.verified],
-  ].filter(([, v]) => v);
+  ].filter(([, x]) => x);
 
   return (
-    <article className={s.detail}>
-      <header className={s.detailHead}>
-        <p className={s.detailKicker}>Resource</p>
-        <h2 id="detail-title" className={s.detailTitle}>{r.title}</h2>
-        <p className={s.resMeta}><CostBadge r={r} /></p>
-        <p><a className="btn btn-primary" href={r.url} target="_blank" rel="noopener noreferrer">Open resource <ExternalIcon /></a></p>
+    <article className={v.detail}>
+      <header className={v.detailHead}>
+        {back && <button type="button" className={v.backLink} onClick={back.go}>← {back.label}</button>}
+        <p className={v.crumb}>Resource · <CostBadge r={r} /></p>
+        <h2 id="detail-title" className={v.detailTitle}>{r.title}</h2>
+        <div className={v.headActions}>
+          <a className={v.btnPrimary} href={r.url} target="_blank" rel="noopener noreferrer">Open resource <ExternalIcon className={v.ext} /></a>
+          <Checkbox checked={done} onChange={() => update((d) => { if (done) delete d.resources[id]; else d.resources[id] = true; }, { toast: done ? 'Marked as not completed.' : `Completed. Counts towards ${uses.filter((u) => u.tier === 'core').map((u) => u.id).join(', ') || 'its competencies'}.` })}>
+            Completed (the parts the roadmap uses)
+          </Checkbox>
+        </div>
       </header>
-      <section className={s.block}>
-        <dl className={s.dl}>
-          {rows.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd>{v}</dd></div>))}
+      <div className={v.panel}>
+        <h3 className={v.h3}>Why it is here</h3>
+        <p>{r.why}</p>
+        {r.gaps && (<><h3 className={v.h3}>What it does not cover</h3><p>{r.gaps}</p></>)}
+        {r.note && <div className={v.lockNote} role="note"><p><strong>Note:</strong> {r.note}</p></div>}
+        <h3 className={v.h3}>Used for</h3>
+        <ul className={v.useList}>
+          {uses.map((u) => (
+            <li key={`${u.id}-${u.tier}`}>
+              <button type="button" className={v.idChipBtn} onClick={() => openItem('c', u.id)}>{u.id}</button>
+              <span><strong>{idx.byId.get(u.id).title}</strong> <span className={v.muted}>· {TIER_NAME[u.tier]}: {u.use}</span></span>
+            </li>
+          ))}
+        </ul>
+        <h3 className={v.h3}>Details</h3>
+        <dl className={v.dl}>
+          {rows.map(([k, x]) => (<div key={k}><dt>{k}</dt><dd>{x}</dd></div>))}
           <div><dt>Verified on</dt><dd><a href={r.source} target="_blank" rel="noopener noreferrer">{r.source}</a></dd></div>
         </dl>
-        <h3 className={s.h3}>Why it is here</h3>
-        <p>{r.why}</p>
-        {r.gaps && (<><h3 className={s.h3}>What it does not cover</h3><p>{r.gaps}</p></>)}
-        {r.note && (<div className={s.warn} role="note"><p><strong>Note:</strong> {r.note}</p></div>)}
-        <label className={s.checkRow}>
-          <input type="checkbox" checked={done} onChange={() => update((d) => { if (done) delete d.resources[id]; else d.resources[id] = true; })} />
-          <span>I have completed the parts of this resource the roadmap uses</span>
-        </label>
-      </section>
-      <section className={s.block}>
-        <h3 className={s.h3}>Used for</h3>
-        <ul className={s.useList}>
-          {uses.map((u) => {
-            const c = idx.byId.get(u.id);
-            return (
-              <li key={`${u.id}-${u.tier}`}>
-                <button type="button" className={s.chip} onClick={() => openItem('c', u.id)}>
-                  <span className={s.chipId}>{u.id}</span><span>{c.title}</span>
-                </button>
-                <span className={s.muted}> {TIER_NAME[u.tier]}: {u.use}</span>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+      </div>
     </article>
   );
 }

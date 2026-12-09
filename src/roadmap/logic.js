@@ -73,7 +73,7 @@ export function blockReason(idx, progress, id, next) {
   const comp = idx.byId.get(id);
   const entry = progress.comps[id] || {};
   if (rank(next) >= rank('demonstrated')) {
-    if (rank(entry.status) < rank('exercise-done') && next === 'demonstrated') return 'Complete the practical exercise first.';
+    if (!entry.exercise && rank(entry.status) < rank('exercise-done') && next === 'demonstrated') return 'Complete the practical exercise first.';
     if (!criteriaState(progress, comp).all) return 'Tick every completion criterion first.';
     if (!entry.evidence?.trim()) return 'Add a link or note pointing to your evidence first.';
   }
@@ -129,4 +129,89 @@ export function matches(idx, c, q) {
   if (!q) return true;
   const hay = [c.id, c.title, c.group, c.summary, ...c.outcomes, ...c.learn.map((l) => idx.resById.get(l.res)?.title || '')].join(' ').toLowerCase();
   return q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => hay.includes(w));
+}
+
+// ─── Steps: Learn, Exercise, Criteria, Evidence, Demonstrated ───
+// Derived from what the learner ticked, so the tracker never disagrees with the facts.
+export const STEP_NAMES = ['Learn', 'Exercise', 'Criteria', 'Evidence', 'Demonstrated'];
+
+export function stepsOf(idx, progress, id) {
+  const c = idx.byId.get(id);
+  const e = progress.comps[id] || {};
+  const core = c.learn.filter((l) => l.tier === 'core');
+  const coreDone = core.filter((l) => progress.resources[l.res]).length;
+  const learn = Boolean(e.learned) || (core.length > 0 && coreDone === core.length) || rank(e.status) >= rank('resources-done');
+  const exercise = Boolean(e.exercise) || rank(e.status) >= rank('exercise-done');
+  const crit = criteriaState(progress, c);
+  const evidence = Boolean(e.evidence?.trim());
+  const demonstrated = rank(e.status) >= rank('demonstrated');
+  const done = [learn, exercise, crit.all, evidence, demonstrated];
+  return { done, coreDone, coreTotal: core.length, crit, validated: e.status === 'validated', count: done.filter(Boolean).length };
+}
+
+// The status a competency should hold given what has been ticked.
+export function derivedStatus(idx, progress, id) {
+  const st = stepsOf(idx, progress, id);
+  const e = progress.comps[id] || {};
+  const ready = st.done[1] && st.done[2] && st.done[3];
+  if (e.status === 'validated' && ready) return 'validated';
+  if (e.status === 'demonstrated' && ready) return 'demonstrated';
+  if (st.done[1]) return 'exercise-done';
+  if (st.done[0]) return 'resources-done';
+  const touched = st.coreDone > 0 || st.crit.done > 0 || Boolean(e.evidence) || (progress.sessions || []).some((x) => x.ref === id);
+  return touched || e.status === 'in-progress' ? 'in-progress' : 'not-started';
+}
+
+// One concrete next action for a competency.
+export function nextAction(idx, progress, id) {
+  const c = idx.byId.get(id);
+  const st = stepsOf(idx, progress, id);
+  if (missingPrereqs(idx, progress, id).length && !st.count) return { step: -1, text: 'Finish the prerequisites first. You can still read ahead.' };
+  if (!st.done[0]) {
+    const next = c.learn.find((l) => l.tier === 'core' && !progress.resources[l.res]);
+    const r = next && idx.resById.get(next.res);
+    return { step: 0, text: r ? `Study ${r.title}` : 'Work through the core resources.', detail: next?.use, res: next?.res };
+  }
+  if (!st.done[1]) return { step: 1, text: 'Do the practical exercise.' };
+  if (!st.done[2]) return { step: 2, text: `Meet the remaining criteria (${st.crit.done} of ${st.crit.total} ticked).` };
+  if (!st.done[3]) return { step: 3, text: 'Add a link or note to your evidence.' };
+  if (!st.done[4]) return { step: 4, text: 'Everything is in place: mark it as Demonstrated.' };
+  if (!st.validated) return { step: 5, text: 'Optional: ask someone qualified to review it.' };
+  return { step: 6, text: 'Demonstrated and validated.' };
+}
+
+// ─── Sessions: { id, date: 'YYYY-MM-DD', minutes, note, ref } ───
+export const minutesOn = (progress, ref) => (progress.sessions || []).filter((s) => s.ref === ref).reduce((a, s) => a + s.minutes, 0);
+export const totalMinutes = (progress) => (progress.sessions || []).reduce((a, s) => a + s.minutes, 0);
+
+function weekStart(d) {
+  const x = new Date(d);
+  x.setHours(0, 0, 0, 0);
+  x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); // Monday
+  return x;
+}
+export function weekSummary(progress, now = new Date()) {
+  const start = weekStart(now);
+  const list = (progress.sessions || []).filter((s) => new Date(`${s.date}T12:00:00`) >= start);
+  return { minutes: list.reduce((a, s) => a + s.minutes, 0), sessions: list.length };
+}
+export function weeklyHistory(progress, weeks = 12, now = new Date()) {
+  const start = weekStart(now);
+  const out = [];
+  for (let i = weeks - 1; i >= 0; i -= 1) {
+    const a = new Date(start); a.setDate(a.getDate() - 7 * i);
+    const b = new Date(a); b.setDate(b.getDate() + 7);
+    const minutes = (progress.sessions || []).filter((s) => { const d = new Date(`${s.date}T12:00:00`); return d >= a && d < b; }).reduce((x, s) => x + s.minutes, 0);
+    out.push({ week: a.toISOString().slice(0, 10), minutes });
+  }
+  return out;
+}
+
+// Backup health: when the progress file was last exported, and whether anything changed since.
+export function backupState(progress, now = new Date()) {
+  const last = progress.meta?.lastExported;
+  if (!last) return { level: progress.updated ? 'warn' : 'none', days: null, changed: Boolean(progress.updated) };
+  const days = Math.floor((now - new Date(last)) / 86400000);
+  const changed = Boolean(progress.updated && progress.updated > last);
+  return { level: changed && days >= 7 ? 'warn' : 'ok', days, changed };
 }

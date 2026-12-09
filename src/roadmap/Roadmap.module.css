@@ -403,3 +403,23 @@
   .topbar .iconBtn .keep { display: none; }
   .brandBlock .title { font-size: var(--text-md); }
 }
+
+/* ─── v3 controls in panels ─── */
+.fieldGrow { flex: 1 1 200px; min-width: 180px; }
+.statusRow .secondaryBtn { align-self: end; height: 38px; }
+.pathOption { position: relative; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--cobalt-line); background: var(--surface); }
+.pathOption:has(input:checked) { border-color: var(--cobalt); box-shadow: 0 0 0 2px var(--cobalt-line); }
+.radioNative { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.radioDot { width: 18px; height: 18px; flex: none; margin-top: 2px; border-radius: 50%; border: 1.5px solid var(--hairline-strong); background: var(--surface); display: grid; place-items: center; }
+.radioDot::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: transparent; }
+.radioNative:checked + .radioDot { border-color: var(--cobalt); }
+.radioNative:checked + .radioDot::after { background: var(--cobalt); }
+.radioNative:focus-visible + .radioDot { outline: 3px solid var(--cobalt-line); outline-offset: 2px; }
+.checklist li { padding: 8px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--hairline); }
+.callouts { display: grid; gap: var(--s-3); margin-top: var(--s-5); }
+.callout { padding: 14px 16px; border-radius: 12px; display: grid; gap: 4px; line-height: 1.55; font-size: var(--text-md); }
+.calloutLabel { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.calloutYou { background: var(--cobalt-wash); border: 1px solid var(--cobalt-line); }
+.calloutYou .calloutLabel { color: var(--cobalt-text); }
+.calloutIndustry { background: var(--sunken); border: 1px solid var(--hairline); }
+.calloutIndustry .calloutLabel { color: var(--graphite); }

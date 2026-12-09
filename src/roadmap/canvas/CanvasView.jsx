@@ -5,35 +5,68 @@ import { buildLayout, dependencyEdges, SIZES } from './layout';
 import { nodeTypes, CanvasContext } from './nodes';
 import Sidebar from './Sidebar';
 import { isFiltering } from '../Filters';
-
+import { recommendations } from '../logic';
+import { update } from '../store';
 import s from './Canvas.module.css';
 
-const PILLAR_COLOR = { SF: 'var(--c-personal)', PM: 'var(--c-product)', AI: 'var(--c-ai)', EV: 'var(--c-quality)', GV: 'var(--c-gov)' };
+const PILLAR_FILL = { SF: '#5B6577', PM: '#2446DB', AI: '#0F766E', EV: '#B45309', GV: '#2F6F8F' };
+const EMPTY = { q: '', pillars: [], priority: '', target: '', state: '', phase: '' };
 
-function ZoomControls({ onFitAll, onFitPhase }) {
+function ZoomControls({ onFitAll, onFitPhase, onFitFocus }) {
   const { zoomIn, zoomOut } = useReactFlow();
   const { zoom } = useViewport();
+  const [help, setHelp] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!help) return undefined;
+    const close = (e) => { if (!ref.current?.contains(e.target)) setHelp(false); };
+    const esc = (e) => { if (e.key === 'Escape') setHelp(false); };
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', esc); };
+  }, [help]);
   return (
-    <div className={s.zoomBar} role="group" aria-label="Zoom">
-      <button type="button" onClick={() => zoomOut({ duration: 200 })} aria-label="Zoom out">−</button>
-      <span className={s.zoomValue} aria-live="polite">{Math.round(zoom * 100)}%</span>
-      <button type="button" onClick={() => zoomIn({ duration: 200 })} aria-label="Zoom in">+</button>
+    <div className={s.zoomBar} role="toolbar" aria-label="Canvas view" ref={ref}>
+      <button type="button" className={s.zoomIcon} onClick={() => zoomOut({ duration: 200 })} aria-label="Zoom out">−</button>
+      <span className={s.zoomValue} aria-hidden="true">{Math.round(zoom * 100)}%</span>
+      <button type="button" className={s.zoomIcon} onClick={() => zoomIn({ duration: 200 })} aria-label="Zoom in">+</button>
       <span className={s.zoomSep} />
-      <button type="button" onClick={onFitPhase} className={s.zoomText}>Current phase</button>
-      <button type="button" onClick={onFitAll} className={s.zoomText}>Whole roadmap</button>
+      <button type="button" onClick={onFitFocus}>My focus</button>
+      <button type="button" onClick={onFitPhase} className={s.zoomHide}>Current phase</button>
+      <button type="button" onClick={onFitAll} className={s.zoomHide}>Whole roadmap</button>
+      <span className={s.zoomSep} />
+      <button type="button" className={s.zoomIcon} aria-label="Legend and controls" aria-expanded={help} onClick={() => setHelp(!help)}>?</button>
+      {help && (
+        <div className={s.popover} role="dialog" aria-label="Legend and controls">
+          <h3>Reading the map</h3>
+          <ul className={s.legend}>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg> Ready to start</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor" /></svg> In progress</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#15803D" /><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" strokeWidth="1.8" /></svg> Demonstrated</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg> Locked: a prerequisite needs its exercise done</li>
+            <li><span className={s.lineKey} /> Essential branch</li>
+            <li><span className={`${s.lineKey} ${s.lineDashed}`} /> Important or specialised</li>
+            <li><span className={`${s.lineKey} ${s.lineNeeds}`} /> On hover: required first, dark line with arrow</li>
+            <li><span className={`${s.lineKey} ${s.lineHelps}`} /> On hover: helps first, dashed</li>
+            <li><span className={`${s.lineKey} ${s.lineUnlocks}`} /> On hover: what it unlocks, blue line with arrow</li>
+          </ul>
+          <h3>Moving around</h3>
+          <p className={s.sideNote}>Scroll to move, Ctrl or ⌘ and scroll (or pinch) to zoom, drag to pan. Press / or Ctrl K to search. Tab moves between cards and the map follows.</p>
+        </div>
+      )}
     </div>
   );
 }
 
-function Canvas({ ctx, selected, states, visible, currentPhase }) {
-  const { idx, progress, openItem, filters } = ctx;
+function Canvas({ ctx, selected, states, visible, currentPhase, inspectorWidth }) {
+  const { idx, progress, openItem, filters, setFilters } = ctx;
   const rf = useReactFlow();
   const [hover, setHover] = useState(null);
-  const showTopics = progress.prefs.topics !== false;
+  const [lod, setLod] = useState('near');
+  const topicMode = progress.prefs.topicMode || 'branches';
   const showDeps = progress.prefs.deps !== false;
   const filtering = isFiltering(filters);
   const focus = hover || selected;
-
   const [narrow, setNarrow] = useState(() => window.matchMedia('(max-width: 700px)').matches);
   useEffect(() => {
     const m = window.matchMedia('(max-width: 700px)');
@@ -41,7 +74,10 @@ function Canvas({ ctx, selected, states, visible, currentPhase }) {
     m.addEventListener('change', on);
     return () => m.removeEventListener('change', on);
   }, []);
-  const layout = useMemo(() => buildLayout(idx, { showTopics, pillars: filters.pillars, narrow }), [idx, showTopics, filters.pillars, narrow]);
+
+  const layout = useMemo(() => buildLayout(idx, { topicMode, pillars: filters.pillars, narrow, currentPhase }), [idx, topicMode, filters.pillars, narrow, currentPhase]);
+  const byId = useMemo(() => new Map(layout.nodes.map((n) => [n.id, n])), [layout]);
+  const nextUp = useMemo(() => recommendations(idx, progress, 1)[0]?.id, [idx, progress]);
 
   const rel = useMemo(() => {
     if (!focus || !idx.byId.has(focus)) return null;
@@ -53,87 +89,137 @@ function Canvas({ ctx, selected, states, visible, currentPhase }) {
     return r;
   }, [focus, idx]);
 
-  const present = useMemo(() => new Set(layout.nodes.map((n) => n.id)), [layout]);
   const edges = useMemo(() => {
-    const dimBranch = (e) => (rel && e.data?.comp && !rel[e.data.comp]) || (filtering && e.data?.comp && !visible.has(e.data.comp));
-    const base = layout.edges.map((e) => (dimBranch(e) ? { ...e, className: `${e.className} rm-faded` } : e));
+    const fade = (e) => (rel && e.data?.comp && !rel[e.data.comp]) || (filtering && e.data?.comp && !visible.has(e.data.comp));
+    const base = layout.edges.map((e) => (fade(e) ? { ...e, className: `${e.className} rm-faded` } : e));
     if (!showDeps || !focus) return base;
-    return [...base, ...dependencyEdges(idx, focus).filter((e) => present.has(e.source) && present.has(e.target))];
-  }, [layout, rel, filtering, visible, showDeps, focus, idx, present]);
+    return [...base, ...dependencyEdges(idx, focus).filter((e) => byId.has(e.source) && byId.has(e.target))];
+  }, [layout, rel, filtering, visible, showDeps, focus, idx, byId]);
 
-  const value = useMemo(() => ({ idx, progress, states, rel, visible, filtering, openItem, showTopics, selected, setHover }),
-    [idx, progress, states, rel, visible, filtering, openItem, showTopics, selected]);
+  // Centre a node in the visible part of the canvas: left of the inspector when it is docked.
+  const centreOn = useCallback((id, zoom) => {
+    const n = byId.get(id);
+    if (!n) return;
+    const z = zoom ?? Math.max(rf.getZoom(), 0.9);
+    const shift = inspectorWidth ? inspectorWidth / 2 / z : 0;
+    rf.setCenter(n.position.x + (n.width || SIZES.comp) / 2 + shift, n.position.y + (n.height || 100) / 2, { zoom: z, duration: 400 });
+  }, [byId, rf, inspectorWidth]);
+
+  // Keyboard focus moved to a card: bring it into view if it is outside the visible area.
+  const onFocusNode = useCallback((id) => {
+    const el = document.querySelector(`.react-flow__node[data-id="${CSS.escape(id)}"]`);
+    const area = el?.closest('.react-flow')?.getBoundingClientRect();
+    const box = el?.getBoundingClientRect();
+    if (area && box && (box.top < area.top + 48 || box.bottom > area.bottom || box.left < area.left || box.right > area.right)) centreOn(id);
+  }, [centreOn]);
+
+  const value = useMemo(() => ({ idx, progress, states, rel, visible, filtering, openItem, selected, setHover, nextUp, currentPhase, onFocusNode }),
+    [idx, progress, states, rel, visible, filtering, openItem, selected, nextUp, currentPhase, onFocusNode]);
 
   const fitPhase = useCallback((id, duration = 500) => {
     const b = layout.phaseBounds[id];
-    if (b) rf.fitBounds({ ...b, y: b.y - 90, height: Math.min(b.height, 1300) + 90 }, { padding: 0.04, duration });
+    if (b) rf.fitBounds({ ...b, y: b.y - 60, height: Math.min(b.height, 900) + 60 }, { padding: 0.04, duration });
   }, [layout, rf]);
   const fitAll = useCallback(() => rf.fitView({ padding: 0.04, duration: 500 }), [rf]);
+  const fitFocus = useCallback(() => {
+    const ids = progress.focus.length ? progress.focus : nextUp ? [nextUp] : [];
+    if (ids.length === 1) centreOn(ids[0], 0.95);
+    else if (ids.length) rf.fitView({ nodes: ids.map((id) => ({ id })), padding: 0.3, maxZoom: 1, duration: 500 });
+    else fitPhase(currentPhase);
+  }, [progress.focus, nextUp, centreOn, rf, fitPhase, currentPhase]);
 
-  // First view: the start of the phase you are in, readable without zooming.
+  // First view: readable, at the top of the phase you are in.
   const started = useRef(false);
   const onInit = useCallback(() => {
     if (started.current) return;
     started.current = true;
-    setTimeout(() => { if (!selected) fitPhase(currentPhase, 0); }, 0);
-  }, [fitPhase, currentPhase, selected]);
+    setTimeout(() => {
+      if (selected) { setTimeout(() => centreOn(selected, 0.95), 80); return; }
+      const ms = byId.get(`ms-${currentPhase}`);
+      if (ms) rf.setCenter(ms.position.x + ms.width / 2 + (narrow ? 170 : 0), ms.position.y + (narrow ? 400 : 380), { zoom: narrow ? 0.66 : 0.92 });
+    }, 0);
+  }, [selected, centreOn, byId, currentPhase, rf, narrow]);
 
-  // Opening a competency from a link or the side panel brings it into view.
   useEffect(() => {
-    if (!selected) return;
-    const n = layout.nodes.find((x) => x.id === selected);
-    if (n) rf.setCenter(n.position.x + SIZES.comp / 2 + (narrow ? 0 : 200), n.position.y + n.height / 2, { zoom: Math.max(rf.getZoom(), 0.85), duration: 450 });
-  }, [selected, layout, rf, narrow]);
+    if (!selected || !started.current) return undefined;
+    const t = setTimeout(() => centreOn(selected), 80); // after the docked inspector has resized the canvas
+    return () => clearTimeout(t);
+  }, [selected, centreOn]);
 
-  const findMatches = useCallback(() => {
-    const ids = [...visible].filter((id) => present.has(id));
-    if (ids.length) rf.fitView({ nodes: ids.map((id) => ({ id })), padding: 0.15, maxZoom: 1.1, duration: 500 });
-  }, [visible, present, rf]);
+  const onMove = useCallback((_, vp) => {
+    const next = narrow ? 'near' : vp.zoom < 0.5 ? 'far' : vp.zoom < 0.75 ? 'mid' : 'near';
+    setLod((cur) => (cur === next ? cur : next));
+  }, [narrow]);
+
+  const matches = filtering ? [...visible].filter((id) => byId.has(id)).length : null;
 
   return (
     <div className={s.workspace}>
-      <Sidebar ctx={ctx} states={states} visible={visible} onPhase={fitPhase} onFind={findMatches} currentPhase={currentPhase} />
-      <div className={s.canvasArea}>
+      <Sidebar ctx={ctx} states={states} visible={visible} onPhase={fitPhase} onFly={(id) => centreOn(id, 0.95)} currentPhase={currentPhase} />
+      <div className={`${s.canvasArea} ${lod === 'far' ? s.lodFar : lod === 'mid' ? s.lodMid : ''}`}>
+        <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+          <defs>
+            <marker id="rm-arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" className={s.arrowInk} /></marker>
+            <marker id="rm-arrow-cobalt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" className={s.arrowCobalt} /></marker>
+          </defs>
+        </svg>
         <CanvasContext.Provider value={value}>
           <ReactFlow
             nodes={layout.nodes}
             edges={edges}
             nodeTypes={nodeTypes}
             onInit={onInit}
+            onMove={onMove}
             nodesDraggable={false}
             nodesConnectable={false}
             nodesFocusable={false}
             edgesFocusable={false}
             elementsSelectable={false}
+            disableKeyboardA11y
             panOnScroll
             panOnDrag
             zoomOnPinch
             zoomOnScroll={false}
             zoomActivationKeyCode={['Control', 'Meta']}
             zoomOnDoubleClick
-            minZoom={0.12}
+            minZoom={0.1}
             maxZoom={1.6}
             className={s.flow}
-            aria-label="Roadmap canvas"
+            aria-label="Roadmap map. Each card is a competency; press Tab to move between them."
           >
-            <Background variant={BackgroundVariant.Dots} gap={22} size={1.4} className={s.bg} />
-            <MiniMap
-              pannable
-              zoomable
-              className={s.minimap}
-              nodeBorderRadius={6}
-              nodeColor={(n) => (n.type === 'comp' ? (states[n.id] === 'done' ? 'var(--ok)' : PILLAR_COLOR[idx.byId.get(n.id)?.pillar] || 'var(--quiet)') : n.type === 'topic' ? PILLAR_COLOR[n.data.pillar] : 'var(--night)')}
-              maskColor="color-mix(in srgb, var(--paper) 70%, transparent)"
-              ariaLabel="Minimap"
-            />
+            <Background variant={BackgroundVariant.Dots} gap={24} size={1} className={s.bg} />
+            {!narrow && (
+              <MiniMap
+                pannable
+                zoomable
+                className={s.minimap}
+                style={{ width: 200, height: 140 }}
+                nodeBorderRadius={6}
+                nodeColor={(n) => (n.type === 'comp' ? (states[n.id] === 'done' ? '#15803D' : '#B9BCC2') : n.type === 'topic' ? PILLAR_FILL[n.data.pillar] : n.type === 'project' ? '#2446DB' : n.type === 'leaf' ? 'transparent' : '#14161B')}
+                maskColor="rgba(120, 124, 132, 0.18)"
+                ariaLabel="Minimap of the whole roadmap"
+              />
+            )}
             <Panel position="top-center">
-              <ZoomControls onFitAll={fitAll} onFitPhase={() => fitPhase(currentPhase)} />
-            </Panel>
-            <Panel position="bottom-left" className={s.helpPanel}>
-              Scroll to move · Ctrl + scroll or pinch to zoom · Drag to pan · Double-click to zoom in
+              <ZoomControls onFitAll={fitAll} onFitPhase={() => fitPhase(currentPhase)} onFitFocus={fitFocus} />
             </Panel>
           </ReactFlow>
         </CanvasContext.Provider>
+        {matches === 0 && (
+          <div className={s.empty}>
+            <div className={s.emptyCard}>
+              <p>No competencies match these filters</p>
+              <p>Try fewer filters, or clear them to see the whole roadmap.</p>
+              <button type="button" onClick={() => setFilters(EMPTY)}>Clear filters</button>
+            </div>
+          </div>
+        )}
+        {!progress.prefs.helpSeen && (
+          <div className={s.coach} role="note">
+            <span>Scroll to move, Ctrl and scroll or pinch to zoom, drag to pan. Hover a card to see what it needs and unlocks. The ? button keeps this help.</span>
+            <button type="button" onClick={() => update((d) => { d.prefs.helpSeen = true; })}>Got it</button>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -146,5 +232,3 @@ export default function CanvasView(props) {
     </ReactFlowProvider>
   );
 }
-
-

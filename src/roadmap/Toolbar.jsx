@@ -1,87 +1,115 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTheme } from '../lib/theme';
 import { SunIcon, MoonIcon } from '../components/Icons';
-import { pillarProgress } from './logic';
-import { exportProgress, importProgress, resetProgress } from './store';
-import s from './Roadmap.module.css';
+import { backupState, pillarProgress } from './logic';
+import { applyBackup, exportProgress, readBackup, resetProgress, showToast } from './store';
+import { useConfirm } from './controls';
+import v from './Views.module.css';
 
-export default function Toolbar({ ctx, views, view, onView }) {
+const ICONS = {
+  today: <path d="M4 5h16v15H4zM4 9h16M9 3v4M15 3v4" />,
+  map: <path d="M12 3v18M12 7H6M12 12h6M12 17H7" />,
+  projects: <path d="M12 3l3 3-3 3-3-3zM12 15l3 3-3 3-3-3zM12 9v6" />,
+  resources: <path d="M5 4h10l4 4v12H5zM15 4v4h4M8 12h8M8 16h6" />,
+};
+
+export function ViewIcon({ id }) {
+  return <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{ICONS[id]}</svg>;
+}
+
+export default function Toolbar({ ctx, views, view, onView, onSearch, onHelp }) {
   const { idx, progress } = ctx;
   const [theme, toggle] = useTheme();
-  const [msg, setMsg] = useState('');
   const [menu, setMenu] = useState(false);
   const fileRef = useRef(null);
   const menuRef = useRef(null);
+  const btnRef = useRef(null);
+  const confirm = useConfirm();
   const all = pillarProgress(idx, progress);
+  const backup = backupState(progress);
 
   useEffect(() => {
     if (!menu) return undefined;
-    const close = (e) => { if (!menuRef.current?.contains(e.target)) setMenu(false); };
-    const esc = (e) => { if (e.key === 'Escape') setMenu(false); };
+    menuRef.current?.querySelector('[role="menuitem"]')?.focus();
+    const close = (e) => { if (!menuRef.current?.contains(e.target) && !btnRef.current?.contains(e.target)) setMenu(false); };
     document.addEventListener('pointerdown', close);
-    document.addEventListener('keydown', esc);
-    return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', esc); };
+    return () => document.removeEventListener('pointerdown', close);
   }, [menu]);
 
-  useEffect(() => {
-    if (!msg) return undefined;
-    const t = setTimeout(() => setMsg(''), 5000);
-    return () => clearTimeout(t);
-  }, [msg]);
+  const closeMenu = () => { setMenu(false); btnRef.current?.focus(); };
+  const onMenuKey = (e) => {
+    const items = [...menuRef.current.querySelectorAll('[role="menuitem"]')];
+    const i = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+    else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
+    else if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); closeMenu(); }
+  };
 
   const onImport = async (e) => {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
-    if (!window.confirm('Replace the progress saved in this browser with this file? Export first if you want a backup.')) return;
-    try { setMsg(`Imported progress for ${await importProgress(file)} competencies.`); } catch (err) { setMsg(err.message); }
+    try {
+      const { next, summary } = await readBackup(file);
+      const when = summary.exported ? new Date(summary.exported).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : 'an unknown date';
+      if (await confirm({ title: 'Restore this backup?', body: `Backup from ${when}: ${summary.demonstrated} demonstrated, ${summary.items} competencies touched, ${summary.sessions} sessions. It replaces what is saved in this browser now. You can undo straight after.`, action: 'Restore backup', danger: true })) {
+        applyBackup(next);
+        showToast('Backup restored.', true);
+      }
+    } catch (err) {
+      showToast(err.message);
+    }
   };
 
+  const backupText = backup.days === null ? (backup.level === 'none' ? 'No backup yet' : 'Not backed up') : backup.days === 0 ? 'Backed up today' : `Backed up ${backup.days} d ago`;
+
   return (
-    <header className={s.topbar}>
-      <div className={s.brandBlock}>
-        <span className={s.logo} aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 3v18M12 7H6M12 12h6M12 17H7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
-        </span>
-        <div>
-          <h1 className={s.title}>{idx.meta.destination} roadmap</h1>
-          <p className={s.kicker}>v{idx.meta.version} · four pillars · {idx.competencies.length} competencies</p>
-        </div>
+    <header className={v.topbar}>
+      <div className={v.brand}>
+        <span className={v.logo} aria-hidden="true"><ViewIcon id="map" /></span>
+        <h1 className={v.brandTitle}>AI Product Manager roadmap</h1>
       </div>
 
-      <nav className={s.viewNav} aria-label="Roadmap views">
-        {views.map((v) => (
-          <button key={v.id} type="button" aria-current={view === v.id ? 'page' : undefined} className={s.viewBtn} onClick={() => onView(v.id)}>
-            {v.name}
+      <nav className={v.viewNav} aria-label="Roadmap views">
+        {views.map((x) => (
+          <button key={x.id} type="button" aria-current={view === x.id ? 'page' : undefined} className={v.viewBtn} onClick={() => onView(x.id)}>
+            <ViewIcon id={x.id} /><span>{x.name}</span>
           </button>
         ))}
       </nav>
 
-      <div className={s.topActions}>
-        <div className={s.miniProgress} title={`${all.demonstrated} of ${all.total} competencies demonstrated`}>
-          <span className={s.miniRing} style={{ '--pct': `${all.pct * 360}deg` }} aria-hidden="true" />
-          <span className={s.miniText}><strong>{all.demonstrated}</strong>/{all.total}<span className={s.miniLabel}> demonstrated</span></span>
-        </div>
-        <div className={s.menuWrap} ref={menuRef}>
-          <button type="button" className={s.iconBtn} aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
-            <span className={s.keep}>Progress file</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
+      <div className={v.topActions}>
+        <button type="button" className={v.searchTop} onClick={onSearch} aria-label="Search (press / or Ctrl K)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M20 20l-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+          <span className={v.searchHint}>Search</span><kbd className={v.kbd} aria-hidden="true">/</kbd>
+        </button>
+        <span className={v.miniStat} title={`${all.demonstrated} of ${all.total} competencies demonstrated`}>
+          <span className={v.miniRing} style={{ '--pct': `${(all.demonstrated / all.total) * 360}deg` }} aria-hidden="true" />
+          <span>{all.demonstrated}/{all.total}</span>
+        </span>
+        <div className={v.menuWrap}>
+          <button ref={btnRef} type="button" className={`${v.iconBtn} ${backup.level === 'warn' ? v.iconWarn : ''}`} aria-haspopup="menu" aria-expanded={menu} aria-controls="backup-menu"
+            aria-label={`Backup. ${backupText}`} onClick={() => setMenu(!menu)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+            <span className={v.iconLabel}>{backupText}</span>
           </button>
           {menu && (
-            <div className={s.menu} role="menu">
-              <p className={s.menuNote}>Your progress is saved only in this browser.</p>
-              <button type="button" role="menuitem" onClick={() => { exportProgress(); setMenu(false); setMsg('Progress exported.'); }}>Export progress as a file</button>
-              <button type="button" role="menuitem" onClick={() => { setMenu(false); fileRef.current?.click(); }}>Import progress from a file</button>
-              <button type="button" role="menuitem" className={s.danger} onClick={() => { setMenu(false); if (window.confirm('Clear all progress saved in this browser? This cannot be undone unless you exported a copy.')) { resetProgress(); setMsg('Progress cleared.'); } }}>Clear progress</button>
+            <div className={v.menu} role="menu" id="backup-menu" aria-label="Backup" ref={menuRef} onKeyDown={onMenuKey}>
+              <p className={v.menuNote}>Progress is saved only in this browser. {backup.changed ? 'You have changes since your last backup.' : ''}</p>
+              <button type="button" role="menuitem" tabIndex={-1} onClick={() => { exportProgress(); closeMenu(); showToast('Backup exported.'); }}>Export backup</button>
+              <button type="button" role="menuitem" tabIndex={-1} onClick={() => { closeMenu(); fileRef.current?.click(); }}>Restore from backup…</button>
+              <button type="button" role="menuitem" tabIndex={-1} className={v.danger} onClick={async () => { closeMenu(); if (await confirm({ title: 'Clear all progress?', body: 'Everything saved in this browser will be removed. You can undo straight after, but export a backup first if you might need it later.', action: 'Clear progress', danger: true })) { resetProgress(); showToast('Progress cleared.', true); } }}>Clear all progress</button>
             </div>
           )}
           <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={onImport} />
         </div>
-        <button type="button" className={s.iconBtn} onClick={toggle} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
+        <button type="button" className={v.iconBtn} onClick={onHelp} aria-label="How this roadmap works">?</button>
+        <button type="button" className={v.iconBtn} onClick={toggle} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
           {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
         </button>
       </div>
-      {msg && <p className={s.toast} role="status">{msg}</p>}
     </header>
   );
 }

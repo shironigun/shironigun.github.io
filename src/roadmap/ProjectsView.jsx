@@ -1,30 +1,43 @@
-import { missingPrereqs, projectStatusOf, textKey } from './logic';
-import s from './Roadmap.module.css';
+import { missingPrereqs, projectStatusOf, textKey, minutesOn } from './logic';
+import { fmtMinutes } from './SessionLog';
+import { pillarName } from './ui';
+import v from './Views.module.css';
 
+const NAMES = { 'not-started': 'Not started', 'in-progress': 'In progress', delivered: 'Delivered', validated: 'Validated' };
+
+// Projects as a timeline of checkpoints across the six phases, mirroring the map's spine.
 export default function ProjectsView({ ctx }) {
   const { idx, progress, openItem } = ctx;
   return (
-    <div className={s.view}>
-      <header className={s.viewHead}>
-        <h2 className={s.h2}>Projects</h2>
-        <p>Five projects tie the four pillars together. Each is introduced once its prerequisites are in place, and each produces portfolio evidence.</p>
+    <div className={v.page}>
+      <header className={v.pageHead}>
+        <div>
+          <h1 className={v.pageTitle}>Projects</h1>
+          <p className={v.pageSub}>Five checkpoints that join the four pillars. Each opens once its prerequisites have their exercises done, and each leaves portfolio evidence.</p>
+        </div>
       </header>
-      <ol className={s.projectGrid}>
+      <ol className={v.timeline}>
         {idx.projects.map((p) => {
           const status = projectStatusOf(progress, p.id);
           const missing = missingPrereqs(idx, progress, p.id);
+          const met = p.prereqs.length - missing.length;
           const done = p.deliverables.filter((d) => progress.projects[p.id]?.deliverables?.[textKey(d)]).length;
+          const locked = missing.length > 0 && status === 'not-started';
+          const pillars = [...new Set(p.competencies.map((c) => c.slice(0, 2)))];
+          const logged = minutesOn(progress, p.id);
           return (
-            <li key={p.id} className={s.projectCard}>
-              <p className={s.detailKicker}>Project {p.id.slice(1)} · Phase {p.phase}</p>
-              <h3 className={s.projectCardTitle}>{p.name}</h3>
-              <p>{p.summary}</p>
-              <p className={s.muted}>
-                {status.replace('-', ' ')} · {done} of {p.deliverables.length} deliverables
-                {missing.length > 0 && status === 'not-started' ? ` · needs ${missing.join(', ')}` : ''}
-              </p>
-              <p className={s.muted}>Pillars: {[...new Set(p.competencies.map((c) => c.slice(0, 2)))].join(', ')}</p>
-              <button type="button" className={s.secondaryBtn} onClick={() => openItem('p', p.id)}>Open project</button>
+            <li key={p.id} className={`${v.tlItem} ${locked ? v.tlLocked : ''} ${['delivered', 'validated'].includes(status) ? v.tlDone : ''}`}>
+              <div className={v.tlAxis}><span className={v.tlPhase}>Phase {p.phase}</span><span className={v.tlDiamond} aria-hidden="true"><span>{p.id.slice(1)}</span></span></div>
+              <button type="button" className={v.tlCard} onClick={() => openItem('p', p.id)}>
+                <span className={v.tlTag}>Checkpoint P{p.id.slice(1)} · {NAMES[status]}{locked ? ' · locked' : ''} · about {p.hours} h</span>
+                <span className={v.tlName}>{p.name}</span>
+                <span className={v.tlSummary}>{p.summary}</span>
+                <span className={v.tlMeters}>
+                  <span className={v.tlMeter}><span className={v.tlMeterLabel}>Prerequisites {met}/{p.prereqs.length}</span><span className={v.segments}>{p.prereqs.map((x, i) => <span key={x} className={i < met ? v.segOn : ''} />)}</span></span>
+                  <span className={v.tlMeter}><span className={v.tlMeterLabel}>Deliverables {done}/{p.deliverables.length}</span><span className={v.segments}>{p.deliverables.map((x, i) => <span key={x} className={i < done ? v.segOn : ''} />)}</span></span>
+                </span>
+                <span className={v.tlFoot}>{pillars.map((x) => pillarName(idx, x)).join(' · ')}{logged ? ` · ${fmtMinutes(logged)} logged` : ''}</span>
+              </button>
             </li>
           );
         })}

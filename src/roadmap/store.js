@@ -5,11 +5,27 @@ import { STATUS_ORDER, PROJECT_STATUSES } from './logic';
 // enters the repository or the site bundle. Export and import move it between devices.
 
 const KEY = 'roadmap-progress';
-const SCHEMA = 1;
+const SCHEMA = 2;
+const PILLARS = ['SF', 'PM', 'AI', 'EV', 'GV'];
 
-const empty = () => ({ schema: SCHEMA, curriculum: null, comps: {}, resources: {}, projects: {}, focus: [], baseline: {}, prefs: { dls: 'selective', layout: 'canvas' }, archived: {}, updated: null });
+const empty = () => ({
+  schema: SCHEMA,
+  curriculum: null,
+  comps: {},
+  resources: {},
+  projects: {},
+  focus: [],
+  sessions: [],
+  pillarBaseline: {},
+  prefs: { dls: 'selective', layout: 'canvas', deps: true, topicMode: 'branches', helpSeen: false },
+  meta: { onboarded: false, weeklyHours: 15, lastExported: null },
+  archived: {},
+  updated: null,
+});
 
 const str = (v, max = 2000) => (typeof v === 'string' ? v.slice(0, max) : '');
+const iso = (v) => (typeof v === 'string' && !Number.isNaN(Date.parse(v)) ? v.slice(0, 40) : null);
+const day = (v) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
 
 // Accept only known shapes, so a hand-edited or old file can never put the app in a bad state.
 export function sanitize(raw, cur) {
@@ -23,6 +39,8 @@ export function sanitize(raw, cur) {
     const entry = {
       status: STATUS_ORDER.includes(e.status) ? e.status : 'not-started',
       criteria: Object.fromEntries(Object.entries(e.criteria || {}).filter(([, v]) => v === true)),
+      exercise: e.exercise === true,
+      learned: e.learned === true,
       evidence: str(e.evidence),
       notes: str(e.notes, 8000),
       validatedBy: str(e.validatedBy, 200),
@@ -43,19 +61,32 @@ export function sanitize(raw, cur) {
     };
   }
   out.focus = Array.isArray(raw.focus) ? raw.focus.filter((id) => compIds.has(id)).slice(0, 3) : [];
-  for (const [id, v] of Object.entries(raw.baseline || {})) if (compIds.has(id) && [0, 1, 2, 3, 4].includes(v)) out.baseline[id] = v;
+  const refs = new Set([...compIds, ...projIds]);
+  out.sessions = (Array.isArray(raw.sessions) ? raw.sessions : [])
+    .filter((x) => x && day(x.date) && Number.isFinite(x.minutes) && x.minutes > 0 && x.minutes <= 24 * 60 && refs.has(x.ref))
+    .map((x) => ({ id: str(x.id, 40) || Math.random().toString(36).slice(2), date: x.date, minutes: Math.round(x.minutes), note: str(x.note, 500), ref: x.ref }))
+    .slice(-5000);
+  for (const p of PILLARS) if ([0, 1, 2].includes(raw.pillarBaseline?.[p])) out.pillarBaseline[p] = raw.pillarBaseline[p];
   out.prefs.dls = raw.prefs?.dls === 'full' ? 'full' : 'selective';
   out.prefs.layout = raw.prefs?.layout === 'grid' ? 'grid' : 'canvas';
   out.prefs.deps = raw.prefs?.deps !== false;
-  out.prefs.topics = raw.prefs?.topics !== false;
+  out.prefs.topicMode = ['branches', 'inline', 'hidden'].includes(raw.prefs?.topicMode) ? raw.prefs.topicMode : 'branches';
+  out.prefs.helpSeen = raw.prefs?.helpSeen === true;
+  out.meta.onboarded = raw.meta?.onboarded === true;
+  out.meta.weeklyHours = Number.isFinite(raw.meta?.weeklyHours) ? Math.min(40, Math.max(2, Math.round(raw.meta.weeklyHours))) : 15;
+  out.meta.lastExported = iso(raw.meta?.lastExported);
   out.curriculum = cur.meta.version;
-  out.updated = str(raw.updated, 40) || null;
+  out.updated = iso(raw.updated);
   return out;
 }
 
 let cur = null;
 let state = empty();
+let undoStack = [];
 const listeners = new Set();
+const toastListeners = new Set();
+let toastState = null;
+const emit = () => listeners.forEach((l) => l());
 
 function load() {
   try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; }
@@ -71,49 +102,87 @@ export function initStore(curriculum) {
   window.addEventListener('storage', (e) => {
     if (e.key !== KEY) return;
     state = sanitize(load(), cur);
-    listeners.forEach((l) => l());
+    emit();
   });
 }
 
-export function update(fn) {
+// update(fn, { toast, undo }): undo true keeps a snapshot so the toast can offer Undo.
+export function update(fn, opts = {}) {
+  const before = state;
   const next = structuredClone(state);
   fn(next);
   next.updated = new Date().toISOString();
   state = next;
   save();
-  listeners.forEach((l) => l());
+  if (opts.undo) undoStack = [before, ...undoStack].slice(0, 20);
+  if (opts.toast) showToast(opts.toast, opts.undo);
+  emit();
+}
+
+export function undo() {
+  const prev = undoStack.shift();
+  if (!prev) return;
+  state = { ...prev, updated: new Date().toISOString() };
+  save();
+  emit();
+  showToast('Undone.');
 }
 
 export function useProgress() {
-  return useSyncExternalStore(
-    (l) => { listeners.add(l); return () => listeners.delete(l); },
-    () => state,
-  );
+  return useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l); }, () => state);
+}
+
+// Toasts: one at a time, optional Undo.
+let toastTimer = null;
+export function showToast(text, canUndo = false) {
+  toastState = { text, canUndo, id: Date.now() };
+  toastListeners.forEach((l) => l());
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toastState = null; toastListeners.forEach((l) => l()); }, canUndo ? 8000 : 4500);
+}
+export function dismissToast() {
+  toastState = null;
+  toastListeners.forEach((l) => l());
+}
+export function useToast() {
+  return useSyncExternalStore((l) => { toastListeners.add(l); return () => toastListeners.delete(l); }, () => toastState);
 }
 
 export function exportProgress() {
-  const blob = new Blob([JSON.stringify({ ...state, exported: new Date().toISOString() }, null, 2)], { type: 'application/json' });
+  const when = new Date().toISOString();
+  state = { ...state, meta: { ...state.meta, lastExported: when } };
+  save();
+  const blob = new Blob([JSON.stringify({ ...state, exported: when }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `roadmap-progress-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `roadmap-backup-${when.slice(0, 10)}.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  emit();
 }
 
-export async function importProgress(file) {
+// Read a backup without applying it, so the learner can see what it holds first.
+export async function readBackup(file) {
   const text = await file.text();
   let raw;
   try { raw = JSON.parse(text); } catch { throw new Error('That file is not valid JSON.'); }
-  if (!raw || typeof raw !== 'object' || !raw.comps) throw new Error('That file is not a roadmap progress export.');
+  if (!raw || typeof raw !== 'object' || !raw.comps) throw new Error('That file is not a roadmap backup.');
   const next = sanitize(raw, cur);
+  const demonstrated = Object.values(next.comps).filter((e) => e.status === 'demonstrated' || e.status === 'validated').length;
+  return { next, summary: { exported: iso(raw.exported) || iso(raw.updated), demonstrated, sessions: next.sessions.length, items: Object.keys(next.comps).length } };
+}
+export function applyBackup(next) {
+  undoStack = [state, ...undoStack].slice(0, 20);
   state = { ...next, updated: new Date().toISOString() };
   save();
-  listeners.forEach((l) => l());
-  return Object.keys(next.comps).length;
+  emit();
 }
 
 export function resetProgress() {
-  state = { ...empty(), curriculum: cur.meta.version };
+  undoStack = [state, ...undoStack].slice(0, 20);
+  state = { ...empty(), curriculum: cur.meta.version, meta: { ...empty().meta, onboarded: true } };
   save();
-  listeners.forEach((l) => l());
+  emit();
 }
+
+export const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;

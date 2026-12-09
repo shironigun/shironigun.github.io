@@ -1,79 +1,98 @@
 import { useMemo, useState } from 'react';
-import { CostBadge, TIER_NAME } from './ui';
-import s from './Roadmap.module.css';
+import { currentPhase } from './logic';
+import { TIER_NAME } from './ui';
+import { Select } from './controls';
+import v from './Views.module.css';
 
 const TIER_RANK = { core: 0, recommended: 1, optional: 2, alternative: 3 };
+const COST = { free: 'Free', pro: 'Pro', paid: 'Paid' };
 
+// Resources as a data table: one toolbar, sticky header, filters for what matters now.
 export default function ResourcesView({ ctx }) {
   const { idx, progress, openItem } = ctx;
   const [q, setQ] = useState('');
+  const [scope, setScope] = useState(progress.focus.length ? 'focus' : 'phase');
   const [cost, setCost] = useState('');
   const [tier, setTier] = useState('');
-  const [pillar, setPillar] = useState('');
+  const [done, setDone] = useState('');
+  const phase = currentPhase(idx, progress);
 
   const rows = useMemo(() => idx.resources.map((r) => {
     const uses = idx.usedBy.get(r.id) || [];
     const best = uses.reduce((b, u) => (TIER_RANK[u.tier] < TIER_RANK[b] ? u.tier : b), 'alternative');
-    return { r, uses, best, pillars: [...new Set(uses.map((u) => u.id.slice(0, 2)))] };
+    const comps = [...new Set(uses.map((u) => u.id))];
+    const firstPhase = Math.min(...comps.map((id) => idx.byId.get(id)?.phase || 9));
+    return { r, best, comps, firstPhase };
   }), [idx]);
 
-  const list = rows.filter(({ r, best, pillars }) => {
+  const list = rows.filter(({ r, best, comps, firstPhase }) => {
+    if (scope === 'focus' && !comps.some((id) => progress.focus.includes(id))) return false;
+    if (scope === 'phase' && firstPhase !== phase) return false;
     if (cost && r.cost !== cost) return false;
     if (tier && best !== tier) return false;
-    if (pillar && !pillars.includes(pillar)) return false;
+    if (done === 'yes' && !progress.resources[r.id]) return false;
+    if (done === 'no' && progress.resources[r.id]) return false;
     if (q && !`${r.title} ${r.provider} ${r.type}`.toLowerCase().includes(q.toLowerCase())) return false;
     return true;
-  }).sort((a, b) => TIER_RANK[a.best] - TIER_RANK[b.best] || a.r.title.localeCompare(b.r.title));
+  }).sort((a, b) => a.firstPhase - b.firstPhase || TIER_RANK[a.best] - TIER_RANK[b.best] || a.r.title.localeCompare(b.r.title));
 
   const counts = { free: 0, pro: 0, paid: 0 };
   rows.forEach(({ r }) => { counts[r.cost] += 1; });
 
   return (
-    <div className={s.view}>
-      <header className={s.viewHead}>
-        <h2 className={s.h2}>Resources</h2>
-        <p>{rows.length} resources: {counts.free} free, {counts.pro} in DeepLearning.AI Pro, {counts.paid} paid. Core resources are always free or Pro; paid ones are optional and name a free alternative where one exists. Each was verified on the date shown.</p>
-      </header>
-      <div className={s.filters} role="search">
-        <label className={s.search}>
-          <span className="visually-hidden">Search resources</span>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by title, provider or type" />
-        </label>
-        <div className={s.selects}>
-          <label><span>Cost</span>
-            <select value={cost} onChange={(e) => setCost(e.target.value)}>
-              <option value="">All</option><option value="free">Free</option><option value="pro">DeepLearning.AI Pro</option><option value="paid">Paid</option>
-            </select>
-          </label>
-          <label><span>Importance</span>
-            <select value={tier} onChange={(e) => setTier(e.target.value)}>
-              <option value="">All</option><option value="core">Core</option><option value="recommended">Recommended</option><option value="optional">Optional</option><option value="alternative">Free alternative only</option>
-            </select>
-          </label>
-          <label><span>Pillar</span>
-            <select value={pillar} onChange={(e) => setPillar(e.target.value)}>
-              <option value="">All</option>
-              <option value="SF">Shared foundations</option>
-              {idx.pillars.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-            </select>
-          </label>
+    <div className={v.page}>
+      <header className={v.pageHead}>
+        <div>
+          <h1 className={v.pageTitle}>Resources</h1>
+          <p className={v.pageSub}>{rows.length} resources: {counts.free} free, {counts.pro} in DeepLearning.AI Pro, {counts.paid} paid. Core items are always free or Pro; paid ones are optional and name a free alternative.</p>
         </div>
-        <p className={s.filterCount} role="status">{list.length} shown</p>
+      </header>
+      <div className={v.toolbarRow} role="search">
+        <label className={v.toolbarSearch}>
+          <span className="visually-hidden">Search resources</span>
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search title, provider or type" />
+        </label>
+        <Select compact hideLabel label="Show" value={scope} onChange={setScope} options={[{ value: 'focus', label: 'For my focus' }, { value: 'phase', label: `Current phase (${phase})` }, { value: 'all', label: 'All resources' }]} />
+        <Select compact hideLabel label="Cost" value={cost} onChange={setCost} options={[{ value: '', label: 'Any cost' }, { value: 'free', label: 'Free' }, { value: 'pro', label: 'DeepLearning.AI Pro' }, { value: 'paid', label: 'Paid' }]} />
+        <Select compact hideLabel label="Importance" value={tier} onChange={setTier} options={[{ value: '', label: 'Any importance' }, { value: 'core', label: 'Core' }, { value: 'recommended', label: 'Recommended' }, { value: 'optional', label: 'Optional' }, { value: 'alternative', label: 'Free alternative' }]} />
+        <Select compact hideLabel label="Completed" value={done} onChange={setDone} options={[{ value: '', label: 'Done or not' }, { value: 'no', label: 'Not completed' }, { value: 'yes', label: 'Completed' }]} />
+        <span className={v.toolbarCount} role="status">{list.length} shown</span>
       </div>
-      <ul className={s.resTable}>
-        {list.map(({ r, uses, best }) => (
-          <li key={r.id} className={s.resRow}>
-            <div className={s.resRowMain}>
-              <button type="button" className={s.resRowTitle} onClick={() => openItem('r', r.id)}>{r.title}</button>
-              <p className={s.resMeta}>
-                <CostBadge r={r} /> <span className={`${s.tierName} ${s[`tier_${best}`]}`}>{TIER_NAME[best]}</span> <span>{r.provider} · {r.type}</span>
-                {progress.resources[r.id] && <span className={s.doneTag}>Completed</span>}
-              </p>
-            </div>
-            <p className={s.resRowUses}>{uses.map((u) => u.id).filter((v, i, a) => a.indexOf(v) === i).join(', ')}</p>
-          </li>
-        ))}
-      </ul>
+      {list.length === 0 ? (
+        <div className={v.emptyBox}>
+          <p className={v.emptyTitle}>No resources match</p>
+          <p>{scope === 'focus' && !progress.focus.length ? 'Nothing is in your focus yet.' : 'Try fewer filters.'}</p>
+          <button type="button" className={v.btnSecondary} onClick={() => { setScope('all'); setCost(''); setTier(''); setDone(''); setQ(''); }}>Show all resources</button>
+        </div>
+      ) : (
+        <div className={v.tableWrap}>
+          <table className={v.dataTable}>
+            <thead>
+              <tr><th scope="col">Resource</th><th scope="col">Cost</th><th scope="col">Importance</th><th scope="col">Used by</th><th scope="col">Phase</th><th scope="col"><span className="visually-hidden">Completed</span></th></tr>
+            </thead>
+            <tbody>
+              {list.map(({ r, best, comps, firstPhase }) => (
+                <tr key={r.id}>
+                  <td>
+                    <button type="button" className={v.cellTitle} onClick={() => openItem('r', r.id)}>{r.title}</button>
+                    <span className={v.cellSub}>{r.provider} · {r.type}{r.duration ? ` · ${r.duration}` : ''}</span>
+                  </td>
+                  <td><span className={`${v.costDot} ${v[`cost_${r.cost}`]}`}>{COST[r.cost]}{r.price ? ` · ${r.price}` : ''}</span></td>
+                  <td className={best === 'core' ? v.strong : ''}>{TIER_NAME[best]}</td>
+                  <td>
+                    <span className={v.useChips}>
+                      {comps.slice(0, 3).map((id) => <button key={id} type="button" className={v.idChipBtn} title={idx.byId.get(id)?.title} onClick={() => openItem('c', id)}>{id}</button>)}
+                      {comps.length > 3 && <span className={v.muted}>+{comps.length - 3}</span>}
+                    </span>
+                  </td>
+                  <td className={v.num}>{firstPhase < 9 ? firstPhase : ''}</td>
+                  <td>{progress.resources[r.id] && <span className={v.doneMark} aria-label="Completed">✓</span>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 }

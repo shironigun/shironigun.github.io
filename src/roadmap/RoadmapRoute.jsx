@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import curriculum from '../content/roadmap/curriculum.json';
 import { currentPhase, indexCurriculum } from './logic';
 import { initStore, useProgress } from './store';
@@ -6,11 +6,14 @@ import Toolbar from './Toolbar';
 import MapView from './MapView';
 import CanvasView from './canvas/CanvasView';
 import { useMapData } from './mapData';
-import Overview from './Overview';
+import TodayView from './TodayView';
 import ProjectsView from './ProjectsView';
 import ResourcesView from './ResourcesView';
-import Drawer from './Drawer';
-import s from './Roadmap.module.css';
+import Drawer, { ToastHost } from './Drawer';
+import SearchPalette from './SearchPalette';
+import Onboarding from './Onboarding';
+import { ConfirmProvider } from './controls';
+import v from './Views.module.css';
 
 // /roadmap: a personal professional-development roadmap. Reached only by its address:
 // no link from the site, not in the sitemap, and marked noindex.
@@ -19,15 +22,16 @@ const idx = indexCurriculum(curriculum);
 initStore(curriculum);
 
 const VIEWS = [
-  { id: 'map', name: 'Roadmap' },
-  { id: 'overview', name: 'Progress' },
+  { id: 'today', name: 'Today' },
+  { id: 'map', name: 'Map' },
   { id: 'projects', name: 'Projects' },
   { id: 'resources', name: 'Resources' },
 ];
+const INSPECTOR = 520;
 
 function readUrl() {
   const q = new URLSearchParams(window.location.search);
-  const view = VIEWS.some((v) => v.id === q.get('view')) ? q.get('view') : 'map';
+  const view = VIEWS.some((x) => x.id === q.get('view')) ? q.get('view') : q.get('c') ? 'map' : 'today';
   const open = q.get('c') ? { kind: 'c', id: q.get('c') } : q.get('p') ? { kind: 'p', id: q.get('p') } : q.get('r') ? { kind: 'r', id: q.get('r') } : null;
   const valid = open && ((open.kind === 'c' && idx.byId.has(open.id)) || (open.kind === 'p' && idx.projById.has(open.id)) || (open.kind === 'r' && idx.resById.has(open.id)));
   return { view, open: valid ? open : null };
@@ -35,7 +39,7 @@ function readUrl() {
 
 function writeUrl({ view, open }, push) {
   const q = new URLSearchParams();
-  if (view !== 'map') q.set('view', view);
+  if (view !== 'today') q.set('view', view);
   if (open) q.set(open.kind, open.id);
   const url = `/roadmap${q.toString() ? `?${q}` : ''}`;
   if (url === window.location.pathname + window.location.search) return;
@@ -43,11 +47,16 @@ function writeUrl({ view, open }, push) {
 }
 
 const EMPTY_FILTERS = { q: '', pillars: [], priority: '', target: '', state: '', phase: '' };
+const titleOf = (o) => (o.kind === 'c' ? idx.byId.get(o.id)?.title : o.kind === 'p' ? idx.projById.get(o.id)?.name : idx.resById.get(o.id)?.title);
 
 export default function RoadmapRoute() {
   const progress = useProgress();
   const [loc, setLoc] = useState(readUrl);
   const [filters, setFilters] = useState(EMPTY_FILTERS);
+  const [search, setSearch] = useState(false);
+  const [help, setHelp] = useState(!progress.meta.onboarded);
+  const [wide, setWide] = useState(() => window.matchMedia('(min-width: 1100px)').matches);
+  const trail = useRef([]);
 
   useEffect(() => {
     document.title = 'Roadmap: AI Product Manager';
@@ -56,8 +65,11 @@ export default function RoadmapRoute() {
     robots.content = 'noindex, nofollow';
     document.head.appendChild(robots);
     const onPop = () => setLoc(readUrl());
+    const m = window.matchMedia('(min-width: 1100px)');
+    const onWide = () => setWide(m.matches);
     window.addEventListener('popstate', onPop);
-    return () => { robots.remove(); window.removeEventListener('popstate', onPop); };
+    m.addEventListener('change', onWide);
+    return () => { robots.remove(); window.removeEventListener('popstate', onPop); m.removeEventListener('change', onWide); };
   }, []);
 
   const go = useCallback((next, push = true) => {
@@ -68,25 +80,68 @@ export default function RoadmapRoute() {
     });
   }, []);
 
-  const openItem = useCallback((kind, id) => go({ open: { kind, id } }), [go]);
-  const close = useCallback(() => go({ open: null }), [go]);
-  const ctx = useMemo(() => ({ idx, progress, openItem, filters, setFilters, go }), [progress, openItem, filters, go]);
+  const openItem = useCallback((kind, id) => {
+    setLoc((prev) => {
+      if (prev.open && !(prev.open.kind === kind && prev.open.id === id)) trail.current = [...trail.current, prev.open].slice(-10);
+      const merged = { ...prev, open: { kind, id } };
+      writeUrl(merged, true);
+      return merged;
+    });
+  }, []);
+  const close = useCallback(() => { trail.current = []; go({ open: null }); }, [go]);
+  const prev = trail.current[trail.current.length - 1];
+  const back = loc.open && prev ? { label: `Back to ${titleOf(prev)}`, go: () => { trail.current = trail.current.slice(0, -1); go({ open: prev }); } } : null;
+
+  const ctx = useMemo(() => ({ idx, progress, openItem, filters, setFilters, go, openSearch: () => setSearch(true) }), [progress, openItem, filters, go]);
   const { states, visible } = useMapData(idx, progress, filters);
+  const phase = currentPhase(idx, progress);
   const canvas = loc.view === 'map' && progress.prefs.layout !== 'grid';
   const selected = loc.open?.kind === 'c' ? loc.open.id : null;
+  const docked = wide && Boolean(loc.open);
+
+  // Keyboard shortcuts: / or Ctrl K search; T M P R switch views (not while typing).
+  useEffect(() => {
+    const onKey = (e) => {
+      const typing = e.target.closest?.('input, textarea, select, [contenteditable="true"], [role="combobox"]');
+      if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !typing)) { e.preventDefault(); setSearch(true); return; }
+      if (typing || e.ctrlKey || e.metaKey || e.altKey || search || help) return;
+      const map = { t: 'today', m: 'map', p: 'projects', r: 'resources' };
+      if (map[e.key]) go({ view: map[e.key] }, false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [go, search, help]);
+
+  const onPick = (r) => {
+    setSearch(false);
+    if (r.kind === 'c') go({ view: 'map', open: { kind: 'c', id: r.id } });
+    else openItem(r.kind, r.id);
+  };
 
   return (
-    <div className={`${s.app} ${canvas ? s.appCanvas : ''}`}>
-      <a href="#roadmap-main" className="skip-link">Skip to the roadmap</a>
-      <Toolbar ctx={ctx} views={VIEWS} view={loc.view} onView={(v) => go({ view: v }, false)} />
-      <main id="roadmap-main" tabIndex={-1} className={canvas ? s.mainCanvas : s.main}>
-        {canvas && <CanvasView ctx={ctx} selected={selected} states={states} visible={visible} currentPhase={currentPhase(idx, progress)} />}
-        {loc.view === 'map' && !canvas && <MapView ctx={ctx} selected={selected} />}
-        {loc.view === 'overview' && <Overview ctx={ctx} />}
-        {loc.view === 'projects' && <ProjectsView ctx={ctx} />}
-        {loc.view === 'resources' && <ResourcesView ctx={ctx} />}
-      </main>
-      <Drawer ctx={ctx} open={loc.open} onClose={close} />
-    </div>
+    <ConfirmProvider>
+      <div className={`${v.app} ${canvas ? v.appCanvas : ''}`}>
+        <a href="#roadmap-main" className="skip-link">Skip to the content</a>
+        <Toolbar ctx={ctx} views={VIEWS} view={loc.view} onView={(x) => go({ view: x }, false)} onSearch={() => setSearch(true)} onHelp={() => setHelp(true)} />
+        <div className={`${v.body} ${docked ? v.bodyDocked : ''}`} style={{ '--inspector': `${INSPECTOR}px` }}>
+          <main id="roadmap-main" tabIndex={-1} className={canvas ? v.mainCanvas : v.main}>
+            {loc.view === 'today' && <TodayView ctx={ctx} />}
+            {canvas && <CanvasView ctx={ctx} selected={selected} states={states} visible={visible} currentPhase={phase} inspectorWidth={0} />}
+            {loc.view === 'map' && !canvas && <MapView ctx={ctx} selected={selected} />}
+            {loc.view === 'projects' && <ProjectsView ctx={ctx} />}
+            {loc.view === 'resources' && <ResourcesView ctx={ctx} />}
+          </main>
+          <Drawer ctx={ctx} open={loc.open} onClose={close} docked={docked} back={back} />
+        </div>
+        <nav className={v.bottomNav} aria-label="Roadmap views (bottom)">
+          {VIEWS.map((x) => (
+            <button key={x.id} type="button" aria-current={loc.view === x.id ? 'page' : undefined} onClick={() => go({ view: x.id }, false)}>{x.name}</button>
+          ))}
+        </nav>
+        {search && <SearchPalette ctx={ctx} onClose={() => setSearch(false)} onPick={onPick} />}
+        {help && <Onboarding ctx={ctx} onDone={() => setHelp(false)} />}
+        <ToastHost />
+      </div>
+    </ConfirmProvider>
   );
 }

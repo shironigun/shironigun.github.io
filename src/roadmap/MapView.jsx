@@ -63,10 +63,6 @@ export default function MapView({ ctx, selected }) {
       </ul>
       <div className={s.mapBar}>
         <p className={s.hint}>Hover or select a competency to see what it needs and what it unlocks. Solid branch: Essential. Dashed: Important or Specialised.</p>
-        <label className={s.toggle}>
-          <input type="checkbox" checked={progress.prefs.topics !== false} onChange={(e) => update((d) => { d.prefs.topics = e.target.checked; })} />
-          <span>Show topics</span>
-        </label>
         <div className={s.segmented} role="group" aria-label="Layout">
           <button type="button" aria-pressed={false} onClick={() => update((d) => { d.prefs.layout = 'canvas'; })}>Canvas</button>
           <button type="button" aria-pressed={layout === 'grid'} onClick={() => update((d) => { d.prefs.layout = 'grid'; })}>Grid</button>

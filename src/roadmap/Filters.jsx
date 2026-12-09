@@ -1,4 +1,5 @@
 import { PILLAR_ORDER, PILLAR_SHORT, PRIORITY_NAME, LEVEL_NAME } from './ui';
+import { Select } from './controls';
 import s from './Roadmap.module.css';
 
 export const isFiltering = (f) => Boolean(f.q || f.pillars.length || f.priority || f.target || f.state || f.phase);
@@ -28,37 +29,10 @@ export default function Filters({ ctx, count }) {
         ))}
       </fieldset>
       <div className={s.selects}>
-        <label>
-          <span>Priority</span>
-          <select value={f.priority} onChange={(e) => set({ priority: e.target.value })}>
-            <option value="">All</option>
-            {Object.entries(PRIORITY_NAME).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>
-        </label>
-        <label>
-          <span>Target level</span>
-          <select value={f.target} onChange={(e) => set({ target: e.target.value })}>
-            <option value="">All</option>
-            {[1, 2, 3, 4].map((n) => <option key={n} value={n}>L{n} {LEVEL_NAME[n]}</option>)}
-          </select>
-        </label>
-        <label>
-          <span>State</span>
-          <select value={f.state} onChange={(e) => set({ state: e.target.value })}>
-            <option value="">All</option>
-            <option value="available">Ready to start</option>
-            <option value="active">In progress</option>
-            <option value="locked">Locked</option>
-            <option value="done">Demonstrated</option>
-          </select>
-        </label>
-        <label>
-          <span>Phase</span>
-          <select value={f.phase} onChange={(e) => set({ phase: e.target.value })}>
-            <option value="">All</option>
-            {idx.phases.map((p) => <option key={p.id} value={p.id}>{p.id}. {p.name}</option>)}
-          </select>
-        </label>
+        <Select compact label="Priority" value={f.priority} onChange={(v) => set({ priority: v })} options={[{ value: '', label: 'All priorities' }, ...Object.entries(PRIORITY_NAME).map(([k, v]) => ({ value: k, label: v }))]} />
+        <Select compact label="Target level" value={String(f.target)} onChange={(v) => set({ target: v })} options={[{ value: '', label: 'All levels' }, ...[1, 2, 3, 4].map((n) => ({ value: String(n), label: `L${n} ${LEVEL_NAME[n]}` }))]} />
+        <Select compact label="State" value={f.state} onChange={(v) => set({ state: v })} options={[{ value: '', label: 'All states' }, { value: 'available', label: 'Ready to start' }, { value: 'active', label: 'In progress' }, { value: 'locked', label: 'Locked' }, { value: 'done', label: 'Demonstrated' }]} />
+        <Select compact label="Phase" value={String(f.phase)} onChange={(v) => set({ phase: v })} options={[{ value: '', label: 'All phases' }, ...idx.phases.map((p) => ({ value: String(p.id), label: `${p.id}. ${p.name}` }))]} />
         {isFiltering(f) && (
           <button type="button" className={s.clear} onClick={() => setFilters({ q: '', pillars: [], priority: '', target: '', state: '', phase: '' })}>
             Clear filters

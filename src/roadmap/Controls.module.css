@@ -1,0 +1,80 @@
+/* Custom controls for /roadmap, on the site's tokens. */
+
+.label { display: block; font-size: 12px; font-weight: 600; color: var(--quiet); margin-bottom: 4px; }
+.nativeHidden { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+
+/* Select */
+.select { position: relative; min-width: 0; }
+.selectBtn {
+  width: 100%; height: 38px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px 0 12px;
+  border: 1px solid var(--hairline-strong); border-radius: 8px; background: var(--surface); color: var(--ink);
+  font: inherit; font-size: var(--text-md); font-weight: 500; cursor: pointer; text-align: left;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.selectBtn:hover { border-color: var(--graphite); }
+.selectBtn:focus-visible, .selectBtn[aria-expanded='true'] { outline: none; border-color: var(--cobalt); box-shadow: 0 0 0 3px var(--cobalt-line); }
+.compact .selectBtn { height: 34px; font-size: var(--text-sm); }
+.selectValue { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chev { width: 16px; height: 16px; flex: none; color: var(--quiet); transition: transform 0.15s; }
+.selectBtn[aria-expanded='true'] .chev { transform: rotate(180deg); }
+.listbox {
+  position: absolute; z-index: 60; left: 0; right: 0; top: calc(100% + 6px); min-width: 220px; max-height: 300px; overflow-y: auto;
+  list-style: none; margin: 0; padding: 6px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 10px;
+  box-shadow: var(--shadow-panel);
+}
+.option { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 7px; cursor: pointer; font-size: var(--text-md); color: var(--ink); }
+.optionActive { background: var(--sunken); }
+.option[aria-selected='true'] { color: var(--cobalt-text); font-weight: 600; }
+.option[aria-disabled='true'] { color: var(--quiet); cursor: not-allowed; }
+.optionTick { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--cobalt); }
+.optionTick svg { width: 16px; height: 16px; }
+.optionText { display: grid; gap: 2px; }
+.optionHint { font-size: 12px; font-weight: 400; color: var(--quiet); }
+
+/* Checkbox */
+.check, .switch { position: relative; display: inline-flex; align-items: flex-start; gap: 10px; cursor: pointer; line-height: 1.45; color: var(--ink); }
+.box {
+  width: 20px; height: 20px; flex: none; margin-top: 1px; display: grid; place-items: center; border-radius: 6px;
+  border: 1.5px solid var(--graphite); background: var(--surface); color: transparent; transition: background 0.15s, border-color 0.15s;
+}
+.box svg { width: 14px; height: 14px; }
+.check:hover .box { border-color: var(--cobalt); }
+.nativeHidden:checked + .box { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+.nativeHidden:focus-visible + .box, .nativeHidden:focus-visible + .track { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.checkText { font-size: var(--text-md); }
+
+/* Switch */
+.track { width: 38px; height: 22px; flex: none; border-radius: 99px; background: var(--quiet); position: relative; transition: background 0.15s; }
+.thumb { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); transition: transform 0.15s; }
+.nativeHidden:checked + .track { background: var(--cobalt); }
+.nativeHidden:checked + .track .thumb { transform: translateX(16px); }
+
+/* Segmented */
+.segWrap { display: grid; gap: 0; }
+.segmented { display: flex; padding: 3px; gap: 2px; background: var(--sunken); border-radius: 9px; }
+.segmented button {
+  flex: 1; border: 0; background: none; padding: 6px 8px; border-radius: 7px; font: inherit; font-size: var(--text-sm); font-weight: 600;
+  color: var(--graphite); cursor: pointer; white-space: nowrap;
+}
+.segmented button:hover { color: var(--ink); }
+.segmented button[aria-checked='true'] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14); }
+.segmented button:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 1px; }
+
+/* Confirm dialog */
+.modalWrap { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 20px; }
+.modalScrim { position: absolute; inset: 0; background: rgba(10, 12, 16, 0.5); }
+.modal { position: relative; width: min(440px, 100%); background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; padding: 24px; box-shadow: var(--shadow-panel); display: grid; gap: 12px; }
+.modalTitle { font-size: var(--text-h4); }
+.modalBody { color: var(--graphite); line-height: 1.55; font-size: var(--text-md); }
+.modalActions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.btnGhost, .btnPrimary, .btnDanger { height: 38px; padding: 0 16px; border-radius: 8px; font: inherit; font-size: var(--text-md); font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+.btnGhost { background: var(--surface); border-color: var(--hairline-strong); color: var(--ink); }
+.btnGhost:hover { border-color: var(--ink); }
+.btnPrimary { background: var(--cobalt); color: #fff; }
+.btnPrimary:hover { background: var(--cobalt-deep); }
+.btnDanger { background: var(--critical); color: #fff; }
+.btnDanger:hover { filter: brightness(0.92); }
+
+@media (prefers-reduced-motion: reduce) {
+  .selectBtn, .chev, .box, .track, .thumb { transition: none; }
+}
