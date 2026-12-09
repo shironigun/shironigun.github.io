@@ -253,6 +253,16 @@ console.log(`✓ ${top.length} pages, ${areas.length} areas, ${n} case studies a
   fs.writeFileSync(f, html);
 }
 
+// ── /roadmap: a personal page reached only by its address. It gets its own file so the address
+// returns 200, but it is noindex, has no canonical, and stays out of the sitemap, the feed and llms.txt. ──
+{
+  const html = fs.readFileSync(path.join(dist, '404.html'), 'utf8')
+    .replace(/<title>[^<]*<\/title>/, '<title>Roadmap</title>')
+    .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+  fs.writeFileSync(path.join(dist, 'roadmap.html'), html);
+  console.log('✓ roadmap.html (noindex, not in the sitemap)');
+}
+
 // ── sitemap.xml: every indexable page, with the date its content last changed ──
 // The public documents open in the site's viewer, so no page links to the file itself; listing them
 // here is how search engines find them.

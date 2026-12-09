@@ -5,11 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\" && node scripts/route-pages.mjs && node scripts/prerender.mjs && node scripts/seo-check.mjs",
+    "build": "node scripts/roadmap-check.mjs && vite build && node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\" && node scripts/route-pages.mjs && node scripts/prerender.mjs && node scripts/seo-check.mjs",
     "preview": "vite preview",
-    "seo:check": "node scripts/seo-check.mjs"
+    "seo:check": "node scripts/seo-check.mjs",
+    "roadmap:check": "node scripts/roadmap-check.mjs"
   },
   "dependencies": {
+    "@xyflow/react": "^13.0.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-pdf": "11.0.0"

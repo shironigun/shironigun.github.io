@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Router, useRoute } from './lib/router';
 import { useScrollReveal } from './lib/reveal';
 import { ViewerProvider } from './components/DocumentViewer';
@@ -19,6 +20,10 @@ import Writing from './pages/Writing';
 import { areaBySlug } from './content/expertise';
 import NotFound from './pages/NotFound';
 import OgCard from './pages/OgCard';
+
+// /roadmap is a personal learning roadmap with its own layout and its own URL handling.
+// It is reached only by its address: nothing on the site links to it, and it is noindex.
+const RoadmapRoute = lazy(() => import('./roadmap/RoadmapRoute'));
 
 function Routes() {
   const { path } = useRoute();
@@ -65,6 +70,13 @@ export default function App() {
   // Link-preview cards render alone, without the site's header, footer or rope agent.
   const og = window.location.pathname.match(/^\/og\/([\w-]+)\/?$/);
   if (og) return <OgCard slug={og[1]} />;
+  if (/^\/roadmap\/?$/.test(window.location.pathname)) {
+    return (
+      <Suspense fallback={null}>
+        <RoadmapRoute />
+      </Suspense>
+    );
+  }
   return (
     <Router>
       <Shell />

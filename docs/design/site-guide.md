@@ -60,6 +60,15 @@ Layout: `.container` is 1240 px wide plus gutters (`clamp(20px, 3vw, 40px)`). In
 
 Every page except Contact ends with the call-to-action band, then the footer.
 
+## /roadmap (hidden)
+
+A personal learning roadmap at `/roadmap`, reached only by its address (see the decision log, 9 Dec 2026).
+
+- **Code:** `src/roadmap/`, lazy-loaded from `App.jsx` outside the site's router, with its own layout. The canvas is `src/roadmap/canvas/` (React Flow): `layout.js` places nodes and edges, `nodes.jsx` draws them, `Sidebar.jsx` holds progress, filters and phases. `logic.js` holds the progress rules (a prerequisite counts once its exercise is done; Demonstrated needs the exercise, every criterion and evidence; Validated needs a named reviewer). `store.js` keeps progress in localStorage and sanitises imports.
+- **Data:** `src/content/roadmap/curriculum.json` is generated. Edit the fragments in `docs/private/roadmap/data/` (git-ignored) and run `node docs/private/roadmap/data/merge.mjs src/content/roadmap/curriculum.json` from the main checkout, then bump `meta.version` in `core.json`. `npm run build` runs `scripts/roadmap-check.mjs` first and fails on broken references, cycles or paid core resources.
+- **Hidden:** `scripts/route-pages.mjs` writes `dist/roadmap.html` with noindex, no canonical and no structured data, and leaves it out of the sitemap, feed and llms.txt. Never link to it from the site.
+- **Privacy:** progress never enters the repository or the bundle.
+
 ## Components
 
 | Component | Notes |
