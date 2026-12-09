@@ -1,41 +1,78 @@
 // The career ladder: rungs from Associate PM to VP, and the rule that turns each rung's
 // learn spec into a required level per competency. Pure functions, shared with the build check.
 
-// Hand-edited patches to generated competencies (overrides.json). Each text replacement must still
-// find its original, so a regenerated curriculum that drifted is caught by the build check.
-export function applyOverrides(competencies, ov) {
-  const errors = [];
-  const byId = new Map(competencies.map((c) => [c.id, c]));
-  const out = competencies.map((c) => {
-    const o = ov?.competencies?.[c.id];
-    if (!o) return c;
-    const n = { ...c, ...(o.set || {}), overridden: true };
+// Hand-edited patches to generated data (overrides.json). Each text replacement must still find its
+// original, so a regenerated curriculum that drifted is caught by the build check.
+function patchItems(items, patches, label, errors) {
+  const ids = new Set(items.map((x) => x.id));
+  for (const id of Object.keys(patches || {})) if (!ids.has(id)) errors.push(`overrides: ${label} ${id} does not exist`);
+  return items.map((x) => {
+    const o = patches?.[x.id];
+    if (!o) return x;
+    const n = { ...x, ...(o.set || {}), overridden: true };
     for (const [field, pairs] of Object.entries(o.replace || {})) {
-      n[field] = [...n[field]];
+      const isText = typeof n[field] === 'string';
+      if (!isText) n[field] = [...n[field]];
       for (const [from, to] of pairs) {
-        const i = n[field].indexOf(from);
-        if (i < 0) errors.push(`overrides ${c.id}: ${field} text not found: "${from.slice(0, 60)}"`);
-        else n[field][i] = to;
+        if (isText) {
+          if (!n[field].includes(from)) errors.push(`overrides ${x.id}: ${field} text not found: "${from.slice(0, 60)}"`);
+          else n[field] = n[field].replace(from, to);
+        } else {
+          const i = n[field].indexOf(from);
+          if (i < 0) errors.push(`overrides ${x.id}: ${field} text not found: "${from.slice(0, 60)}"`);
+          else if (to === null) n[field].splice(i, 1);
+          else n[field][i] = to;
+        }
       }
     }
-    if (o.learnUse) {
-      n.learn = n.learn.map((l) => (o.learnUse[l.res] ? { ...l, use: o.learnUse[l.res] } : l));
-      for (const r of Object.keys(o.learnUse)) if (!c.learn.some((l) => l.res === r)) errors.push(`overrides ${c.id}: learn ${r} not found`);
+    const lp = { ...(o.learnPatch || {}) };
+    for (const [r, use] of Object.entries(o.learnUse || {})) lp[r] = { ...(lp[r] || {}), use };
+    if (Object.keys(lp).length) {
+      for (const r of Object.keys(lp)) if (!n.learn.some((l) => l.res === r)) errors.push(`overrides ${x.id}: learn ${r} not found`);
+      n.learn = n.learn.map((l) => (lp[l.res] ? { ...l, ...lp[l.res] } : l));
     }
-    for (const [field, items] of Object.entries(o.add || {})) n[field] = [...(n[field] || []), ...items];
+    for (const [field, list] of Object.entries(o.remove || {})) {
+      for (const key of list) {
+        const i = n[field].findIndex((v) => (typeof v === 'string' ? v : v.res || v.t || v.id) === key);
+        if (i < 0) errors.push(`overrides ${x.id}: ${field} entry to remove not found: "${key}"`);
+        else n[field] = n[field].filter((_, j) => j !== i);
+      }
+    }
+    for (const [field, add] of Object.entries(o.add || {})) n[field] = typeof n[field] === 'string' ? [n[field], ...add].join(' ') : [...(n[field] || []), ...add];
     return n;
   });
-  for (const id of Object.keys(ov?.competencies || {})) if (!byId.has(id)) errors.push(`overrides: competency ${id} does not exist`);
-  return { competencies: out, errors };
+}
+
+export function applyOverrides(cur, ov) {
+  const errors = [];
+  const competencies = patchItems(cur.competencies, ov?.competencies, 'competency', errors);
+  const projects = patchItems(cur.projects || [], ov?.projects, 'project', errors);
+  const pillars = patchItems(cur.pillars || [], ov?.pillars, 'pillar', errors);
+  return { competencies, projects, pillars, meta: { ...cur.meta, ...(ov?.meta?.set || {}) }, errors };
+}
+
+// "13-20" hours a week, about 4.33 weeks a month.
+function monthsFor(hours, perWeek) {
+  const [lo, hi] = String(perWeek).match(/\d+/g)?.map(Number) || [];
+  if (!lo || !hi) return null;
+  return `${Math.floor(hours / (hi * 52 / 12))}-${Math.round(hours / (lo * 52 / 12))}`;
 }
 
 export function mergeLadder(cur, lad, ov) {
   const comps = lad.competencies.map((c) => ({ ...c, leadership: true }));
-  const patched = applyOverrides(cur.competencies, ov);
+  const patched = applyOverrides(cur, ov);
   const all = [...patched.competencies, ...comps];
+  const hours = cur.meta.hours + all.reduce((a, c) => a + c.hours, 0) - cur.competencies.reduce((a, c) => a + c.hours, 0)
+    + patched.projects.reduce((a, p) => a + (p.hours || 0), 0) - (cur.projects || []).reduce((a, p) => a + (p.hours || 0), 0);
   const curriculum = {
     ...cur,
-    meta: { ...cur.meta, hours: cur.meta.hours + all.reduce((a, c) => a + c.hours, 0) - cur.competencies.reduce((a, c) => a + c.hours, 0) },
+    meta: { ...patched.meta, hours, months: monthsFor(hours, patched.meta.hoursPerWeek) || patched.meta.months },
+    pillars: patched.pillars,
+    phases: (cur.phases || []).map((ph) => {
+      const h = all.filter((c) => c.phase === ph.id).reduce((a, c) => a + c.hours, 0) + patched.projects.filter((x) => x.phase === ph.id).reduce((a, x) => a + (x.hours || 0), 0);
+      return { ...ph, hours: h, months: monthsFor(h, patched.meta.hoursPerWeek) || ph.months };
+    }),
+    projects: patched.projects,
     competencies: all,
     resources: [...cur.resources, ...lad.resources, ...(ov?.resources || [])],
     rungIds: lad.rungs.map((r) => r.id),

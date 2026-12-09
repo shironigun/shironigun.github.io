@@ -15,6 +15,9 @@ Security as a **specialism thread** across the pillars, not a new pillar and not
 - **Roadmap:** HTB AI Red Teamer modules as hands-on practice in EV-11 and GV-09 (recommended tier, with the free OWASP and Google sources as the alternative); a few CPTS web modules as optional practice in SF-03; consider GV-09 at L4 for the Staff and Principal rungs, where AI-security PM postings ask for threat-modelling leadership.
 - **CPTS in full:** optional, for credibility and an attacker's mindset, or for PM roles at security vendors. Not on the critical path.
 
+## Revised the same day
+His correction: he wants to know what a vulnerability such as an IDOR is and specify against it, not test systems. GV-09 went back to Evaluate with no red-teaming course; SF-03 gained common web vulnerabilities at recognition level; Hack The Box is optional only (AI Red Teamer in EV-11, the IDOR sections of CPTS Web Attacks in SF-03). See [the depth audit](research/roadmap-depth-audit.md). The settlement below is superseded where it differs.
+
 ## How the open questions were settled
 - AI security is a title variant on each rung, a strength inside AI PM rather than a separate lane. He can still target it.
 - AI Red Teamer first (recommended in GV-09, optional in EV-11); CPTS web modules optional in SF-03; the full CPTS path stays off the critical path.

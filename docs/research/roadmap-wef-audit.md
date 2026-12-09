@@ -35,6 +35,6 @@ The whole roadmap and ladder, checked against the report (read from the PDF; pag
 
 ## What was built (10 Dec)
 - Python fundamentals 91 h to 65 h, not 40 h: the Applied AI pillar promises work without a coding agent, so the course stays and the problem-set load drops. AI-31 25 h to 40 h, up to Lead.
-- Security thread: GV-09 to Lead (36 h) with HTB AI Red Teamer; HTB AI Red Teamer optional in EV-11; CPTS web modules optional in SF-03.
+- Security thread (revised the same day, see [the depth audit](roadmap-depth-audit.md)): GV-09 to Lead (36 h) with HTB AI Red Teamer, reverted; HTB AI Red Teamer optional in EV-11; CPTS web modules optional in SF-03.
 - Creative and systems thinking in PM-06 and PM-07. EV-14 was left alone: failure analysis already asks for root causes across a pipeline.
 - Ladder: Near term tag and WEF note on Associate PM and AI PM; AI security title variants; the report added to the sources.

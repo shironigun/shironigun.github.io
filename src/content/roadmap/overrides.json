@@ -1,63 +1,975 @@
 {
  "meta": {
   "decided": "2026-12-10",
-  "why": "Changes from the audit against the WEF Future of Jobs Report 2027 and the security research (docs/research/roadmap-wef-audit.md, docs/research/roadmap-security.md). Kept here, edited by hand, so a regenerated curriculum never loses them. Fold them into the private fragments when convenient; scripts/roadmap-check.mjs fails if a patched text no longer matches."
+  "why": "Changes from the audit against the WEF Future of Jobs Report 2027 and the security research (docs/research/roadmap-wef-audit.md, docs/research/roadmap-security.md). Kept here, edited by hand, so a regenerated curriculum never loses them. Fold them into the private fragments when convenient; scripts/roadmap-check.mjs fails if a patched text no longer matches. 10 Dec, second pass: depth set for a product manager who directs coding agents (docs/research/roadmap-depth-audit.md).",
+  "set": {
+   "statement": "One profession with four mandatory pillars: AI Product Management at the centre, Applied AI for technical fluency, AI Evaluation and Reliability as the specialism, and AI Governance and Responsible AI as the duty of care."
+  }
  },
  "competencies": {
   "AI-01": {
-   "set": { "hours": 65 },
-   "replace": {
-    "criteria": [["Every CS50P problem set from weeks 0 to 9 passes check50", "The CS50P problem sets for weeks 0 to 6 and week 8 (object-oriented programming) pass check50; weeks 7 and 9 are optional"]]
+   "set": {
+    "hours": 30
    },
-   "learnUse": {
-    "cs50p": "Lectures 0-9 (Functions and Variables, Conditionals, Loops, Exceptions, Libraries, Unit Tests, File I/O, Regular Expressions, Object-Oriented Programming, Et Cetera). Problem sets for weeks 0 to 6 and 8, submitted with check50 and written without AI help; weeks 7 and 9 optional. Unaided skill is kept for reading and debugging, not for volume."
+   "replace": {
+    "outcomes": [
+     [
+      "Write a 100-line script from a blank file without AI help",
+      "Write a short script yourself and read a 100-line one, explaining what every function does"
+     ]
+    ],
+    "criteria": [
+     [
+      "Every CS50P problem set from weeks 0 to 9 passes check50",
+      "The CS50P problem sets for weeks 0 to 4 pass check50, written yourself so you can read code fluently; later weeks are optional"
+     ],
+     [
+      "Before starting you write five possible requirement changes; one drawn at random is implemented in under 20 minutes without AI, with the screen recording kept",
+      "Before starting you write five possible requirement changes; a coding agent implements one drawn at random, and you find and explain at least one mistake or weakness in its change"
+     ]
+    ],
+    "exercise": [
+     [
+      "All the logic is yours: no coding agent, and AI only to explain an error message.",
+      "Write this first version yourself, with AI only to explain error messages, then have a coding agent make one change and review its diff."
+     ]
+    ],
+    "summary": [
+     [
+      "Writing correct Python from a blank file:",
+      "Reading and writing basic Python:"
+     ]
+    ],
+    "why": [
+     [
+      "rests on being able to write and read plain Python yourself.",
+      "rests on being able to read plain Python and write a little of it yourself."
+     ]
+    ]
+   },
+   "add": {
+    "outcomes": [
+     "Catch a coding agent's mistakes in a short script by reading it and running it"
+    ]
+   },
+   "learnPatch": {
+    "cs50p": {
+     "use": "Lectures 0-6 (Functions and Variables, Conditionals, Loops, Exceptions, Libraries, Unit Tests, File I/O). Problem sets for weeks 0 to 4, written yourself and submitted with check50. Lectures 7-9 and the later problem sets are optional."
+    }
    }
   },
   "AI-31": {
-   "set": { "hours": 40, "target": 4, "levels": { "2": 2, "5": 3, "6": 4 } },
+   "set": {
+    "hours": 40,
+    "target": 4,
+    "levels": {
+     "2": 2,
+     "5": 3,
+     "6": 4
+    }
+   },
    "add": {
-    "outcomes": ["Set a team standard for agent-written work: spec template, context files, review rules by risk, and how agent output is evaluated before merge"],
-    "criteria": ["A one-page team standard for agent-written work exists, and at least one other person used it on a real change and you recorded what they changed in it"],
-    "topics": ["Team standards for agentic work"],
-    "tree": [{ "t": "Team standards for agentic work", "type": "practice", "id": "AI-31/team-standards-for-agentic-work", "res": [{ "id": "claude-code-best-practices", "s": "Whole page, as the base for a team's spec, context-file and review rules" }] }]
-   }
-  },
-  "GV-09": {
-   "set": { "hours": 36, "target": 4, "levels": { "3": 2, "4": 3, "6": 4 } },
-   "add": {
-    "outcomes": ["Lead threat modelling of AI and agent features across teams, and turn red-team findings into requirements, evaluation cases and release gates"],
-    "criteria": ["You led one threat-modelling session for an AI or agent feature with at least two other people, and each finding became a requirement, an evaluation case or a release gate with an owner"],
-    "topics": ["Hands-on AI red teaming"],
-    "learn": [{ "res": "htb-ai-red-teamer", "tier": "recommended", "use": "Modules 3 to 7 and 11 to 12 (Introduction to Red Teaming AI, Prompt Injection Attacks, LLM Output Attacks, AI Data Attacks, Attacking AI - Application and System, AI Privacy, AI Defense) as hands-on practice; the evasion modules 8 to 10 are optional depth. The OWASP GenAI Red Teaming Guide is the free route.", "free": "owasp-genai-red-teaming-guide" }],
-    "tree": [{ "t": "Hands-on AI red teaming", "type": "practice", "id": "GV-09/hands-on-ai-red-teaming", "res": [{ "id": "htb-ai-red-teamer", "s": "Prompt Injection Attacks; LLM Output Attacks; Attacking AI - Application and System; AI Defense" }, { "id": "owasp-genai-red-teaming-guide", "s": "Free route: the red-teaming method and its four areas" }] }]
+    "outcomes": [
+     "Set a team standard for agent-written work: spec template, context files, review rules by risk, and how agent output is evaluated before merge"
+    ],
+    "criteria": [
+     "A one-page team standard for agent-written work exists, and at least one other person used it on a real change and you recorded what they changed in it"
+    ],
+    "topics": [
+     "Team standards for agentic work"
+    ],
+    "tree": [
+     {
+      "t": "Team standards for agentic work",
+      "type": "practice",
+      "id": "AI-31/team-standards-for-agentic-work",
+      "res": [
+       {
+        "id": "claude-code-best-practices",
+        "s": "Whole page, as the base for a team's spec, context-file and review rules"
+       }
+      ]
+     }
+    ]
    }
   },
   "EV-11": {
    "add": {
-    "learn": [{ "res": "htb-ai-red-teamer", "tier": "optional", "use": "Prompt Injection Attacks and LLM Output Attacks as hands-on labs beside promptfoo; GV-09 uses the same path for the security side." }]
+    "learn": [
+     {
+      "res": "htb-ai-red-teamer",
+      "tier": "optional",
+      "use": "Prompt Injection Attacks and LLM Output Attacks as hands-on labs beside promptfoo; GV-09 uses the same path for the security side."
+     }
+    ]
+   },
+   "set": {
+    "hours": 26
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write the red-team configuration and the metamorphic tests yourself, without an AI writing them.",
+      "Design the red-team plan and the metamorphic tests yourself; a coding agent may write the configuration and code."
+     ]
+    ]
    }
   },
   "SF-03": {
    "add": {
-    "learn": [{ "res": "htb-penetration-tester", "tier": "optional", "use": "Only the web modules, as hands-on practice of the OWASP Top 10: Using Web Proxies, SQL Injection Fundamentals, Cross-Site Scripting (XSS) and Web Attacks. The full path is a pentester's training, not part of this roadmap." }]
+    "learn": [
+     {
+      "res": "portswigger-idor",
+      "tier": "reference",
+      "use": "What are insecure direct object references (IDOR)? and IDOR examples, then the parent page's sections on horizontal and vertical privilege escalation. Read for recognition; the labs are optional."
+     },
+     {
+      "res": "htb-penetration-tester",
+      "tier": "optional",
+      "use": "Never required. If you want to see the attacker's side: Using Web Proxies and the IDOR sections of Web Attacks (Intro to IDOR, Identifying IDORs, IDOR Prevention). The full path trains penetration testers and is not part of this roadmap."
+     }
+    ],
+    "outcomes": [
+     "Recognise the common web vulnerabilities (broken access control such as IDOR, injection, cross-site scripting, server-side request forgery) in a feature spec, and write the acceptance criterion that rules each out"
+    ],
+    "criteria": [
+     "For the same feature, at least four web vulnerabilities that could apply are named, including one IDOR, each with the acceptance criterion and test case that rule it out"
+    ],
+    "exercise": [
+     "Then list the web vulnerabilities this feature could have, including whether one sales manager could read another rooftop's deals by changing an ID in a request (an IDOR), and write the acceptance criterion and test case that rule each out. You explain and specify; you do not attack anything."
+    ],
+    "topics": [
+     "Common web vulnerabilities"
+    ],
+    "tree": [
+     {
+      "t": "Common web vulnerabilities",
+      "type": "concept",
+      "id": "SF-03/common-web-vulnerabilities",
+      "res": [
+       {
+        "id": "portswigger-idor",
+        "s": "What are insecure direct object references (IDOR)?; IDOR examples"
+       },
+       {
+        "id": "owasp-top10-2025",
+        "s": "A01 Broken Access Control and the other entries, as the checklist"
+       }
+      ]
+     }
+    ]
+   },
+   "set": {
+    "hours": 30
    }
   },
   "PM-06": {
-   "set": { "hours": 27 },
+   "set": {
+    "hours": 27
+   },
    "add": {
-    "outcomes": ["Generate at least three different solutions for one target opportunity and compare them, instead of judging a single idea"],
-    "topics": ["Several solutions per opportunity"],
-    "learn": [{ "res": "producttalk-compare-contrast", "tier": "reference", "use": "We Don't Consider Enough Ideas; Focus Ideation on a Target Opportunity; Use Dot Voting to Go from Lots to Some; Use Experiments to Compare and Contrast Your Smaller Set." }],
-    "tree": [{ "t": "Several solutions per opportunity", "type": "skill", "id": "PM-06/several-solutions-per-opportunity", "res": [{ "id": "producttalk-compare-contrast", "s": "Focus Ideation on a Target Opportunity; Use Experiments to Compare and Contrast Your Smaller Set" }] }]
+    "outcomes": [
+     "Generate at least three different solutions for one target opportunity and compare them, instead of judging a single idea"
+    ],
+    "topics": [
+     "Several solutions per opportunity"
+    ],
+    "learn": [
+     {
+      "res": "producttalk-compare-contrast",
+      "tier": "reference",
+      "use": "We Don't Consider Enough Ideas; Focus Ideation on a Target Opportunity; Use Dot Voting to Go from Lots to Some; Use Experiments to Compare and Contrast Your Smaller Set."
+     }
+    ],
+    "tree": [
+     {
+      "t": "Several solutions per opportunity",
+      "type": "skill",
+      "id": "PM-06/several-solutions-per-opportunity",
+      "res": [
+       {
+        "id": "producttalk-compare-contrast",
+        "s": "Focus Ideation on a Target Opportunity; Use Experiments to Compare and Contrast Your Smaller Set"
+       }
+      ]
+     }
+    ]
    }
   },
   "PM-07": {
-   "set": { "hours": 35 },
+   "set": {
+    "hours": 35
+   },
    "add": {
-    "outcomes": ["Map the feedback loops an AI feature creates (usage, data, model behaviour, trust) and name one second-order effect to monitor"],
-    "topics": ["Systems effects of AI features"],
-    "learn": [{ "res": "meadows-leverage-points", "tier": "reference", "use": "The twelve leverage points, especially feedback loops (7 and 8), information flows (6) and goals (3), applied to an AI feature." }],
-    "tree": [{ "t": "Systems effects of AI features", "type": "concept", "id": "PM-07/systems-effects-of-ai-features", "res": [{ "id": "meadows-leverage-points", "s": "Leverage points 8 to 3: feedback loops, information flows, rules and goals" }] }]
+    "outcomes": [
+     "Map the feedback loops an AI feature creates (usage, data, model behaviour, trust) and name one second-order effect to monitor"
+    ],
+    "topics": [
+     "Systems effects of AI features"
+    ],
+    "learn": [
+     {
+      "res": "meadows-leverage-points",
+      "tier": "reference",
+      "use": "The twelve leverage points, especially feedback loops (7 and 8), information flows (6) and goals (3), applied to an AI feature."
+     }
+    ],
+    "tree": [
+     {
+      "t": "Systems effects of AI features",
+      "type": "concept",
+      "id": "PM-07/systems-effects-of-ai-features",
+      "res": [
+       {
+        "id": "meadows-leverage-points",
+        "s": "Leverage points 8 to 3: feedback loops, information flows, rules and goals"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "AI-02": {
+   "set": {
+    "hours": 20,
+    "outcomes": [
+     "Run a project from a fresh clone with uv and its README, and fix the usual setup failures",
+     "Read pytest tests and say what they prove and what they miss",
+     "Keep secrets out of a repository: configuration from the environment and a pre-commit secret scan",
+     "Read a failed CI run and say which step failed, why, and what fixes it"
+    ],
+    "criteria": [
+     "A fresh clone installs and passes its tests by following the README alone",
+     "Breaking the CSV parsing on purpose makes at least one test fail, and you say which test and why",
+     "No secrets or machine-specific paths are in the repository, and the pre-commit hook blocks a planted fake key",
+     "You explain one failed CI run from its log: the step, the cause and the fix"
+    ]
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Turn your AI-01 script into an installable package with a pyproject file, pinned dependencies, configuration read from environment variables, type hints, logging instead of print, and at least 15 pytest tests. Build the package with python -m build and install the wheel in a new virtual environment to prove it works outside your project folder. Write it yourself; use AI only to explain error messages, and log what you asked.",
+      "From written instructions you give it, have a coding agent turn your AI-01 script into a uv project with a lockfile, configuration from environment variables, a pre-commit secret scan, a GitHub Actions workflow and at least 15 pytest tests. Then, yourself: run it from a fresh clone using only the README, break the CSV parsing on purpose and check a test catches it, plant a fake key and check the hook blocks it, and explain one failed CI run. End with a half-page note on what each file is for."
+     ]
+    ]
+   },
+   "learnPatch": {
+    "docker-get-started": {
+     "tier": "optional",
+     "use": "Only if a project you run needs it: What is a container and Run your first container."
+    }
+   }
+  },
+  "AI-03": {
+   "set": {
+    "hours": 14
+   }
+  },
+  "AI-04": {
+   "replace": {
+    "exercise": [
+     [
+      "Then, writing it yourself, add a check",
+      "Then have a coding agent add a check"
+     ]
+    ]
+   }
+  },
+  "AI-06": {
+   "set": {
+    "hours": 20
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
+      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
+     ]
+    ]
+   }
+  },
+  "AI-07": {
+   "set": {
+    "hours": 12,
+    "outcomes": [
+     "Read an OpenAPI description and say what each endpoint accepts, returns and fails with",
+     "Specify endpoints, validation rules and status codes for success, validation errors, conflicts and missing auth",
+     "Check a coding agent's API against your spec with a test client",
+     "Review an API design for resource naming, versioning, a consistent problem-details error format and idempotent creates"
+    ],
+    "criteria": [
+     "At least 12 tests pass, including cases for 401, 404, 409 and 422; you wrote the cases and expected results, and the agent may have coded them",
+     "The generated OpenAPI page matches your spec, and you list every difference you found",
+     "Invalid input never reaches the database (shown by a test)",
+     "A fresh clone runs from the README"
+    ]
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it. Write the tests yourself too.",
+      "A coding agent builds it from your spec. Write the test cases (input and expected status) yourself, and review every change it makes."
+     ]
+    ]
+   }
+  },
+  "AI-08": {
+   "set": {
+    "hours": 40
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
+      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
+     ]
+    ]
+   }
+  },
+  "AI-09": {
+   "replace": {
+    "exercise": [
+     [
+      "write the cache logic yourself and review any agent-written boilerplate",
+      "a coding agent may write the cache logic; review it"
+     ]
+    ]
+   }
+  },
+  "AI-10": {
+   "set": {
+    "hours": 15
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
+      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
+     ]
+    ]
+   }
+  },
+  "AI-12": {
+   "replace": {
+    "exercise": [
+     [
+      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
+      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
+     ]
+    ]
+   }
+  },
+  "AI-13": {
+   "set": {
+    "hours": 22
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
+      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
+     ]
+    ]
+   },
+   "learnPatch": {
+    "scikit-learn-mooc": {
+     "use": "The modules on the predictive modelling pipeline, selecting the best model and evaluating model performance, with their quizzes. The coding exercises and the other modules are optional."
+    }
+   }
+  },
+  "AI-14": {
+   "set": {
+    "hours": 10,
+    "target": 1,
+    "levels": {
+     "3": 1
+    },
+    "outcomes": [
+     "Explain a network's forward pass, loss and backpropagation in plain words",
+     "Read loss curves and say whether a run is learning, diverging, overfitting or underfitting",
+     "Explain what optimisers, regularisation and more data each change"
+    ],
+    "criteria": [
+     "Loss curves for a normal, a diverging and an overfitting run are each explained in one sentence",
+     "A one-page note explains training, from data to weights, in plain words a dealer principal could follow"
+    ],
+    "exercise": "Run a small public training notebook, or one a coding agent writes for you, on a synthetic two-feature dataset (for example whether a fictional lead books a test drive). Raise the learning rate until one run diverges and remove regularisation until one overfits, then explain each loss curve in one sentence. Write a one-page plain-words explanation of forward pass, loss, backpropagation and gradient descent. Optional stretch: code Karpathy's micrograd along by hand.",
+    "evidence": "Loss curves with one-sentence explanations, and the one-page note."
+   },
+   "learnPatch": {
+    "dlai-deep-learning-specialization": {
+     "tier": "optional",
+     "use": "Course 1 lectures, weeks 1 to 3, only if you want more depth than 3Blue1Brown. The programming assignments are not needed."
+    }
+   }
+  },
+  "AI-16": {
+   "set": {
+    "hours": 14
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
+      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
+     ]
+    ]
+   }
+  },
+  "AI-17": {
+   "set": {
+    "hours": 24
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write a script yourself that runs",
+      "Have a coding agent write a script that runs"
+     ],
+     [
+      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
+      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
+     ]
+    ]
+   }
+  },
+  "AI-18": {
+   "set": {
+    "hours": 20
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
+      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
+     ]
+    ]
+   }
+  },
+  "AI-19": {
+   "set": {
+    "hours": 26
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
+      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
+     ]
+    ]
+   }
+  },
+  "AI-20": {
+   "set": {
+    "hours": 35
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
+      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
+     ]
+    ]
+   }
+  },
+  "AI-21": {
+   "set": {
+    "hours": 18
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write BM25, dense and hybrid (reciprocal rank fusion) search yourself, compute",
+      "Have a coding agent build BM25, dense and hybrid (reciprocal rank fusion) search from your spec, compute"
+     ],
+     [
+      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
+      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
+     ]
+    ]
+   }
+  },
+  "AI-22": {
+   "set": {
+    "hours": 40
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it. The retrieval, permission filtering and evaluation code must be yours.",
+      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right. The permission test cases and the failure analysis are yours."
+     ]
+    ]
+   }
+  },
+  "AI-24": {
+   "set": {
+    "hours": 40
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Without a framework, build an agent",
+      "Without a framework, have a coding agent build, from your spec, an agent"
+     ],
+     [
+      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
+      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
+     ]
+    ]
+   }
+  },
+  "AI-25": {
+   "set": {
+    "hours": 12
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
+      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
+     ]
+    ]
+   }
+  },
+  "AI-26": {
+   "set": {
+    "hours": 24
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
+      "A coding agent may write the code from your spec; review every change and be able to explain each part and why it is right."
+     ]
+    ]
+   }
+  },
+  "AI-27": {
+   "set": {
+    "hours": 22
+   },
+   "replace": {
+    "criteria": [
+     [
+      "Tests in the proof show the exchanged token has a narrower scope and audience than the original and that a request beyond the user's role fails",
+      "The identity map explains, for one agent call, how an exchanged token is narrower in scope and audience than the user's own, and what happens to a request beyond the user's role"
+     ]
+    ],
+    "exercise": [
+     [
+      "Build a small proof in which the orchestrator exchanges the user's token for a narrower, short-lived token before calling a fake CRM tool API. ",
+      ""
+     ],
+     [
+      " Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
+      ""
+     ]
+    ],
+    "evidence": [
+     [
+      "Architecture diagram, identity map, token-exchange proof with tests and three decision records.",
+      "Architecture diagram, identity map and three decision records."
+     ]
+    ]
+   }
+  },
+  "AI-28": {
+   "set": {
+    "hours": 18
+   },
+   "replace": {
+    "outcomes": [
+     [
+      "Containerise an app with configuration from the environment and no baked-in secrets",
+      "Explain what a container, a CI pipeline and a managed model service each handle, and what stays the team's job"
+     ]
+    ],
+    "exercise": [
+     [
+      "Containerise your AI-20 app with a non-root image, configuration from environment variables and a database in Compose. Add a GitHub Actions workflow that lints, runs unit tests, runs 20 eval cases",
+      "Have a coding agent add a GitHub Actions workflow to your AI-20 app that runs 20 eval cases"
+     ],
+     [
+      "with a pass-rate threshold that fails the build, and builds the image on main.",
+      "with a pass-rate threshold that fails the build."
+     ],
+     [
+      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
+      "You set the gate and the threshold; review every change the agent makes."
+     ]
+    ],
+    "evidence": [
+     [
+      "Repository with Dockerfile, Compose file, workflow and the failed-CI pull request.",
+      "Repository with the workflow, the failed-CI pull request, the rollback record and the canary plan."
+     ]
+    ]
+   },
+   "remove": {
+    "criteria": [
+     "The app starts on a fresh machine with one compose command",
+     "The image history contains no secrets"
+    ]
+   },
+   "learnPatch": {
+    "docker-get-started": {
+     "tier": "optional",
+     "use": "Only if you want to see how images are built: Build and share your own images."
+    },
+    "sre-workbook-canary": {
+     "tier": "core"
+    }
+   }
+  },
+  "AI-29": {
+   "set": {
+    "hours": 25
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write the core logic yourself. A coding agent may produce boilerplate or UI only, and you review every change it makes and can explain it.",
+      "A coding agent may build it from your spec; you set the SLOs and limits, read every change and run the measurements."
+     ]
+    ]
+   }
+  },
+  "AI-30": {
+   "replace": {
+    "exercise": [
+     [
+      "Write the test harness and scoring yourself; a coding agent may produce boilerplate only, reviewed by you.",
+      "A coding agent may write the test harness and scoring from your spec; you review them."
+     ]
+    ]
+   }
+  },
+  "SF-01": {
+   "set": {
+    "hours": 60
+   },
+   "replace": {
+    "exercise": [
+     [
+      "In a Python notebook whose analysis code you write yourself,",
+      "In a Python notebook (a coding agent may write the code; you check every number),"
+     ]
+    ]
+   }
+  },
+  "SF-07": {
+   "replace": {
+    "exercise": [
+     [
+      "Instrument a small Python script you wrote yourself that calls",
+      "Instrument a small Python script, yours or agent-written, that calls"
+     ]
+    ]
+   }
+  },
+  "PM-13": {
+   "replace": {
+    "exercise": [
+     [
+      "with code you write yourself,",
+      "with code a coding agent writes and you check,"
+     ]
+    ]
+   }
+  },
+  "EV-02": {
+   "set": {
+    "hours": 30
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write a Python notebook yourself, without an AI writing the code, that computes",
+      "Have a coding agent write a Python notebook from your spec that computes"
+     ]
+    ]
+   },
+   "add": {
+    "criteria": [
+     "One Wilson interval and one paired difference are worked by hand and match the notebook"
+    ]
+   }
+  },
+  "EV-04": {
+   "set": {
+    "hours": 34
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write the hashing, holdout and overlap-check code yourself, without an AI writing it.",
+      "A coding agent may write the hashing, holdout and overlap-check code from your spec; you check its output on five pairs by hand."
+     ]
+    ]
+   }
+  },
+  "EV-08": {
+   "set": {
+    "hours": 34
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write the judge harness, agreement and correction code yourself, without an AI writing it.",
+      "A coding agent may write the judge harness, agreement and correction code from your spec; you check the agreement figure by hand on ten items."
+     ]
+    ]
+   }
+  },
+  "EV-09": {
+   "set": {
+    "hours": 24
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write the metric and comparison code yourself, without an AI writing it.",
+      "A coding agent may write the metric and comparison code; you check each metric by hand on one question."
+     ]
+    ]
+   }
+  },
+  "EV-10": {
+   "set": {
+    "hours": 36
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write the end-state graders, transcript checks and simulated-user harness yourself, without an AI writing them.",
+      "A coding agent may write the end-state graders, transcript checks and simulated-user harness from your spec; you check each on two transcripts by hand."
+     ]
+    ]
+   }
+  },
+  "EV-13": {
+   "set": {
+    "hours": 32
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write the harness configuration, graders, statistics and CI workflow yourself; use a coding agent only to look up documentation.",
+      "Specify the harness, graders, thresholds and CI gate yourself; a coding agent may write the configuration and workflow, and you review every change."
+     ]
+    ]
+   }
+  },
+  "EV-14": {
+   "set": {
+    "hours": 30
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write the counting and interval code yourself, without an AI writing it.",
+      "A coding agent may write the counting and interval code; the open coding and the taxonomy are yours."
+     ]
+    ]
+   }
+  },
+  "EV-15": {
+   "set": {
+    "hours": 30
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write the online graders and drift checks yourself, without an AI writing them.",
+      "A coding agent may write the online graders and drift checks from your spec; you review them."
+     ]
+    ]
+   }
+  },
+  "EV-17": {
+   "set": {
+    "hours": 14
+   },
+   "replace": {
+    "exercise": [
+     [
+      "Write the analysis code yourself, without an AI writing it.",
+      "A coding agent may write the analysis code; you check its main figure by hand."
+     ]
+    ]
+   }
+  },
+  "GV-11": {
+   "replace": {
+    "exercise": [
+     [
+      "Write the analysis code yourself.",
+      "A coding agent may write the analysis code; you check it."
+     ]
+    ]
+   }
+  },
+  "GV-07": {
+   "set": {
+    "hours": 26,
+    "target": 3,
+    "levels": {
+     "3": 2,
+     "5": 3
+    }
+   },
+   "remove": {
+    "outcomes": [
+     "Set committee structure, terms of reference and escalation paths, informed by real operating models",
+     "Choose governance tooling that fits the organisation and set a maturity baseline and target state"
+    ],
+    "criteria": [
+     "The operating-model comparison names at least two practices you adopted or rejected, with reasons; the tooling choice and the maturity baseline and target are written down",
+     "You walked two colleagues from different functions through the intake workflow and RACI, and the anonymised record lists at least three changes they asked for and whether you made each"
+    ]
+   },
+   "replace": {
+    "criteria": [
+     [
+      "Each tier shows entry criteria, reviewers, turnaround target and exit evidence; two uses are walked through; committee terms of reference state membership, quorum, decision rights and escalation",
+      "Each tier shows entry criteria, reviewers, turnaround target and exit evidence, and two uses are walked through"
+     ]
+    ],
+    "exercise": [
+     [
+      ", a three-tier intake and approval workflow with turnaround targets, and committee terms of reference.",
+      ", and a three-tier intake and approval workflow with turnaround targets."
+     ],
+     [
+      " Compare your design with two real operating models (the Microsoft Responsible AI Standard and the Anthropic Responsible Scaling Policy) in half a page, choose governance tooling (for example a spreadsheet inventory or a GRC platform) with reasons, and set a maturity baseline and target that GV-16 will track.",
+      ""
+     ],
+     [
+      " Then walk two colleagues from different functions (for example product and engineering) through the intake workflow and RACI, at work or in a community group, and record what they changed.",
+      ""
+     ]
+    ],
+    "evidence": [
+     [
+      "operating model pack (inventory, RACI, workflow diagram, terms of reference, tooling choice and maturity baseline), plus an anonymised walkthrough record with the changes colleagues asked for.",
+      "operating model pack (inventory, RACI and workflow diagram)."
+     ]
+    ]
+   }
+  },
+  "GV-08": {
+   "set": {
+    "hours": 30,
+    "target": 3,
+    "levels": {
+     "5": 3
+    }
+   },
+   "replace": {
+    "outcomes": [
+     [
+      "Design and run a control test and judge both design and operating effectiveness",
+      "Test one control by attempting a change it should block, and record the result"
+     ]
+    ],
+    "criteria": [
+     [
+      "At least 20 controls, with at least four each of preventive, detective and corrective",
+      "At least 12 controls, with at least three each of preventive, detective and corrective"
+     ],
+     [
+      "One control test is documented with method, sample size and period, result and a judgement on design and operating effectiveness",
+      "One control is tested by attempting a change it should block, and the result is recorded"
+     ]
+    ],
+    "exercise": [
+     [
+      " Finally, walk someone who owns or tests a similar control (a colleague, or a maintainer in an open-source project) through your control test and record their view.",
+      ""
+     ]
+    ],
+    "evidence": [
+     [
+      "Lifecycle control matrix, one control test report and an anonymised review record from a control owner.",
+      "Lifecycle control matrix, one control test record and the evidence pack."
+     ]
+    ]
+   },
+   "remove": {
+    "criteria": [
+     "You walked a colleague who owns or tests a similar control through your control test, and the anonymised record gives their judgement on design effectiveness and one improvement you adopted"
+    ]
+   }
+  },
+  "GV-16": {
+   "set": {
+    "hours": 22,
+    "target": 3,
+    "levels": {
+     "6": 3
+    }
+   },
+   "replace": {
+    "outcomes": [
+     [
+      "Track maturity against the GV-07 baseline and check the programme for coverage gaps against a published body of knowledge",
+      "Check the programme for coverage gaps against a published body of knowledge"
+     ]
+    ],
+    "exercise": [
+     [
+      "progress against the GV-07 maturity baseline and target, ",
+      ""
+     ],
+     [
+      " Then deliver one literacy session or policy briefing to at least five colleagues or community members and revise the policy from what you learn.",
+      ""
+     ]
+    ],
+    "evidence": [
+     [
+      "Roll-out plan, acceptable-use policy, executive dashboard and an anonymised session record with quiz results and policy changes.",
+      "Roll-out plan, acceptable-use policy and executive dashboard."
+     ]
+    ]
+   },
+   "remove": {
+    "criteria": [
+     "You delivered a literacy session or policy briefing to at least five colleagues or community members, and the anonymised record shows attendance by role, before and after quiz scores and at least two policy changes from their feedback"
+    ]
+   }
+  },
+  "GV-04": {
+   "set": {
+    "hours": 5,
+    "target": 1,
+    "levels": {
+     "5": 1
+    },
+    "exercise": "A fictional dealer group's procurement team asks your dealership CRM supplier: \"Are you ISO/IEC 42001 certified, and if not, what is your plan?\" Using the AICM mapping, write a one-page note for your head of engineering: what 42001 is, that it is voluntary unless a contract or customer requires it, what each step of the management system cycle would ask the product team to produce and whether it already exists (for example acceptance criteria, test evidence, release gate records), and what a certification audit would check. End with questions for the compliance lead.",
+    "evidence": "One-page ISO/IEC 42001 note with a records map."
+   },
+   "remove": {
+    "outcomes": [
+     "Describe the management system cycle (clauses 4 to 10) by the records each step produces",
+     "Draft a Statement of Applicability that includes or excludes each Annex A control area with a reason, using a free controls mapping"
+    ],
+    "criteria": [
+     "The Statement of Applicability covers every Annex A control area (A.2 to A.10), each included or excluded with a reason",
+     "Cites at least eight AICM control objectives by ID with their 42001 mapping",
+     "Separates gaps from what already exists, with evidence links for the latter"
+    ]
+   }
+  },
+  "EV-07": {
+   "replace": {
+    "exercise": [
+     [
+      "Without an AI writing the code, write a grader library:",
+      "Specify a grader library and have a coding agent write it, then check each grader against two cases you work by hand:"
+     ]
+    ]
    }
   }
  },
@@ -117,12 +1029,74 @@
    "source": "https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/",
    "verified": "2026-12-09",
    "note": "Free full text on the Donella Meadows Project site. Publication year not shown on the page."
+  },
+  {
+   "id": "portswigger-idor",
+   "title": "Insecure direct object references (IDOR)",
+   "provider": "PortSwigger Web Security Academy",
+   "url": "https://portswigger.net/web-security/access-control/idor",
+   "type": "article",
+   "cost": "free",
+   "why": "A short, free explanation of IDOR with two worked examples, inside PortSwigger's access-control topic.",
+   "gaps": "Written for testers; the explanation and examples are enough, the labs are optional.",
+   "status": "current",
+   "source": "https://portswigger.net/web-security/access-control/idor",
+   "verified": "2026-12-10",
+   "note": "Sections: What are insecure direct object references (IDOR)?; IDOR examples. The parent page, Access control vulnerabilities and privilege escalation, covers the wider category."
   }
  ],
  "descriptions": {
   "AI-31/team-standards-for-agentic-work": "A short shared standard for work done by coding agents: the spec template, context files, which changes get line-by-line review, and how agent output is checked before it merges.",
-  "GV-09/hands-on-ai-red-teaming": "Attacking a real AI application in a lab, prompt injection, output attacks and data attacks, so threat models and requirements rest on what attacks actually look like.",
   "PM-06/several-solutions-per-opportunity": "Generating several different solutions for one target opportunity and comparing them, which beats asking whether a single idea is good.",
-  "PM-07/systems-effects-of-ai-features": "An AI feature changes the system around it: usage feeds data, data shapes the model, the model shapes trust and behaviour. Map those loops and watch for second-order effects."
+  "PM-07/systems-effects-of-ai-features": "An AI feature changes the system around it: usage feeds data, data shapes the model, the model shapes trust and behaviour. Map those loops and watch for second-order effects.",
+  "SF-03/common-web-vulnerabilities": "The usual ways web features go wrong, at recognition level: broken access control (for example an IDOR, where changing an ID in a request shows someone else's record), injection, cross-site scripting and server-side request forgery. A product manager names the risk and writes the acceptance criterion that rules it out; engineers and testers prove it."
+ },
+ "projects": {
+  "P1": {
+   "replace": {
+    "outcomes": [
+     [
+      "Write and organise a multi-file Python program without AI writing it",
+      "Direct a coding agent to build a multi-file Python program from your spec, and review and explain every part"
+     ]
+    ],
+    "independence": [
+     [
+      "Written by you. If you use an AI assistant, use it only to explain errors, and keep a short log of what you asked. The walkthrough is the proof.",
+      "A coding agent may write the code from your spec. You review every change and keep a short log of what you asked it. The walkthrough, where you explain each part without notes, is the proof."
+     ]
+    ],
+    "forYou": [
+     [
+      "Building it yourself turns API knowledge you already use in testing into code you wrote and can explain.",
+      "Specifying it, directing a coding agent and reviewing every line turns API knowledge you already use in testing into a working tool you can explain."
+     ]
+    ]
+   }
+  },
+  "P2": {
+   "replace": {
+    "independence": [
+     [
+      "Core retrieval and evaluation code written by you. You may use a coding agent for UI or boilerplate, and you review and explain every change it makes.",
+      "A coding agent may write the code from your spec. The retrieval design, permission tests, evaluation set and failure analysis are yours, and you review and explain every change it makes."
+     ]
+    ]
+   }
+  }
+ },
+ "pillars": {
+  "AI": {
+   "set": {
+    "target": "Technically fluent builder, towards Evaluate",
+    "purpose": "Understand, prototype with coding agents, review and troubleshoot AI systems well enough to make and defend technical decisions."
+   }
+  },
+  "GV": {
+   "set": {
+    "target": "Product-side practitioner, leading where the product owns the risk",
+    "purpose": "Turn responsible AI principles into requirements, controls, owners, evidence and monitoring for the products you own."
+   }
+  }
  }
 }
