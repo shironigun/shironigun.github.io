@@ -47,3 +47,19 @@ His feedback: IDOR was only an example, read the intent; re-audit everything for
 **Result:** 3,066 h before today, 2,414 h now (27-43 months at 13-20 h a week). Associate PM rung 763 h to 528 h; AI PM rung 1,511 h to 1,130 h. 91 competencies.
 
 **Still weak, no good source found:** interactive material for discovery, prioritisation, strategy, stakeholder communication and LLM-judge or agent evaluation; 28 competencies have no visual source. The hour figures are judgement, not measurement.
+
+## Third pass: foundations, security, balance (10 Dec, same day)
+
+His questions: why is statistics in the foundation and so long, should the foundation not be programming fundamentals, and is it a starter package at all; PortSwigger and the security section still felt like overkill; audit again from every angle.
+
+Research: AI PM course syllabi (Udemy, Amity, Techademy, NextGen Product Manager, UpskillsAcademy) open with AI foundations (what LLMs are, how they work, where they fail) or PM foundations, never with statistics. Practitioner guides on PM statistics agree on working literacy for reading tests and evals, not a statistics course. OWASP SAMM (Education and Guidance) says security training for product managers is role-specific: the OWASP Top 10 at a high level, security requirements, threat modelling and defect tracking, not hands-on labs.
+
+- **The foundation had no AI in it.** Programming fundamentals were already there (Python, Git, HTTP and APIs, SQL: about 70 h). What was missing was the subject itself: an AI PM roadmap opened with three months of Python, statistics and SQL. New SF-08 How LLMs and agents work (12 h, Understand, phase 1): tokens and next-token prediction, training stages, the context window, why answers vary and get invented, what makes an agent, with three visual explorers; AI-17 now builds on it.
+- **Statistics moved to phase 2, just in time** for metrics (PM-12), classical ML and evaluation statistics, and cut from 48 h to 24 h at Understand first: distributions and statistics-in-Python topics removed (a coding agent runs the numbers; he checks them), the hand-computed interval criterion dropped, OpenIntro narrowed to chapters 1, 2, 5, 6 and sections 3.2 and 3.4.
+- **Working Python (AI-02) moved to phase 2** and lost iterators, decorators, async and packaging internals.
+- **Security:** PortSwigger (three entries), both Hack The Box paths and pip-audit removed from the roadmap entirely. SF-03 18 h (supply chain is already taught in AI-31), the vulnerability-class criterion asks for the five classes that matter most rather than all twenty; GV-09 18 h, 8 threats instead of 12, NIST adversarial taxonomy and MITRE ATLAS dropped; EV-11 20 h, threat model and risk catalogue topics dropped (GV-09 owns them), five metamorphic tests instead of ten, and its last no-AI rule replaced with "specify; an agent may write; you review". Real security study is now about 56 h of 2,358.
+- **Balance:** phase 2 had grown to 612 h and 25 competencies (7 to 11 months in one phase). Security, privacy and regulation (SF-03, GV-10, GV-02) moved to phase 3, whose focus already named them: phase 2 is 546 h, phase 3 541 h. Associate PM keeps SF-03 at Understand through the ladder.
+- **Topic maps sized to hours:** HTTP caching and API-client testing (AI-06, 8 h), transactions, indexes and scaling (AI-08, 20 h) and regular expressions (AI-01) removed.
+- **Kept, with reasons:** the three deliberate no-AI holdouts (Git in AI-03, debugging in AI-04, timed SQL in AI-08): you cannot verify an agent's query or diff you could not write. "Check by hand" steps in evaluation competencies stay: they are how you verify agent-written code. GV-02 regulation (92 topic nodes) and GV-15 governance of agents (38 h) are the next candidates if the map still feels heavy.
+
+Totals: 2,405 to 2,358 h, 27 to 42 months; phase 1 291 h to 236 h (2 to 4 months).

@@ -101,7 +101,8 @@
      "GV": 0
     },
     "set": {
-     "GV-01": 1
+     "GV-01": 1,
+     "SF-03": 1
     }
    },
    "note": "Only the AI product family hires at this rung: no evaluation or governance APM postings were found. Some Google APM variants list AI/ML project work as a minimum.",

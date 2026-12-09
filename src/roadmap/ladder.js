@@ -33,7 +33,7 @@ function patchItems(items, patches, label, errors) {
     }
     for (const [field, list] of Object.entries(o.remove || {})) {
       for (const key of list) {
-        const i = n[field].findIndex((v) => (typeof v === 'string' ? v : v.res || v.t || v.id) === key);
+        const i = n[field].findIndex((v) => (typeof v === 'string' ? v : typeof v.res === 'string' ? v.res : v.t || v.id) === key);
         if (i < 0) errors.push(`overrides ${x.id}: ${field} entry to remove not found: "${key}"`);
         else n[field] = n[field].filter((_, j) => j !== i);
       }
@@ -125,7 +125,7 @@ export function mergeLadder(cur, lad, ov) {
     pillars: patched.pillars,
     phases: (cur.phases || []).map((ph) => {
       const h = all.filter((c) => c.phase === ph.id).reduce((a, c) => a + c.hours, 0) + patched.projects.filter((x) => x.phase === ph.id).reduce((a, x) => a + (x.hours || 0), 0);
-      return { ...ph, hours: h, months: monthsFor(h, patched.meta.hoursPerWeek) || ph.months };
+      return { ...ph, ...(ov?.phases?.[ph.id]?.set || {}), hours: h, months: monthsFor(h, patched.meta.hoursPerWeek) || ph.months };
     }),
     projects: patched.projects,
     competencies: all,

@@ -56,6 +56,11 @@
     "cs50p": {
      "use": "Lectures 0-6 (Functions and Variables, Conditionals, Loops, Exceptions, Libraries, Unit Tests, File I/O). Problem sets for weeks 0 to 4, written yourself and submitted with check50. Lectures 7-9 and the later problem sets are optional."
     }
+   },
+   "remove": {
+    "tree": [
+     "Regular expressions"
+    ]
    }
   },
   "AI-31": {
@@ -108,19 +113,9 @@
    "add": {
     "learn": [
      {
-      "res": "htb-ai-red-teamer",
-      "tier": "optional",
-      "use": "Prompt Injection Attacks and LLM Output Attacks as hands-on labs beside promptfoo; GV-09 uses the same path for the security side."
-     },
-     {
       "res": "lakera-agent-breaker",
       "tier": "visual",
       "use": "Try to make simulated AI agent apps leak data, misuse tools or break their rules through direct and indirect prompt injection, with levels that add defences."
-     },
-     {
-      "res": "portswigger-web-security-academy",
-      "tier": "visual",
-      "use": "Plain-language topic pages on access control, SQL injection, XSS, CSRF, SSRF, API testing, OAuth and web LLM attacks, each with live vulnerable labs you can try."
      },
      {
       "res": "pair-data-leak",
@@ -130,22 +125,22 @@
     ]
    },
    "set": {
-    "hours": 26
+    "hours": 20
    },
    "replace": {
     "exercise": [
      [
       "Write the red-team configuration and the metamorphic tests yourself, without an AI writing them.",
       "Design the red-team plan and the metamorphic tests yourself; a coding agent may write the configuration and code."
+     ],
+     [
+      "and write ten metamorphic tests",
+      "and write five metamorphic tests"
      ]
     ]
    },
    "treeRes": {
     "Indirect prompt injection": [
-     {
-      "id": "portswigger-web-security-academy",
-      "s": "Plain-language topic pages on access control, SQL injection, XSS, CSRF, SSRF, API testing, OAuth and web LLM attacks, each with live vulnerable labs you can try."
-     },
      {
       "id": "lakera-agent-breaker",
       "s": "Try to make simulated AI agent apps leak data, misuse tools or break their rules through direct and indirect prompt injection, with levels that add defences."
@@ -185,21 +180,20 @@
       "s": "Toggle individual training points in and out and watch how a model memorises outliers, then see differential privacy limit the leak."
      }
     ]
+   },
+   "remove": {
+    "learn": [
+     "paper-checklist"
+    ],
+    "tree": [
+     "Threat model",
+     "Risk catalogues"
+    ]
    }
   },
   "SF-03": {
    "add": {
     "learn": [
-     {
-      "res": "portswigger-idor",
-      "tier": "reference",
-      "use": "One worked example of the most common class, broken access control: What are insecure direct object references (IDOR)? and IDOR examples. Read for recognition; the labs are optional."
-     },
-     {
-      "res": "htb-penetration-tester",
-      "tier": "optional",
-      "use": "Never required. If you want to see the attacker's side of these classes: Using Web Proxies and Web Attacks. The full path trains penetration testers and is not part of this roadmap."
-     },
      {
       "res": "hacksplaining",
       "tier": "visual",
@@ -211,29 +205,19 @@
       "use": "Step through the authorization code, PKCE, device code and OpenID Connect flows against a simulated server, seeing each redirect, request and token exchange."
      },
      {
-      "res": "portswigger-web-security-academy",
-      "tier": "visual",
-      "use": "Plain-language topic pages on access control, SQL injection, XSS, CSRF, SSRF, API testing, OAuth and web LLM attacks, each with live vulnerable labs you can try."
-     },
-     {
       "res": "owasp-api-security-top10-2023",
       "tier": "reference",
       "use": "The list page: API1:2023 Broken Object Level Authorization ... API6:2023 Unrestricted Access to Sensitive Business Flows ... API10:2023 Unsafe Consumption of APIs. API1, API5 (Broken Function Level Authorization) and API6 are the most product-relevant."
-     },
-     {
-      "res": "portswigger-academy-all-topics",
-      "tier": "reference",
-      "use": "Topic index: 'Server-side topics' (Authentication, Access control, Business logic vulnerabilities, API testing), 'Client-side topics' (Cross-site request forgery (CSRF), Clickjacking), 'Advanced topics' (Web LLM attacks, MCP server vulnerabilities, OAuth authentication). Read the explainer pages; labs are optional."
      }
     ],
     "outcomes": [
      "Recognise the main vulnerability classes in web and API features (the OWASP Top 10 and the OWASP API Security Top 10: broken access control at object, function and property level, broken authentication and sessions, injection, cross-site scripting, cross-site request forgery, server-side request forgery, security misconfiguration, business-logic abuse, failing open on errors, vulnerable components) and write the requirement that rules each out"
     ],
     "criteria": [
-     "For the same feature, every class in the OWASP Top 10 and the API Security Top 10 is marked applies or does not apply with a one-line reason, and each class that applies has an acceptance criterion and a test case that rule it out"
+     "For the same feature, every class in the OWASP Top 10 and the API Security Top 10 is marked applies or does not apply with a one-line reason, and the five that matter most for this feature each have an acceptance criterion and a test case that rule them out"
     ],
     "exercise": [
-     "Then walk the feature through the OWASP Top 10 and the OWASP API Security Top 10. For each class, say in one line whether and how it could happen here (for example, could one sales manager read another rooftop's deals by changing an ID in a request, or could a forged request change a deal on their behalf?), and for each that could, write the acceptance criterion and test case that rule it out. You recognise and specify; you do not attack anything."
+     "Then walk the feature through the OWASP Top 10 and the OWASP API Security Top 10. For each class, say in one line whether and how it could happen here (for example, could one sales manager read another rooftop's deals by changing an ID in a request, or could a forged request change a deal on their behalf?), and for the five that matter most, write the acceptance criterion and test case that rule each out. You recognise and specify; you do not attack anything."
     ],
     "topics": [
      "Vulnerability classes"
@@ -249,23 +233,19 @@
         "s": "All ten categories, as the web checklist"
        },
        {
-        "id": "portswigger-idor",
-        "s": "Broken access control, worked through one example"
-       },
-       {
         "id": "owasp-api-security-top10-2023",
         "s": "API1 to API10, especially object-level and function-level authorisation and sensitive business flows"
-       },
-       {
-        "id": "portswigger-academy-all-topics",
-        "s": "One plain-language page per class, including web LLM attacks"
        }
       ]
      }
     ]
    },
    "set": {
-    "hours": 32
+    "hours": 18,
+    "phase": 3,
+    "levels": {
+     "3": 2
+    }
    },
    "treeRes": {
     "Encryption": [
@@ -308,33 +288,29 @@
     ],
     "OWASP Top 10": [
      {
-      "id": "portswigger-web-security-academy",
-      "s": "Plain-language topic pages on access control, SQL injection, XSS, CSRF, SSRF, API testing, OAuth and web LLM attacks, each with live vulnerable labs you can try."
-     },
-     {
       "id": "hacksplaining",
       "s": "45+ short lessons that walk you through an attack on a mock app step by step (SQL injection, XSS, CSRF, SSRF, broken access control, toxic dependencies, prompt injection, slopsquatting) and then the fix."
      }
     ],
     "Vulnerability classes": [
      {
-      "id": "portswigger-web-security-academy",
-      "s": "Plain-language topic pages on access control, SQL injection, XSS, CSRF, SSRF, API testing, OAuth and web LLM attacks, each with live vulnerable labs you can try."
-     },
-     {
       "id": "hacksplaining",
       "s": "45+ short lessons that walk you through an attack on a mock app step by step (SQL injection, XSS, CSRF, SSRF, broken access control, toxic dependencies, prompt injection, slopsquatting) and then the fix."
      }
+    ]
+   },
+   "remove": {
+    "learn": [
+     "pip-audit"
     ],
-    "Software supply chain": [
-     {
-      "id": "hacksplaining",
-      "s": "45+ short lessons that walk you through an attack on a mock app step by step (SQL injection, XSS, CSRF, SSRF, broken access control, toxic dependencies, prompt injection, slopsquatting) and then the fix."
-     },
-     {
-      "id": "deps-dev",
-      "s": "Look up any npm, PyPI, Maven, Go or Cargo package and browse its full dependency graph, known advisories, licences and OpenSSF Scorecard."
-     }
+    "tree": [
+     "Software supply chain"
+    ],
+    "outcomes": [
+     "Keep a repository free of leaked secrets and known-vulnerable or invented dependencies"
+    ],
+    "criteria": [
+     "Your own project repository has dependency alerts, secret scanning and push protection turned on, a committed lockfile, and a clean pip-audit run (or each finding triaged)"
     ]
    }
   },
@@ -468,7 +444,7 @@
   },
   "AI-02": {
    "set": {
-    "hours": 12,
+    "hours": 10,
     "outcomes": [
      "Run a project from a fresh clone with uv and its README, and fix the usual setup failures",
      "Read pytest tests and say what they prove and what they miss",
@@ -480,7 +456,8 @@
      "Breaking the CSV parsing on purpose makes at least one test fail, and you say which test and why",
      "No secrets or machine-specific paths are in the repository, and the pre-commit hook blocks a planted fake key",
      "You explain one failed CI run from its log: the step, the cause and the fix"
-    ]
+    ],
+    "phase": 2
    },
    "replace": {
     "exercise": [
@@ -495,6 +472,14 @@
      "tier": "optional",
      "use": "Only if a project you run needs it: What is a container and Run your first container."
     }
+   },
+   "remove": {
+    "tree": [
+     "Iterators and generators",
+     "Decorators and context managers",
+     "Async basics",
+     "Packaging with pyproject"
+    ]
    }
   },
   "AI-03": {
@@ -584,7 +569,7 @@
   },
   "AI-06": {
    "set": {
-    "hours": 10,
+    "hours": 8,
     "outcomes": [
      "Read an HTTP exchange and explain each status code class and the key headers",
      "Read an API's documentation and say how it handles pagination, rate limits, authentication and errors, and what each means for a feature",
@@ -677,6 +662,12 @@
       "s": "Press 'Hit' to send requests and watch fixed window, sliding window and token bucket limiters allow or block them, with a playground at the end."
      }
     ]
+   },
+   "remove": {
+    "tree": [
+     "HTTP caching",
+     "Testing API clients"
+    ]
    }
   },
   "AI-07": {
@@ -706,7 +697,7 @@
   },
   "AI-08": {
    "set": {
-    "hours": 25
+    "hours": 20
    },
    "replace": {
     "exercise": [
@@ -748,6 +739,11 @@
     "criteria": [
      "Constraints reject three deliberately bad inserts (missing key, orphan foreign key, invalid value)",
      "EXPLAIN shows the index being used after it is added"
+    ],
+    "tree": [
+     "Transactions",
+     "Indexes and query plans",
+     "Scaling and access control"
     ]
    },
    "add": {
@@ -1310,6 +1306,9 @@
       "tier": "visual",
       "use": "A 3D walk-through of every matrix multiply in nano-GPT, GPT-2 and GPT-3 with a guided, step-by-step narration; you can zoom, pan and step through the full forward pass."
      }
+    ],
+    "prereqs": [
+     "SF-08"
     ]
    },
    "learnPatch": {
@@ -2165,7 +2164,13 @@
   },
   "SF-01": {
    "set": {
-    "hours": 48
+    "hours": 24,
+    "phase": 2,
+    "levels": {
+     "2": 1,
+     "3": 2,
+     "4": 3
+    }
    },
    "replace": {
     "exercise": [
@@ -2203,16 +2208,6 @@
      {
       "id": "setosa-conditional-probability",
       "s": "Balls fall through adjustable shelves for events A and B, so you can see P(A|B) and the logic behind Bayes' rule as counts rather than formulas."
-     }
-    ],
-    "Distributions": [
-     {
-      "id": "seeing-theory",
-      "s": "Six chapters of draggable, animated models: flip coins and roll dice to watch the law of large numbers, sample from distributions to see the central limit theorem form, build confidence intervals, update a Bayesian prior and fit a regression line."
-     },
-     {
-      "id": "probability-distribution-explorer",
-      "s": "For each common distribution (binomial, Poisson, normal, log-normal, beta and so on), read the 'story' of when it arises and move parameter sliders on live PMF/PDF and CDF plots."
      }
     ],
     "Sampling and estimation": [
@@ -2257,6 +2252,23 @@
       "s": "Generate a causal structure, choose which variables to adjust for and watch the estimated effect flip sign, with the causal diagram shown alongside."
      }
     ]
+   },
+   "remove": {
+    "tree": [
+     "Distributions",
+     "Statistics in Python"
+    ],
+    "criteria": [
+     "The notebook includes one interval worked by hand from the raw counts, and it matches the code output to two decimal places"
+    ]
+   },
+   "learnPatch": {
+    "openintro-stats": {
+     "use": "Chapters 1 (introduction to data), 2 (summarising data), 5 (foundations for inference) and 6 (inference for categorical data), plus sections 3.2 (conditional probability) and 3.4 (random variables and expected value). Skip the rest; later competencies point back to chapters 7 and 8 when they need them."
+    },
+    "thinkstats-3e": {
+     "tier": "optional"
+    }
    }
   },
   "SF-07": {
@@ -2962,7 +2974,6 @@
      "State which assumptions dominate the model and test them with a sensitivity table"
     ],
     "criteria": [
-     "Every price in the model cites the provider page and the date it was read",
      "The sensitivity table names the two assumptions that move the total most",
      "You estimate the monthly inference cost of three new feature ideas in under ten minutes each, and each estimate lands within 25% of the full model"
     ]
@@ -3239,11 +3250,6 @@
       "use": "45+ short lessons that walk you through an attack on a mock app step by step (SQL injection, XSS, CSRF, SSRF, broken access control, toxic dependencies, prompt injection, slopsquatting) and then the fix."
      },
      {
-      "res": "portswigger-web-security-academy",
-      "tier": "visual",
-      "use": "Plain-language topic pages on access control, SQL injection, XSS, CSRF, SSRF, API testing, OAuth and web LLM attacks, each with live vulnerable labs you can try."
-     },
-     {
       "res": "lakera-agent-breaker",
       "tier": "visual",
       "use": "Try to make simulated AI agent apps leak data, misuse tools or break their rules through direct and indirect prompt injection, with levels that add defences."
@@ -3252,10 +3258,6 @@
    },
    "treeRes": {
     "Prompt injection in depth": [
-     {
-      "id": "portswigger-web-security-academy",
-      "s": "Plain-language topic pages on access control, SQL injection, XSS, CSRF, SSRF, API testing, OAuth and web LLM attacks, each with live vulnerable labs you can try."
-     },
      {
       "id": "hacksplaining",
       "s": "45+ short lessons that walk you through an attack on a mock app step by step (SQL injection, XSS, CSRF, SSRF, broken access control, toxic dependencies, prompt injection, slopsquatting) and then the fix."
@@ -3285,6 +3287,33 @@
       "s": "Chat with an airline support bot and manipulate it into giving you a free ticket, with a 'chat under the hood' panel that shows what the model actually received."
      }
     ]
+   },
+   "remove": {
+    "learn": [
+     "nist-ai-100-2",
+     "mitre-atlas"
+    ],
+    "tree": [
+     "NIST adversarial ML taxonomy",
+     "MITRE ATLAS"
+    ]
+   },
+   "replace": {
+    "criteria": [
+     [
+      "At least 12 threats, each mapped to an OWASP Top 10 for LLM Applications 2026 entry by name and a STRIDE category, including at least one cross-tenant threat drawn from the Vector and Embedding Weaknesses or Hidden Context Exposure scenarios",
+      "At least 8 threats, each mapped to an OWASP Top 10 for LLM Applications 2026 entry by name and a STRIDE category, including at least one cross-tenant threat drawn from the Vector and Embedding Weaknesses or Hidden Context Exposure scenarios"
+     ]
+    ],
+    "exercise": [
+     [
+      "Write at least 12 threats",
+      "Write at least 8 threats"
+     ]
+    ]
+   },
+   "set": {
+    "hours": 18
    }
   },
   "GV-10": {
@@ -3313,6 +3342,13 @@
       "s": "Toggle individual training points in and out and watch how a model memorises outliers, then see differential privacy limit the leak."
      }
     ]
+   },
+   "set": {
+    "phase": 3,
+    "levels": {
+     "3": 2,
+     "5": 3
+    }
    }
   },
   "SF-02": {
@@ -3909,6 +3945,13 @@
       "s": "Answer a guided questionnaire about your role and system and get which EU AI Act obligations likely apply."
      }
     ]
+   },
+   "set": {
+    "phase": 3,
+    "levels": {
+     "3": 2,
+     "5": 3
+    }
    }
   },
   "PM-21": {
@@ -4134,34 +4177,6 @@
  },
  "resources": [
   {
-   "id": "htb-ai-red-teamer",
-   "title": "AI Red Teamer Job Role Path",
-   "provider": "Hack The Box Academy, in collaboration with Google",
-   "url": "https://academy.hackthebox.com/path/preview/ai-red-teamer",
-   "type": "course",
-   "cost": "paid",
-   "why": "Hands-on labs for attacking and defending AI systems, aligned with Google's Secure AI Framework (SAIF): prompt injection, LLM output attacks, data attacks, privacy and defence.",
-   "gaps": "Rated Hard and built for security practitioners; the evasion modules go deeper than a product manager needs.",
-   "status": "current",
-   "source": "https://academy.hackthebox.com/path/preview/ai-red-teamer",
-   "verified": "2026-12-09",
-   "note": "12 modules, from Fundamentals of AI to AI Defense. Hack The Box says the path and its COAE exam voucher come with the Silver Annual plan (https://www.hackthebox.com/blog/htb-coae-announcement)."
-  },
-  {
-   "id": "htb-penetration-tester",
-   "title": "Penetration Tester Job Role Path (CPTS)",
-   "provider": "Hack The Box Academy",
-   "url": "https://academy.hackthebox.com/path/preview/penetration-tester",
-   "type": "course",
-   "cost": "paid",
-   "why": "The web modules give hands-on practice of the attacks behind the OWASP Top 10.",
-   "gaps": "28 modules aimed at junior penetration testers, heavy on Active Directory and networks; no AI product posting asks for this.",
-   "status": "current",
-   "source": "https://academy.hackthebox.com/path/preview/penetration-tester",
-   "verified": "2026-12-09",
-   "note": "Rated Medium. The CPTS exam is a 10-day practical test with a written report."
-  },
-  {
    "id": "producttalk-compare-contrast",
    "title": "How Compare and Contrast Decisions Lead to Better Product Outcomes",
    "provider": "Teresa Torres (Product Talk)",
@@ -4188,20 +4203,6 @@
    "source": "https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/",
    "verified": "2026-12-09",
    "note": "Free full text on the Donella Meadows Project site. Publication year not shown on the page."
-  },
-  {
-   "id": "portswigger-idor",
-   "title": "Insecure direct object references (IDOR)",
-   "provider": "PortSwigger Web Security Academy",
-   "url": "https://portswigger.net/web-security/access-control/idor",
-   "type": "article",
-   "cost": "free",
-   "why": "A short, free explanation of IDOR with two worked examples, inside PortSwigger's access-control topic.",
-   "gaps": "Written for testers; the explanation and examples are enough, the labs are optional.",
-   "status": "current",
-   "source": "https://portswigger.net/web-security/access-control/idor",
-   "verified": "2026-12-10",
-   "note": "Sections: What are insecure direct object references (IDOR)?; IDOR examples. The parent page, Access control vulnerabilities and privilege escalation, covers the wider category."
   },
   {
    "id": "bbycroft-llm-viz",
@@ -5074,21 +5075,6 @@
    "note": "Visual source (interactive), quality rated good."
   },
   {
-   "id": "portswigger-web-security-academy",
-   "title": "Web Security Academy: Free Online Training from PortSwigger",
-   "provider": "PortSwigger",
-   "url": "https://portswigger.net/web-security",
-   "type": "interactive",
-   "cost": "free",
-   "visual": true,
-   "why": "Plain-language topic pages on access control, SQL injection, XSS, CSRF, SSRF, API testing, OAuth and web LLM attacks, each with live vulnerable labs you can try.",
-   "gaps": "Reading is open; labs need a free account. Pitched at testers, so for a PM read the topic intros and maybe try the apprentice labs. /web-security/llm-attacks covers indirect prompt injection and excessive agency. Needs a free account for the hands-on parts.",
-   "status": "current",
-   "source": "https://portswigger.net/web-security",
-   "verified": "2026-12-10",
-   "note": "Visual source (interactive), quality rated high."
-  },
-  {
    "id": "hacksplaining",
    "title": "Hacksplaining: Free Secure Coding Lessons | Learn to Hack",
    "provider": "Hacksplaining",
@@ -5919,20 +5905,6 @@
    "source": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/",
    "verified": "2026-12-10",
    "note": "Added in the 10 Dec re-audit."
-  },
-  {
-   "id": "portswigger-academy-all-topics",
-   "title": "All Web Security Academy topics",
-   "provider": "PortSwigger Web Security Academy",
-   "url": "https://portswigger.net/web-security/all-topics",
-   "type": "interactive",
-   "cost": "free",
-   "why": "Free, current (now includes 'Web LLM attacks' and 'MCP server vulnerabilities'), explanations readable without doing labs. Browser title: 'All Web Security Academy topics | Web Security Academy - PortSwigger'.",
-   "gaps": "Labs and progress tracking need a free account; certification is paid (optional).",
-   "status": "current",
-   "source": "https://portswigger.net/web-security/all-topics",
-   "verified": "2026-12-10",
-   "note": "Added in the 10 Dec re-audit."
   }
  ],
  "descriptions": {
@@ -6191,6 +6163,156 @@
      ]
     }
    ]
+  },
+  {
+   "id": "SF-08",
+   "pillar": "SF",
+   "group": "Lifecycle and oversight",
+   "title": "How LLMs and agents work",
+   "summary": "An intuitive, hands-on picture of what a large language model does (tokens, next-token prediction, pretraining and post-training, the context window, why answers vary and why models state false things), what an agent adds (tools, a loop, memory, permissions), and what both do well and badly today.",
+   "why": "Every later competency assumes this picture. Starting here means the first weeks are spent with the technology the role is about, learned by using it and watching it work, before the prerequisites that support it.",
+   "outcomes": [
+    "Explain in plain words how an LLM produces an answer: tokens, next-token prediction, pretraining and post-training, and the context window",
+    "Explain why the same question can get different answers, and why a model can state something false with confidence",
+    "Explain what turns a model into an agent (tools, a loop, memory, permissions) and trace one agent task step by step",
+    "Name what LLMs do well and badly today, with a product example of each"
+   ],
+   "target": 1,
+   "priority": "E",
+   "levels": {
+    "1": 1
+   },
+   "related": [
+    "AI-17",
+    "SF-05",
+    "AI-31"
+   ],
+   "hours": 12,
+   "learn": [
+    {
+     "res": "karpathy-deep-dive-llms",
+     "tier": "core",
+     "use": "Watch it once through (about three and a half hours) for the whole picture: pretraining, tokens, inference, post-training, hallucination and tool use. AI-17 comes back to it for the mechanisms."
+    },
+    {
+     "res": "anthropic-academy-ai-fluency",
+     "tier": "recommended",
+     "use": "The 4D framework (delegation, description, discernment, diligence): how to work with an assistant and judge its output."
+    },
+    {
+     "res": "anthropic-building-effective-agents",
+     "tier": "recommended",
+     "use": "Read once for the difference between a workflow and an agent, and the common patterns."
+    },
+    {
+     "res": "aiatlas-llm-basics",
+     "tier": "visual",
+     "use": "Modules How an LLM Works, The Context Window and The Agent Loop: watch tokens, requests and tool calls move."
+    },
+    {
+     "res": "transformer-explainer",
+     "tier": "visual",
+     "use": "Type a sentence and watch the next-token probabilities; move the temperature slider to see why answers vary."
+    },
+    {
+     "res": "zp-agent-tool-call",
+     "tier": "visual",
+     "use": "Step through one agent tool call to see what the model decides and what the tool returns."
+    }
+   ],
+   "exercise": "Pick three real tasks from your week: a draft you would normally write, a summary of a long thread, and a question about a dealership process the model cannot know. Run each three times in two different assistants and log where the answers differ, where a model made something up and where it said it did not know. Then watch one agent task step by step (a coding agent fixing a small bug is enough). Using the visual explainers, write a one-page plain-language note for a new colleague: how an LLM produced those answers, why they varied, why one was invented, and what changed when the assistant worked as an agent with tools.",
+   "criteria": [
+    "The note explains tokens, next-token prediction, the training stages and the context window in words a new colleague can follow",
+    "Each difference or invented fact in your log is explained by a named cause (sampling, missing knowledge, what was in the context), not by \"the AI got confused\"",
+    "The agent task is traced step by step: what the model decided, which tool ran and what came back"
+   ],
+   "evidence": "The run log and the one-page note.",
+   "projects": [],
+   "topics": [
+    "Tokens and next-token prediction",
+    "Pretraining and post-training",
+    "The context window",
+    "Why answers vary and get invented",
+    "From model to agent",
+    "Strengths and limits today"
+   ],
+   "forYou": "You already direct coding agents every day and taught AI fundamentals at the hackathon, so this should go fast. It puts names on what you have already seen, and every later competency builds on those names.",
+   "industry": "AI product postings expect a PM to explain, in plain words, how the model behind a feature behaves to customers, engineers and executives.",
+   "phase": 1,
+   "prereqs": [],
+   "recommended": [],
+   "tree": [
+    {
+     "t": "Tokens and next-token prediction",
+     "type": "concept",
+     "id": "SF-08/tokens-and-next-token-prediction",
+     "res": [
+      {
+       "id": "transformer-explainer",
+       "s": "Watch the next-token probabilities for your own sentence"
+      }
+     ]
+    },
+    {
+     "t": "Pretraining and post-training",
+     "type": "concept",
+     "id": "SF-08/pretraining-and-post-training",
+     "res": [
+      {
+       "id": "karpathy-deep-dive-llms",
+       "s": "Pretraining, then turning a base model into an assistant"
+      }
+     ]
+    },
+    {
+     "t": "The context window",
+     "type": "concept",
+     "id": "SF-08/the-context-window",
+     "res": [
+      {
+       "id": "aiatlas-llm-basics",
+       "s": "The Context Window module"
+      }
+     ]
+    },
+    {
+     "t": "Why answers vary and get invented",
+     "type": "concept",
+     "id": "SF-08/why-answers-vary-and-get-invented",
+     "res": [
+      {
+       "id": "karpathy-deep-dive-llms",
+       "s": "Sampling and hallucination sections"
+      }
+     ]
+    },
+    {
+     "t": "From model to agent",
+     "type": "concept",
+     "id": "SF-08/from-model-to-agent",
+     "res": [
+      {
+       "id": "zp-agent-tool-call",
+       "s": "One tool call, step by step"
+      },
+      {
+       "id": "anthropic-building-effective-agents",
+       "s": "Workflows versus agents"
+      }
+     ]
+    },
+    {
+     "t": "Strengths and limits today",
+     "type": "skill",
+     "id": "SF-08/strengths-and-limits-today",
+     "res": [
+      {
+       "id": "anthropic-academy-ai-fluency",
+       "s": "Discernment: judging what the model gave you"
+      }
+     ]
+    }
+   ]
   }
  ],
  "mergeInto": {
@@ -6225,6 +6347,23 @@
     "Statement of Applicability": "Control mapping",
     "Audit and certification": "Audit evidence pack",
     "What a product team owes": "Management system cycle"
+   }
+  }
+ },
+ "phases": {
+  "1": {
+   "set": {
+    "focus": "How LLMs and agents work, programming fundamentals (Python, Git, APIs and SQL), and first product, measurement and responsible AI habits."
+   }
+  },
+  "2": {
+   "set": {
+    "focus": "Working code, data, statistics for decisions, classical ML, calling LLMs from code, directing coding agents safely, first error analysis."
+   }
+  },
+  "3": {
+   "set": {
+    "focus": "How neural networks and transformers work, retrieval and RAG, evaluation design and datasets, security, privacy and regulation."
    }
   }
  }
