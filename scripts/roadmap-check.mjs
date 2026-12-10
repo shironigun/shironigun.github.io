@@ -73,9 +73,7 @@ for (const c of cur.competencies) {
 for (const id of new Set(JSON.stringify([cur.projects, ladder.rungs, cur.phases]).match(ID) || [])) if (!comp.has(id)) errors.push(`projects, rungs or phases mention ${id}, which does not exist`);
 const shown = JSON.stringify([ladder.rungs, cur.projects]);
 for (const r of cur.resources) if (!used.has(r.id) && !shown.includes(`"${r.id}"`)) errors.push(`${r.id}: resource is not used anywhere`);
-// Copy rules from CLAUDE.md: never the product name on the roadmap, never the word "SaaS".
-const all = JSON.stringify(cur) + JSON.stringify(ladder);
-for (const w of ['SaaS', 'TargetCRM', 'Notify360']) if (all.includes(w)) errors.push(`the roadmap contains "${w}", which the copy rules forbid`);
+// The portfolio's copy rules (no product name, no "SaaS") do not apply here: the roadmap is a separate learning tool (his call, 10 Dec 2026).
 
 // No cycles through prerequisites or recommendations.
 const state = new Map();
