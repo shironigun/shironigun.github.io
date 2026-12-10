@@ -107,7 +107,7 @@ export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narro
   const maxDepth = detail;
   const inline = narrow && detail === 0; // phone at competency level: each card lists its topics as chips
   // A phone shows the same two-sided map as a wide screen (as roadmap.sh does), opened zoomed to fit the width;
-  // only the topic trees are left out, and each card lists its topics as chips instead.
+  // at Competencies level each card lists its topics as chips; deeper levels draw the topic trees as on desktop.
   const W = { milestone: SIZES.milestone, project: SIZES.project };
   const comps = pathCompetencies(idx, path).filter((c) => !pillars.length || pillars.includes(c.pillar));
   const nodes = [];
