@@ -18,7 +18,7 @@ const empty = () => ({
   focus: [],
   sessions: [],
   pillarBaseline: {},
-  prefs: { dls: 'selective', layout: 'canvas', deps: true, topicMode: 'branches', helpSeen: false, path: 'all', detail: {} },
+  prefs: { dls: 'selective', layout: 'canvas', deps: true, topicMode: 'branches', helpSeen: false, path: 'all', detail: {}, resView: 'map' },
   meta: { onboarded: false, weeklyHours: 15, lastExported: null },
   archived: {},
   ladder: { target: null, show: {} },
@@ -91,6 +91,7 @@ export function sanitize(raw, cur) {
   out.prefs.deps = raw.prefs?.deps !== false;
   out.prefs.topicMode = ['branches', 'inline', 'hidden'].includes(raw.prefs?.topicMode) ? raw.prefs.topicMode : 'branches';
   out.prefs.helpSeen = raw.prefs?.helpSeen === true;
+  out.prefs.resView = raw.prefs?.resView === 'table' ? 'table' : 'map';
   out.prefs.path = ['all', 'PM', 'AI', 'EV', 'GV'].includes(raw.prefs?.path) ? raw.prefs.path : 'all';
   for (const [k, v] of Object.entries(raw.prefs?.detail || {})) if (['all', 'PM', 'AI', 'EV', 'GV'].includes(k) && [0, 1, 3].includes(v)) out.prefs.detail[k] = v;
   out.meta.onboarded = raw.meta?.onboarded === true;

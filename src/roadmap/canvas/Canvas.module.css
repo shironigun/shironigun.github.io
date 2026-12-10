@@ -335,7 +335,6 @@
 .resKind { line-height: 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--cobalt-text); }
 .resTitle { font-family: var(--font-display); font-size: 17px; font-weight: 700; line-height: 21px; }
 .resMeta { line-height: 18px; font-size: 13px; color: var(--graphite); }
-.resMapArea { position: relative; height: calc(100dvh - 260px); min-height: 520px; border: 1px solid var(--hairline); border-radius: 12px; overflow: hidden; }
 
 .pathBox { display: grid; gap: 10px; padding: 4px 0 12px; border-bottom: 1px solid var(--hairline); margin-bottom: 4px; }
 .pathLabel { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--graphite); }

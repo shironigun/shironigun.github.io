@@ -82,7 +82,7 @@ function Map({ ctx, ids, scope, searching, states }) {
 
 export default function ResourceMap(props) {
   return (
-    <div className={s.resMapArea}>
+    <div className={s.canvasArea}>
       <ReactFlowProvider>
         <Map {...props} />
       </ReactFlowProvider>

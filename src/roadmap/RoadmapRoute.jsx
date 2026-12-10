@@ -99,7 +99,8 @@ export default function RoadmapRoute() {
   const ctx = useMemo(() => ({ idx, ladder, progress, openItem, filters, setFilters, go, openSearch: () => setSearch(true) }), [progress, openItem, filters, go]);
   const { states, visible } = useMapData(idx, progress, filters);
   const phase = currentPhase(idx, progress);
-  const canvas = loc.view === 'map' && progress.prefs.layout !== 'grid';
+  // Full-screen canvas frame: the main map, and the Resources tab when it shows its map.
+  const canvas = (loc.view === 'map' && progress.prefs.layout !== 'grid') || (loc.view === 'resources' && progress.prefs.resView !== 'table');
   const selected = loc.open?.kind === 'c' ? loc.open.id : null;
   const selectedTopic = loc.open?.kind === 't' ? loc.open.id : null;
   const docked = wide && Boolean(loc.open);
@@ -131,7 +132,7 @@ export default function RoadmapRoute() {
         <div className={`${v.body} ${docked ? v.bodyDocked : ''}`} style={{ '--inspector': `${INSPECTOR}px` }}>
           <main id="roadmap-main" tabIndex={-1} className={canvas ? v.mainCanvas : v.main}>
             {loc.view === 'today' && <TodayView ctx={ctx} />}
-            {canvas && <CanvasView ctx={ctx} selected={selected} selectedTopic={selectedTopic} states={states} visible={visible} currentPhase={phase} inspectorWidth={0} />}
+            {canvas && loc.view === 'map' && <CanvasView ctx={ctx} selected={selected} selectedTopic={selectedTopic} states={states} visible={visible} currentPhase={phase} inspectorWidth={0} />}
             {loc.view === 'map' && !canvas && <MapView ctx={ctx} selected={selected} />}
             {loc.view === 'ladder' && <LadderView ctx={ctx} rungId={loc.rung} />}
             {loc.view === 'projects' && <ProjectsView ctx={ctx} />}

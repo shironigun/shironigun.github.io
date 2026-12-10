@@ -1,13 +1,15 @@
 import { useMemo, useState } from 'react';
+import { update } from './store';
 import { currentPhase } from './logic';
 import { costLabel, FORMATS, platformOf, TIER_NAME } from './ui';
 import { Select, Segmented } from './controls';
 import ResourceMap from './canvas/ResourceMap';
 import v from './Views.module.css';
+import cs from './canvas/Canvas.module.css';
 
 const TIER_RANK = { core: 0, recommended: 1, optional: 2, visual: 3, reference: 4, alternative: 5 };
 
-// Resources as a data table: one toolbar, sticky header, filters for what matters now.
+// Resources: a full-screen map with its filters in a side panel (like the main map), or a table with a toolbar.
 export default function ResourcesView({ ctx, states }) {
   const { idx, progress, openItem } = ctx;
   const [q, setQ] = useState('');
@@ -17,7 +19,9 @@ export default function ResourcesView({ ctx, states }) {
   const [platform, setPlatform] = useState('');
   const [format, setFormat] = useState('');
   const [done, setDone] = useState('');
-  const [mode, setMode] = useState('map');
+  const mode = progress.prefs.resView === 'table' ? 'table' : 'map';
+  const setMode = (m) => update((d) => { d.prefs.resView = m; });
+  const [collapsed, setCollapsed] = useState(() => window.matchMedia('(max-width: 900px)').matches);
   const phase = currentPhase(idx, progress);
 
   const rows = useMemo(() => idx.resources.map((r) => {
@@ -61,29 +65,61 @@ export default function ResourcesView({ ctx, states }) {
     return [...n].filter(([, c]) => c >= 3).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   }, [rows]);
 
+  const viewSwitch = <Segmented label="View" value={mode} onChange={setMode} options={[{ value: 'map', label: 'Map' }, { value: 'table', label: 'Table' }]} />;
+  const filters = (compact) => (
+    <>
+      <label className={v.toolbarSearch}>
+        <span className="visually-hidden">Search resources</span>
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search title, provider or type" />
+      </label>
+      <Select compact={compact} hideLabel={compact} label="Show" value={scope} onChange={setScope} options={[{ value: 'focus', label: 'For my focus' }, { value: 'phase', label: `Current phase (${phase})` }, { value: 'all', label: 'All resources' }]} />
+      <Select compact={compact} hideLabel={compact} label="Platform" value={platform} onChange={setPlatform} options={[{ value: '', label: 'Any platform' }, ...platforms.map(([k, c]) => ({ value: k, label: `${k} (${c})` }))]} />
+      <Select compact={compact} hideLabel={compact} label="Format" value={format} onChange={setFormat} options={[{ value: '', label: 'Any format' }, ...FORMATS.map((f) => ({ value: f.value, label: f.label }))]} />
+      <Select compact={compact} hideLabel={compact} label="Cost" value={cost} onChange={setCost} options={[{ value: '', label: 'Any cost' }, { value: 'free', label: 'Free' }, { value: 'extras', label: 'Free, with paid extras' }, { value: 'paid', label: 'Paid' }]} />
+      <Select compact={compact} hideLabel={compact} label="Importance" value={tier} onChange={setTier} options={[{ value: '', label: 'Any importance' }, { value: 'core', label: 'Core' }, { value: 'recommended', label: 'Recommended' }, { value: 'optional', label: 'Optional' }, { value: 'reference', label: 'Reference' }, { value: 'visual', label: 'Visual' }, { value: 'alternative', label: 'Free alternative' }]} />
+      <Select compact={compact} hideLabel={compact} label="Completed" value={done} onChange={setDone} options={[{ value: '', label: 'Done or not' }, { value: 'no', label: 'Not completed' }, { value: 'yes', label: 'Completed' }]} />
+      <span className={v.toolbarCount} role="status">{shown} shown{finding && scope !== 'all' ? ', across all phases' : ''}</span>
+    </>
+  );
+  const summary = `${rows.length} resources: ${counts.free} free (${counts.extras} of them sell extras such as certificates), ${counts.paid} paid.`;
+
+  // The map: the same full-screen frame as the main map, with a side panel that hides.
+  if (mode === 'map') {
+    return (
+      <div className={cs.workspace}>
+        <aside className={`${cs.sidebar} ${collapsed ? cs.sidebarCollapsed : ''}`} aria-label="Resource view and filters">
+          <button type="button" className={cs.collapse} onClick={() => setCollapsed(!collapsed)} aria-expanded={!collapsed} aria-label={collapsed ? 'Show view and filters' : 'Hide view and filters'}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={collapsed ? 'M9 6l6 6-6 6' : 'M15 6l-6 6 6 6'} fill="none" stroke="currentColor" strokeWidth="2" /></svg>
+            <span className={cs.collapseLabel}>{collapsed ? 'View and filters' : 'Hide'}</span>
+          </button>
+          {!collapsed && (
+            <div className={cs.sideScroll}>
+              <div className={cs.stats}>
+                <h1 className={cs.statsLine}>Resources</h1>
+                <p className={cs.statsSub}>{summary}</p>
+              </div>
+              {viewSwitch}
+              <div className={v.sideFilters} role="search">{filters(false)}</div>
+              <p className={cs.sideNote}>Each resource fans out into the topics, skills and tools it teaches; open a topic to see every resource that covers it.</p>
+            </div>
+          )}
+        </aside>
+        <ResourceMap ctx={ctx} ids={mapIds} scope={scope} searching={finding} states={states} />
+      </div>
+    );
+  }
+
   return (
-    <div className={`${v.page} ${mode === 'map' ? v.pageWide : ''}`}>
+    <div className={v.page}>
       <header className={v.pageHead}>
         <div>
           <h1 className={v.pageTitle}>Resources</h1>
-          <p className={v.pageSub}>{rows.length} resources: {counts.free} free ({counts.extras} of them sell extras such as certificates), {counts.paid} paid. On the map, each resource fans out into the topics, skills and tools it teaches; open a topic to see every resource that covers it.</p>
+          <p className={v.pageSub}>{summary}</p>
         </div>
-        <Segmented label="View" value={mode} onChange={setMode} options={[{ value: 'map', label: 'Map' }, { value: 'table', label: 'Table' }]} />
+        {viewSwitch}
       </header>
-      <div className={v.toolbarRow} role="search">
-        <label className={v.toolbarSearch}>
-          <span className="visually-hidden">Search resources</span>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search title, provider or type" />
-        </label>
-        <Select compact hideLabel label="Show" value={scope} onChange={setScope} options={[{ value: 'focus', label: 'For my focus' }, { value: 'phase', label: `Current phase (${phase})` }, { value: 'all', label: 'All resources' }]} />
-        <Select compact hideLabel label="Platform" value={platform} onChange={setPlatform} options={[{ value: '', label: 'Any platform' }, ...platforms.map(([k, c]) => ({ value: k, label: `${k} (${c})` }))]} />
-        <Select compact hideLabel label="Format" value={format} onChange={setFormat} options={[{ value: '', label: 'Any format' }, ...FORMATS.map((f) => ({ value: f.value, label: f.label }))]} />
-        <Select compact hideLabel label="Cost" value={cost} onChange={setCost} options={[{ value: '', label: 'Any cost' }, { value: 'free', label: 'Free' }, { value: 'extras', label: 'Free, with paid extras' }, { value: 'paid', label: 'Paid' }]} />
-        <Select compact hideLabel label="Importance" value={tier} onChange={setTier} options={[{ value: '', label: 'Any importance' }, { value: 'core', label: 'Core' }, { value: 'recommended', label: 'Recommended' }, { value: 'optional', label: 'Optional' }, { value: 'reference', label: 'Reference' }, { value: 'visual', label: 'Visual' }, { value: 'alternative', label: 'Free alternative' }]} />
-        <Select compact hideLabel label="Completed" value={done} onChange={setDone} options={[{ value: '', label: 'Done or not' }, { value: 'no', label: 'Not completed' }, { value: 'yes', label: 'Completed' }]} />
-        <span className={v.toolbarCount} role="status">{shown} shown{finding && scope !== 'all' ? ', across all phases' : ''}</span>
-      </div>
-      {mode === 'map' ? <ResourceMap ctx={ctx} ids={mapIds} scope={scope} searching={finding} states={states} /> : list.length === 0 ? (
+      <div className={v.toolbarRow} role="search">{filters(true)}</div>
+      {list.length === 0 ? (
         <div className={v.emptyBox}>
           <p className={v.emptyTitle}>No resources match</p>
           <p>{finding ? 'Nothing matches with these filters.' : scope === 'focus' && !progress.focus.length ? 'Nothing is in your focus yet.' : 'Try fewer filters.'}</p>
