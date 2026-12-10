@@ -115,6 +115,20 @@
 .zoomBar .zoomIcon { font-size: 17px; padding: 0; }
 .zoomValue { min-width: 46px; text-align: center; font-size: 12px; font-weight: 600; color: var(--graphite); font-variant-numeric: tabular-nums; }
 .zoomSep { width: 1px; height: 20px; background: var(--hairline); margin: 0 4px; }
+.zoomIcon svg { display: block; margin: 0 auto; }
+/* The zoom bar docked in the side panel's footer: a row of filled icons, standing up when the panel is folded. */
+.dockSlot { margin-top: auto; flex: none; }
+.dockSlot:empty { display: none; }
+.zoomDock { position: relative; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px; padding: 8px; border-top: 1px solid var(--hairline); background: var(--surface); }
+.zoomDock button { width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 8px; background: none; color: var(--ink); cursor: pointer; }
+.zoomDock button:hover, .zoomDock button[aria-expanded='true'] { background: var(--sunken); }
+.zoomDock button:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 1px; }
+.zoomDock .zoomValue { min-width: 40px; font-size: 11px; }
+.zoomDockSep { width: 1px; height: 20px; background: var(--hairline); margin: 0 4px; }
+.sidebarCollapsed .zoomDock { flex-direction: column; flex-wrap: nowrap; padding: 8px 0; }
+.sidebarCollapsed .zoomDock .zoomValue { min-width: 0; }
+.sidebarCollapsed .zoomDockSep { width: 20px; height: 1px; margin: 4px 0; }
+.popover.popoverSide { top: auto; bottom: 8px; right: auto; left: calc(100% + 8px); }
 .popover { position: absolute; top: calc(100% + 8px); right: 0; width: 320px; padding: 16px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; box-shadow: var(--shadow-panel); z-index: 20; display: grid; gap: 10px; text-align: left; }
 .popover h3 { font-size: 13px; }
 .legend { list-style: none; display: grid; gap: 7px; font-size: 13px; color: var(--graphite); }
@@ -132,6 +146,17 @@
 .emptyCard p { font-size: 14px; color: var(--graphite); }
 .emptyCard button { justify-self: center; height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--hairline-strong); background: var(--surface); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--ink); }
 .minimap { border-radius: 10px; overflow: hidden; border: 1px solid var(--hairline); background: var(--surface) !important; }
+/* The minimap folds into a small tab and opens upwards on hover or focus. */
+.mmDock { position: absolute; overflow: hidden; border-radius: 10px; background: var(--surface); border: 1px solid var(--hairline); box-shadow: 0 8px 24px -12px rgba(20, 22, 27, 0.35); transition: height 0.2s ease, width 0.2s ease; }
+.mmDock .minimap { position: absolute !important; inset: 0 !important; margin: 0 !important; border: 0; border-radius: 0; opacity: 0; transition: opacity 0.15s ease; pointer-events: none; }
+.mmOpen .minimap { opacity: 1; pointer-events: auto; }
+.mmTab {
+  position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; width: 100%; height: 40px;
+  border: 0; background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.mmTab:focus-visible { outline: 2px solid var(--cobalt); outline-offset: -2px; border-radius: 10px; }
+.mmOpen .mmTab { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .mmDock, .mmDock .minimap { transition: none; } }
 
 /* Milestones */
 .milestone, .destination {
@@ -164,6 +189,9 @@
 .g_available, .g_active { color: var(--pc); stroke: currentColor; fill: currentColor; }
 .g_done { fill: var(--rm-ok); stroke: #fff; }
 .g_locked { stroke: var(--graphite); fill: none; }
+.g_held { fill: var(--c-quality); stroke: #fff; }
+.gWash { fill: currentColor; fill-opacity: 0.22; stroke: none; }
+.gSolid { fill: var(--graphite); stroke: none; }
 
 /* Competency cards */
 .compWrap { position: relative; transition: opacity 0.18s; }
@@ -190,6 +218,7 @@
 .st_active { border-color: var(--cobalt); box-shadow: inset 0 0 0 1px var(--cobalt); }
 .st_done { background: color-mix(in srgb, var(--pc) 10%, var(--card)); }
 .st_locked .compTitle { color: var(--graphite); }
+.st_held { border-style: dashed; border-color: color-mix(in srgb, var(--c-quality) 60%, var(--card-line)); }
 .st_locked .compHead .glyph { opacity: 0.9; }
 .isFocus { border-color: var(--cobalt); box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--cobalt-line); }
 .selected { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--cobalt) !important; }
@@ -274,7 +303,7 @@
   .workspace { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
   .sidebar, .sidebarCollapsed { width: auto; border-right: 0; border-bottom: 1px solid var(--hairline); max-height: 55dvh; }
   .sidebarCollapsed .collapseLabel { display: inline; }
-  .minimap, .coach { display: none; }
+  .minimap, .mmDock, .coach { display: none; }
   .zoomBar .zoomHide { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -2,6 +2,7 @@
 // The curriculum is generated from private working files; this guards the published copy.
 import fs from 'node:fs';
 import { mergeLadder, ladderErrors } from '../src/roadmap/ladder.js';
+import { sequenceErrors } from './roadmap-sequence.mjs';
 
 // The generated curriculum plus the hand-edited ladder (its leadership competencies and resources) and overrides.
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -98,6 +99,10 @@ const visit = (id, trail) => {
   state.set(id, 2);
 };
 [...comp.keys(), ...proj.keys()].forEach((id) => visit(id, []));
+
+// Sequence: no competency uses a gateway concept (Python, SQL, embeddings, RAG, agents, MCP, observability)
+// before a competency that teaches it is in its chain. See scripts/roadmap-sequence.mjs.
+errors.push(...sequenceErrors(cur.competencies));
 
 if (errors.length) {
   console.error(`✗ roadmap curriculum has ${errors.length} problem(s):\n  ${errors.join('\n  ')}`);

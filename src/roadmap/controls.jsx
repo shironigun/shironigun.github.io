@@ -107,10 +107,10 @@ export function Select({ label, value, options, onChange, compact, hideLabel }) 
   );
 }
 
-export function Checkbox({ checked, onChange, children, label }) {
+export function Checkbox({ checked, onChange, children, label, disabled = false, title }) {
   return (
-    <label className={c.check}>
-      <input type="checkbox" className={c.nativeHidden} checked={checked} onChange={(e) => onChange(e.target.checked)} aria-label={label} />
+    <label className={`${c.check} ${disabled ? c.checkDisabled : ''}`} title={title}>
+      <input type="checkbox" className={c.nativeHidden} checked={checked} disabled={disabled} onChange={(e) => { if (!disabled) onChange(e.target.checked); }} aria-label={label} />
       <span className={c.box} aria-hidden="true"><Tick /></span>
       {children && <span className={c.checkText}>{children}</span>}
     </label>

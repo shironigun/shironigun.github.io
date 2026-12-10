@@ -1,61 +1,39 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ReactFlow, ReactFlowProvider, Background, BackgroundVariant, MiniMap, Panel, useReactFlow, useViewport } from '@xyflow/react';
+import { ReactFlow, ReactFlowProvider, Background, BackgroundVariant, Panel, useReactFlow } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { buildLayout, dependencyEdges, SIZES } from './layout';
 import { useFontsReady } from './measure';
 import { nodeTypes, CanvasContext } from './nodes';
 import Sidebar from './Sidebar';
+import MiniMapNav from './MiniMapNav';
+import ZoomBar from './ZoomBar';
 import { isFiltering } from '../Filters';
 import { recommendations } from '../logic';
 import { update } from '../store';
 import s from './Canvas.module.css';
 
-const PILLAR_FILL = { SF: '#5B6577', PM: '#2446DB', AI: '#0F766E', EV: '#B45309', GV: '#2F6F8F' };
 const EMPTY = { q: '', pillars: [], priority: '', target: '', state: '', phase: '' };
 
-function ZoomControls({ onFitAll, onFitPhase, onFitFocus }) {
-  const { zoomIn, zoomOut } = useReactFlow();
-  const { zoom } = useViewport();
-  const [help, setHelp] = useState(false);
-  const ref = useRef(null);
-  useEffect(() => {
-    if (!help) return undefined;
-    const close = (e) => { if (!ref.current?.contains(e.target)) setHelp(false); };
-    const esc = (e) => { if (e.key === 'Escape') setHelp(false); };
-    document.addEventListener('pointerdown', close);
-    document.addEventListener('keydown', esc);
-    return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', esc); };
-  }, [help]);
+// The legend and controls, shown from the zoom bar's help button.
+function MapHelp() {
   return (
-    <div className={s.zoomBar} role="toolbar" aria-label="Canvas view" ref={ref}>
-      <button type="button" className={s.zoomIcon} onClick={() => zoomOut({ duration: 200 })} aria-label="Zoom out">−</button>
-      <span className={s.zoomValue} aria-hidden="true">{Math.round(zoom * 100)}%</span>
-      <button type="button" className={s.zoomIcon} onClick={() => zoomIn({ duration: 200 })} aria-label="Zoom in">+</button>
-      <span className={s.zoomSep} />
-      <button type="button" onClick={onFitFocus}>My focus</button>
-      <button type="button" onClick={onFitPhase} className={s.zoomHide}>Current phase</button>
-      <button type="button" onClick={onFitAll} className={s.zoomHide}>Whole roadmap</button>
-      <span className={s.zoomSep} />
-      <button type="button" className={s.zoomIcon} aria-label="Legend and controls" aria-expanded={help} onClick={() => setHelp(!help)}>?</button>
-      {help && (
-        <div className={s.popover} role="dialog" aria-label="Legend and controls">
-          <h3>Reading the map</h3>
-          <ul className={s.legend}>
-            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg> Ready to start</li>
-            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor" /></svg> In progress</li>
-            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#15803D" /><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" strokeWidth="1.8" /></svg> Demonstrated</li>
-            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg> Locked: a prerequisite needs its exercise done</li>
-            <li><span className={s.lineKey} /> Essential branch</li>
-            <li><span className={`${s.lineKey} ${s.lineDashed}`} /> Important or specialised</li>
-            <li><span className={`${s.lineKey} ${s.lineNeeds}`} /> On hover: required first, dark line with arrow</li>
-            <li><span className={`${s.lineKey} ${s.lineHelps}`} /> On hover: helps first, dashed</li>
-            <li><span className={`${s.lineKey} ${s.lineUnlocks}`} /> On hover: what it unlocks, blue line with arrow</li>
-          </ul>
-          <h3>Moving around</h3>
-          <p className={s.sideNote}>Scroll to move, Ctrl or ⌘ and scroll (or pinch) to zoom, drag to pan. Press / or Ctrl K to search. Tab moves between cards and the map follows.</p>
-        </div>
-      )}
-    </div>
+    <>
+      <h3>Reading the map</h3>
+      <ul className={s.legend}>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg> Ready to start</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor" /></svg> In progress</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#15803D" /><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" strokeWidth="1.8" /></svg> Demonstrated</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg> Locked: a prerequisite and its own chain need their exercises done</li>
+      <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="var(--c-quality)" /><path d="M8 4.6V8l2.4 1.6" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" /></svg> Done — waiting on prerequisites: counts again once they are done</li>
+        <li><span className={s.lineKey} /> Essential branch</li>
+        <li><span className={`${s.lineKey} ${s.lineDashed}`} /> Important or specialised</li>
+        <li><span className={`${s.lineKey} ${s.lineNeeds}`} /> On hover: required first, dark line with arrow</li>
+        <li><span className={`${s.lineKey} ${s.lineHelps}`} /> On hover: helps first, dashed</li>
+        <li><span className={`${s.lineKey} ${s.lineUnlocks}`} /> On hover: what it unlocks, blue line with arrow</li>
+      </ul>
+      <h3>Moving around</h3>
+      <p className={s.sideNote}>Scroll to move, Ctrl or ⌘ and scroll (or pinch) to zoom, drag to pan. Press / or Ctrl K to search. Tab moves between cards and the map follows.</p>
+    </>
   );
 }
 
@@ -63,6 +41,7 @@ function Canvas({ ctx, selected, selectedTopic, states, visible, currentPhase, i
   const { idx, progress, openItem, filters, setFilters } = ctx;
   const rf = useReactFlow();
   const [hover, setHover] = useState(null);
+  const [dockSlot, setDockSlot] = useState(null); // the side panel's footer, where the zoom bar can dock
   const [lod, setLod] = useState('near');
   const path = progress.prefs.path || 'all';
   const showDeps = progress.prefs.deps !== false;
@@ -182,7 +161,7 @@ function Canvas({ ctx, selected, selectedTopic, states, visible, currentPhase, i
 
   return (
     <div className={s.workspace}>
-      <Sidebar ctx={ctx} states={states} visible={visible} onPhase={fitPhase} onFly={(id) => centreOn(id, 0.95)} currentPhase={currentPhase} path={path} detail={detail} />
+      <Sidebar dockRef={setDockSlot} ctx={ctx} states={states} visible={visible} onPhase={fitPhase} onFly={(id) => centreOn(id, 0.95)} currentPhase={currentPhase} path={path} detail={detail} />
       <div className={`${s.canvasArea} ${lod === 'far' ? s.lodFar : lod === 'mid' ? s.lodMid : ''}`}>
         <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
           <defs>
@@ -217,19 +196,20 @@ function Canvas({ ctx, selected, selectedTopic, states, visible, currentPhase, i
           >
             <Background variant={BackgroundVariant.Dots} gap={24} size={1} className={s.bg} />
             {!narrow && (
-              <MiniMap
-                pannable
-                zoomable
-                className={s.minimap}
-                style={{ width: 200, height: 140 }}
-                nodeBorderRadius={6}
-                nodeColor={(n) => (n.type === 'comp' ? (states[n.id] === 'done' ? '#15803D' : '#8E939C') : n.type === 'topic' ? PILLAR_FILL[n.data.pillar] : n.type === 'project' ? '#2446DB' : n.type === 'tnode' ? '#CFCFC8' : '#14161B')}
-                maskColor="rgba(120, 124, 132, 0.18)"
-                ariaLabel="Minimap of the whole roadmap"
-              />
+              <MiniMapNav nodes={layout.nodes} states={states} label="Minimap of the whole roadmap. Click a spot to go there." />
             )}
             <Panel position="top-center">
-              <ZoomControls onFitAll={fitAll} onFitPhase={() => fitPhase(currentPhase)} onFitFocus={fitFocus} />
+              <ZoomBar
+                slot={dockSlot}
+                docked={progress.prefs.zoomDock === true}
+                label="Canvas view"
+                help={<MapHelp />}
+                items={[
+                  { key: 'focus', label: 'My focus', icon: 'focus', onClick: fitFocus },
+                  { key: 'phase', label: 'Current phase', icon: 'phase', onClick: () => fitPhase(currentPhase), wide: true },
+                  { key: 'all', label: 'Whole roadmap', icon: 'fit', onClick: fitAll, wide: true },
+                ]}
+              />
             </Panel>
           </ReactFlow>
         </CanvasContext.Provider>

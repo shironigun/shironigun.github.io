@@ -1,5 +1,5 @@
-import { missingPrereqs, projectStatusOf, stateOf, textKey } from './logic';
-import { update } from './store';
+import { isHeld, missingPrereqs, projectAfterEdit, projectLockReason, projectStatusOf, stateOf, textKey } from './logic';
+import { showToast, update } from './store';
 import { Chip } from './ui';
 import { Checkbox } from './controls';
 import SessionLog from './SessionLog';
@@ -18,15 +18,27 @@ export default function ProjectDetail({ ctx, id, back }) {
   const allDelivered = delivered === p.deliverables.length;
   const hasLink = Boolean(entry.link?.trim());
   const steps = [missing.length === 0, delivered > 0, allDelivered, hasLink, ['delivered', 'validated'].includes(status)];
+  // Deliverables, delivery and review are closed while the project is locked; planning and the link stay open.
+  const lockMsg = projectLockReason(idx, progress, id);
+  const locked = Boolean(lockMsg);
+  const held = isHeld(idx, progress, id);
 
-  const edit = (fn, opts) => update((d) => {
-    d.projects[id] = { status: 'not-started', deliverables: {}, link: '', validatedBy: '', ...d.projects[id] };
-    const x = d.projects[id];
-    fn(x);
-    const ok = p.deliverables.every((t) => x.deliverables[textKey(t)]) && x.link.trim();
-    if (['delivered', 'validated'].includes(x.status) && !ok) x.status = 'in-progress';
-    if (x.status === 'not-started' && Object.keys(x.deliverables).length) x.status = 'in-progress';
-  }, opts);
+  // Every project write goes through projectAfterEdit (logic.js): while locked, no new tick, delivery or review;
+  // a link edit never changes the status; unticking a deliverable on a delivered project moves it back,
+  // says so and offers Undo.
+  const edit = (fn, opts = {}) => {
+    const o = { ...opts };
+    update((d) => {
+      d.projects[id] = { status: 'not-started', deliverables: {}, link: '', validatedBy: '', ...d.projects[id] };
+      const x = d.projects[id];
+      const before = { status: x.status, deliverables: { ...x.deliverables } };
+      fn(x);
+      if (projectAfterEdit(idx, progress, id, before, x).downgraded) {
+        Object.assign(o, { toast: `Moved back from ${before.status === 'validated' ? 'Validated' : 'Delivered'} because a deliverable was unticked.`, undo: true });
+      }
+    }, o);
+  };
+  const guard = (adding, fn) => { if (adding && locked) { showToast(lockMsg); return; } fn(); };
 
   return (
     <article className={v.detail}>
@@ -46,8 +58,10 @@ export default function ProjectDetail({ ctx, id, back }) {
         <p>{p.summary}</p>
         {p.forYou && <div className={v.calloutYou}><p className={v.calloutLabel}>For you</p><p>{p.forYou}</p></div>}
         {missing.length > 0 && (
-          <div className={v.lockNote} role="note">
-            <p><strong>Opens when these have their exercise done.</strong> You can plan it now.</p>
+          <div className={`${v.lockNote} ${held ? v.heldNote : ''}`} role="note">
+            {held
+              ? <p><strong>Done — waiting on prerequisites.</strong> You delivered this before its prerequisites were done. Your deliverables and link are kept as they are; it counts again, by itself, once these are done with their own prerequisites:</p>
+              : <p><strong>Opens when these are done, with their own prerequisites.</strong> You can plan it and add the link now; deliverables and delivery open once it unlocks.</p>}
             <div className={v.chips}>{missing.map((m) => <Chip key={m} idx={idx} progress={progress} id={m} onOpen={openItem} stateOf={st} />)}</div>
           </div>
         )}
@@ -59,7 +73,7 @@ export default function ProjectDetail({ ctx, id, back }) {
         <ul className={v.checklist}>
           {p.deliverables.map((d) => (
             <li key={d}>
-              <Checkbox checked={Boolean(entry.deliverables?.[textKey(d)])} onChange={() => edit((x) => { const k = textKey(d); if (x.deliverables[k]) delete x.deliverables[k]; else x.deliverables[k] = true; })}>{d}</Checkbox>
+              <Checkbox checked={Boolean(entry.deliverables?.[textKey(d)])} disabled={locked && !entry.deliverables?.[textKey(d)]} title={locked && !entry.deliverables?.[textKey(d)] ? lockMsg : undefined} onChange={(val) => guard(val, () => edit((x) => { const k = textKey(d); if (x.deliverables[k]) delete x.deliverables[k]; else x.deliverables[k] = true; }))}>{d}</Checkbox>
             </li>
           ))}
         </ul>
@@ -68,16 +82,16 @@ export default function ProjectDetail({ ctx, id, back }) {
           <input type="text" value={entry.link || ''} onChange={(e) => edit((x) => { x.link = e.target.value; })} placeholder="https://" />
         </label>
         <div className={v.demoRow}>
-          <button type="button" className={v.btnPrimary} disabled={!allDelivered || !hasLink || ['delivered', 'validated'].includes(status)}
-            onClick={() => edit((x) => { x.status = 'delivered'; }, { toast: `Delivered: ${p.name}.`, undo: true })}>
+          <button type="button" className={v.btnPrimary} disabled={locked || !allDelivered || !hasLink || ['delivered', 'validated'].includes(status)}
+            onClick={() => guard(true, () => edit((x) => { x.status = 'delivered'; }, { toast: `Delivered: ${p.name}.`, undo: true }))}>
             {['delivered', 'validated'].includes(status) ? 'Delivered' : 'Mark as Delivered'}
           </button>
-          {(!allDelivered || !hasLink) && <span className={v.muted}>Needs every deliverable ticked and a link to the work.</span>}
+          {locked && !['delivered', 'validated'].includes(status) ? <span className={v.muted}>{lockMsg}</span> : (!allDelivered || !hasLink) && <span className={v.muted}>Needs every deliverable ticked and a link to the work.</span>}
         </div>
         {['delivered', 'validated'].includes(status) && (
           <label className={v.field}>
             <span>Reviewed by (for Independently validated)</span>
-            <input type="text" value={entry.validatedBy || ''} onChange={(e) => update((d) => { d.projects[id].validatedBy = e.target.value; d.projects[id].status = e.target.value.trim() ? 'validated' : 'delivered'; })} />
+            <input type="text" value={entry.validatedBy || ''} disabled={locked} title={locked ? lockMsg : undefined} onChange={(e) => !locked && update((d) => { d.projects[id].validatedBy = e.target.value; d.projects[id].status = e.target.value.trim() ? 'validated' : 'delivered'; })} />
           </label>
         )}
         <h3 className={v.h3}>How it is judged</h3>

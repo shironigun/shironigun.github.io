@@ -1,53 +1,78 @@
 {
  "meta": {
   "version": "1.3.0",
-  "researched": "2026-12-11",
+  "researched": "2026-12-09",
   "title": "Career ladder",
   "statement": "From Associate PM to VP or Head of AI Product. Each rung is a real job level: what tech giants and AI companies ask for, the titles they use for it, the part of this roadmap it needs, and what you have to show at work.",
   "caveats": [
-   "No company publishes an official PM level map. Level codes come from levels.fyi, job postings, practitioner write-ups and anonymous forums, and they disagree at Senior and above, so they are shown as commonly mapped, not as fact.",
-   "Years overlap between rungs: postings ask 4 to 10 years for the same Group PM title. Scope and evidence separate the rungs; years are a range.",
-   "From Senior up, promotion is decided on the show half: scope, track record and the people you lead. Finishing the roadmap covers the learn half up to Director and Principal; VP's Lead on leadership is shown on the job (the VP show items), not taught here.",
-   "Evaluation and responsible AI are specialisms within these rungs, not ladders of their own: they appear as title variants.",
-   "The level each rung asks of each competency is set by hand from career-ladder research (public PM job families, practitioner write-ups and AI PM postings), not from the roadmap phase: the management track keeps judgement high and hands-on depth at Apply or below after Senior, and the individual track keeps depth rising to the target."
+   {
+    "title": "Level codes are commonly mapped, not official",
+    "text": "No company publishes an official PM level map. Level codes come from levels.fyi, job postings, practitioner write-ups and anonymous forums, and they disagree at Senior and above, so they are shown as commonly mapped, not as fact."
+   },
+   {
+    "title": "Years overlap: scope decides",
+    "text": "Years overlap between rungs: postings ask 4 to 10 years for the same Group PM title. Scope and evidence separate the rungs; years are a range."
+   },
+   {
+    "title": "From Senior up, what you show decides",
+    "text": "From Senior up, promotion is decided on the show half: scope, track record and the people you lead. Finishing the roadmap covers the learn half up to Director and Principal; VP's Lead on leadership is shown on the job (the VP show items), not taught here."
+   },
+   {
+    "title": "Specialisms are title variants",
+    "text": "Evaluation and responsible AI are specialisms within these rungs, not ladders of their own: they appear as title variants."
+   },
+   {
+    "title": "Levels are set from research, not phases",
+    "text": "The level each rung asks of each competency is set by hand from career-ladder research (public PM job families, practitioner write-ups and AI PM postings), not from the roadmap phase: the management track keeps judgement high and hands-on depth at Apply or below after Senior, and the individual track keeps depth rising to the target."
+   }
   ],
   "counting": "A competency counts once it is Demonstrated at its roadmap target, which is at or above what each rung asks. The roadmap tracks one target per competency, so an early rung may count it later than you actually reach the level.",
   "sources": [
    {
     "label": "Google PM career ladder (careerclimb)",
-    "url": "https://www.careerclimb.app/career-ladder/google-pm"
+    "url": "https://www.careerclimb.app/career-ladder/google-pm",
+    "kind": "Company ladders"
    },
    {
     "label": "Meta PM career ladder (careerclimb)",
-    "url": "https://www.careerclimb.app/career-ladder/meta-pm"
+    "url": "https://www.careerclimb.app/career-ladder/meta-pm",
+    "kind": "Company ladders"
    },
    {
     "label": "Amazon PM career ladder (careerclimb)",
-    "url": "https://www.careerclimb.app/career-ladder/amazon-pm"
+    "url": "https://www.careerclimb.app/career-ladder/amazon-pm",
+    "kind": "Company ladders"
    },
    {
     "label": "Meta PM levels and pairings (Aakash Gupta)",
-    "url": "https://www.news.aakashg.com/p/meta-pm-job"
+    "url": "https://www.news.aakashg.com/p/meta-pm-job",
+    "kind": "Practitioners"
    },
    {
     "label": "GitLab product manager job family",
-    "url": "https://handbook.gitlab.com/job-families/product/product-manager/"
+    "url": "https://handbook.gitlab.com/job-families/product/product-manager/",
+    "kind": "Job families"
    },
    {
     "label": "What makes a senior PM (Lenny Rachitsky)",
-    "url": "https://www.lennysnewsletter.com/p/senior-product-manager"
+    "url": "https://www.lennysnewsletter.com/p/senior-product-manager",
+    "kind": "Practitioners"
    },
    {
     "label": "Microsoft PM levels (levels.fyi)",
-    "url": "https://www.levels.fyi/companies/microsoft/salaries/product-manager"
+    "url": "https://www.levels.fyi/companies/microsoft/salaries/product-manager",
+    "kind": "Level data"
    },
    {
     "label": "Product competency one-pager (Ravi Mehta)",
-    "url": "https://intelligentpeople.co.uk/wp-content/uploads/2024/07/Product-Competency-One-Pager.pdf"
+    "url": "https://intelligentpeople.co.uk/wp-content/uploads/2024/07/Product-Competency-One-Pager.pdf",
+    "kind": "Practitioners"
    },
    {
     "label": "Future of Jobs Report 2027 (World Economic Forum)",
-    "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027/"
+    "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027/",
+    "kind": "Research",
+    "accessed": "2026-12-11"
    }
   ],
   "wef": {
@@ -527,14 +552,14 @@
      "tier": "recommended"
     },
     {
-     "res": "larson-operating-growing-org",
-     "use": "Design the operating cadence for a multi-team product org.",
-     "tier": "recommended"
-    },
-    {
      "res": "larson-sizing-teams",
      "use": "Check spans and layers when shaping the org.",
      "tier": "reference"
+    },
+    {
+     "res": "larson-operating-growing-org",
+     "use": "Design the operating cadence for a multi-team product org.",
+     "tier": "recommended"
     },
     {
      "res": "larson-perf-comp-exec",
@@ -561,7 +586,8 @@
     "PM-21"
    ],
    "recommended": [
-    "PM-19"
+    "PM-19",
+    "PM-12"
    ],
    "tree": [
     {
@@ -766,17 +792,6 @@
      "id": "LD-02/product-unit-economics"
     },
     {
-     "t": "Cost attribution to business lines",
-     "type": "concept",
-     "res": [
-      {
-       "id": "larson-how-to-plan",
-       "s": "Attributing costs to business units"
-      }
-     ],
-     "id": "LD-02/cost-attribution-to-business-lines"
-    },
-    {
      "t": "Annual financial plan and budget",
      "type": "practice",
      "res": [
@@ -786,6 +801,17 @@
       }
      ],
      "id": "LD-02/annual-financial-plan-and-budget"
+    },
+    {
+     "t": "Cost attribution to business lines",
+     "type": "concept",
+     "res": [
+      {
+       "id": "larson-how-to-plan",
+       "s": "Attributing costs to business units"
+      }
+     ],
+     "id": "LD-02/cost-attribution-to-business-lines"
     },
     {
      "t": "Portfolio allocation and its granularity",
@@ -920,7 +946,9 @@
    "phase": 6,
    "prereqs": [
     "PM-02",
-    "PM-18"
+    "PM-18",
+    "PM-12",
+    "PM-14"
    ],
    "recommended": [
     "PM-19",

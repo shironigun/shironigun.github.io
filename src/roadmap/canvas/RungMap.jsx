@@ -1,30 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ReactFlow, ReactFlowProvider, Background, BackgroundVariant, Panel, useReactFlow, useViewport } from '@xyflow/react';
+import { ReactFlow, ReactFlowProvider, Background, BackgroundVariant, Panel, useReactFlow } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { buildLayout, dependencyEdges, SIZES } from './layout';
 import { useFontsReady } from './measure';
 import { nodeTypes, CanvasContext } from './nodes';
+import MiniMapNav from './MiniMapNav';
+import ZoomBar from './ZoomBar';
 import { recommendations } from '../logic';
 import s from './Canvas.module.css';
 
-function Zoom({ onTop }) {
-  const { zoomIn, zoomOut, fitView } = useReactFlow();
-  const { zoom } = useViewport();
-  return (
-    <div className={s.zoomBar} role="toolbar" aria-label="Rung map view">
-      <button type="button" className={s.zoomIcon} onClick={() => zoomOut({ duration: 200 })} aria-label="Zoom out">−</button>
-      <span className={s.zoomValue} aria-hidden="true">{Math.round(zoom * 100)}%</span>
-      <button type="button" className={s.zoomIcon} onClick={() => zoomIn({ duration: 200 })} aria-label="Zoom in">+</button>
-      <span className={s.zoomSep} />
-      <button type="button" onClick={onTop}>Start</button>
-      <button type="button" onClick={() => fitView({ padding: 0.04, duration: 500 })}>Whole rung</button>
-    </div>
-  );
-}
-
 // One rung as a map: the main map's drawing (phases on the spine, pillars branching into competencies
 // and their topics), limited to the competencies this rung asks for, each showing the level it needs.
-function RungCanvas({ ctx, ids, need, end, states, currentPhase, selected }) {
+function RungCanvas({ ctx, ids, need, end, states, currentPhase, selected, dockSlot }) {
   const { idx, progress, openItem } = ctx;
   const rf = useReactFlow();
   const fontsV = useFontsReady();
@@ -116,7 +103,18 @@ function RungCanvas({ ctx, ids, need, end, states, currentPhase, selected }) {
         aria-label="Rung map. Each card is a competency this rung asks for; press Tab to move between them."
       >
         <Background variant={BackgroundVariant.Dots} gap={24} size={1} className={s.bg} />
-        <Panel position="top-center"><Zoom onTop={() => toTop(400)} /></Panel>
+        <Panel position="top-center">
+          <ZoomBar
+            slot={dockSlot}
+            docked={progress.prefs.zoomDock === true}
+            label="Rung map view"
+            items={[
+              { key: 'start', label: 'Start', icon: 'start', onClick: () => toTop(400) },
+              { key: 'all', label: 'Whole rung', icon: 'fit', onClick: () => rf.fitView({ padding: 0.04, duration: 500 }) },
+            ]}
+          />
+        </Panel>
+        {!narrow && <MiniMapNav nodes={layout.nodes} states={states} label="Minimap of this rung's map. Click a spot to go there." />}
       </ReactFlow>
     </CanvasContext.Provider>
   );
@@ -124,7 +122,7 @@ function RungCanvas({ ctx, ids, need, end, states, currentPhase, selected }) {
 
 export default function RungMap(props) {
   if (!props.ids.length) {
-    return <div className={s.canvasArea}><div className={s.empty}><div className={s.emptyCard}><p>Nothing new to learn here</p><p>This rung is decided by what you show at work. Show everything this rung asks to see its full map.</p></div></div></div>;
+    return <div className={s.canvasArea}><div className={s.empty}><div className={s.emptyCard}><p>Nothing new to learn here</p><p>This rung asks nothing above the rung below: it is decided by what you show at work.</p>{props.onShowAll && <button type="button" onClick={props.onShowAll}>Show everything it asks</button>}</div></div></div>;
   }
   return (
     <div className={s.canvasArea}>

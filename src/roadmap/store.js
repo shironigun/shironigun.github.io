@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { STATUS_ORDER, PROJECT_STATUSES } from './logic';
+import { STATUS_ORDER, PROJECT_STATUSES, indexCurriculum, isHeld, pillarProgress, satisfied } from './logic';
 
 // The learner's progress lives only in this browser (his decision, 9 Dec 2026): it never
 // enters the repository or the site bundle. Export and import move it between devices.
@@ -191,15 +191,59 @@ export function exportProgress() {
   emit();
 }
 
+// Check a parsed backup before anything is applied. Throws with a plain explanation when the file cannot be
+// used; otherwise returns the cleaned progress, honest counts (recorded, counting now, waiting on
+// prerequisites, from the same logic as the rest of the roadmap) and what was ignored or changed on the way.
+const isObj = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+export function inspectBackup(raw, curriculum) {
+  if (!isObj(raw) || !isObj(raw.comps)) throw new Error('That file is not a roadmap backup: it has no competency progress.');
+  if (Number.isFinite(raw.schema) && raw.schema > SCHEMA) throw new Error('That backup was made by a newer version of the roadmap. Reload the page and try again.');
+  for (const k of ['projects', 'resources', 'topics', 'archived', 'ladder', 'prefs', 'meta']) {
+    if (raw[k] !== undefined && raw[k] !== null && !isObj(raw[k])) throw new Error(`That backup is damaged: "${k}" is not in the expected shape.`);
+  }
+  for (const k of ['sessions', 'focus']) {
+    if (raw[k] !== undefined && raw[k] !== null && !Array.isArray(raw[k])) throw new Error(`That backup is damaged: "${k}" is not a list.`);
+  }
+  let next;
+  try { next = sanitize(raw, curriculum); } catch { throw new Error('That backup could not be read. Nothing was changed.'); }
+
+  const idx = indexCurriculum(curriculum);
+  const done = (s) => s === 'demonstrated' || s === 'validated';
+  const comps = Object.keys(next.comps);
+  const projects = Object.keys(next.projects);
+  const counts = {
+    recorded: comps.filter((id) => done(next.comps[id].status)).length,
+    counting: pillarProgress(idx, next).demonstrated,
+    waiting: comps.filter((id) => isHeld(idx, next, id)).length,
+    projectsRecorded: projects.filter((id) => ['delivered', 'validated'].includes(next.projects[id].status)).length,
+    projectsCounting: projects.filter((id) => satisfied(idx, next, id)).length,
+    projectsWaiting: projects.filter((id) => isHeld(idx, next, id)).length,
+  };
+
+  // What did not come through as it was. Unknown competencies are kept aside (archived), not lost.
+  const n = (o) => (isObj(o) ? Object.keys(o).length : 0);
+  const rawComps = Object.entries(raw.comps).filter(([, e]) => isObj(e));
+  const rawProjects = Object.entries(raw.projects || {}).filter(([, e]) => isObj(e));
+  const notes = [];
+  const add = (count, one, many) => { if (count > 0) notes.push(`${count} ${count === 1 ? one : many}`); };
+  add(Object.keys(next.archived).length - n(raw.archived), 'competency no longer in the roadmap was kept aside, not shown', 'competencies no longer in the roadmap were kept aside, not shown');
+  add(n(raw.comps) - rawComps.length, 'damaged competency entry was skipped', 'damaged competency entries were skipped');
+  add(rawComps.filter(([id, e]) => next.comps[id] && e.status !== undefined && e.status !== next.comps[id].status).length
+    + rawProjects.filter(([id, e]) => next.projects[id] && e.status !== undefined && e.status !== next.projects[id].status).length, 'unknown status was reset to Not started', 'unknown statuses were reset to Not started');
+  add(rawProjects.filter(([id]) => !next.projects[id]).length, 'project that is not in the roadmap was ignored', 'projects that are not in the roadmap were ignored');
+  add(Object.entries(raw.resources || {}).filter(([id]) => !next.resources[id]).length + Object.entries(raw.topics || {}).filter(([id]) => !(id in next.topics)).length, 'resource or topic tick that is not in the roadmap was ignored', 'resource or topic ticks that are not in the roadmap were ignored');
+  add((raw.sessions || []).length - next.sessions.length, 'session that was incomplete or points to something not in the roadmap was ignored', 'sessions that were incomplete or point to something not in the roadmap were ignored');
+  add(rawComps.filter(([, e]) => (typeof e.evidence === 'string' && e.evidence.length > 2000) || (typeof e.notes === 'string' && e.notes.length > 8000)).length, 'competency with very long evidence or notes was shortened', 'competencies with very long evidence or notes were shortened');
+
+  return { next, summary: { exported: iso(raw.exported) || iso(raw.updated), ...counts, sessions: next.sessions.length, items: comps.length, notes } };
+}
+
 // Read a backup without applying it, so the learner can see what it holds first.
 export async function readBackup(file) {
   const text = await file.text();
   let raw;
   try { raw = JSON.parse(text); } catch { throw new Error('That file is not valid JSON.'); }
-  if (!raw || typeof raw !== 'object' || !raw.comps) throw new Error('That file is not a roadmap backup.');
-  const next = sanitize(raw, cur);
-  const demonstrated = Object.values(next.comps).filter((e) => e.status === 'demonstrated' || e.status === 'validated').length;
-  return { next, summary: { exported: iso(raw.exported) || iso(raw.updated), demonstrated, sessions: next.sessions.length, items: Object.keys(next.comps).length } };
+  return inspectBackup(raw, cur);
 }
 export function applyBackup(next) {
   undoStack = [state, ...undoStack].slice(0, 20);

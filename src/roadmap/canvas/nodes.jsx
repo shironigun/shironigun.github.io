@@ -1,7 +1,7 @@
 import { createContext, memo, useContext } from 'react';
 import { Handle, Position } from '@xyflow/react';
 import { costLabel, LEVEL_NAME, pillarName, PRIORITY_NAME, STATE_NAME } from '../ui';
-import { missingPrereqs, projectStatusOf, stepsOf, STEP_NAMES } from '../logic';
+import { isHeld, missingPrereqs, projectStatusOf, stepsOf, STEP_NAMES } from '../logic';
 import s from './Canvas.module.css';
 
 export const CanvasContext = createContext(null);
@@ -21,8 +21,12 @@ function Handles() {
 }
 
 // State glyphs drawn without colour meaning: outline (to do), half (in progress), check (done), lock.
-export function Glyph({ state, size = 16 }) {
+export function Glyph({ state, size = 16, filled = false }) {
   const common = { width: size, height: size, viewBox: '0 0 16 16', 'aria-hidden': true, className: `${s.glyph} ${s[`g_${state}`]}` };
+  if (state === 'held') return <svg {...common}><circle cx="8" cy="8" r="7" /><path d="M8 4.6V8l2.4 1.6" fill="none" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+  if (filled && state === 'active') return <svg {...common}><circle cx="8" cy="8" r="7" className={s.gWash} /><path d="M8 1a7 7 0 0 1 0 14z" /></svg>;
+  if (filled && state === 'locked') return <svg {...common}><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" strokeWidth="1.6" /><rect x="3" y="6.6" width="10" height="7.4" rx="1.8" className={s.gSolid} /></svg>;
+  if (filled && state !== 'done') return <svg {...common}><circle cx="8" cy="8" r="7" className={s.gWash} /><circle cx="8" cy="8" r="3" /></svg>;
   if (state === 'done') return <svg {...common}><circle cx="8" cy="8" r="7" /><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
   if (state === 'active') return <svg {...common}><circle cx="8" cy="8" r="6.2" fill="none" strokeWidth="1.6" /><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" /></svg>;
   if (state === 'locked') return <svg {...common}><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" strokeWidth="1.5" /><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" strokeWidth="1.5" /></svg>;
@@ -186,17 +190,18 @@ const ProjectNode = memo(({ data }) => {
   const p = idx.projById.get(data.id);
   const ps = projectStatusOf(progress, p.id);
   const missing = missingPrereqs(idx, progress, p.id);
-  const locked = missing.length > 0 && ps === 'not-started';
+  const held = isHeld(idx, progress, p.id);
+  const locked = missing.length > 0 && !held;
   return (
     <div className={`${s.projectWrap} ${(filtering || rel) ? s.dimSoft : ''}`} style={{ width: data.w }}>
       <Handles />
       <button type="button" className={`${s.project} ${locked ? s.projectLocked : ''}`} onClick={() => openItem('p', p.id)}
-        aria-label={`Project ${p.id.slice(1)} checkpoint: ${p.name}. ${PROJECT_NAMES[ps] || (locked ? `Locked, ${missing.length} prerequisites to go` : 'Ready to start')}.`}>
-        <span className={s.diamond} aria-hidden="true"><span>{locked ? <Glyph state="locked" size={14} /> : p.id.slice(1)}</span></span>
+        aria-label={`Project ${p.id.slice(1)} checkpoint: ${p.name}. ${held ? 'Done, waiting on prerequisites' : locked ? `Locked, ${missing.length} prerequisites to go` : PROJECT_NAMES[ps] || 'Ready to start'}.`}>
+        <span className={s.diamond} aria-hidden="true"><span>{held ? <Glyph state="held" size={14} /> : locked ? <Glyph state="locked" size={14} /> : p.id.slice(1)}</span></span>
         <span className={s.projectText}>
           <span className={s.projectTag}>Checkpoint · P{p.id.slice(1)} · {p.hours} h</span>
           <span className={s.projectName}>{p.name}</span>
-          <span className={s.projectState}>{PROJECT_NAMES[ps] || (locked ? `Unlocks when ${missing.length} prerequisite${missing.length === 1 ? ' is' : 's are'} met` : 'Ready to start')}</span>
+          <span className={s.projectState}>{held ? 'Done — waiting on prerequisites' : locked ? `Unlocks when ${missing.length} prerequisite${missing.length === 1 ? ' is' : 's are'} met` : PROJECT_NAMES[ps] || 'Ready to start'}</span>
         </span>
       </button>
     </div>

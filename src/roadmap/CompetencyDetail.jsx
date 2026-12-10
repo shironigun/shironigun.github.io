@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ExternalIcon } from '../components/Icons';
-import { blockReason, derivedStatus, missingPrereqs, nextAction, stateOf, stepsOf, STEP_NAMES, textKey, minutesOn, rank } from './logic';
-import { update } from './store';
+import { blockReason, isHeld, lockReason, missingPrereqs, nextAction, stateOf, statusAfterEdit, stepsOf, STEP_NAMES, textKey, minutesOn, rank } from './logic';
+import { showToast, update } from './store';
 import { Chip, LEVEL_NAME, PRIORITY_NAME, TIER_NAME, pillarName } from './ui';
 import { FullCourse, ResBox, ResRow } from './PanelKit';
 import pk from './Panel.module.css';
@@ -67,16 +67,26 @@ export default function CompetencyDetail({ ctx, id, back }) {
   const [tab, setTab] = useState(lastTab[id] || defaultTab);
   useEffect(() => { setTab(lastTab[id] || defaultTab); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
   const pick = (t) => { lastTab[id] = t; setTab(t); };
+  // Completion steps (exercise, criteria, Demonstrated, review) are closed while locked; reading ahead,
+  // resources, notes and evidence drafts stay open. The logic enforces the same rule (derivedStatus,
+  // blockReason), so these guards are the visible half, not the only one.
+  const lockMsg = lockReason(idx, progress, id);
+  const locked = Boolean(lockMsg);
+  const held = isHeld(idx, progress, id);
+  const guard = (adding, fn) => { if (adding && locked) { showToast(lockMsg); return; } fn(); };
 
-  // Every edit re-derives the status from the facts; downgrades say so and can be undone.
+  // Every edit re-derives the status through statusAfterEdit (logic.js): it can rise as steps are ticked, and
+  // moves back only when this edit removed a requirement (an untick, or clearing the evidence). Editing the
+  // evidence text never changes a stored status. Moving back from Demonstrated says so and can be undone.
   const edit = (fn, opts = {}) => {
-    const before = derivedStatus(idx, progress, id);
+    const before = progress.comps[id]?.status || 'not-started';
     const o = { ...opts };
     update((d) => {
+      const was = structuredClone(d);
       d.comps[id] = { status: 'not-started', criteria: {}, evidence: '', notes: '', validatedBy: '', exercise: false, learned: false, ...d.comps[id] };
       fn(d.comps[id], d);
       d.comps[id].updated = now();
-      d.comps[id].status = derivedStatus(idx, d, id);
+      d.comps[id].status = statusAfterEdit(idx, was, d, id);
       if (rank(before) >= rank('demonstrated') && rank(d.comps[id].status) < rank('demonstrated')) {
         Object.assign(o, { toast: 'Moved back from Demonstrated because a requirement is no longer met.', undo: true });
       }
@@ -84,7 +94,8 @@ export default function CompetencyDetail({ ctx, id, back }) {
   };
 
   const markDemonstrated = () => {
-    if (blockReason(idx, { ...progress, comps: { ...progress.comps, [id]: { ...entry, exercise: steps.done[1] } } }, id, 'demonstrated')) return;
+    const why = blockReason(idx, { ...progress, comps: { ...progress.comps, [id]: { ...entry, exercise: steps.done[1] } } }, id, 'demonstrated');
+    if (why) { showToast(why); return; }
     const unlocks = (idx.dependents.get(id) || []).map((x) => idx.byId.get(x).title).slice(0, 3);
     update((d) => { d.comps[id] = { ...d.comps[id], status: 'demonstrated', updated: now() }; d.focus = d.focus.filter((x) => x !== id); },
       { toast: `Demonstrated: ${c.title}.${unlocks.length ? ` Unlocks ${unlocks.join(', ')}.` : ''}`, undo: true });
@@ -93,7 +104,7 @@ export default function CompetencyDetail({ ctx, id, back }) {
   const byTier = ['core', 'visual', 'recommended', 'optional', 'reference'].map((t) => ({ t, items: c.learn.filter((l) => l.tier === t) })).filter((g) => g.items.length);
   const dependents = idx.dependents.get(id) || [];
   const projects = idx.projectsOf.get(id) || [];
-  const canDemonstrate = steps.done[1] && steps.done[2] && steps.done[3] && !steps.done[4];
+  const canDemonstrate = !locked && steps.done[1] && steps.done[2] && steps.done[3] && !steps.done[4];
 
   return (
     <article className={`${v.detail} ${v[`p_${c.pillar}`]}`}>
@@ -120,8 +131,10 @@ export default function CompetencyDetail({ ctx, id, back }) {
       </div>
 
       {missing.length > 0 && (
-        <div className={v.lockNote} role="note">
-          <p><strong>Locked for now.</strong> Finish the exercise in {missing.length === 1 ? 'this competency' : `these ${missing.length} competencies`} first. You can still read ahead and tick resources.</p>
+        <div className={`${v.lockNote} ${held ? v.heldNote : ''}`} role="note">
+          {held
+            ? <p><strong>Done — waiting on prerequisites.</strong> You completed this before {missing.length === 1 ? 'its prerequisite was' : 'its prerequisites were'} done. Your work is kept as it is; it counts again, by itself, once {missing.length === 1 ? 'this is' : 'these are'} done with {missing.length === 1 ? 'its' : 'their'} own prerequisites:</p>
+            : <p><strong>Locked for now.</strong> Finish {missing.length === 1 ? 'this competency' : `these ${missing.length} competencies`}, with {missing.length === 1 ? 'its' : 'their'} own prerequisites, first. You can still read ahead, tick resources and draft your evidence; the exercise, criteria and Demonstrated open once it unlocks.</p>}
           <div className={v.chips}>{missing.map((m) => <Chip key={m} idx={idx} progress={progress} id={m} onOpen={openItem} stateOf={st} />)}</div>
         </div>
       )}
@@ -239,12 +252,12 @@ export default function CompetencyDetail({ ctx, id, back }) {
             <h3 className={v.h3}>Practical exercise</h3>
             <p>{c.exercise}</p>
             <div className={v.checkCard}>
-              <Checkbox checked={steps.done[1]} onChange={(val) => edit((e) => { e.exercise = val; if (!val && rank(e.status) >= rank('exercise-done')) e.status = 'resources-done'; })}>I have completed the exercise</Checkbox>
+              <Checkbox checked={steps.done[1]} disabled={locked && !steps.done[1]} title={locked && !steps.done[1] ? lockMsg : undefined} onChange={(val) => guard(val, () => edit((e) => { e.exercise = val; if (!val && rank(e.status) >= rank('exercise-done')) e.status = 'resources-done'; }))}>I have completed the exercise</Checkbox>
             </div>
             <h3 className={v.h3}>Completion criteria <span className={v.count}>{steps.crit.done} / {steps.crit.total}</span></h3>
             <ul className={v.checklist}>
               {c.criteria.map((t) => (
-                <li key={t}><Checkbox checked={Boolean(entry.criteria?.[textKey(t)])} onChange={() => edit((e) => { const k = textKey(t); if (e.criteria[k]) delete e.criteria[k]; else e.criteria[k] = true; })}>{t}</Checkbox></li>
+                <li key={t}><Checkbox checked={Boolean(entry.criteria?.[textKey(t)])} disabled={locked && !entry.criteria?.[textKey(t)]} title={locked && !entry.criteria?.[textKey(t)] ? lockMsg : undefined} onChange={(val) => guard(val, () => edit((e) => { const k = textKey(t); if (e.criteria[k]) delete e.criteria[k]; else e.criteria[k] = true; }))}>{t}</Checkbox></li>
               ))}
             </ul>
             <h3 className={v.h3}>Evidence</h3>
@@ -255,12 +268,12 @@ export default function CompetencyDetail({ ctx, id, back }) {
             </label>
             <div className={v.demoRow}>
               <button type="button" className={v.btnPrimary} disabled={!canDemonstrate} onClick={markDemonstrated}>{steps.done[4] ? 'Demonstrated' : 'Mark as Demonstrated'}</button>
-              {!canDemonstrate && !steps.done[4] && <span className={v.muted}>Needs the exercise, every criterion and evidence. Finishing courses never counts on its own.</span>}
+              {!canDemonstrate && !steps.done[4] && <span className={v.muted}>{locked ? lockMsg : 'Needs the exercise, every criterion and evidence. Finishing courses never counts on its own.'}</span>}
             </div>
             {steps.done[4] && (
               <label className={v.field}>
                 <span>Reviewed by (for Independently validated)</span>
-                <input type="text" value={entry.validatedBy || ''} onChange={(e) => update((d) => { d.comps[id].validatedBy = e.target.value; if (e.target.value.trim()) d.comps[id].status = 'validated'; else if (d.comps[id].status === 'validated') d.comps[id].status = 'demonstrated'; })} placeholder="Who reviewed it, and when" />
+                <input type="text" value={entry.validatedBy || ''} disabled={locked} title={locked ? lockMsg : undefined} onChange={(e) => !locked && update((d) => { d.comps[id].validatedBy = e.target.value; if (e.target.value.trim()) d.comps[id].status = 'validated'; else if (d.comps[id].status === 'validated') d.comps[id].status = 'demonstrated'; })} placeholder="Who reviewed it, and when" />
               </label>
             )}
             <h3 className={v.h3}>Sessions</h3>

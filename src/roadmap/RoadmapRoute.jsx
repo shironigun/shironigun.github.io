@@ -37,13 +37,15 @@ function readUrl() {
   const open = q.get('c') ? { kind: 'c', id: curriculum.merged?.[q.get('c')] || q.get('c') } : q.get('p') ? { kind: 'p', id: q.get('p') } : q.get('r') ? { kind: 'r', id: q.get('r') } : q.get('t') ? { kind: 't', id: q.get('t') } : null;
   const valid = open && ((open.kind === 'c' && idx.byId.has(open.id)) || (open.kind === 'p' && idx.projById.has(open.id)) || (open.kind === 'r' && idx.resById.has(open.id)) || (open.kind === 't' && idx.topicById.has(open.id)));
   const rung = ladder.rungs.some((r) => r.id === q.get('rung')) ? q.get('rung') : null;
-  return { view, open: valid ? open : null, rung };
+  const at = !rung && ladder.rungs.some((r) => r.id === q.get('at')) ? q.get('at') : null;
+  return { view, open: valid ? open : null, rung, at };
 }
 
-function writeUrl({ view, open, rung }, push) {
+function writeUrl({ view, open, rung, at }, push) {
   const q = new URLSearchParams();
   if (view !== 'today') q.set('view', view);
   if (view === 'ladder' && rung) q.set('rung', rung);
+  else if (view === 'ladder' && at) q.set('at', at);
   if (open) q.set(open.kind, open.id);
   const url = `/roadmap${q.toString() ? `?${q}` : ''}`;
   if (url === window.location.pathname + window.location.search) return;
@@ -80,6 +82,7 @@ export default function RoadmapRoute() {
     setLoc((prev) => {
       const merged = { ...prev, ...next };
       if (next.view && !('rung' in next)) merged.rung = null;
+      if (next.view && !('at' in next)) merged.at = null;
       writeUrl(merged, push);
       return merged;
     });
@@ -102,7 +105,7 @@ export default function RoadmapRoute() {
   const phase = currentPhase(idx, progress);
   // Full-screen canvas frame: the main map, the Resources tab when it shows its map, and a rung's map.
   const canvas = (loc.view === 'map' && progress.prefs.layout !== 'grid') || (loc.view === 'resources' && progress.prefs.resView !== 'table')
-    || (loc.view === 'ladder' && Boolean(loc.rung) && progress.prefs.rungView !== 'list'); // a rung's own map
+    || (loc.view === 'ladder' && (!loc.rung || progress.prefs.rungView !== 'list')); // the ladder screen, and a rung's own map
   const selected = loc.open?.kind === 'c' ? loc.open.id : null;
   const selectedTopic = loc.open?.kind === 't' ? loc.open.id : null;
   const docked = wide && Boolean(loc.open);
@@ -136,7 +139,7 @@ export default function RoadmapRoute() {
             {loc.view === 'today' && <TodayView ctx={ctx} />}
             {canvas && loc.view === 'map' && <CanvasView ctx={ctx} selected={selected} selectedTopic={selectedTopic} states={states} visible={visible} currentPhase={phase} inspectorWidth={0} />}
             {loc.view === 'map' && !canvas && <MapView ctx={ctx} selected={selected} />}
-            {loc.view === 'ladder' && <LadderView ctx={ctx} rungId={loc.rung} states={states} currentPhase={phase} selected={selected} />}
+            {loc.view === 'ladder' && <LadderView ctx={ctx} rungId={loc.rung} atId={loc.at} states={states} currentPhase={phase} selected={selected} />}
             {loc.view === 'projects' && <ProjectsView ctx={ctx} />}
             {loc.view === 'resources' && <ResourcesView ctx={ctx} states={states} />}
           </main>

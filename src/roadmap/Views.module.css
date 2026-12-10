@@ -101,6 +101,7 @@
 .nextText { font-size: 14px; font-weight: 600; line-height: 1.45; }
 .lockNote { margin: 12px 24px 0; padding: 12px 14px; border-radius: 10px; background: var(--sunken); border-left: 3px solid var(--quiet); display: grid; gap: 8px; font-size: 14px; line-height: 1.5; }
 .panel .lockNote { margin: 12px 0; }
+.heldNote { border-left-color: var(--c-quality); background: color-mix(in srgb, var(--c-quality) 9%, var(--sunken)); }
 
 .tabs { display: flex; flex-wrap: wrap; gap: 2px; margin: 16px 24px 0; border-bottom: 1px solid var(--hairline); }
 .tab { border: 0; background: none; padding: 8px 10px; font: inherit; font-size: 13px; font-weight: 600; color: var(--graphite); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -266,6 +267,7 @@
 .tlDiamond { width: 28px; height: 28px; background: var(--cobalt); transform: rotate(45deg); border-radius: 5px; display: grid; place-items: center; position: relative; z-index: 1; box-shadow: 0 0 0 5px var(--paper); }
 .tlDiamond span { transform: rotate(-45deg); color: #fff; font-weight: 800; font-size: 13px; }
 .tlLocked .tlDiamond { background: var(--graphite); }
+.tlHeld .tlCard { border-style: dashed; border-color: color-mix(in srgb, var(--c-quality) 60%, var(--hairline)); }
 .tlDone .tlDiamond { background: var(--rm-ok); }
 .tlCard { display: grid; gap: 8px; padding: 18px 20px; border-radius: 12px; border: 2px solid var(--cobalt); background: var(--cobalt-wash); font: inherit; text-align: left; cursor: pointer; color: var(--ink); }
 .tlLocked .tlCard { border: 1px solid var(--hairline-strong); background: var(--surface); }

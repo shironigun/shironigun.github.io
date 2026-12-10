@@ -1,4 +1,4 @@
-import { missingPrereqs, projectStatusOf, textKey, minutesOn } from './logic';
+import { isHeld, missingPrereqs, projectStatusOf, satisfied, textKey, minutesOn } from './logic';
 import { fmtMinutes } from './SessionLog';
 import { pillarName } from './ui';
 import v from './Views.module.css';
@@ -13,7 +13,7 @@ export default function ProjectsView({ ctx }) {
       <header className={v.pageHead}>
         <div>
           <h1 className={v.pageTitle}>Projects</h1>
-          <p className={v.pageSub}>Five checkpoints that join the four pillars. Each opens once its prerequisites have their exercises done, and each leaves portfolio evidence.</p>
+          <p className={v.pageSub}>Five checkpoints that join the four pillars. Each opens once its prerequisites are done, with their own prerequisites, and each leaves portfolio evidence.</p>
         </div>
       </header>
       <ol className={v.timeline}>
@@ -22,14 +22,16 @@ export default function ProjectsView({ ctx }) {
           const missing = missingPrereqs(idx, progress, p.id);
           const met = p.prereqs.length - missing.length;
           const done = p.deliverables.filter((d) => progress.projects[p.id]?.deliverables?.[textKey(d)]).length;
-          const locked = missing.length > 0 && status === 'not-started';
+          const held = isHeld(idx, progress, p.id);
+          const locked = missing.length > 0 && !held;
+          const counts = satisfied(idx, progress, p.id); // delivered and its whole chain satisfied
           const pillars = [...new Set(p.competencies.map((c) => c.slice(0, 2)))];
           const logged = minutesOn(progress, p.id);
           return (
-            <li key={p.id} className={`${v.tlItem} ${locked ? v.tlLocked : ''} ${['delivered', 'validated'].includes(status) ? v.tlDone : ''}`}>
+            <li key={p.id} className={`${v.tlItem} ${locked ? v.tlLocked : ''} ${counts ? v.tlDone : ''} ${held ? v.tlHeld : ''}`}>
               <div className={v.tlAxis}><span className={v.tlPhase}>Phase {p.phase}</span><span className={v.tlDiamond} aria-hidden="true"><span>{p.id.slice(1)}</span></span></div>
               <button type="button" className={v.tlCard} onClick={() => openItem('p', p.id)}>
-                <span className={v.tlTag}>Checkpoint P{p.id.slice(1)} · {NAMES[status]}{locked ? ' · locked' : ''} · about {p.hours} h</span>
+                <span className={v.tlTag}>Checkpoint P{p.id.slice(1)} · {NAMES[status]}{held ? ' · done, waiting on prerequisites' : locked ? ' · locked' : ''} · about {p.hours} h</span>
                 <span className={v.tlName}>{p.name}</span>
                 <span className={v.tlSummary}>{p.summary}</span>
                 <span className={v.tlMeters}>

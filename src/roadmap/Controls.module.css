@@ -80,3 +80,6 @@
 }
 .segVertical { flex-direction: column; }
 .segVertical button { flex: none; text-align: left; padding: 7px 10px; }
+/* A completion step that is locked until its prerequisites are done. */
+.checkDisabled { opacity: 0.55; cursor: not-allowed; }
+.checkDisabled * { cursor: not-allowed; }

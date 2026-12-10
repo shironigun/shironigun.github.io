@@ -84,6 +84,8 @@ Built by `node resume/build.mjs` from `src/content`; never edit the PDFs or the 
 - **/roadmap detail (9 Dec 2026):** he wants roadmap.sh granularity: every concept, skill, tool and standard as its own node, in levels and sub-levels, never grouped under a resource. He dislikes anything shrunk to fit when there is room: size nodes to their text, use the space, and open at a readable zoom. Each pillar has its own path as well as the combined map, and resources and topics link both ways.
 - **/roadmap main screen (9 Dec 2026):** a plain grid of cards read as weak. He wants a visual, roadmap.sh-style map at enterprise quality: easy to see, walk through and understand. He picked the vertical spine (phases as milestones, pillars as topics, competencies branching left and right, projects as checkpoints) over a swimlane flow and a guided stepper.
 - **/roadmap ladder (11 Dec 2026):** he wants maps, not card grids: the ladder is a career map drawn like the main map, lowest rung first, and every rung page is its own map with a Map and a List view. When he rejects a page and says "you decide", keep every piece of information it showed.
+- **Icons (11 Dec 2026):** always use the filled version of an icon where one exists (solid shapes, not outlines). Exception: the map zoom bar's icons are outlines (his call).
+- **Screens with a side panel (11 Dec 2026):** use the full width; the panel stays put and only the main area scrolls.
 - Take inspiration from tools he uses (Azure DevOps boards, for example) but never copy their content or any employer data.
 
 ## How he works

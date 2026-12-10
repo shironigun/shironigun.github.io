@@ -121,6 +121,7 @@
 .iconDone { color: var(--ok); }
 .iconValidated { color: var(--ok); stroke-width: 3; }
 .iconLocked { color: var(--quiet); }
+.iconHeld { color: var(--c-quality); }
 .iconActive { color: var(--cobalt); }
 .iconAvailable { color: var(--pc); }
 
@@ -160,6 +161,7 @@
 .st_locked { background: var(--sunken); color: var(--graphite); border-style: dashed; border-left-style: solid; }
 .st_active { background: var(--cobalt-wash); }
 .st_done { background: var(--ok-wash); }
+.st_held { background: color-mix(in srgb, var(--c-quality) 8%, var(--paper)); border-style: dashed; border-left-style: solid; }
 
 .rel_needs { box-shadow: 0 0 0 2px var(--critical); }
 .rel_helps { box-shadow: 0 0 0 2px var(--warn); }

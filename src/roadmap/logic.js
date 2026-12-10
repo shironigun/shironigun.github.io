@@ -63,20 +63,101 @@ export function indexCurriculum(cur) {
 export const statusOf = (progress, id) => progress.comps[id]?.status || 'not-started';
 export const projectStatusOf = (progress, id) => progress.projects[id]?.status || 'not-started';
 
-const met = (progress, id, idx) => (idx.projById.has(id)
+// ─── Prerequisite enforcement (his decision, 11 Dec 2026: no grandfathering) ───
+// Stored progress is never rewritten here. What counts is decided at read time, against the whole chain:
+// an item satisfies what depends on it only when its own completion is recorded (a competency's exercise,
+// a project delivered) AND every one of its own prerequisites is satisfied, recursively. Imported backups,
+// other tabs and hand-edited storage all pass through these functions, so none of them can skip a lock.
+const recorded = (idx, progress, id) => (idx.projById.has(id)
   ? PROJECT_STATUSES.indexOf(projectStatusOf(progress, id)) >= 2
   : rank(statusOf(progress, id)) >= MEETS_PREREQ);
 
+// Memoised per progress object (each update makes a new one), so the recursion is computed once per render.
+const satisfiedCache = new WeakMap();
+export function satisfied(idx, progress, id) {
+  let memo = satisfiedCache.get(progress);
+  if (!memo) { memo = new Map(); satisfiedCache.set(progress, memo); }
+  if (memo.has(id)) return memo.get(id);
+  memo.set(id, false); // a cycle (the build check forbids them) can never count as satisfied
+  const node = idx.byId.get(id) || idx.projById.get(id);
+  const ok = Boolean(node) && recorded(idx, progress, id) && (node.prereqs || []).every((p) => satisfied(idx, progress, p));
+  memo.set(id, ok);
+  return ok;
+}
+
+// Direct prerequisites that are not yet satisfied (each judged on its own whole chain).
 export function missingPrereqs(idx, progress, id) {
   const node = idx.byId.get(id) || idx.projById.get(id);
-  return (node?.prereqs || []).filter((p) => !met(progress, p, idx));
+  return (node?.prereqs || []).filter((p) => !satisfied(idx, progress, p));
 }
+export const isLocked = (idx, progress, id) => missingPrereqs(idx, progress, id).length > 0;
+
+// Held: completion was recorded (exercise done or more, or a project delivered) but the item is locked now,
+// because it was completed before a lock was enforced, a prerequisite was added later, or an upstream step
+// was undone. Shown as "Done, waiting on prerequisites"; it counts again by itself once the chain is satisfied.
+export const isHeld = (idx, progress, id) => recorded(idx, progress, id) && isLocked(idx, progress, id);
+
+// The status that counts for figures: the stored one, except that a locked competency counts as no further
+// than Learn (resources-done) until its chain is satisfied. The stored status itself is untouched.
+export function effectiveStatus(idx, progress, id) {
+  const s = statusOf(progress, id);
+  if (rank(s) > rank('resources-done') && isLocked(idx, progress, id)) return 'resources-done';
+  return s;
+}
+export const effectivelyDemonstrated = (idx, progress, id) => rank(effectiveStatus(idx, progress, id)) >= rank('demonstrated');
 
 export function stateOf(idx, progress, id) {
   const s = statusOf(progress, id);
+  if (isLocked(idx, progress, id)) return rank(s) >= MEETS_PREREQ ? 'held' : 'locked';
   if (rank(s) >= rank('demonstrated')) return 'done';
   if (rank(s) >= rank('in-progress')) return 'active';
-  return missingPrereqs(idx, progress, id).length ? 'locked' : 'available';
+  return 'available';
+}
+
+// Write-side rule for completion steps (exercise, criteria, Demonstrated, review): none while locked.
+// Reading ahead, resources, "learned another way", notes and evidence drafts stay open.
+export function lockReason(idx, progress, id) {
+  const missing = missingPrereqs(idx, progress, id);
+  if (!missing.length) return null;
+  return `Locked until ${missing.join(', ')} ${missing.length === 1 ? 'is' : 'are'} done, with ${missing.length === 1 ? 'its' : 'their'} own prerequisites. You can still read ahead and draft your evidence.`;
+}
+export const projectLockReason = (idx, progress, id) => lockReason(idx, progress, id);
+
+// Write-side rule for projects, applied by every project edit: while the project is locked, an edit may not add
+// a deliverable tick or raise the status to delivered or validated. What was already stored stays as it was.
+// `before` is the entry before the edit, `next` the edited entry (mutated in place).
+export function guardProjectWrite(idx, progress, id, before, next) {
+  if (!isLocked(idx, progress, id)) return next;
+  for (const k of Object.keys(next.deliverables || {})) if (!before.deliverables?.[k]) delete next.deliverables[k];
+  const order = (s) => PROJECT_STATUSES.indexOf(s);
+  if (order(next.status) > order(before.status) && order(next.status) >= 2) next.status = before.status;
+  return next;
+}
+
+// Edits never lower a stored status by accident. An edit may move a status back only when that same edit
+// removed something the status rests on: unticking a deliverable (projects), or unticking the exercise or a
+// criterion, unticking Learn, or clearing the evidence (competencies). Editing a link, evidence text or notes
+// otherwise leaves the stored status exactly as it was. Effective completion still follows the prerequisite chain.
+
+// Projects. `before` is the stored entry before the edit, `next` the edited copy (mutated in place).
+// Returns { downgraded } so the caller can explain the change and offer Undo.
+export function projectAfterEdit(idx, progress, id, before, next) {
+  guardProjectWrite(idx, progress, id, before, next);
+  const removed = Object.keys(before.deliverables || {}).some((k) => before.deliverables[k] && !next.deliverables?.[k]);
+  let downgraded = false;
+  if (['delivered', 'validated'].includes(next.status) && removed) { next.status = 'in-progress'; downgraded = true; }
+  if (next.status === 'not-started' && Object.keys(next.deliverables || {}).length) next.status = 'in-progress';
+  return { downgraded };
+}
+
+// Competencies. `before` and `after` are the whole progress before and after the edit.
+export function statusAfterEdit(idx, before, after, id) {
+  const prev = before.comps[id]?.status || 'not-started';
+  const next = derivedStatus(idx, after, id);
+  if (rank(next) >= rank(prev)) return next;
+  const a = stepsOf(idx, before, id).done;
+  const b = stepsOf(idx, after, id).done;
+  return [0, 1, 2, 3].some((i) => a[i] && !b[i]) ? next : prev;
 }
 
 export function criteriaState(progress, comp) {
@@ -89,6 +170,10 @@ export function criteriaState(progress, comp) {
 export function blockReason(idx, progress, id, next) {
   const comp = idx.byId.get(id);
   const entry = progress.comps[id] || {};
+  if (rank(next) >= MEETS_PREREQ && rank(next) > rank(entry.status)) {
+    const locked = lockReason(idx, progress, id);
+    if (locked) return locked;
+  }
   if (rank(next) >= rank('demonstrated')) {
     if (!entry.exercise && rank(entry.status) < rank('exercise-done') && next === 'demonstrated') return 'Complete the practical exercise first.';
     if (!criteriaState(progress, comp).all) return 'Tick every completion criterion first.';
@@ -105,13 +190,16 @@ export function pillarProgress(idx, progress, pillar) {
   const list = idx.competencies.filter((c) => !pillar || c.pillar === pillar);
   const counts = Object.fromEntries(STATUS_ORDER.map((s) => [s, 0]));
   let score = 0;
+  let held = 0;
   for (const c of list) {
-    const s = statusOf(progress, c.id);
+    // Effective status: a held competency counts no further than Learn until its chain is satisfied.
+    const s = effectiveStatus(idx, progress, c.id);
     counts[s] += 1;
     score += weight(s);
+    if (isHeld(idx, progress, c.id)) held += 1;
   }
   const demonstrated = counts.demonstrated + counts.validated;
-  return { total: list.length, counts, demonstrated, pct: list.length ? score / list.length : 0 };
+  return { total: list.length, counts, demonstrated, held, pct: list.length ? score / list.length : 0 };
 }
 
 // What to work on next: unlocked, not yet demonstrated; in progress first, then earliest phase,
@@ -127,7 +215,7 @@ export function recommendations(idx, progress, limit = 5) {
     ];
   };
   return idx.competencies
-    .filter((c) => rank(statusOf(progress, c.id)) < rank('demonstrated') && !missingPrereqs(idx, progress, c.id).length)
+    .filter((c) => !effectivelyDemonstrated(idx, progress, c.id) && !isLocked(idx, progress, c.id))
     .map((c) => ({ c, k: score(c) }))
     .sort((a, b) => a.k.reduce((acc, v, i) => acc || v - b.k[i], 0))
     .slice(0, limit)
@@ -137,7 +225,7 @@ export function recommendations(idx, progress, limit = 5) {
 export function currentPhase(idx, progress) {
   for (const ph of idx.phases) {
     const essentials = idx.competencies.filter((c) => c.phase === ph.id && c.priority === 'E');
-    if (essentials.some((c) => rank(statusOf(progress, c.id)) < rank('demonstrated'))) return ph.id;
+    if (essentials.some((c) => !effectivelyDemonstrated(idx, progress, c.id))) return ph.id;
   }
   return idx.phases.at(-1).id;
 }
@@ -167,23 +255,34 @@ export function stepsOf(idx, progress, id) {
 }
 
 // The status a competency should hold given what has been ticked.
+// Backstop for every write: while the competency is locked, an edit can never raise its status above
+// what was already stored or Learn, whichever is higher. A held competency keeps its recorded status
+// (no silent rewrite); a locked one cannot gain a new completion, however the tick got there.
 export function derivedStatus(idx, progress, id) {
   const st = stepsOf(idx, progress, id);
   const e = progress.comps[id] || {};
   const ready = st.done[1] && st.done[2] && st.done[3];
-  if (e.status === 'validated' && ready) return 'validated';
-  if (e.status === 'demonstrated' && ready) return 'demonstrated';
-  if (st.done[1]) return 'exercise-done';
-  if (st.done[0]) return 'resources-done';
-  const touched = st.coreDone > 0 || st.crit.done > 0 || Boolean(e.evidence) || (progress.sessions || []).some((x) => x.ref === id);
-  return touched || e.status === 'in-progress' ? 'in-progress' : 'not-started';
+  let next;
+  if (e.status === 'validated' && ready) next = 'validated';
+  else if (e.status === 'demonstrated' && ready) next = 'demonstrated';
+  else if (st.done[1]) next = 'exercise-done';
+  else if (st.done[0]) next = 'resources-done';
+  else {
+    const touched = st.coreDone > 0 || st.crit.done > 0 || Boolean(e.evidence) || (progress.sessions || []).some((x) => x.ref === id);
+    next = touched || e.status === 'in-progress' ? 'in-progress' : 'not-started';
+  }
+  if (rank(next) > rank(e.status) && rank(next) > rank('resources-done') && isLocked(idx, progress, id)) {
+    return STATUS_ORDER[Math.max(rank(e.status), rank('resources-done'))];
+  }
+  return next;
 }
 
 // One concrete next action for a competency.
 export function nextAction(idx, progress, id) {
   const c = idx.byId.get(id);
   const st = stepsOf(idx, progress, id);
-  if (missingPrereqs(idx, progress, id).length && !st.count) return { step: -1, text: 'Finish the prerequisites first. You can still read ahead.' };
+  if (isHeld(idx, progress, id)) return { step: -1, text: 'Done, waiting on prerequisites. It counts again once they are done.' };
+  if (isLocked(idx, progress, id)) return { step: -1, text: 'Finish the prerequisites first. You can still read ahead.' };
   if (!st.done[0]) {
     const next = c.learn.find((l) => l.tier === 'core' && !progress.resources[l.res]);
     const r = next && idx.resById.get(next.res);

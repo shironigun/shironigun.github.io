@@ -55,7 +55,17 @@ export default function Toolbar({ ctx, views, view, onView, onSearch, onHelp }) 
     try {
       const { next, summary } = await readBackup(file);
       const when = summary.exported ? new Date(summary.exported).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : 'an unknown date';
-      if (await confirm({ title: 'Restore this backup?', body: `Backup from ${when}: ${summary.demonstrated} demonstrated, ${summary.items} competencies touched, ${summary.sessions} sessions. It replaces what is saved in this browser now. You can undo straight after.`, action: 'Restore backup', danger: true })) {
+      const s = summary;
+      const body = (
+        <>
+          Backup from {when}: {s.items} competencies touched, {s.sessions} sessions.
+          <br />Demonstrated: {s.recorded} recorded, {s.counting} counting now{s.waiting ? `; ${s.waiting} done, waiting on prerequisites` : ''}.
+          {s.projectsRecorded > 0 && <><br />Projects delivered: {s.projectsRecorded} recorded, {s.projectsCounting} counting now{s.projectsWaiting ? `; ${s.projectsWaiting} waiting on prerequisites` : ''}.</>}
+          {s.notes.length > 0 && <><br />Not restored as they were: {s.notes.join('; ')}.</>}
+          <br />It replaces what is saved in this browser now. You can undo straight after.
+        </>
+      );
+      if (await confirm({ title: 'Restore this backup?', body, action: 'Restore backup', danger: true })) {
         applyBackup(next);
         showToast('Backup restored.', true);
       }
@@ -86,7 +96,7 @@ export default function Toolbar({ ctx, views, view, onView, onSearch, onHelp }) 
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M20 20l-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
           <span className={v.searchHint}>Search</span><kbd className={v.kbd} aria-hidden="true">/</kbd>
         </button>
-        <span className={v.miniStat} title={`${all.demonstrated} of ${all.total} competencies demonstrated`}>
+        <span className={v.miniStat} title={`${all.demonstrated} of ${all.total} competencies demonstrated${all.held ? `; ${all.held} done, waiting on prerequisites` : ''}`}>
           <span className={v.miniRing} style={{ '--pct': `${(all.demonstrated / all.total) * 360}deg` }} aria-hidden="true" />
           <span>{all.demonstrated}/{all.total}</span>
         </span>

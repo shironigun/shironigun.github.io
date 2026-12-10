@@ -65,6 +65,11 @@ export const ExternalIcon = (p) => (
   <Svg {...p}><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></Svg>
 );
 
+// Filled version of ExternalIcon: a solid square with the arrow cut out of it.
+export const ExternalFilledIcon = (p) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...p}><path fillRule="evenodd" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm5 4.5V9h3.94l-6.47 6.47 1.06 1.06L15 10.06V14h1.5V7.5z" /></svg>
+);
+
 // A filled play triangle, for the "Watch" control.
 export const PlayIcon = (p) => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...p}><path d="M8 5v14l11-7z" /></svg>

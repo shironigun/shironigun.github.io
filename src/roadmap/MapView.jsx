@@ -54,7 +54,7 @@ export default function MapView({ ctx, selected }) {
       <Filters ctx={ctx} count={visible.size} />
 
       <ul className={s.legend} aria-label="Legend">
-        {['available', 'active', 'locked', 'done'].map((st) => (
+        {['available', 'active', 'locked', 'held', 'done'].map((st) => (
           <li key={st}><StateIcon state={st} /> {STATE_NAME[st]}</li>
         ))}
         <li><span className={`${s.relKey} ${s.rel_needs}`} /> Required first</li>

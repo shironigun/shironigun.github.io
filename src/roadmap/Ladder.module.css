@@ -5,14 +5,67 @@
 .t_mgmt { --tc: var(--c-product); --tc-fill: var(--cobalt); }
 .t_ic { --tc: var(--c-quality); --tc-fill: #B45309; }
 
-/* ─── The career map ─── */
-.mapPanel {
-  display: grid; gap: 16px; margin-top: 20px; padding: 32px 24px 24px; border: 1px solid var(--hairline); border-radius: 16px;
+/* ─── The Ladder tab: the panel on the left, the tree on the right ─── */
+.split { display: grid; grid-template-columns: clamp(380px, 30vw, 540px) minmax(0, 1fr); height: 100%; min-height: 0; }
+.panel { min-height: 0; display: flex; flex-direction: column; overflow: hidden; border-right: 1px solid var(--hairline); background: var(--surface); }
+.panelScroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.treeCol {
+  min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
   background-color: var(--paper); background-image: radial-gradient(var(--dot) 1px, transparent 1.2px); background-size: 24px 24px;
 }
+.nodePicked { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* The panel's default: the ladder's guide. */
+.guide { display: grid; gap: 22px; padding: 22px 22px 26px; }
+.guideHead { display: grid; gap: 8px; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cobalt-text); }
+.guideTitle { font-family: var(--font-display); font-size: 28px; line-height: 1.1; }
+.guideLead { font-size: 14.5px; line-height: 1.55; color: var(--ink); }
+.guideTip { display: inline-flex; justify-self: start; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--cobalt-text); background: var(--cobalt-wash); border: 1px solid var(--cobalt-line); border-radius: 999px; padding: 4px 12px; }
+.guideBlock { display: grid; gap: 12px; padding-top: 18px; border-top: 1px solid var(--hairline); }
+.guideH { font-family: var(--font-display); font-size: 17px; font-weight: 700; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.guideMeta { font-family: var(--font-body, inherit); font-size: 12px; font-weight: 600; color: var(--graphite); }
+
+.keys { list-style: none; padding: 0; display: grid; gap: 9px; font-size: 13.5px; line-height: 1.45; }
+.keys li { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 10px; }
+.keySwatch { width: 30px; height: 20px; border-radius: 6px; }
+.keyHere { background: var(--rm-ok); }
+.keyNext { background: var(--cobalt); }
+.keyLine { width: 30px; height: 0; border-top: 3px solid #A9AEB7; border-radius: 2px; }
+.keyLineDone { border-top-color: var(--cobalt); }
+.keyTrack { width: 30px; height: 20px; border-radius: 6px; background: var(--tc-fill); }
+
+.notes { list-style: none; padding: 0; display: grid; gap: 10px; counter-reset: none; }
+.note { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 12px 14px; border: 1px solid var(--hairline); border-radius: 12px; background: var(--paper); }
+.noteN { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--cobalt-text); background: var(--cobalt-wash); }
+.noteTitle { font-weight: 700; font-size: 14px; line-height: 1.35; margin-bottom: 3px; }
+.noteText { font-size: 13px; line-height: 1.5; color: var(--graphite); }
+.countCard { padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--rm-ok) 40%, var(--hairline)); background: color-mix(in srgb, var(--rm-ok) 8%, transparent); border-left: 4px solid var(--rm-ok); }
+
+.srcGroup { display: grid; gap: 6px; }
+.srcList { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.srcCard { display: grid; gap: 4px; height: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--hairline); background: var(--paper); color: var(--ink); text-decoration: none; }
+.srcCard:hover { border-color: var(--cobalt-line); background: var(--cobalt-wash); }
+.srcCard:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.srcName { font-size: 13.5px; font-weight: 600; line-height: 1.35; }
+.srcHost { font-size: 12px; color: var(--graphite); display: inline-flex; align-items: center; gap: 4px; }
+
+/* The panel showing a rung. */
+.panelTop { display: flex; justify-content: space-between; align-items: center; }
+.panelActions { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 22px; border-top: 1px solid var(--hairline); background: var(--surface); box-shadow: 0 -10px 24px -18px rgba(20, 22, 27, 0.5); }
+.panelActions > button { width: 100%; justify-content: center; }
+.detail.compact { padding: 0; border: 0; background: none; border-radius: 0; border-top: 0; margin-top: 0; }
+.compact .facts { grid-template-columns: 1fr; gap: 10px; }
+.compact .detailTitle { font-size: 24px; }
+.compact .wefTable { font-size: 12.5px; }
+.compact .wefTable th, .compact .wefTable td { padding: 6px 5px; }
+.compact .wefTable thead th { white-space: normal; vertical-align: bottom; }
+
+/* ─── The career map ─── */
+.mapPanel { display: grid; gap: 16px; padding: 36px 40px 64px; }
 .career {
-  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; row-gap: 44px;
-  width: 100%; max-width: 960px; margin: 0 auto; justify-items: center; align-items: start;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; row-gap: 40px;
+  width: 100%; max-width: 1180px; margin: 0 auto; justify-items: center; align-items: start;
 }
 .lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
 .line { fill: none; stroke: #A9AEB7; stroke-width: 3; }
@@ -22,7 +75,7 @@
 
 /* Your level opens the spine, like a phase milestone on the main map. */
 .start {
-  width: min(100%, 560px); display: grid; gap: 6px; padding: 18px 24px 20px; border-radius: 16px; box-sizing: border-box;
+  width: min(100%, 640px); display: grid; gap: 6px; padding: 18px 24px 20px; border-radius: 16px; box-sizing: border-box;
   background: var(--night); color: var(--on-night); border: 1px solid var(--night-line); border-top: 4px solid var(--rm-ok);
 }
 .startBadge { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cobalt-on-night); }
@@ -42,7 +95,7 @@
 
 /* A rung: a card on the map, as on the main map's competency cards. */
 .node {
-  width: 100%; max-width: 440px; box-sizing: border-box; display: grid; gap: 5px; text-align: left; padding: 14px 16px 12px; border-radius: 12px;
+  width: 100%; max-width: 520px; box-sizing: border-box; display: grid; gap: 5px; text-align: left; padding: 14px 16px 12px; border-radius: 12px;
   border: 1px solid var(--hairline-strong); border-top: 4px solid var(--tc); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; min-width: 0;
   box-shadow: 0 6px 18px -14px rgba(20, 22, 27, 0.45); transition: box-shadow 0.15s, transform 0.15s;
 }
@@ -62,7 +115,6 @@
 .meter { height: 5px; border-radius: 3px; background: var(--sunken); overflow: hidden; margin-top: 4px; }
 .meter span { display: block; height: 100%; background: var(--rm-ok); border-radius: 3px; }
 .mapHint { text-align: center; font-size: 13px; color: var(--graphite); max-width: 70ch; justify-self: center; line-height: 1.5; }
-.readMore { margin-top: 20px; }
 
 .outlookTag { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--hairline-strong); color: var(--graphite); white-space: nowrap; }
 .hereTag { font-size: 11px; font-weight: 700; color: var(--ink); background: color-mix(in srgb, var(--rm-ok) 16%, transparent); border: 1px solid color-mix(in srgb, var(--rm-ok) 45%, transparent); border-radius: 999px; padding: 0 8px; white-space: nowrap; }
@@ -151,11 +203,25 @@ aside .pagerUp { flex-direction: column; align-items: stretch; }
 aside .pageUp { text-align: left; }
 aside .pageBtn { font-size: 14px; padding: 8px 12px; }
 
+@media (max-width: 1100px) {
+  .split { grid-template-columns: minmax(320px, 400px) minmax(0, 1fr); }
+  .mapPanel { padding: 28px 20px 56px; }
+  .nodeOwns { display: none; }
+}
+@media (max-width: 900px) {
+  .split { display: block; overflow-y: auto; }
+  .panel { display: block; overflow: visible; border-right: 0; border-bottom: 1px solid var(--hairline); }
+  .panelScroll { overflow: visible; }
+  .treeCol { overflow: visible; }
+  .panelActions { position: sticky; bottom: 0; z-index: 2; padding: 10px 14px; }
+}
 @media (max-width: 1000px) {
   .halves { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .mapPanel { padding: 20px 10px 16px; margin-left: -6px; margin-right: -6px; }
+  .mapPanel { padding: 20px 10px 32px; }
+  .guide { padding: 16px 14px 20px; }
+  .guideTitle { font-size: 24px; }
   .career { column-gap: 10px; row-gap: 32px; }
   .start { padding: 14px 16px 16px; }
   .startName { font-size: 21px; }

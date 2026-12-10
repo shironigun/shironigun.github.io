@@ -11,7 +11,7 @@ export const STATUS_NAME = {
   demonstrated: 'Demonstrated',
   validated: 'Independently validated',
 };
-export const STATE_NAME = { locked: 'Locked: prerequisites not met', available: 'Ready to start', active: 'In progress', done: 'Demonstrated' };
+export const STATE_NAME = { locked: 'Locked: prerequisites not met', available: 'Ready to start', active: 'In progress', done: 'Demonstrated', held: 'Done — waiting on prerequisites' };
 export const BASELINE = ['New', 'Familiar', 'Developing', 'Demonstrated'];
 export const LEVEL_NAME = ['', 'Understand', 'Apply', 'Evaluate', 'Lead'];
 export const PRIORITY_NAME = { E: 'Essential', I: 'Important', S: 'Specialised' };
@@ -33,7 +33,13 @@ export const RingIcon = (p) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" {...p}><circle cx="12" cy="12" r="7" /></svg>
 );
 
+// Held: done before its prerequisites were; a filled clock, because it is waiting, not finished.
+export const HeldIcon = (p) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" {...p}><circle cx="12" cy="12" r="9" fill="currentColor" /><path d="M12 7.5V12l3.2 2" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
+
 export function StateIcon({ state, validated }) {
+  if (state === 'held') return <HeldIcon className={`${s.stateIcon} ${s.iconHeld}`} />;
   if (state === 'done') return <CheckIcon className={`${s.stateIcon} ${validated ? s.iconValidated : s.iconDone}`} />;
   if (state === 'locked') return <LockIcon className={`${s.stateIcon} ${s.iconLocked}`} />;
   if (state === 'active') return <DotIcon className={`${s.stateIcon} ${s.iconActive}`} />;

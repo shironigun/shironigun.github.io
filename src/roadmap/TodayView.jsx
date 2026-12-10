@@ -55,7 +55,7 @@ export default function TodayView({ ctx }) {
       )}
 
       <section className={v.kpis} aria-label="Key figures">
-        <div className={v.kpi}><p className={v.kpiLabel}>Demonstrated</p><p className={v.kpiValue}>{all.demonstrated}<span>/{all.total}</span></p><p className={v.kpiSub}>competencies with evidence</p></div>
+        <div className={v.kpi}><p className={v.kpiLabel}>Demonstrated</p><p className={v.kpiValue}>{all.demonstrated}<span>/{all.total}</span></p><p className={v.kpiSub}>{all.held ? `competencies with evidence · ${all.held} done, waiting on prerequisites` : 'competencies with evidence'}</p></div>
         <div className={v.kpi}><p className={v.kpiLabel}>This week</p><p className={v.kpiValue}>{(week.minutes / 60).toFixed(1)}<span> / {progress.meta.weeklyHours} h</span></p><div className={v.kpiMeter}><span style={{ width: `${Math.min(100, (week.minutes / target) * 100)}%` }} /></div></div>
         <div className={v.kpi}><p className={v.kpiLabel}>Current phase</p><p className={v.kpiValue}>{phase}<span>/{idx.phases.length}</span></p><p className={v.kpiSub}>{phaseEssentialsLeft} essential{phaseEssentialsLeft === 1 ? '' : 's'} left in {ph.name}</p></div>
         <div className={v.kpi}><p className={v.kpiLabel}>Next checkpoint</p><p className={v.kpiValueSm}>{nextProject ? nextProject.name : 'All delivered'}</p>
@@ -64,7 +64,7 @@ export default function TodayView({ ctx }) {
 
       <p className={v.ladderLine}>
         {targetRung
-          ? <>Career target: <strong>{targetRung.title}</strong> · learn {rr.met} of {rr.reqs.length} demonstrated · show {rr.shown} of {targetRung.show.length}. <button type="button" className={v.linkBtn} onClick={() => go({ view: 'ladder', rung: targetRung.id })}>Open the rung</button></>
+          ? <>Career target: <strong>{targetRung.title}</strong> · learn {rr.met} of {rr.reqs.length} demonstrated · show {rr.shown} of {targetRung.show.length}. <button type="button" className={v.linkBtn} onClick={() => go({ view: 'ladder', at: targetRung.id })}>Open the rung</button></>
           : <>No career target yet. <button type="button" className={v.linkBtn} onClick={() => go({ view: 'ladder' })}>Pick a rung on the ladder</button> to see what it asks of you.</>}
       </p>
 

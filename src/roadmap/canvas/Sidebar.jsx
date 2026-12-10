@@ -8,7 +8,7 @@ import { Glyph } from './nodes';
 import s from './Canvas.module.css';
 
 const EMPTY = { q: '', pillars: [], priority: '', target: '', state: '', phase: '' };
-const STATE_LABEL = { available: 'Ready to start', active: 'In progress', locked: 'Locked', done: 'Demonstrated' };
+const STATE_LABEL = { available: 'Ready to start', active: 'In progress', locked: 'Locked', held: 'Done, waiting on prerequisites', done: 'Demonstrated' };
 
 function Section({ title, children, defaultOpen = true }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -28,7 +28,7 @@ function Section({ title, children, defaultOpen = true }) {
 const PATHS = [{ value: 'all', label: 'Combined' }, { value: 'PM', label: 'Product' }, { value: 'AI', label: 'Applied AI' }, { value: 'EV', label: 'Evaluation' }, { value: 'GV', label: 'Governance' }];
 const DETAIL = [{ value: '0', label: 'Competencies' }, { value: '1', label: 'Main topics' }, { value: '3', label: 'Every level' }];
 
-export default function Sidebar({ ctx, states, visible, onPhase, onFly, currentPhase, path, detail }) {
+export default function Sidebar({ dockRef, ctx, states, visible, onPhase, onFly, currentPhase, path, detail }) {
   const { idx, progress, filters: f, setFilters, openItem, openSearch } = ctx;
   const [collapsed, setCollapsed] = useState(() => window.matchMedia('(max-width: 900px)').matches);
   const set = (patch) => setFilters({ ...f, ...patch });
@@ -173,6 +173,7 @@ export default function Sidebar({ ctx, states, visible, onPhase, onFly, currentP
           </Section>
         </div>
       )}
+      <div ref={dockRef} className={s.dockSlot} />
     </aside>
   );
 }

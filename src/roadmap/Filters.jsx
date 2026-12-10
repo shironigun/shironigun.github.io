@@ -31,7 +31,7 @@ export default function Filters({ ctx, count }) {
       <div className={s.selects}>
         <Select compact label="Priority" value={f.priority} onChange={(v) => set({ priority: v })} options={[{ value: '', label: 'All priorities' }, ...Object.entries(PRIORITY_NAME).map(([k, v]) => ({ value: k, label: v }))]} />
         <Select compact label="Target level" value={String(f.target)} onChange={(v) => set({ target: v })} options={[{ value: '', label: 'All levels' }, ...[1, 2, 3, 4].map((n) => ({ value: String(n), label: `L${n} ${LEVEL_NAME[n]}` }))]} />
-        <Select compact label="State" value={f.state} onChange={(v) => set({ state: v })} options={[{ value: '', label: 'All states' }, { value: 'available', label: 'Ready to start' }, { value: 'active', label: 'In progress' }, { value: 'locked', label: 'Locked' }, { value: 'done', label: 'Demonstrated' }]} />
+        <Select compact label="State" value={f.state} onChange={(v) => set({ state: v })} options={[{ value: '', label: 'All states' }, { value: 'available', label: 'Ready to start' }, { value: 'active', label: 'In progress' }, { value: 'locked', label: 'Locked' }, { value: 'held', label: 'Done, waiting on prerequisites' }, { value: 'done', label: 'Demonstrated' }]} />
         <Select compact label="Phase" value={String(f.phase)} onChange={(v) => set({ phase: v })} options={[{ value: '', label: 'All phases' }, ...idx.phases.map((p) => ({ value: String(p.id), label: `${p.id}. ${p.name}` }))]} />
         {isFiltering(f) && (
           <button type="button" className={s.clear} onClick={() => setFilters({ q: '', pillars: [], priority: '', target: '', state: '', phase: '' })}>
