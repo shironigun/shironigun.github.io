@@ -28,13 +28,14 @@ export default function ResourcesView({ ctx, states }) {
   }), [idx]);
 
   const list = useMemo(() => rows.filter(({ r, best, comps, firstPhase }) => {
-    if (scope === 'focus' && !comps.some((id) => progress.focus.includes(id))) return false;
-    if (scope === 'phase' && firstPhase !== phase) return false;
+    // Typing a name means "find this", so a search looks across every phase and ignores Show.
+    if (!q.trim() && scope === 'focus' && !comps.some((id) => progress.focus.includes(id))) return false;
+    if (!q.trim() && scope === 'phase' && firstPhase !== phase) return false;
     if (cost && r.cost !== cost) return false;
     if (tier && best !== tier) return false;
     if (done === 'yes' && !progress.resources[r.id]) return false;
     if (done === 'no' && progress.resources[r.id]) return false;
-    if (q && !`${r.title} ${r.provider} ${r.type}`.toLowerCase().includes(q.toLowerCase())) return false;
+    if (q.trim() && !`${r.title} ${r.provider} ${r.type}`.toLowerCase().includes(q.trim().toLowerCase())) return false;
     return true;
   }).sort((a, b) => a.firstPhase - b.firstPhase || TIER_RANK[a.best] - TIER_RANK[b.best] || a.r.title.localeCompare(b.r.title)),
     [rows, scope, progress.focus, progress.resources, phase, cost, tier, done, q]);
@@ -66,12 +67,12 @@ export default function ResourcesView({ ctx, states }) {
         <Select compact hideLabel label="Cost" value={cost} onChange={setCost} options={[{ value: '', label: 'Any cost' }, { value: 'free', label: 'Free' }, { value: 'pro', label: 'DeepLearning.AI Pro' }, { value: 'paid', label: 'Paid' }]} />
         <Select compact hideLabel label="Importance" value={tier} onChange={setTier} options={[{ value: '', label: 'Any importance' }, { value: 'core', label: 'Core' }, { value: 'recommended', label: 'Recommended' }, { value: 'optional', label: 'Optional' }, { value: 'reference', label: 'Reference' }, { value: 'visual', label: 'Visual' }, { value: 'alternative', label: 'Free alternative' }]} />
         <Select compact hideLabel label="Completed" value={done} onChange={setDone} options={[{ value: '', label: 'Done or not' }, { value: 'no', label: 'Not completed' }, { value: 'yes', label: 'Completed' }]} />
-        <span className={v.toolbarCount} role="status">{shown} shown</span>
+        <span className={v.toolbarCount} role="status">{shown} shown{q.trim() && scope !== 'all' ? ', searching all phases' : ''}</span>
       </div>
-      {mode === 'map' ? <ResourceMap ctx={ctx} ids={mapIds} scope={scope} states={states} /> : list.length === 0 ? (
+      {mode === 'map' ? <ResourceMap ctx={ctx} ids={mapIds} scope={scope} searching={!!q.trim()} states={states} /> : list.length === 0 ? (
         <div className={v.emptyBox}>
           <p className={v.emptyTitle}>No resources match</p>
-          <p>{scope === 'focus' && !progress.focus.length ? 'Nothing is in your focus yet.' : 'Try fewer filters.'}</p>
+          <p>{q.trim() ? 'Nothing matches that search with these filters.' : scope === 'focus' && !progress.focus.length ? 'Nothing is in your focus yet.' : 'Try fewer filters.'}</p>
           <button type="button" className={v.btnSecondary} onClick={() => { setScope('all'); setCost(''); setTier(''); setDone(''); setQ(''); }}>Show all resources</button>
         </div>
       ) : (

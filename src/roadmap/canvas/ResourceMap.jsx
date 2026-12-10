@@ -22,7 +22,7 @@ function Zoom() {
 
 // Resources as a map: each resource on the spine, fanning out into the topics, skills and tools
 // it teaches (grouped by competency). Clicking a topic opens it, with every resource that covers it.
-function Map({ ctx, ids, scope, states }) {
+function Map({ ctx, ids, scope, searching, states }) {
   const { idx, progress, openItem } = ctx;
   const fontsV = useFontsReady();
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -47,7 +47,7 @@ function Map({ ctx, ids, scope, states }) {
   }, [toFirst]);
   useEffect(() => { if (started.current) toFirst(); }, [toFirst]);
   if (!layout.count) {
-    return <div className={s.empty}><div className={s.emptyCard}><p>No resources here yet</p><p>{scope === 'focus' && !progress.focus.length ? 'Put something in your focus, or show all resources.' : 'Try fewer filters.'}</p></div></div>;
+    return <div className={s.empty}><div className={s.emptyCard}><p>No resources here yet</p><p>{searching ? 'Nothing matches that search with these filters.' : scope === 'focus' && !progress.focus.length ? 'Put something in your focus, or show all resources.' : 'Try fewer filters.'}</p></div></div>;
   }
   return (
     <CanvasContext.Provider value={value}>
