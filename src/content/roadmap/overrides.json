@@ -9,7 +9,7 @@
  "competencies": {
   "AI-01": {
    "set": {
-    "hours": 30,
+    "hours": 22,
     "outcomes": [
      "Read a 100-line script and explain what every function does, predicting its output before running it",
      "Choose between lists, dictionaries, sets and classes for a given data shape",
@@ -45,7 +45,7 @@
    },
    "learnPatch": {
     "cs50p": {
-     "use": "Lectures 0-6 (Functions and Variables, Conditionals, Loops, Exceptions, Libraries, Unit Tests, File I/O), Lecture 8 (Object-Oriented Programming) and Lecture 9 (Et Cetera: comprehensions, map and filter, *args, type hints, generators). Lecture 7 (Regular Expressions) for the regex topic. The problem sets for weeks 0 to 4 are recommended practice for reading fluency: AI may explain, and check50 confirms. Later problem sets are optional."
+     "use": "Lectures 0-6 (Functions and Variables, Conditionals, Loops, Exceptions, Libraries, Unit Tests, File I/O), Lecture 8 (Object-Oriented Programming) and Lecture 9 (Et Cetera: comprehensions, map and filter, *args, type hints, generators). Lecture 7 (Regular Expressions) for the regex topic. The problem sets optional; do two from weeks 0-3 to test your reading for reading fluency: AI may explain, and check50 confirms. Later problem sets are optional."
     }
    },
    "remove": {
@@ -91,6 +91,39 @@
         "id": "AI-01/regular-expressions/where-regex-breaks-names-addresses"
        }
       ]
+     }
+    ],
+    "learn": [
+     {
+      "res": "python-tutor",
+      "tier": "visual",
+      "use": "Paste a short script and step through it line by line, watching variables, lists, dictionaries and objects change: the fastest way to check your predicted output."
+     }
+    ]
+   },
+   "treeRes": {
+    "Data structures": [
+     {
+      "id": "python-tutor",
+      "s": "Watch lists and dictionaries change"
+     }
+    ],
+    "Mutable and immutable types": [
+     {
+      "id": "python-tutor",
+      "s": "See two names point at one list"
+     }
+    ],
+    "Functions": [
+     {
+      "id": "python-tutor",
+      "s": "Watch scope frames"
+     }
+    ],
+    "Classes and objects": [
+     {
+      "id": "python-tutor",
+      "s": "See objects and their attributes"
      }
     ]
    }
@@ -141,6 +174,28 @@
       "id": "ai-software-factory",
       "s": "A 10-step guided course on working with coding agents, from first setup through context files, planning, feedback loops, skills and hooks, review and parallel agents, with progress tracking, self-check questions and per-tool tabs."
      }
+    ],
+    "AGENTS.md": [
+     {
+      "id": "agents-md",
+      "s": "The format and who reads it"
+     }
+    ],
+    "Agent Skills": [
+     {
+      "id": "claude-code-skills",
+      "s": "How skills load only when needed"
+     },
+     {
+      "id": "anthropic-academy-agent-skills",
+      "s": "The whole short course"
+     }
+    ],
+    "MCP servers": [
+     {
+      "id": "claude-code-mcp",
+      "s": "Connecting a coding agent to MCP servers"
+     }
     ]
    },
    "learnPatch": {
@@ -161,9 +216,9 @@
       "use": "Try to make simulated AI agent apps leak data, misuse tools or break their rules through direct and indirect prompt injection, with levels that add defences."
      },
      {
-      "res": "pair-data-leak",
+      "res": "wiz-prompt-airlines",
       "tier": "visual",
-      "use": "Toggle individual training points in and out and watch how a model memorises outliers, then see differential privacy limit the leak."
+      "use": "Chat with an airline support bot and try to make it break its rules: injection from the attacker's side."
      }
     ]
    },
@@ -232,6 +287,22 @@
      "Threat model",
      "Risk catalogues"
     ]
+   },
+   "learnPatch": {
+    "owasp-genai-red-teaming-guide": {
+     "tier": "core"
+    },
+    "promptfoo-docs": {
+     "tier": "recommended"
+    }
+   },
+   "treeEdit": {
+    "PyRIT": {
+     "drop": true
+    },
+    "garak": {
+     "drop": true
+    }
    }
   },
   "SF-03": {
@@ -464,6 +535,21 @@
        "id": "PM-06/rapid-prototyping/clickable-wireframes/figma-prototypes"
       }
      ]
+    },
+    "Rapid prototyping": {
+     "resNote": {
+      "dlai-spec-driven-development": "Owned by AI-31: the spec-to-prototype loop"
+     }
+    }
+   },
+   "remove": {
+    "learn": [
+     "dlai-spec-driven-development"
+    ]
+   },
+   "learnPatch": {
+    "book-continuous-discovery": {
+     "tier": "reference"
     }
    }
   },
@@ -567,14 +653,11 @@
    },
    "learnPatch": {
     "docker-get-started": {
-     "tier": "recommended",
+     "tier": "optional",
      "use": "What is a container; Run your first container; Run a multi-container app with Compose (https://docs.docker.com/learn/content/run-a-multi-container-app-with-compose/)."
     },
     "missing-semester": {
      "use": "2026 lectures 'Packaging and Shipping Code' (dependencies and lockfiles, reproducibility, containers, configuration) and 'Code Quality' (formatting, linting, testing, coverage, pre-commit hooks, CI). Practise everything in one uv project with pytest, Ruff, logging, a pre-commit hook, a Compose file for Postgres and a CI workflow."
-    },
-    "pypa-packaging-projects": {
-     "use": "Configuring metadata (pyproject.toml) only. Skip building and uploading."
     },
     "py-tut": {
      "use": "Chapter 12 (Virtual Environments and Packages) for the venv concept under uv, the JSON part of chapter 7 and the iterators and generators sections of chapter 9 for the reading-advanced-Python topic"
@@ -589,6 +672,9 @@
      "Decorators and context managers",
      "Async basics",
      "Packaging with pyproject"
+    ],
+    "learn": [
+     "pypa-packaging-projects"
     ]
    },
    "add": {
@@ -699,6 +785,12 @@
       "id": "explainshell",
       "s": "Paste any shell command and see each part linked to the matching passage of its manual page."
      }
+    ],
+    "Pull requests": [
+     {
+      "id": "gh-about-prs",
+      "s": "The current pull-request flow"
+     }
     ]
    },
    "replace": {
@@ -718,16 +810,25 @@
        "id": "AI-03/branching-and-merging/worktrees-for-parallel-agent-sessions",
        "res": [
         {
-         "id": "pro-git"
+         "id": "git-worktree-docs",
+         "s": "Description and examples"
         }
        ]
       }
      ]
+    },
+    "Pull requests": {
+     "resNote": {
+      "pro-git": "Optional: Chapter 5 and 6.2 (2014 interface)"
+     }
     }
    },
    "learnPatch": {
     "missing-semester": {
      "use": "2026 lectures: Course Overview and Shell; Command-line Environment; Version Control and Git; Development Environment and Tools (skim)"
+    },
+    "pro-git": {
+     "use": "Chapters 2-3 (Git Basics; Git Branching including basic merge conflicts), and 7.3 and 7.7 for undoing work. Chapters 5 and 6.2 on contributing are optional: they show the 2014 GitHub interface."
     }
    }
   },
@@ -741,7 +842,7 @@
     ]
    },
    "set": {
-    "hours": 24,
+    "hours": 20,
     "exercise": "Have a coding agent write a module of about 300 lines that deduplicates fictional dealership leads (names, phone numbers, emails, branch) and merges their histories. Ask a study partner, or a second agent session whose output you do not read, to plant three bugs in a copy: for example an off-by-one, a wrong default and a swallowed exception. Without AI help, find and fix all three using tests and the debugger. Then write a review of the whole diff with a merge or no-merge verdict; you may use an AI reviewer, but you check each comment and the verdict is yours. The module under review is agent-written on purpose; the tests, debugging, fixes and review are yours, with no AI help.",
     "outcomes": [
      "Trace a request through an unfamiliar repository and explain the flow",
@@ -759,7 +860,7 @@
    },
    "learnPatch": {
     "missing-semester": {
-     "use": "2026 lectures: Debugging and Profiling (Debugging, Printf Debugging and Logging, Debuggers, AI for Debugging, Timing, CPU Profilers; skip strace, eBPF, sanitizers and Valgrind); Beyond the Code (the Reviewing section); Agentic Coding (What to watch out for) for reviewing AI-written code."
+     "use": "2026 lectures: Debugging and Profiling (Debugging, Printf Debugging and Logging, Debuggers, AI for Debugging; skip strace, eBPF, sanitizers and Valgrind); Beyond the Code (the Reviewing section); Agentic Coding (What to watch out for) for reviewing AI-written code."
     },
     "eng-review": {
      "use": "How To Do A Code Review (all pages, including What to look for: Design; Complexity, with over-engineering) and The CL Author's Guide"
@@ -771,6 +872,11 @@
       "res": "sentry-n-plus-one",
       "tier": "reference",
       "use": "Whole page"
+     },
+     {
+      "res": "python-tutor",
+      "tier": "visual",
+      "use": "Step through a short buggy function and watch the state go wrong: the same idea as a debugger, drawn."
      }
     ]
    },
@@ -779,6 +885,9 @@
      "dropRes": [
       "missing-semester"
      ]
+    },
+    "Profiling": {
+     "drop": true
     }
    },
    "treeRes": {
@@ -790,6 +899,12 @@
     "N+1 queries": [
      {
       "id": "sentry-n-plus-one"
+     }
+    ],
+    "Stepping and inspecting state": [
+     {
+      "id": "python-tutor",
+      "s": "The same idea as a debugger, drawn"
      }
     ]
    }
@@ -912,6 +1027,12 @@
       "id": "smudge-rate-limiting",
       "s": "Press 'Hit' to send requests and watch fixed window, sliding window and token bucket limiters allow or block them, with a playground at the end."
      }
+    ],
+    "OpenAPI": [
+     {
+      "id": "openapi-learn",
+      "s": "Structure of an OpenAPI Description"
+     }
     ]
    },
    "remove": {
@@ -928,7 +1049,7 @@
   },
   "AI-07": {
    "set": {
-    "hours": 12,
+    "hours": 8,
     "outcomes": [
      "Read an OpenAPI description and say what each endpoint accepts, returns and fails with",
      "Specify endpoints, validation rules and status codes for success, validation errors, conflicts and missing auth",
@@ -953,8 +1074,36 @@
    },
    "learnPatch": {
     "fastapi-tutorial": {
-     "use": "Tutorial from First Steps through Handling Errors (parameters, request body, validation, response model, status codes), then Dependencies, Security, SQL (Relational) Databases, Bigger Applications and Testing; Advanced User Guide: Settings and Environment Variables; skim Server-Sent Events, Background Tasks, Middleware and CORS"
+     "use": "Tutorial from First Steps through Handling Errors, then Testing. Skim Security, SQL (Relational) Databases and Bigger Applications only to recognise them in an agent's code."
     }
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "openapi-learn",
+      "tier": "recommended",
+      "use": "Structure of an OpenAPI Description; API Endpoints; Parameters and Payload; Describing API Security."
+     },
+     {
+      "res": "swagger-petstore",
+      "tier": "visual",
+      "use": "Expand endpoints of a real OpenAPI description, read schemas and response codes, and fire 'Try it out' requests."
+     }
+    ]
+   },
+   "treeRes": {
+    "OpenAPI schema": [
+     {
+      "id": "openapi-learn",
+      "s": "Structure of an OpenAPI Description"
+     }
+    ],
+    "Interactive docs": [
+     {
+      "id": "swagger-petstore",
+      "s": "A real OpenAPI page to explore"
+     }
+    ]
    }
   },
   "AI-08": {
@@ -1115,14 +1264,15 @@
      ]
     ]
    },
-   "learnPatch": {
-    "book-ddia": {
-     "use": "Chapter 3 (Data Models and Query Languages) and Chapter 4 (Storage and Retrieval)"
-    }
-   },
+   "learnPatch": {},
    "set": {
     "recommended": [
      "AI-07"
+    ]
+   },
+   "remove": {
+    "learn": [
+     "book-ddia"
     ]
    }
   },
@@ -1140,7 +1290,11 @@
    },
    "learnPatch": {
     "mckinney-pda3": {
-     "use": "Chapter 5 sections 5.1-5.2; chapter 7 sections 7.1-7.2; chapter 8 section 8.2; chapter 10 section 10.1; chapter 9 section 9.2 (Plotting with pandas and seaborn). Run the examples in a notebook (an agent may write them) and change one thing in each to see the effect. The rest of chapters 5-11 is optional."
+     "use": "Look up a chapter when an agent's pandas code confuses you.",
+     "tier": "reference"
+    },
+    "pandas10": {
+     "use": "Whole page as the quick reference once the tutorials are done"
     }
    },
    "add": {
@@ -1149,11 +1303,21 @@
       "res": "pandas-tutor",
       "tier": "visual",
       "use": "Paste a pandas chain (filter, merge, groupby) and see which rows move where, to check the agent's cleaning code"
+     },
+     {
+      "res": "pandas-getting-started",
+      "tier": "core",
+      "use": "All ten short illustrated tutorials, from reading tabular data to textual data."
      }
     ]
    },
    "treeEdit": {
     "Cleaning rules": {
+     "dropRes": [
+      "thinkstats-3e"
+     ]
+    },
+    "Exploratory data analysis": {
      "dropRes": [
       "thinkstats-3e"
      ]
@@ -1168,6 +1332,46 @@
     "Joins and combining": [
      {
       "id": "pandas-tutor"
+     },
+     {
+      "id": "pandas-getting-started",
+      "s": "How to combine data from multiple tables"
+     }
+    ],
+    "Loading and saving data": [
+     {
+      "id": "pandas-getting-started",
+      "s": "How to read and write tabular data"
+     }
+    ],
+    "Selection and filtering": [
+     {
+      "id": "pandas-getting-started",
+      "s": "How to select a subset of a DataFrame"
+     }
+    ],
+    "Group by and reshape": [
+     {
+      "id": "pandas-getting-started",
+      "s": "How to calculate summary statistics; how to reshape the layout of tables"
+     }
+    ],
+    "Dates and strings": [
+     {
+      "id": "pandas-getting-started",
+      "s": "How to handle time series data; how to manipulate textual data"
+     }
+    ],
+    "Charts": [
+     {
+      "id": "pandas-getting-started",
+      "s": "How to create plots in pandas"
+     }
+    ],
+    "Exploratory data analysis": [
+     {
+      "id": "pandas-getting-started",
+      "s": "How to calculate summary statistics"
      }
     ]
    }
@@ -1332,11 +1536,12 @@
      "tier": "recommended"
     },
     "dlai-ml-specialization": {
-     "tier": "core",
+     "tier": "recommended",
      "use": "Videos only, free with a free account: Course 1 week 3 ('Classification with logistic regression', 'Decision boundary', 'The problem of overfitting'), Course 2 week 3 ('Advice for applying machine learning', 'Error metrics for skewed datasets', 'Trading off precision and recall') and Course 2 week 4 ('Decision tree model', 'Tree ensembles', 'When to use decision trees')."
     },
     "stanford-cs229-2026": {
-     "use": "Lectures 2, 4 and 6 (Supervised Learning Setup; Exponential Family, GLMs Classification; Dataset Split, ML Advice), if you want the theory under the MOOC. Not required."
+     "use": "Lecture 6 (Dataset Split, ML Advice) only.",
+     "tier": "reference"
     }
    },
    "add": {
@@ -1360,6 +1565,11 @@
       "res": "sq-roc-auc",
       "tier": "recommended",
       "use": "Whole video"
+     },
+     {
+      "res": "google-mlcc",
+      "tier": "core",
+      "use": "Classification module (thresholds, confusion matrix, precision/recall, ROC-AUC) and the Datasets, generalization and overfitting module; do the interactive widgets, skip the programming exercises."
      }
     ]
    },
@@ -1494,6 +1704,24 @@
       "s": "Underfitting and overfitting"
      }
     ]
+   },
+   "treeEdit": {
+    "StandardScaler": {
+     "rename": "Scaling and encoding features",
+     "type": "concept"
+    },
+    "Encoding categoricals": {
+     "drop": true
+    },
+    "ColumnTransformer": {
+     "drop": true
+    },
+    "TunedThresholdClassifierCV": {
+     "drop": true
+    },
+    "HistGradientBoosting": {
+     "drop": true
+    }
    }
   },
   "AI-14": {
@@ -1518,7 +1746,7 @@
    },
    "learnPatch": {
     "dlai-deep-learning-specialization": {
-     "tier": "recommended",
+     "tier": "optional",
      "use": "Course 1 weeks 1-3 only for more depth than 3Blue1Brown; Course 2 week 1 ('Regularization', 'Dropout Regularization', 'Other Regularization Methods', 'Vanishing / Exploding Gradients', 'Weight Initialization for Deep Networks') and week 2 ('Gradient Descent with Momentum', 'Adam Optimization Algorithm'); Course 3 week 1 for ML strategy. No programming assignments. Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09)."
     },
     "3b1b-neural-networks": {
@@ -1544,14 +1772,14 @@
       "use": "Scroll-driven explainer where you build a network and watch neurons, activations and training on a toy dataset."
      },
      {
-      "res": "mlu-bias-variance",
-      "tier": "visual",
-      "use": "Change model complexity and watch bias, variance and test error move, with fitted curves redrawn live."
-     },
-     {
       "res": "google-mlcc",
       "tier": "core",
       "use": "Overfitting module: Interpreting loss curves (https://developers.google.com/machine-learning/crash-course/overfitting/interpreting-loss-curves)"
+     },
+     {
+      "res": "backprop-explainer",
+      "tier": "visual",
+      "use": "Fit a curve with a small network and watch backpropagation update each weight, step by step."
      }
     ],
     "tree": [
@@ -1692,6 +1920,37 @@
     },
     "Error analysis by hand": {
      "rename": "Reading misclassified examples (see EV-14)"
+    },
+    "Vectorisation with NumPy": {
+     "dropRes": [
+      "dlai-deep-learning-specialization"
+     ]
+    },
+    "Array shapes and dimensions": {
+     "dropRes": [
+      "dlai-deep-learning-specialization"
+     ]
+    },
+    "NumPy": {
+     "dropRes": [
+      "dlai-deep-learning-specialization"
+     ]
+    },
+    "Backpropagation": {
+     "dropRes": [
+      "cs224n-2024"
+     ]
+    },
+    "PyTorch": {
+     "dropRes": [
+      "karpathy-zero-to-hero"
+     ]
+    },
+    "Gradient checking": {
+     "drop": true
+    },
+    "Exponentially weighted averages": {
+     "drop": true
     }
    }
   },
@@ -1721,9 +1980,6 @@
     },
     "dlai-how-transformer-llms-work": {
      "use": "All 13 lessons and the quiz (bag-of-words, embeddings, attention, tokenisers, the transformer block, self-attention, recent improvements, Mixture of Experts). Current (updated Dec 2026) and decoder-only, unlike the 2021 Course 5 of the Deep Learning Specialization."
-    },
-    "stanford-cs336-2026": {
-     "use": "Stretch: Lecture 1 (Overview, Tokenization), Lecture 3 (Architectures) and Lecture 15 (Mid/Post-Training). Watch for understanding; building a model is out of scope."
     }
    },
    "add": {
@@ -1740,7 +1996,7 @@
      },
      {
       "res": "dlai-deep-learning-specialization",
-      "tier": "optional",
+      "tier": "reference",
       "use": "Course 5 week 1 (the first five RNN videos) and week 2 (Word Embeddings), for the earlier-architectures topic. Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09)."
      }
     ]
@@ -1842,11 +2098,35 @@
       "s": "Scores to probabilities"
      }
     ]
+   },
+   "remove": {
+    "learn": [
+     "stanford-cs336-2026",
+     "dlai-attention-pytorch"
+    ]
+   },
+   "treeEdit": {
+    "Pretraining": {
+     "dropRes": [
+      "stanford-cs336-2026"
+     ]
+    },
+    "Attention": {
+     "dropRes": [
+      "dlai-attention-pytorch"
+     ]
+    },
+    "pipeline()": {
+     "drop": true
+    },
+    "AutoTokenizer and AutoModel": {
+     "drop": true
+    }
    }
   },
   "AI-17": {
    "set": {
-    "hours": 24,
+    "hours": 16,
     "summary": "How generation behaves: why sampled outputs vary, context windows, hallucination, reasoning models and effort settings, model families, open and closed models, quantisation and distillation, and how to steer outputs now that Claude API version 2026-10-21 rejects sampling parameters."
    },
    "replace": {
@@ -1887,6 +2167,9 @@
     },
     "ant-thinking-effort": {
      "use": "Effort levels (low to max; the default differs by model), cost control (max_tokens caps thinking plus answer) and pricing (thinking is billed as output; read usage.output_tokens_details.thinking_tokens). Thinking is adaptive on current models; budget_tokens is legacy."
+    },
+    "dlai-transformers-in-practice": {
+     "use": "Module 1, plus the quantisation and KV-cache lessons of Module 3; skip flash attention and speculative decoding."
     }
    },
    "treeRes": {
@@ -1962,6 +2245,12 @@
       "id": "pair-fill-in-the-blank",
       "s": "Edit fill-in-the-blank sentences and see the model's ranked predictions shift, revealing learned associations and bias."
      }
+    ],
+    "Counting tokens": [
+     {
+      "id": "claude-token-counting",
+      "s": "Count a request's tokens before sending it"
+     }
     ]
    },
    "treeEdit": {
@@ -1983,6 +2272,18 @@
      "dropRes": [
       "hf-tokenizer-playground"
      ]
+    },
+    "Quantise on load vs pre-quantised": {
+     "drop": true
+    },
+    "GGUF": {
+     "drop": true
+    },
+    "LM Studio": {
+     "drop": true
+    },
+    "llama.cpp": {
+     "drop": true
     }
    }
   },
@@ -2027,6 +2328,22 @@
       "id": "nb-lora",
       "s": "Slide the LoRA rank and see how well a low-rank update approximates a full one, then compare trainable parameters and memory for full fine-tuning, LoRA and QLoRA at 1B, 7B and 70B."
      }
+    ],
+    "Labelled comparison sets": [
+     {
+      "id": "openai-evaluation-best-practices",
+      "s": "Designing eval sets from your own data"
+     },
+     {
+      "id": "anthropic-academy-intro-evals",
+      "s": "Lesson 2 Build a minimum viable eval"
+     }
+    ],
+    "Fine-tuning for behaviour and format": [
+     {
+      "id": "oai-model-optimization",
+      "s": "When fine-tuning fits, and which method"
+     }
     ]
    },
    "learnPatch": {
@@ -2037,7 +2354,11 @@
      "use": "Per-model input, cached input and output rates, and Batch (owned by PM-14)"
     },
     "book-ai-engineering": {
-     "use": "Chapter 4, the Model Selection section (from p. 179), and Chapter 7, When to Finetune (pp. 311-332, including Finetuning and RAG)"
+     "use": "Chapter 4, the Model Selection section (from p. 179), and Chapter 7, When to Finetune (pp. 311-332, including Finetuning and RAG)",
+     "tier": "reference"
+    },
+    "dlai-generative-ai-with-llms": {
+     "tier": "optional"
     }
    },
    "treeEdit": {
@@ -2071,7 +2392,22 @@
        ]
       }
      ]
+    },
+    "Labelled comparison sets": {
+     "dropRes": [
+      "book-ai-engineering"
+     ]
+    },
+    "Prompting, RAG or fine-tuning": {
+     "dropRes": [
+      "dlai-finetuning-llms"
+     ]
     }
+   },
+   "remove": {
+    "learn": [
+     "dlai-finetuning-llms"
+    ]
    }
   },
   "AI-19": {
@@ -2196,6 +2532,12 @@
      {
       "id": "streamlit-community-cloud"
      }
+    ],
+    "Guardrails": [
+     {
+      "id": "dlai-safe-and-reliable-ai-via-guardrails",
+      "s": "What input, PII, topic and hallucination guards do"
+     }
     ]
    },
    "learnPatch": {
@@ -2205,6 +2547,9 @@
     },
     "anthropic-academy-claude-api": {
      "use": "Sections \"Accessing Claude with the API\", \"Tool use\" and \"Features of Claude\": the same course as AI-19, so you take one course end to end. Skip the code in the Temperature lesson: on API version 2026-10-21 temperature returns a 400 error (see AI-17)."
+    },
+    "dlai-pydantic-for-llm-workflows": {
+     "tier": "optional"
     }
    },
    "treeEdit": {
@@ -2213,7 +2558,37 @@
     },
     "Model parameters": {
      "rename": "Model parameters (no sampling parameters on API 2026-10-21)"
+    },
+    "Guardrails": {
+     "dropRes": [
+      "dlai-building-systems-chatgpt"
+     ]
+    },
+    "Testing LLM apps": {
+     "rename": "Acceptance tests you specify",
+     "type": "practice",
+     "kids": [
+      {
+       "t": "Failure cases to specify (timeouts, rate limits, bad output)",
+       "type": "concept",
+       "id": "AI-20/testing-llm-apps/failure-cases-to-specify-timeouts-rate-limits-bad-output"
+      }
+     ],
+     "resNote": {
+      "pytest-docs": "Get Started only: enough to read what the agent's tests assert"
+     }
+    },
+    "Mocking providers": {
+     "drop": true
+    },
+    "Simulating timeouts and 429s": {
+     "drop": true
     }
+   },
+   "remove": {
+    "learn": [
+     "dlai-building-systems-chatgpt"
+    ]
    }
   },
   "AI-21": {
@@ -2317,6 +2692,28 @@
       "id": "sq-cosine-similarity",
       "s": "The measure itself"
      }
+    ],
+    "MTEB leaderboard": [
+     {
+      "id": "mteb-leaderboard",
+      "s": "Filter by retrieval task and language"
+     }
+    ],
+    "Provider embedding APIs": [
+     {
+      "id": "claude-embeddings",
+      "s": "Choosing an embedding provider"
+     },
+     {
+      "id": "oai-embeddings",
+      "s": "Embedding models and dimensions"
+     }
+    ],
+    "Hybrid search": [
+     {
+      "id": "gcp-vector-search-demo",
+      "s": "Run one query as dense, sparse and hybrid, move the RRF alpha, toggle reranking and read per-stage latency"
+     }
     ]
    },
    "learnPatch": {
@@ -2326,6 +2723,27 @@
     "pg-textsearch-intro": {
      "use": "Whole page, for a Postgres keyword baseline next to the BM25 search your coding agent builds (Postgres ranking is not BM25)"
     }
+   },
+   "treeEdit": {
+    "Learned sparse (SPLADE)": {
+     "drop": true
+    },
+    "Embedding quantisation": {
+     "drop": true
+    },
+    "LSH": {
+     "drop": true
+    },
+    "Vector indexes": {
+     "resNote": {
+      "pc-indexes": "Flat, HNSW and IVF compared"
+     }
+    }
+   },
+   "remove": {
+    "learn": [
+     "pc-indexes"
+    ]
    }
   },
   "AI-22": {
@@ -2385,6 +2803,18 @@
     "LLM08 Vector and Embedding Weaknesses": [
      {
       "id": "owasp-llm09-2026"
+     }
+    ],
+    "Hybrid retrieval": [
+     {
+      "id": "gcp-vector-search-demo",
+      "s": "Run one query as dense, sparse and hybrid and toggle reranking"
+     }
+    ],
+    "LangChain": [
+     {
+      "id": "langchain-rag",
+      "s": "How a framework assembles retrieval"
      }
     ]
    },
@@ -2484,6 +2914,42 @@
       "id": "ud-mcp-architecture",
       "s": "Pick a scenario (successful lookup, permission denied, tool error, unknown tool) and step a 3D host-to-server diagram one message at a time."
      }
+    ],
+    "Claude Agent SDK": [
+     {
+      "id": "claude-agent-sdk",
+      "s": "Overview"
+     }
+    ],
+    "OpenAI Agents SDK": [
+     {
+      "id": "openai-agents-sdk",
+      "s": "Agents, tools, handoffs and guardrails"
+     }
+    ],
+    "LangGraph": [
+     {
+      "id": "langgraph-docs",
+      "s": "Overview"
+     }
+    ],
+    "Agents vs workflows": [
+     {
+      "id": "oai-practical-guide-agents",
+      "s": "When to build an agent"
+     }
+    ],
+    "When not to build an agent": [
+     {
+      "id": "oai-practical-guide-agents",
+      "s": "When to build an agent, and when not to"
+     }
+    ],
+    "Agent frameworks": [
+     {
+      "id": "oai-agents-guide",
+      "s": "OpenAI's agent building blocks side by side"
+     }
     ]
    },
    "learnPatch": {
@@ -2496,6 +2962,9 @@
      "dropRes": [
       "ud-mcp-architecture"
      ]
+    },
+    "SQLite persistence": {
+     "drop": true
     }
    }
   },
@@ -2597,6 +3066,41 @@
       "res": "ms-obo",
       "tier": "reference",
       "use": "The protocol diagram only, as a picture of a middle tier acting for the signed-in user"
+     },
+     {
+      "res": "anthropic-academy-mcp-intro",
+      "tier": "recommended",
+      "use": "All lessons, as the guided first build from the protocol's creator, taken before the docs."
+     }
+    ],
+    "tree": [
+     {
+      "t": "MCP extensions",
+      "type": "concept",
+      "id": "AI-26/mcp-extensions",
+      "res": [
+       {
+        "id": "mcp-extensions",
+        "s": "Overview and status of each extension"
+       }
+      ],
+      "kids": [
+       {
+        "t": "MCP Apps (interactive UI inside chat)",
+        "type": "concept",
+        "id": "AI-26/mcp-extensions/mcp-apps-interactive-ui-inside-chat"
+       },
+       {
+        "t": "Enterprise-Managed Authorization",
+        "type": "concept",
+        "id": "AI-26/mcp-extensions/enterprise-managed-authorization"
+       },
+       {
+        "t": "Tasks for long-running work (beta)",
+        "type": "concept",
+        "id": "AI-26/mcp-extensions/tasks-for-long-running-work-beta"
+       }
+      ]
      }
     ]
    },
@@ -2625,6 +3129,40 @@
      {
       "id": "mcp-explained",
       "s": "Step through every JSON-RPC message between host, client and server (initialise, list tools, call, notifications), with network and sequence views, a spec time machine and a Break it section on tool poisoning."
+     }
+    ],
+    "MCP Inspector": [
+     {
+      "id": "mcp-inspector",
+      "s": "Web client: connect to a server and watch tools/list and tools/call"
+     }
+    ],
+    "A2A versus MCP": [
+     {
+      "id": "a2a-and-mcp",
+      "s": "When A2A or MCP applies"
+     },
+     {
+      "id": "dlai-a2a",
+      "s": "Optional build"
+     }
+    ],
+    "Agent cards": [
+     {
+      "id": "a2a-key-concepts",
+      "s": "Agent cards"
+     }
+    ],
+    "Tasks and lifecycle": [
+     {
+      "id": "a2a-key-concepts",
+      "s": "Tasks and their states"
+     }
+    ],
+    "Hosts, clients and servers": [
+     {
+      "id": "hf-mcp-course",
+      "s": "Unit 1 architecture only; predates the 2026-07-28 spec (stateless)"
      }
     ]
    },
@@ -2676,6 +3214,25 @@
     },
     "act and may_act claims": {
      "drop": true
+    },
+    "A2A versus MCP": {
+     "dropRes": [
+      "dlai-a2a"
+     ]
+    },
+    "Transports": {
+     "kids": [
+      {
+       "t": "HTTP+SSE transport (deprecated)",
+       "type": "standard",
+       "id": "AI-26/mcp-architecture/transports/http-sse-transport-deprecated"
+      }
+     ]
+    }
+   },
+   "learnPatch": {
+    "dlai-mcp-anthropic": {
+     "tier": "optional"
     }
    }
   },
@@ -2871,6 +3428,21 @@
        ]
       }
      ]
+    },
+    "Data versioning (DVC)": {
+     "drop": true
+    },
+    "Model registry": {
+     "drop": true
+    },
+    "MLOps principles": {
+     "kids": [
+      {
+       "t": "Classic MLOps awareness (data versioning, model registry)",
+       "type": "concept",
+       "id": "AI-28/mlops-principles/classic-mlops-awareness-data-versioning-model-registry"
+      }
+     ]
     }
    }
   },
@@ -2984,6 +3556,10 @@
        ]
       }
      ]
+    },
+    "Locust or k6": {
+     "rename": "What a load test tells you",
+     "type": "concept"
     }
    }
   },
@@ -3042,6 +3618,12 @@
      {
       "id": "nb-lora",
       "s": "Slide the LoRA rank and see how well a low-rank update approximates a full one, then compare trainable parameters and memory for full fine-tuning, LoRA and QLoRA at 1B, 7B and 70B."
+     }
+    ],
+    "Computer-use agents": [
+     {
+      "id": "claude-computer-use",
+      "s": "The screenshot-action loop, limits and security"
      }
     ]
    },
@@ -3285,7 +3867,7 @@
    "learnPatch": {
     "openintro-stats": {
      "use": "Chapters 1 (introduction to data), 2 (summarising data), 5 (foundations for inference) and 6 (inference for categorical data), plus sections 3.2 (conditional probability) and 3.4 (random variables and expected value). Skip the rest; later competencies point back to chapters 7 and 8 when they need them.",
-     "tier": "recommended"
+     "tier": "reference"
     },
     "thinkstats-3e": {
      "tier": "optional"
@@ -3299,6 +3881,23 @@
     },
     "dlai-math-for-ml": {
      "use": "Course 3 (Probability and Statistics), only these lessons: the interactive tools for mean, median and standard deviation and for confidence intervals, Type I and Type II errors, Power of a Test, and ML Application: A/B Testing. Videos free with a free account."
+    }
+   },
+   "treeEdit": {
+    "Describing data": {
+     "dropRes": [
+      "thinkstats-3e"
+     ]
+    },
+    "Bootstrap and simulation": {
+     "dropRes": [
+      "thinkstats-3e"
+     ]
+    },
+    "Hypothesis tests": {
+     "dropRes": [
+      "thinkstats-3e"
+     ]
     }
    }
   },
@@ -3317,6 +3916,11 @@
       "res": "honeycomb-sandbox",
       "tier": "visual",
       "use": "Guided tours in a live observability tool: investigate a slow checkout with traces, a service map and BubbleUp, using real sample telemetry."
+     },
+     {
+      "res": "otel-python-getting-started",
+      "tier": "optional",
+      "use": "Only if you want to see manual instrumentation; a coding agent adds it in your exercise."
      }
     ]
    },
@@ -3337,6 +3941,16 @@
      {
       "id": "honeycomb-sandbox",
       "s": "Guided tours in a live observability tool: investigate a slow checkout with traces, a service map and BubbleUp, using real sample telemetry."
+     },
+     {
+      "id": "sre-monitoring",
+      "s": "The whole chapter: golden signals and alerting"
+     }
+    ],
+    "OpenTelemetry": [
+     {
+      "id": "otel-python-getting-started",
+      "s": "Optional: what manual instrumentation looks like"
      }
     ]
    },
@@ -3358,7 +3972,8 @@
     "prereqs": [
      "AI-01"
     ],
-    "recommended": []
+    "recommended": [],
+    "hours": 14
    },
    "remove": {
     "learn": [
@@ -3370,6 +3985,27 @@
      "dropRes": [
       "quickstart-langsmith-essentials"
      ]
+    },
+    "OpenTelemetry": {
+     "resNote": {
+      "opentelemetry-docs": "Concepts: what OpenTelemetry standardises"
+     }
+    },
+    "Monitoring and alerting": {
+     "dropRes": [
+      "sre-book"
+     ]
+    }
+   },
+   "learnPatch": {
+    "opentelemetry-docs": {
+     "use": "Concepts only: Observability Primer, Signals (traces, metrics, logs), Context Propagation, Sampling."
+    },
+    "langfuse-get-started": {
+     "tier": "core"
+    },
+    "opentelemetry-genai-semconv": {
+     "use": "Skim the GenAI span attributes, agent spans and events (opt-in prompt and completion capture) in the repository when you decide what each LLM span records. Status: Development; attribute names may still change."
     }
    }
   },
@@ -3391,6 +4027,9 @@
     },
     "statsig-perspectives": {
      "use": "Whole article. Vendor content."
+    },
+    "kohavi-book": {
+     "tier": "reference"
     }
    },
    "add": {
@@ -3468,6 +4107,12 @@
       "id": "lenny-kohavi-ab",
       "s": "Kohavi on the checks that catch broken tests"
      }
+    ],
+    "Ratio metrics": [
+     {
+      "id": "udacity-ab-testing",
+      "s": "Lesson 3: variability of ratio metrics"
+     }
     ]
    },
    "set": {
@@ -3480,23 +4125,50 @@
     },
     "Sample size and power": {
      "dedupe": true
+    },
+    "Non-random designs": {
+     "dropRes": [
+      "facure-causal-inference"
+     ]
+    },
+    "Ratio metrics": {
+     "dropRes": [
+      "paper-delta-method"
+     ]
+    },
+    "Delta method": {
+     "drop": true
     }
+   },
+   "remove": {
+    "learn": [
+     "facure-causal-inference",
+     "paper-delta-method"
+    ]
    }
   },
   "EV-02": {
    "set": {
-    "hours": 22,
-    "exercise": "Take two prompt versions of your P2 dealer-group knowledge assistant and run each over your golden set five times. Have a coding agent write a Python notebook from your spec that computes per-version pass rates with Wilson and bootstrap intervals, a paired difference with standard errors clustered by source document, plus the pass rate for each dealer group reported as its own slice (two groups are too few clusters to cluster on) with slice comparisons corrected for multiple comparisons (Holm), pass@1, pass@5 and pass^5, and a power calculation for the set size needed to detect a three-point difference. Write a half-page verdict on whether version B is better, in words a sales manager could follow.",
+    "hours": 14,
+    "exercise": "Take two prompt versions of your P2 dealer-group knowledge assistant and run each over your golden set five times. Have a coding agent write a Python notebook from your spec that computes per-version pass rates with Wilson and bootstrap intervals, a paired difference, the pass rate for each dealer group reported as its own slice, pass@1, pass@5 and pass^5, and a power calculation for the set size needed to detect a three-point difference. Write a half-page verdict on whether version B is better, with a note on which slice differences could be chance given how many you compared, in words a sales manager could follow.",
     "recommended": [
      "EV-04"
     ],
     "criteria": [
      "Every reported rate has an interval and the method is named",
-     "The paired, clustered analysis is shown next to a naive unpaired one, and the difference in width is explained",
+     "The paired difference has its own interval, and the verdict says in one sentence why pairing narrows it",
      "pass^5 is reported and its meaning for a user who asks the same question repeatedly is stated in one sentence",
      "The power calculation gives a concrete set size and the verdict says whether the current set is large enough",
      "A clean rerun of the notebook from the stored run logs reproduces every number, and the rerun output is saved next to the original",
-     "Slice comparisons are corrected for multiple comparisons, with the method named"
+     "The verdict says which slice differences could be chance, given the number of comparisons"
+    ],
+    "summary": "Putting uncertainty on evaluation results: intervals on pass rates, run-to-run variance, paired comparisons, why related items widen intervals, power and sample size, and reliability metrics such as pass@k and pass^k.",
+    "outcomes": [
+     "Compute a Wilson or bootstrap confidence interval for a pass rate and explain why the normal approximation fails near 0 or 1",
+     "Compare two systems on the same items with a paired analysis, and explain why related items and repeated runs widen intervals",
+     "Measure run-to-run variance by repeating trials and report pass@k and pass^k, explaining which one a production user experiences",
+     "Run a power analysis to choose the size of an eval set for a minimum detectable difference, and say which slice differences could be chance given how many were compared",
+     "Write a results table that a non-statistician reads correctly"
     ]
    },
    "add": {
@@ -3520,6 +4192,11 @@
       "res": "evanmiller-wilson",
       "tier": "recommended",
       "use": "The whole article: why the Wilson interval is the right one for pass rates near 0 or 100%."
+     },
+     {
+      "res": "rpsychologist-confidence-intervals",
+      "tier": "visual",
+      "use": "Draw repeated samples and watch how often the interval covers the true value; drag the sample size."
      }
     ]
    },
@@ -3542,18 +4219,30 @@
      {
       "id": "evanmiller-wilson",
       "s": "The Wilson interval"
+     },
+     {
+      "id": "rpsychologist-confidence-intervals",
+      "s": "Watch how often repeated intervals cover the true value"
      }
     ],
     "Uncertainty in eval scores": [
      {
       "id": "seeing-theory",
       "s": "Six chapters of draggable, animated models: flip coins and roll dice to watch the law of large numbers, sample from distributions to see the central limit theorem form, build confidence intervals, update a Bayesian prior and fit a regression line."
+     },
+     {
+      "id": "anthropic-stat-evals",
+      "s": "Questions that share a passage are not independent; report standard errors"
      }
     ],
     "Power and sample size": [
      {
       "id": "rpsychologist-power-significance",
       "s": "Drag the effect size, sample size and alpha sliders and watch the null and alternative distributions, power, Type I and Type II errors update together."
+     },
+     {
+      "id": "evanmiller-sample-size",
+      "s": "Set the minimum detectable difference and read off the set size"
      }
     ],
     "Clustered standard errors": [
@@ -3567,24 +4256,99 @@
       "id": "anthropic-stat-evals",
       "s": "Analyse paired differences"
      }
+    ],
+    "Multiple comparisons": [
+     {
+      "id": "evanmiller-ab-peeking",
+      "s": "Why many looks or many slices produce false positives"
+     }
     ]
    },
    "learnPatch": {
     "paper-error-bars-evals": {
      "tier": "reference",
-     "use": "The formulas behind the Anthropic post, for when a coding agent implements clustered errors or a power calculation and you check its approach."
+     "use": "The formulas behind the Anthropic post, for when a coding agent implements a power calculation or paired comparison and you check its approach."
     }
    },
    "remove": {
     "tree": [
      "Hypothesis testing"
     ]
+   },
+   "treeEdit": {
+    "Python statistics stack": {
+     "drop": true
+    },
+    "Intra-cluster correlation": {
+     "drop": true
+    },
+    "Design effect": {
+     "drop": true
+    },
+    "Cluster bootstrap": {
+     "drop": true
+    },
+    "Paired bootstrap": {
+     "drop": true
+    },
+    "Number of resamples": {
+     "drop": true
+    },
+    "Family-wise error rate": {
+     "drop": true
+    },
+    "Bonferroni correction": {
+     "drop": true
+    },
+    "False discovery rate": {
+     "drop": true
+    },
+    "Slice-level comparisons": {
+     "drop": true
+    },
+    "Clustered standard errors": {
+     "rename": "Related items and repeated runs widen intervals"
+    },
+    "Bootstrap": {
+     "dropRes": [
+      "thinkstats-3e"
+     ]
+    },
+    "Uncertainty in eval scores": {
+     "dropRes": [
+      "openintro-stats"
+     ]
+    },
+    "Intervals for pass rates": {
+     "dropRes": [
+      "openintro-stats"
+     ]
+    },
+    "Paired comparisons": {
+     "dropRes": [
+      "openintro-stats"
+     ]
+    },
+    "Multiple comparisons": {
+     "dropRes": [
+      "openintro-stats"
+     ]
+    }
    }
   },
   "EV-04": {
    "set": {
-    "hours": 34,
-    "exercise": "Build the P2 golden set: at least 60 questions over your fictional dealer group's policies, service FAQs and product guides, sampled along four dimensions (user role, dealer group, question type, difficulty), with expected sources and a 20 percent private holdout. Draw at least ten cases from traced runs of the P2 prototype, redacting names, phone numbers and deal figures or replacing them with synthetic substitutes, and write who may see the raw traces. Write a datasheet (provenance, owner, licence, known gaps), version it with hashes, and run an overfitting check by testing paraphrased and verbatim versions of 15 items (on your own fictional set this detects prompt tuning to the exact wording; true training-data contamination only applies to public benchmarks). Plant two deliberately gameable cases and show your graders catch or miss them. Score the set against the BetterBench checklist and write a half-page note on one benchmark-integrity case (SWE-bench Verified or the Leaderboard Illusion) and what it means for reading vendor claims. A coding agent may write the hashing, holdout and overlap-check code from your spec; you check its output on five pairs by hand."
+    "hours": 20,
+    "exercise": "Build the P2 golden set: at least 60 questions over your fictional dealer group's policies, service FAQs and product guides, sampled along four dimensions (user role, dealer group, question type, difficulty), with expected sources and a 20 percent private holdout. Draw at least ten cases from traced runs of the P2 prototype, redacting names, phone numbers and deal figures or replacing them with synthetic substitutes, and write who may see the raw traces. Write a datasheet (provenance, owner, licence, known gaps), version it with hashes, and run an overfitting check by testing paraphrased and verbatim versions of 15 items (on your own fictional set this detects prompt tuning to the exact wording; true training-data contamination only applies to public benchmarks). Plant two deliberately gameable cases and show your graders catch or miss them. Score the set against the BetterBench checklist and write a half-page note on one benchmark-integrity case (SWE-bench Verified or the Leaderboard Illusion) and what it means for reading vendor claims. A coding agent may write the hashing, holdout and overlap-check code from your spec; you check its output on five pairs by hand.",
+    "title": "Evaluation datasets and benchmark integrity",
+    "outcomes": [
+     "Build a golden set by sampling real or realistic traffic and production traces along defined dimensions, then add targeted synthetic cases where traffic is thin",
+     "Handle sensitive data in eval sets and traces with redaction, synthetic substitutes and written access rules",
+     "Version datasets with content hashes, a changelog and a datasheet that records provenance, owner and licence",
+     "Keep a private holdout and detect overfitting or leakage with paraphrase tests and overlap checks",
+     "Spot saturation and grader gaming (reward hacking), retire or harden cases, and explain how public benchmarks and leaderboards have misled",
+     "Run a refresh process that turns production failures into new cases"
+    ]
    },
    "add": {
     "learn": [
@@ -3594,14 +4358,14 @@
       "use": "Label and sort a set of shapes yourself and see how classification choices bake a worldview into a dataset."
      },
      {
-      "res": "pair-data-leak",
-      "tier": "visual",
-      "use": "Toggle individual training points in and out and watch how a model memorises outliers, then see differential privacy limit the leak."
-     },
-     {
       "res": "openai-swebench-verified",
       "tier": "reference",
       "use": "The audit and contamination findings, as the second benchmark-integrity case for your note"
+     },
+     {
+      "res": "mlu-train-test-validation",
+      "tier": "visual",
+      "use": "See why a holdout nobody tunes on keeps scores honest."
      }
     ]
    },
@@ -3622,17 +4386,37 @@
      {
       "id": "openai-swebench-verified"
      }
+    ],
+    "Holdouts and leakage": [
+     {
+      "id": "mlu-train-test-validation",
+      "s": "Why a holdout nobody tunes on keeps scores honest"
+     }
     ]
    },
    "learnPatch": {
     "dlai-eval-agentic-apps": {
      "use": "Spine course, Module 2 lessons Analyze and Label Failures, Build a Test Set You Can Trust and Build the Northwind Benchmark, plus Lab 1 Build the Northwind Benchmark (40 min). Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09)."
     }
+   },
+   "treeEdit": {
+    "N-gram overlap checks": {
+     "drop": true
+    },
+    "Canary strings": {
+     "drop": true
+    },
+    "Immutable snapshots": {
+     "drop": true
+    },
+    "Content hashes": {
+     "rename": "Version every dataset"
+    }
    }
   },
   "EV-08": {
    "set": {
-    "hours": 34
+    "hours": 22
    },
    "replace": {
     "exercise": [
@@ -3667,12 +4451,33 @@
      {
       "id": "arena-ai",
       "s": "Compare model answers side by side, vote for the better one, and browse the crowd-sourced Elo-style leaderboard."
+     },
+     {
+      "id": "langchain-academy-improving-agents-evals",
+      "s": "1.5 LLM-as-Judge; 2.1 Pairwise Evals"
+     }
+    ],
+    "Promptfoo llm-rubric": [
+     {
+      "id": "promptfoo-model-graded",
+      "s": "llm-rubric and other model-graded assertions"
      }
     ]
    },
    "learnPatch": {
     "dlai-eval-agentic-apps": {
      "use": "Spine course, Module 3 (all lessons: Building Code Evaluators, Using an LLM Judge, Writing a Custom Rubric, Validating LLM Judges, Applying Evaluators to Northwind) and Lab 1 Build Evaluators You Can Trust (40 min). Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09)."
+    },
+    "paper-ares": {
+     "tier": "reference"
+    }
+   },
+   "treeEdit": {
+    "Small classifier judges": {
+     "drop": true
+    },
+    "Critique models": {
+     "drop": true
     }
    }
   },
@@ -3696,12 +4501,21 @@
      "dropRes": [
       "owasp-llm08"
      ]
+    },
+    "Judge-based RAG scoring": {
+     "drop": true
     }
    },
    "treeRes": {
     "Access-control tests": [
      {
       "id": "owasp-llm09-2026"
+     }
+    ],
+    "Promptfoo": [
+     {
+      "id": "promptfoo-rag-guide",
+      "s": "Testing retrieval and generation separately"
      }
     ]
    }
@@ -3722,36 +4536,119 @@
     "dlai-eval-agentic-apps": {
      "use": "Spine course, Module 4 (all lessons: Evaluating the Work Behind a Response, Evaluating Actions and Tool Calls, Evaluating Trajectories, Evaluating Across Conversation Turns, Verifying Task Outcomes, Interpreting Evaluation Results Together) and Lab 1 Evaluate What the Agent Does (40 min). Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09)."
     }
+   },
+   "add": {
+    "learn": [
+     {
+      "res": "langchain-academy-improving-agents-evals",
+      "tier": "optional",
+      "use": "Module 1 Eval Fundamentals and 2.2 Trajectories (on LangSmith; transfer the ideas)"
+     }
+    ]
+   },
+   "treeRes": {
+    "Trajectory evaluation": [
+     {
+      "id": "langchain-academy-improving-agents-evals",
+      "s": "2.2 Trajectories"
+     }
+    ],
+    "Tool-call accuracy": [
+     {
+      "id": "ragas-agent-metrics",
+      "s": "Tool call accuracy; agent goal accuracy"
+     }
+    ]
    }
   },
   "EV-13": {
    "set": {
-    "hours": 32,
+    "hours": 16,
     "criteria": [
      "A fresh clone runs the full evaluation with one documented command",
      "Every run records model, prompt, dataset, grader and harness versions",
      "A deliberately degraded prompt fails CI, and the failing report shows why",
      "The report shows candidate vs baseline with intervals, run cost and run time",
      "The suite health review reports all five measures with the action taken for each, and the build-versus-buy note compares at least two options on cost, data handling, lock-in, vendor ownership and independence from your model provider, and team skills with a recommendation"
-    ]
-   },
-   "replace": {
-    "exercise": [
-     [
-      "Write the harness configuration, graders, statistics and CI workflow yourself; use a coding agent only to look up documentation.",
-      "Specify the harness, graders, thresholds and CI gate yourself; a coding agent may write the configuration and workflow, and you review every change."
-     ]
-    ]
+    ],
+    "title": "Evaluation operations and release gates",
+    "summary": "Running evaluations as an operating gate: one harness with versioned configuration, datasets, prompts and models, regression runs in CI with thresholds you set, readable reports, suite health reviews and a build-versus-buy view of eval tooling. Engineers build the harness; you own the gate.",
+    "outcomes": [
+     "Specify a harness in one tool (Promptfoo) that runs code graders, a judge and stored human labels against a versioned dataset, have a coding agent build it, and say when a research-grade harness such as Inspect is the better choice",
+     "Pin and record model, prompt, dataset, grader and harness versions for every run so any result can be reproduced",
+     "Set the CI regression gate: which suite runs on which change, the thresholds that fail the build, and the run cost and time within a budget",
+     "Produce a run report that compares the candidate with the baseline, with intervals",
+     "Run an eval suite health review (saturation, coverage, false-alarm rate, grader drift, cost) and make a build-versus-buy case for eval tooling"
+    ],
+    "exercise": "Specify the P4 harness and have a coding agent build it. One command must evaluate a new prompt or model version of P2 or of the commitment extractor against the current dataset version with your code graders, the calibrated judge from EV-08 and the stored human labels from EV-05, then write a comparison report. Add a CI workflow that runs the regression suite on every pull request and fails on threshold breaches. Finish with a suite health review (saturated cases, coverage against the EV-03 plan, false alarms over the last ten runs, grader drift, cost per run) and a one-page build-versus-buy note comparing your Promptfoo setup with one hosted platform such as Langfuse, LangSmith, Braintrust or Phoenix. Specify the harness, graders, thresholds and CI gate yourself; a coding agent may write the configuration and workflow, and you review every change."
    },
    "add": {
     "prereqs": [
      "EV-05"
+    ],
+    "learn": [
+     {
+      "res": "langchain-academy-intro-langsmith",
+      "tier": "optional",
+      "use": "Module 2 Testing and Evaluation (datasets, evaluators, experiments, pairwise), as the hosted comparison for your build-versus-buy note"
+     }
     ]
    },
    "learnPatch": {
     "dlai-eval-agentic-apps": {
      "use": "Spine course, Module 5 lessons Planning an Improvement Test, Comparing Versions and Assessing Tradeoffs, Choosing Where to Intervene and Refining a Change After a Regression, plus the Module 5 lab. Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09)."
     }
+   },
+   "treeEdit": {
+    "Reproducible environments": {
+     "rename": "Reproducible runs",
+     "type": "concept"
+    },
+    "Seeds and temperature": {
+     "drop": true
+    },
+    "Pinned dependencies": {
+     "drop": true
+    },
+    "Cached model responses": {
+     "drop": true
+    },
+    "Containers": {
+     "drop": true
+    },
+    "Back-to-back testing": {
+     "drop": true
+    },
+    "Statistical testing": {
+     "drop": true
+    },
+    "Regression suites in CI": {
+     "dropRes": [
+      "github-actions-python"
+     ]
+    },
+    "Eval tooling build vs buy": {
+     "dropRes": [
+      "langsmith-engine"
+     ]
+    }
+   },
+   "remove": {
+    "learn": [
+     "langsmith-engine"
+    ]
+   },
+   "treeRes": {
+    "Eval tooling build vs buy": [
+     {
+      "id": "langchain-academy-intro-langsmith",
+      "s": "Module 2 Testing and Evaluation, as one hosted option"
+     },
+     {
+      "id": "promptfoo-docs",
+      "s": "OpenAI shut down its hosted Evals API, dashboard and graders on 30 Nov 2026 and now points users to Promptfoo: a live lock-in case for your note"
+     }
+    ]
    }
   },
   "EV-14": {
@@ -3782,6 +4679,11 @@
       "s": "Answer questions about a planned AI feature and get a generated list of likely human-AI failure scenarios to test and share with the team."
      }
     ]
+   },
+   "treeEdit": {
+    "Tracing standards": {
+     "drop": true
+    }
    }
   },
   "EV-15": {
@@ -3803,6 +4705,11 @@
       "res": "mlu-roc-auc",
       "tier": "visual",
       "use": "Move a threshold over two score distributions and watch the ROC curve trace out and the AUC update."
+     },
+     {
+      "res": "langfuse-eval-overview",
+      "tier": "core",
+      "use": "Evaluation: online vs offline evaluation, LLM-as-a-judge on production traces, calibrating a judge against human labels, and score analytics; the same tool as SF-07 and EV-14"
      }
     ]
    },
@@ -3812,11 +4719,38 @@
       "id": "mlu-roc-auc",
       "s": "Move a threshold over two score distributions and watch the ROC curve trace out and the AUC update."
      }
+    ],
+    "Offline and online evaluation": [
+     {
+      "id": "langfuse-eval-overview",
+      "s": "Online vs offline evaluation"
+     }
+    ],
+    "Production sampling": [
+     {
+      "id": "langfuse-eval-overview",
+      "s": "Sampling production traces for online evaluation"
+     }
     ]
    },
    "learnPatch": {
     "dlai-eval-agentic-apps": {
      "use": "Spine course, Module 5 lessons Improving Agents After Deployment and Turning Production Failures into Regression Tests. Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09)."
+    }
+   },
+   "remove": {
+    "learn": [
+     "langfuse-docs"
+    ]
+   },
+   "treeEdit": {
+    "Production sampling": {
+     "dropRes": [
+      "opentelemetry-docs"
+     ]
+    },
+    "Head and tail sampling": {
+     "drop": true
     }
    }
   },
@@ -3851,6 +4785,11 @@
       "res": "metr-uplift-update-2026",
       "tier": "reference",
       "use": "Why the follow-up could not give a clean estimate (selection effects): a lesson for your own with-and-without design"
+     },
+     {
+      "res": "ab-test-simulator-cuth",
+      "tier": "visual",
+      "use": "Run simulated with-and-without tests and see how sample size and effect size change what you can conclude."
      }
     ]
    },
@@ -3858,6 +4797,20 @@
     "paper-metr-dev-productivity": {
      "use": "Study design, outcome measures, and the perceived vs measured speed-up results, read as a measurement lesson. METR's February 2026 update says current tools likely speed developers up more and that it is redesigning the study, so do not quote the 19% slowdown as the current effect."
     }
+   },
+   "treeRes": {
+    "With and without designs": [
+     {
+      "id": "ab-test-simulator-cuth",
+      "s": "Simulate a with-and-without test before you run one"
+     }
+    ],
+    "Outcome metrics": [
+     {
+      "id": "rpsychologist-cohens-d",
+      "s": "What an effect size of a given size looks like"
+     }
+    ]
    }
   },
   "GV-11": {
@@ -4034,6 +4987,11 @@
       "res": "anthropic-academy-ai-fluency",
       "tier": "optional",
       "use": "Whole course, as a ready-made literacy framework to adapt for each role"
+     },
+     {
+      "res": "owasp-llm-governance-checklist",
+      "tier": "reference",
+      "use": "Coverage check of your operating model: governance, legal, regulatory, inventory and training sections."
      }
     ],
     "prereqs": [
@@ -4165,7 +5123,34 @@
      "EV-14",
      "AI-20",
      "AI-19"
+    ],
+    "hours": 14,
+    "forYou": "Your method already puts a format check before any other test, and writes one test per rule; here you specify those rules as code graders and have an agent write them, add your hidden-instruction cases to the suite, and learn which rules a program can check and which still need a judge or a person.",
+    "outcomes": [
+     "Specify code graders for format, schema, required content, forbidden content and citation presence, and check each on known cases",
+     "Use reference-based metrics (exact match, token overlap, embedding similarity) and show a case where each misjudges quality",
+     "Grade tool calls and end states by checking the resulting system state, not the wording",
+     "Decide per criterion whether a code grader, an LLM judge or a person should grade it",
+     "Grade hidden-instruction inputs by the action the system took, not by what it said"
+    ],
+    "criteria": [
+     "At least five graders run in Promptfoo against the 40-email set",
+     "Each grader has a known-pass and a known-fail case",
+     "The five similarity disagreements are documented with your judgement",
+     "A written table assigns each quality criterion to code, judge or human grading with a reason",
+     "The five hidden-instruction emails are graded on the tool calls made, and every miss is listed"
     ]
+   },
+   "treeEdit": {
+    "Grader unit tests": {
+     "drop": true
+    },
+    "Pydantic models": {
+     "drop": true
+    },
+    "Sandboxed execution": {
+     "drop": true
+    }
    }
   },
   "GV-03": {
@@ -4336,6 +5321,11 @@
      "resNote": {
       "anthropic-pricing": "Per-model prices and worked examples"
      }
+    }
+   },
+   "learnPatch": {
+    "iconiq-state-of-ai-2026": {
+     "use": "'Are AI products paying off?': gross margin, inference cost by stage and pricing-model mix, read as survey figures with their caveats. An annual report: read the latest edition."
     }
    }
   },
@@ -4610,7 +5600,8 @@
      "1": 2,
      "3": 3,
      "5": 4
-    }
+    },
+    "hours": 14
    },
    "treeEdit": {
     "Measurement framework": {
@@ -4619,17 +5610,54 @@
       "mlu-roc-auc",
       "google-mlcc-thresholding"
      ]
+    },
+    "Criterion validity": {
+     "rename": "Criterion, convergent and discriminant validity (look-up)"
+    },
+    "Predictive validity": {
+     "drop": true
+    },
+    "Concurrent validity": {
+     "drop": true
+    },
+    "Convergent validity": {
+     "drop": true
+    },
+    "Discriminant validity": {
+     "drop": true
+    },
+    "Inadequate preoperational explication": {
+     "drop": true
+    },
+    "Mono-operation bias": {
+     "drop": true
+    },
+    "Mono-method bias": {
+     "drop": true
+    },
+    "Confounding constructs": {
+     "drop": true
+    },
+    "Restricted generalisability": {
+     "drop": true
+    },
+    "Experimenter expectancies": {
+     "drop": true
+    },
+    "Threats to construct validity": {
+     "kids": [
+      {
+       "t": "Common threats (look-up in RMKB)",
+       "type": "concept",
+       "id": "EV-01/threats-to-construct-validity/common-threats-look-up-in-rmkb"
+      }
+     ]
     }
    }
   },
   "PM-12": {
    "add": {
     "learn": [
-     {
-      "res": "sqlbolt",
-      "tier": "visual",
-      "use": "Short lessons, each with an in-browser query box and a result table that checks your answer, from SELECT through joins, aggregates and writing data."
-     },
      {
       "res": "amplitude-demo",
       "tier": "visual",
@@ -4738,11 +5766,6 @@
    "add": {
     "learn": [
      {
-      "res": "hacksplaining",
-      "tier": "visual",
-      "use": "45+ short lessons that walk you through an attack on a mock app step by step (SQL injection, XSS, CSRF, SSRF, broken access control, toxic dependencies, prompt injection, slopsquatting) and then the fix."
-     },
-     {
       "res": "lakera-agent-breaker",
       "tier": "visual",
       "use": "Awareness only, 20 minutes: Try to make simulated AI agent apps leak data, misuse tools or break their rules through direct and indirect prompt injection, with levels that add defences."
@@ -4789,7 +5812,8 @@
    "remove": {
     "learn": [
      "nist-ai-100-2",
-     "mitre-atlas"
+     "mitre-atlas",
+     "dlai-safe-and-reliable-ai-via-guardrails"
     ],
     "tree": [
      "NIST adversarial ML taxonomy",
@@ -4821,6 +5845,21 @@
      "dropRes": [
       "owasp-llm08"
      ]
+    },
+    "Mitigations as requirements": {
+     "dropRes": [
+      "dlai-safe-and-reliable-ai-via-guardrails"
+     ]
+    },
+    "Prompt injection in depth": {
+     "resNote": {
+      "hacksplaining": "Only the prompt-injection lesson"
+     }
+    },
+    "AI supply chain": {
+     "resNote": {
+      "hacksplaining": "Only the slopsquatting lesson"
+     }
     }
    }
   },
@@ -4836,6 +5875,11 @@
       "res": "pair-data-leak",
       "tier": "visual",
       "use": "Toggle individual training points in and out and watch how a model memorises outliers, then see differential privacy limit the leak."
+     },
+     {
+      "res": "ico-ai-data-protection",
+      "tier": "recommended",
+      "use": "Accountability and governance, lawfulness, and data minimisation sections, compared with the EDPB view."
      }
     ]
    },
@@ -4951,9 +5995,9 @@
       "use": "The five forces, looked up when you assess the competitive landscape."
      },
      {
-      "res": "a16z-ai-enterprise-2025",
+      "res": "a16z-enterprise-ai-2026",
       "tier": "reference",
-      "use": "Buyer-side findings on switching between models and buying rather than building applications, to test your moat claims."
+      "use": "Which providers enterprises stay with and why, as evidence for the moats topic."
      }
     ]
    },
@@ -4979,6 +6023,12 @@
      {
       "id": "hbs-five-forces"
      }
+    ],
+    "AI defensibility and moats": [
+     {
+      "id": "a16z-enterprise-ai-2026",
+      "s": "Why enterprises stay with or switch providers"
+     }
     ]
    },
    "treeEdit": {
@@ -4989,7 +6039,8 @@
     },
     "AI defensibility and moats": {
      "dropRes": [
-      "roger-martin-strategy-cascade"
+      "roger-martin-strategy-cascade",
+      "a16z-ai-enterprise-2025"
      ]
     }
    },
@@ -4999,7 +6050,17 @@
      "PM-07",
      "PM-18"
     ],
-    "hours": 46
+    "hours": 46,
+    "phase": 3,
+    "levels": {
+     "3": 3,
+     "6": 4
+    }
+   },
+   "learnPatch": {
+    "book-obviously-awesome": {
+     "tier": "reference"
+    }
    }
   },
   "PM-09": {
@@ -5439,6 +6500,11 @@
       "res": "pair-calibration",
       "tier": "visual",
       "use": "Adjust a model's confidence scores and calibration curve to see when a predicted 70% really means 70%, and how calibration drifts with new data."
+     },
+     {
+      "res": "anthropic-academy-intro-evals",
+      "tier": "recommended",
+      "use": "Whole course (1 hour, 4 lessons): when to use which model, a minimum viable eval, iterating the prompt before upgrading the model, evals in production."
      }
     ]
    },
@@ -5452,11 +6518,13 @@
     "Optimising and satisficing metrics": [
      {
       "id": "dlai-deep-learning-specialization",
-      "s": "Course 3 (Structuring Machine Learning Projects), week 1, the optimising and satisficing metrics lesson only"
-     },
-     {
-      "id": "dlai-deep-learning-specialization",
       "s": "Course 3 week 1: single number evaluation metric; satisficing and optimizing metrics"
+     }
+    ],
+    "Evaluation objectives": [
+     {
+      "id": "braintrust-evals-are-the-new-prd",
+      "s": "Evals as the behaviour spec a PM signs"
      }
     ]
    },
@@ -5465,13 +6533,7 @@
      "use": "Spine course, first part: Module 1 as orientation (Why Evals Matter, The Evals Process parts 1 and 2, Traces and the two tracing labs) and Module 2 lessons Define Application Requirements and Turn Requirements into Test Cases. Videos are free to audit with a free login; labs and graded work may need a paid plan (checked 2026-12-09)."
     }
    },
-   "treeEdit": {
-    "Optimising and satisficing metrics": {
-     "dropRes": [
-      "dlai-deep-learning-specialization"
-     ]
-    }
-   }
+   "treeEdit": {}
   },
   "EV-16": {
    "add": {
@@ -5500,11 +6562,24 @@
       "id": "clearer-thinking-calibration",
       "s": "Answer quick questions with a confidence level and see your calibration chart and score improve over rounds."
      }
+    ],
+    "Staged rollout": [
+     {
+      "id": "sre-launches",
+      "s": "The whole chapter"
+     }
     ]
    },
    "learnPatch": {
     "nist-ai-600-1": {
      "use": "Appendix A.1.4 Pre-Deployment Testing (its limits) and A.1.5 Structured Public Feedback (field testing and AI red-teaming composition), for stating what your evidence cannot show"
+    }
+   },
+   "treeEdit": {
+    "Staged rollout": {
+     "dropRes": [
+      "sre-book"
+     ]
     }
    }
   },
@@ -5572,7 +6647,17 @@
     },
     "Generative AI product basics": {
      "drop": true
+    },
+    "Product operating model": {
+     "dropRes": [
+      "book-transformed"
+     ]
     }
+   },
+   "remove": {
+    "learn": [
+     "book-transformed"
+    ]
    }
   },
   "PM-20": {
@@ -5586,9 +6671,9 @@
     "openai-pricing": {
      "use": "Reread your PM-14 notes for processing tiers and regional pricing."
     },
-    "a16z-ai-enterprise-2025": {
-     "tier": "optional",
-     "use": "The 2025 edition, only to see how buyer behaviour moved in a year."
+    "litellm-fallbacks": {
+     "tier": "reference",
+     "use": "Fallback concepts only (what failover can switch on); the config is engineering's."
     }
    },
    "add": {
@@ -5605,8 +6690,8 @@
      },
      {
       "res": "a16z-enterprise-ai-2026",
-      "tier": "recommended",
-      "use": "Leadership depends on the use case; Build v. Buy; Trust in frontier labs; multi-model and switching-cost findings"
+      "tier": "core",
+      "use": "Which providers enterprises are moving to and why, as the frame for your three-option comparison."
      }
     ]
    },
@@ -5662,7 +6747,17 @@
     },
     "Model watch": {
      "dedupe": true
+    },
+    "Lock-in and exit": {
+     "dropRes": [
+      "a16z-ai-enterprise-2025"
+     ]
     }
+   },
+   "remove": {
+    "learn": [
+     "a16z-ai-enterprise-2025"
+    ]
    }
   },
   "PM-04": {
@@ -5682,6 +6777,45 @@
       "res": "bvp-ai-pricing-playbook",
       "tier": "reference",
       "use": "Reread the copilot, agent and services models and their charge metrics."
+     },
+     {
+      "res": "learn-wardley-mapping-intro",
+      "tier": "core",
+      "use": "Introduction, then the evolution and climatic patterns pages; open the book's Chapter 2 only if you need more."
+     },
+     {
+      "res": "a16z-enterprise-ai-2026",
+      "tier": "recommended",
+      "use": "Which providers enterprises buy from, switch to and why, as evidence for build, buy or partner and for lock-in."
+     }
+    ],
+    "tree": [
+     {
+      "t": "Agents as users and channels",
+      "type": "concept",
+      "id": "PM-04/agents-as-users-and-channels",
+      "res": [
+       {
+        "id": "mcp-docs",
+        "s": "What is MCP: why exposing your product as an MCP server is a product and distribution decision"
+       },
+       {
+        "id": "acp-agentic-commerce",
+        "s": "Overview only: how agents transact on a merchant's behalf and what the merchant keeps control of"
+       }
+      ],
+      "kids": [
+       {
+        "t": "Your product as an MCP server",
+        "type": "concept",
+        "id": "PM-04/agents-as-users-and-channels/your-product-as-an-mcp-server"
+       },
+       {
+        "t": "Agentic checkout",
+        "type": "concept",
+        "id": "PM-04/agents-as-users-and-channels/agentic-checkout"
+       }
+      ]
      }
     ]
    },
@@ -5690,17 +6824,31 @@
      {
       "id": "online-wardley-maps",
       "s": "Type a simple map script and see a Wardley map of a value chain draw itself, with components placed by visibility and evolution."
+     },
+     {
+      "id": "learn-wardley-mapping-intro",
+      "s": "Introduction and evolution stages"
      }
     ],
     "Build, buy or partner": [
      {
       "id": "online-wardley-maps",
       "s": "Type a simple map script and see a Wardley map of a value chain draw itself, with components placed by visibility and evolution."
+     },
+     {
+      "id": "a16z-enterprise-ai-2026",
+      "s": "Which providers enterprises buy from and why"
      }
     ],
     "Platform and API products": [
      {
       "id": "nordicapis-api-as-product"
+     }
+    ],
+    "Lock-in and exit cost": [
+     {
+      "id": "a16z-enterprise-ai-2026",
+      "s": "Which providers enterprises buy from and why"
      }
     ]
    },
@@ -5723,12 +6871,28 @@
     },
     "Better for less": {
      "drop": true
+    },
+    "Build, buy or partner": {
+     "dropRes": [
+      "a16z-ai-enterprise-2025"
+     ]
+    },
+    "Lock-in and exit cost": {
+     "dropRes": [
+      "a16z-ai-enterprise-2025"
+     ]
     }
    },
    "learnPatch": {
     "wardley-maps-book": {
-     "use": "Chapter 2 'Finding a Path' (evolution stages) and the 'use appropriate methods' part of Chapter 4 'Doctrine'. Chapters 1, 3 and 5 are optional. Build, buy or partner itself is costed with a plain three-year total cost of ownership table, set out in the exercise."
+     "use": "Chapter 2 'Finding a Path' (evolution stages) and the 'use appropriate methods' part of Chapter 4 'Doctrine'. Chapters 1, 3 and 5 are optional. Build, buy or partner itself is costed with a plain three-year total cost of ownership table, set out in the exercise.",
+     "tier": "reference"
     }
+   },
+   "remove": {
+    "learn": [
+     "a16z-ai-enterprise-2025"
+    ]
    }
   },
   "GV-01": {
@@ -6020,17 +7184,7 @@
     }
    },
    "treeEdit": {
-    "Investment requests": {
-     "dropRes": [
-      "working-backwards-prfaq"
-     ]
-    },
     "Explaining AI limits": {
-     "dropRes": [
-      "working-backwards-prfaq"
-     ]
-    },
-    "Options and recommendations": {
      "dropRes": [
       "working-backwards-prfaq"
      ]
@@ -6179,6 +7333,11 @@
       "res": "iso-iec-42005",
       "tier": "reference",
       "use": "Abstract only, to know what the standard covers when a customer cites it"
+     },
+     {
+      "res": "ico-ai-risk-toolkit",
+      "tier": "reference",
+      "use": "Lifecycle-staged risk and control checklist, used to cross-check your impact assessment."
      }
     ]
    },
@@ -6250,6 +7409,11 @@
      "You ran a betting or prioritisation session with at least two colleagues or community peers using your scoring; the anonymised record shows the bets made, the disagreements and what was left out",
      "A decision record states the options, the choice, who agreed and the trigger that would reverse it"
     ]
+   },
+   "learnPatch": {
+    "shape-up": {
+     "use": "Part 1 Shaping and Part 2 Betting (chapters 2-9). Part 3 optional."
+    }
    }
   },
   "PM-16": {
@@ -6279,6 +7443,11 @@
       "res": "vanta-iso27001",
       "tier": "reference",
       "use": "What the standard requires, clauses versus Annex A, what certification involves; vendor secondary source"
+     },
+     {
+      "res": "enterpriseready",
+      "tier": "core",
+      "use": "Feature pages for SSO, role-based access control and audit log, then change management and SLA: the enterprise requirements checklist for your PRD."
      }
     ],
     "prereqs": [
@@ -6290,7 +7459,18 @@
      {
       "id": "vanta-iso27001"
      }
+    ],
+    "Admin controls": [
+     {
+      "id": "enterpriseready",
+      "s": "SSO, role-based access control and audit log pages"
+     }
     ]
+   },
+   "learnPatch": {
+    "azure-mt-tenant-lifecycle": {
+     "tier": "reference"
+    }
    }
   },
   "SF-06": {
@@ -6351,6 +7531,11 @@
    "treeEdit": {
     "Chunking": {
      "rename": "Chunking (owned by AI-22)"
+    },
+    "Batch versus streaming": {
+     "dropRes": [
+      "book-ddia"
+     ]
     }
    }
   },
@@ -6600,6 +7785,14 @@
       }
      ]
     }
+   },
+   "learnPatch": {
+    "aced-product-sense-interview": {
+     "use": "Use 'The Product Sense Framework (6 Steps)' (Step 1 Clarify and Set Assumptions ... Step 6 MVP and Showing the Product), 'Handling Trade-Offs', 'Meta's AI Product Sense Round' and 'Product Sense Interview Rubric' (Business acumen, User-centricity, Product taste, Prototyping ability, Communication and collaboration). Page title tag reads 'How to Improve Your Product Sense'. Annual guide: read the latest edition."
+    },
+    "aced-ai-pm-interview-questions": {
+     "use": "Use 'AI Product Sense Questions' (incl. 'How to Answer a Novel-Technology Prompt', 'Vibe Coding in the Interview'), 'AI Technical Questions' (incl. 'RAG vs. fine-tuning vs. prompting', 'Concepts Worth Knowing Cold'), 'Analytical & Execution Questions' and 'Company-Specific AI PM Interview Questions' (OpenAI, Anthropic, Meta ...). For deeper execution/analytical practice add '52 Real Product Manager Interview Questions (2026 Guide)' (https://www.aced.io/blog/top-product-manager-interview-questions): 'Analytical and Execution Questions' > 'How to define success metrics', 'How to diagnose a metric drop', 'How to answer conflicting-metrics questions'. Annual guide: read the latest edition."
+    }
    }
   },
   "SF-08": {
@@ -6620,6 +7813,14 @@
     "Agentic search": {
      "rename": "Agentic search (recap of AI-22)"
     }
+   },
+   "treeRes": {
+    "Microsoft GraphRAG": [
+     {
+      "id": "ms-graphrag",
+      "s": "Indexing, global and local search"
+     }
+    ]
    }
   },
   "GV-16": {
@@ -6651,6 +7852,11 @@
       "res": "eu-art50-guidelines",
       "tier": "recommended",
       "use": "The Art. 50(1) interaction disclosure and Art. 50(4) deployer disclosure sections, then the Code of Practice's labelling measures, to check your disclosure copy"
+     },
+     {
+      "res": "ico-explaining-ai-decisions",
+      "tier": "recommended",
+      "use": "Part 1 The basics of explaining AI (explanation types) and the Part 2 tasks, to write the explanation users get."
      }
     ]
    },
@@ -6658,6 +7864,12 @@
     "Legal transparency duties": [
      {
       "id": "eu-art50-guidelines"
+     }
+    ],
+    "Explanation methods": [
+     {
+      "id": "ico-explaining-ai-decisions",
+      "s": "Explanation types people need"
      }
     ]
    },
@@ -6675,6 +7887,11 @@
     "recommended": [
      "SF-02"
     ]
+   },
+   "learnPatch": {
+    "molnar-iml": {
+     "tier": "reference"
+    }
    }
   },
   "GV-15": {
@@ -8012,16 +9229,16 @@
   },
   {
    "id": "eu-ai-act-compliance-checker",
-   "title": "EU AI Act Compliance Checker | EU Artificial Intelligence Act",
-   "provider": "Future of Life Institute",
-   "url": "https://artificialintelligenceact.eu/assessment/eu-ai-act-compliance-checker/",
+   "title": "EU AI Act Compliance Checker (official)",
+   "provider": "European Commission (AI Act Service Desk)",
+   "url": "https://ai-act-service-desk.ec.europa.eu/en/eu-ai-act-compliance-checker",
    "type": "interactive",
    "cost": "free",
    "visual": true,
    "why": "Answer a guided questionnaire about your role and system and get which EU AI Act obligations likely apply.",
    "gaps": "Not legal advice. Changelog last updated July 2025; does not reflect the Digital Omnibus changes. Email only if you want results sent. Same site hosts the AI Act Explorer for the text.",
    "status": "current",
-   "source": "https://artificialintelligenceact.eu/assessment/eu-ai-act-compliance-checker/",
+   "source": "https://ai-act-service-desk.ec.europa.eu/en/eu-ai-act-compliance-checker",
    "verified": "2026-12-10",
    "note": "Visual source (interactive), quality rated high."
   },
@@ -8220,15 +9437,15 @@
   },
   {
    "id": "openai-model-spec-2026-10-29",
-   "title": "Model Spec (2026/10/29)",
+   "title": "Model Spec (latest)",
    "provider": "OpenAI",
-   "url": "https://model-spec.openai.com/2026-10-29.html",
+   "url": "https://model-spec.openai.com/",
    "type": "standard",
    "cost": "free",
    "why": "The latest public behaviour spec (model-spec.openai.com redirects to the 29 Oct 2026 version); a model of how to write behaviour rules with explicit priority levels and examples.",
    "gaps": "Long; cite the dated URL because the root URL redirects to whatever is newest. Pair with 'Inside our approach to the Model Spec' (https://openai.com/index/our-approach-to-the-model-spec/: 'Interpretive aids: decision rubrics and concrete examples', 'How we write and implement the Model Spec', 'What makes good Spec content').",
    "status": "current",
-   "source": "https://model-spec.openai.com/2026-10-29.html",
+   "source": "https://model-spec.openai.com/",
    "verified": "2026-12-10"
   },
   {
@@ -9309,6 +10526,525 @@
    "source": "https://www.iso.org/standard/42001",
    "verified": "2026-12-10",
    "note": "iso.org blocks automated checks; the URL is ISO's standard page."
+  },
+  {
+   "id": "langfuse-eval-overview",
+   "title": "Evaluation Overview",
+   "provider": "Langfuse",
+   "url": "https://langfuse.com/docs/evaluation/overview",
+   "type": "doc",
+   "cost": "free",
+   "why": "The exact entry page for online and offline evaluation in Langfuse: datasets, experiments, LLM-as-a-judge and scores.",
+   "status": "current",
+   "source": "https://langfuse.com/docs/evaluation/overview",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "promptfoo-model-graded",
+   "title": "Model-graded metrics",
+   "provider": "Promptfoo",
+   "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/model-graded/",
+   "type": "doc",
+   "cost": "free",
+   "why": "How Promptfoo runs judge-based assertions (llm-rubric and related graders) next to code assertions.",
+   "status": "current",
+   "source": "https://www.promptfoo.dev/docs/configuration/expected-outputs/model-graded/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "promptfoo-rag-guide",
+   "title": "Evaluating RAG pipelines",
+   "provider": "Promptfoo",
+   "url": "https://www.promptfoo.dev/docs/guides/evaluate-rag/",
+   "type": "doc",
+   "cost": "free",
+   "why": "A worked guide to testing retrieval and generation separately in Promptfoo.",
+   "status": "current",
+   "source": "https://www.promptfoo.dev/docs/guides/evaluate-rag/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "ragas-agent-metrics",
+   "title": "Ragas: agentic or tool use metrics",
+   "provider": "Ragas",
+   "url": "https://docs.ragas.io/en/latest/concepts/metrics/available_metrics/agents/",
+   "type": "doc",
+   "cost": "free",
+   "why": "Definitions of tool-call accuracy and agent goal accuracy, as named metrics you can ask for.",
+   "status": "current",
+   "source": "https://docs.ragas.io/en/latest/concepts/metrics/available_metrics/agents/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "sre-launches",
+   "title": "Site Reliability Engineering, Chapter 27: Reliable Product Launches at Scale",
+   "provider": "Google",
+   "url": "https://sre.google/sre-book/reliable-product-launches/",
+   "type": "article",
+   "cost": "free",
+   "why": "The one chapter of the SRE book on staged launches, checklists and rollback planning.",
+   "status": "current",
+   "source": "https://sre.google/sre-book/reliable-product-launches/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "sre-monitoring",
+   "title": "Monitoring Distributed Systems (SRE book, chapter 6)",
+   "provider": "Google",
+   "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+   "type": "article",
+   "cost": "free",
+   "why": "The single SRE book chapter on monitoring: the four golden signals, symptoms versus causes and alerting that pages a person only when needed.",
+   "status": "current",
+   "source": "https://sre.google/sre-book/monitoring-distributed-systems/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "otel-python-getting-started",
+   "title": "Python Getting Started",
+   "provider": "OpenTelemetry",
+   "url": "https://opentelemetry.io/docs/languages/python/getting-started/",
+   "type": "doc",
+   "cost": "free",
+   "why": "The official walkthrough of manual and automatic instrumentation in Python, for when you want to see what a coding agent added.",
+   "status": "current",
+   "source": "https://opentelemetry.io/docs/languages/python/getting-started/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "pandas-getting-started",
+   "title": "Getting started tutorials",
+   "provider": "pandas",
+   "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html",
+   "type": "doc",
+   "cost": "free",
+   "why": "pandas' own ten short illustrated tutorials, from reading tabular data to working with text: the core of pandas without a book.",
+   "status": "current",
+   "source": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "openapi-learn",
+   "title": "The OpenAPI Specification Explained",
+   "provider": "OpenAPI Initiative",
+   "url": "https://learn.openapis.org/specification/",
+   "type": "doc",
+   "cost": "free",
+   "why": "The OpenAPI Initiative's own guide to reading an OpenAPI description: structure, endpoints, parameters, payloads and security.",
+   "status": "current",
+   "source": "https://learn.openapis.org/specification/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "git-worktree-docs",
+   "title": "git-worktree documentation",
+   "provider": "Git (git-scm.com)",
+   "url": "https://git-scm.com/docs/git-worktree",
+   "type": "doc",
+   "cost": "free",
+   "why": "The official reference for worktrees, which let several agent sessions work on separate branches of one repository at once.",
+   "status": "current",
+   "source": "https://git-scm.com/docs/git-worktree",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "gh-about-prs",
+   "title": "About pull requests",
+   "provider": "GitHub Docs",
+   "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+   "type": "doc",
+   "cost": "free",
+   "why": "GitHub's current documentation for pull requests, drafts, reviews and merges.",
+   "status": "current",
+   "source": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "python-tutor",
+   "title": "Python Tutor: visualize code execution",
+   "provider": "Philip Guo (pythontutor.com)",
+   "url": "https://pythontutor.com/python-compiler.html",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Paste a short script and step through it line by line, watching variables, lists, dictionaries and objects change.",
+   "status": "current",
+   "source": "https://pythontutor.com/python-compiler.html",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "swagger-petstore",
+   "title": "Swagger UI: Petstore sample",
+   "provider": "SmartBear (Swagger)",
+   "url": "https://petstore.swagger.io/",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "A real OpenAPI description rendered in Swagger UI: expand endpoints, read schemas and response codes and send test requests.",
+   "status": "current",
+   "source": "https://petstore.swagger.io/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "mcp-inspector",
+   "title": "MCP Inspector",
+   "provider": "Model Context Protocol",
+   "url": "https://modelcontextprotocol.io/docs/tools/inspector",
+   "type": "doc",
+   "cost": "free",
+   "why": "The official tool for connecting to an MCP server and watching its JSON-RPC calls.",
+   "status": "current",
+   "source": "https://modelcontextprotocol.io/docs/tools/inspector",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "mcp-extensions",
+   "title": "MCP extensions overview",
+   "provider": "Model Context Protocol",
+   "url": "https://modelcontextprotocol.io/extensions/overview",
+   "type": "doc",
+   "cost": "free",
+   "why": "The official list of MCP extensions and their status, such as MCP Apps and enterprise-managed authorization.",
+   "status": "current",
+   "source": "https://modelcontextprotocol.io/extensions/overview",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "a2a-and-mcp",
+   "title": "A2A and MCP",
+   "provider": "A2A Protocol",
+   "url": "https://a2a-protocol.org/latest/topics/a2a-and-mcp/",
+   "type": "doc",
+   "cost": "free",
+   "why": "The A2A project's own explanation of when agent-to-agent (A2A) or agent-to-tool (MCP) applies.",
+   "status": "current",
+   "source": "https://a2a-protocol.org/latest/topics/a2a-and-mcp/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "a2a-key-concepts",
+   "title": "A2A key concepts",
+   "provider": "A2A Protocol",
+   "url": "https://a2a-protocol.org/latest/topics/key-concepts/",
+   "type": "doc",
+   "cost": "free",
+   "why": "Agent cards, tasks, messages and artifacts as the A2A specification defines them.",
+   "status": "current",
+   "source": "https://a2a-protocol.org/latest/topics/key-concepts/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "hf-mcp-course",
+   "title": "Hugging Face MCP Course",
+   "provider": "Hugging Face",
+   "url": "https://huggingface.co/learn/mcp-course/unit1/architectural-components",
+   "type": "course",
+   "cost": "free",
+   "why": "A free course whose Unit 1 explains hosts, clients and servers clearly.",
+   "status": "current",
+   "source": "https://huggingface.co/learn/mcp-course/unit1/architectural-components",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "claude-agent-sdk",
+   "title": "Claude Agent SDK overview",
+   "provider": "Anthropic",
+   "url": "https://platform.claude.com/docs/en/agent-sdk/overview",
+   "type": "doc",
+   "cost": "free",
+   "why": "Anthropic's official docs for building agents on the same harness as Claude Code.",
+   "status": "current",
+   "source": "https://platform.claude.com/docs/en/agent-sdk/overview",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "openai-agents-sdk",
+   "title": "OpenAI Agents SDK",
+   "provider": "OpenAI",
+   "url": "https://openai.github.io/openai-agents-python/",
+   "type": "doc",
+   "cost": "free",
+   "why": "OpenAI's official docs for its agent framework: agents, tools, handoffs, guardrails and tracing.",
+   "status": "current",
+   "source": "https://openai.github.io/openai-agents-python/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "langgraph-docs",
+   "title": "LangGraph overview",
+   "provider": "LangChain",
+   "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+   "type": "doc",
+   "cost": "free",
+   "why": "The official LangGraph documentation: state graphs, persistence and human-in-the-loop.",
+   "status": "current",
+   "source": "https://docs.langchain.com/oss/python/langgraph/overview",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "oai-practical-guide-agents",
+   "title": "A practical guide to building agents",
+   "provider": "OpenAI",
+   "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
+   "type": "article",
+   "cost": "free",
+   "why": "Written for product teams: when to build an agent, how to design it and which guardrails it needs.",
+   "status": "current",
+   "source": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "oai-agents-guide",
+   "title": "Agents guide",
+   "provider": "OpenAI",
+   "url": "https://developers.openai.com/api/docs/guides/agents",
+   "type": "doc",
+   "cost": "free",
+   "why": "OpenAI's developer guide to its agent building blocks and runtimes.",
+   "status": "current",
+   "source": "https://developers.openai.com/api/docs/guides/agents",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "mteb-leaderboard",
+   "title": "MTEB leaderboard",
+   "provider": "Hugging Face (MTEB)",
+   "url": "https://huggingface.co/spaces/mteb/leaderboard",
+   "type": "tool",
+   "cost": "free",
+   "why": "The public benchmark leaderboard for embedding models, filterable by task, language and size.",
+   "status": "current",
+   "source": "https://huggingface.co/spaces/mteb/leaderboard",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "claude-embeddings",
+   "title": "Embeddings",
+   "provider": "Anthropic",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/embeddings",
+   "type": "doc",
+   "cost": "free",
+   "why": "Anthropic's guidance on embedding providers and how to choose an embedding model.",
+   "status": "current",
+   "source": "https://platform.claude.com/docs/en/build-with-claude/embeddings",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "oai-embeddings",
+   "title": "Vector embeddings guide",
+   "provider": "OpenAI",
+   "url": "https://developers.openai.com/api/docs/guides/embeddings",
+   "type": "doc",
+   "cost": "free",
+   "why": "OpenAI's embedding models, dimensions, pricing basis and use cases.",
+   "status": "current",
+   "source": "https://developers.openai.com/api/docs/guides/embeddings",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "claude-token-counting",
+   "title": "Token counting",
+   "provider": "Anthropic",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+   "type": "doc",
+   "cost": "free",
+   "why": "Count the tokens of a request before sending it, for cost and context-limit checks.",
+   "status": "current",
+   "source": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "oai-model-optimization",
+   "title": "Model optimization",
+   "provider": "OpenAI",
+   "url": "https://developers.openai.com/api/docs/guides/model-optimization",
+   "type": "doc",
+   "cost": "free",
+   "why": "OpenAI's guide to the evaluate, prompt and fine-tune loop, and when each fine-tuning method fits.",
+   "status": "current",
+   "source": "https://developers.openai.com/api/docs/guides/model-optimization",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "agents-md",
+   "title": "AGENTS.md",
+   "provider": "Agentic AI Foundation (Linux Foundation)",
+   "url": "https://agents.md/",
+   "type": "doc",
+   "cost": "free",
+   "why": "The open format for agent instructions in a repository, read by most coding agents.",
+   "status": "current",
+   "source": "https://agents.md/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "claude-code-skills",
+   "title": "Agent Skills in Claude Code",
+   "provider": "Anthropic",
+   "url": "https://code.claude.com/docs/en/skills",
+   "type": "doc",
+   "cost": "free",
+   "why": "How skills package instructions and scripts that a coding agent loads only when needed.",
+   "status": "current",
+   "source": "https://code.claude.com/docs/en/skills",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "anthropic-academy-agent-skills",
+   "title": "Introduction to Agent Skills",
+   "provider": "Anthropic Academy",
+   "url": "https://academy.claude.com/courses/introduction-to-agent-skills",
+   "type": "course",
+   "cost": "free",
+   "why": "A short free course on writing and using Agent Skills.",
+   "status": "current",
+   "source": "https://academy.claude.com/courses/introduction-to-agent-skills",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "claude-code-mcp",
+   "title": "Connect Claude Code to tools via MCP",
+   "provider": "Anthropic",
+   "url": "https://code.claude.com/docs/en/mcp",
+   "type": "doc",
+   "cost": "free",
+   "why": "How a coding agent connects to MCP servers, with scopes and permissions.",
+   "status": "current",
+   "source": "https://code.claude.com/docs/en/mcp",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "claude-computer-use",
+   "title": "Computer use tool",
+   "provider": "Anthropic",
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+   "type": "doc",
+   "cost": "free",
+   "why": "The current official docs for computer-use agents: the screenshot-action loop, limits and security.",
+   "status": "current",
+   "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "ms-graphrag",
+   "title": "Microsoft GraphRAG",
+   "provider": "Microsoft",
+   "url": "https://microsoft.github.io/graphrag/",
+   "type": "doc",
+   "cost": "free",
+   "why": "The official documentation of Microsoft's GraphRAG: indexing, global and local search, and cost.",
+   "status": "current",
+   "source": "https://microsoft.github.io/graphrag/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "langchain-rag",
+   "title": "Build a RAG agent with LangChain",
+   "provider": "LangChain",
+   "url": "https://docs.langchain.com/oss/python/langchain/rag",
+   "type": "doc",
+   "cost": "free",
+   "why": "LangChain's official RAG tutorial, to recognise how a framework assembles retrieval.",
+   "status": "current",
+   "source": "https://docs.langchain.com/oss/python/langchain/rag",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "gcp-vector-search-demo",
+   "title": "Vector Search interactive demo",
+   "provider": "Google Cloud",
+   "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/try-it",
+   "type": "interactive",
+   "cost": "free",
+   "visual": true,
+   "why": "Run one query as dense, sparse and hybrid search, move the fusion weight, toggle reranking and read per-stage latency.",
+   "status": "current",
+   "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/try-it",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "enterpriseready",
+   "title": "EnterpriseReady: Build SaaS Features Enterprises Love",
+   "provider": "EnterpriseReady (WorkOS)",
+   "url": "https://www.enterpriseready.io/",
+   "type": "doc",
+   "cost": "free",
+   "why": "A guide to the features enterprise buyers demand: SSO, role-based access, audit log, change management and SLA.",
+   "status": "current",
+   "source": "https://www.enterpriseready.io/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "learn-wardley-mapping-intro",
+   "title": "Introduction to Wardley Mapping",
+   "provider": "Ben Mosior (Learn Wardley Mapping)",
+   "url": "https://learnwardleymapping.com/introduction/",
+   "type": "article",
+   "cost": "free",
+   "why": "A short video and guide on evolution stages and the strategy cycle, without the book.",
+   "status": "current",
+   "source": "https://learnwardleymapping.com/introduction/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "ico-ai-data-protection",
+   "title": "Guidance on AI and data protection",
+   "provider": "ICO",
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/",
+   "type": "doc",
+   "cost": "free",
+   "why": "The UK regulator's own AI guidance: accountability, lawfulness, fairness, data minimisation and individual rights in AI systems.",
+   "status": "current",
+   "source": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "ico-ai-risk-toolkit",
+   "title": "AI and data protection risk toolkit",
+   "provider": "ICO",
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/ai-and-data-protection-risk-toolkit/",
+   "type": "tool",
+   "cost": "free",
+   "why": "A lifecycle-staged checklist of AI data protection risks and controls.",
+   "status": "current",
+   "source": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/ai-and-data-protection-risk-toolkit/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "ico-explaining-ai-decisions",
+   "title": "Explaining decisions made with AI",
+   "provider": "ICO and The Alan Turing Institute",
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/explaining-decisions-made-with-artificial-intelligence/",
+   "type": "doc",
+   "cost": "free",
+   "why": "Regulator guidance on the explanation types people need and how to write them.",
+   "status": "current",
+   "source": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/explaining-decisions-made-with-artificial-intelligence/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "owasp-llm-governance-checklist",
+   "title": "LLM Applications Cybersecurity and Governance Checklist v1.1",
+   "provider": "OWASP GenAI Security Project",
+   "url": "https://genai.owasp.org/resource/llm-applications-cybersecurity-and-governance-checklist-english/",
+   "type": "doc",
+   "cost": "free",
+   "why": "A governance, legal, regulatory, inventory and training checklist for organisations using LLMs.",
+   "status": "current",
+   "source": "https://genai.owasp.org/resource/llm-applications-cybersecurity-and-governance-checklist-english/",
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "acp-agentic-commerce",
+   "title": "Agentic Commerce Protocol",
+   "provider": "OpenAI and Stripe (open standard)",
+   "url": "https://www.agenticcommerce.dev/",
+   "type": "doc",
+   "cost": "free",
+   "why": "The open standard for agents buying on a customer's behalf, and what the merchant keeps control of.",
+   "status": "current",
+   "source": "https://www.agenticcommerce.dev/",
+   "verified": "2026-12-10"
   }
  ],
  "descriptions": {
@@ -9325,7 +11061,25 @@
   "PM-09/usability-testing": "Watching real people try to do real tasks with a design while thinking aloud, to find where it confuses them. Five users find most problems in one round.",
   "PM-09/design-critique": "Structured feedback on a design against shared principles, such as the ten usability heuristics, given in a way that helps the designer improve it.",
   "PM-09/agent-controls": "The interface that keeps a person in charge of an agent acting for them: showing the plan before it acts, choosing how much it may do alone, showing progress, and letting them pause, undo or hand over.",
-  "PM-11/positioning-and-messaging": "Positioning says what a product is, who it is for and why it beats the alternatives customers would otherwise use. Launch messaging and demos are built on it."
+  "PM-11/positioning-and-messaging": "Positioning says what a product is, who it is for and why it beats the alternatives customers would otherwise use. Launch messaging and demos are built on it.",
+  "EV-13/reproducible-environments": "Recording everything a run depends on (model, prompt, dataset, grader and settings) so any result can be reproduced. Engineers handle the mechanics; you check the record exists for every run that informs a decision.",
+  "EV-02/clustered-standard-errors": "Items that share a source document, and repeated runs of the same question, are not independent. Treating them as independent makes a result look more certain than it is, so the honest interval is wider.",
+  "EV-01/types-of-validity/criterion-validity": "Whether a measure agrees with a trusted outcome (criterion validity), with other measures of the same quality (convergent) and not with measures of something else (discriminant). Look up the sub-types when you need them.",
+  "EV-04/dataset-versioning/content-hashes": "Giving every dataset an id, a changelog and a fingerprint of its contents, so every result names the exact data it used.",
+  "AI-13/preprocessing-and-pipelines/standardscaler": "Putting numeric columns on comparable scales and turning categories into numbers before training. A coding agent writes this; you check it was fitted on training data only, to avoid leakage.",
+  "AI-20/testing-llm-apps": "The tests you specify for an LLM feature: normal cases, failure cases and the expected behaviour for each. A coding agent writes them; you check what each one asserts.",
+  "AI-29/load-testing/locust-or-k6": "How latency, errors and cost behave as traffic grows, and where the system breaks. Engineers run tools such as Locust or k6; you set the targets and read the results.",
+  "EV-01/threats-to-construct-validity/common-threats-look-up-in-rmkb": "The standard list of ways a measure can miss its construct, such as measuring it one way only or confounding it with something else. Look them up in the Research Methods Knowledge Base when you critique a metric.",
+  "AI-20/testing-llm-apps/failure-cases-to-specify-timeouts-rate-limits-bad-output": "The failures your spec must name with the expected behaviour: a provider timeout, a 429 rate limit, output that fails validation. Each becomes a test the agent writes.",
+  "AI-26/mcp-architecture/transports/http-sse-transport-deprecated": "The original remote transport, replaced by Streamable HTTP. Older tutorials and servers still use it, so recognise it, but do not specify it for new work.",
+  "AI-26/mcp-extensions": "Optional capabilities defined outside the core MCP specification, each with its own status. Some change what a product can offer inside a chat client.",
+  "AI-26/mcp-extensions/mcp-apps-interactive-ui-inside-chat": "An extension that lets a server show interactive interface elements inside the chat client: a product-surface decision for the PM.",
+  "AI-26/mcp-extensions/enterprise-managed-authorization": "An extension that lets an organisation's identity provider control which MCP servers and scopes its users may connect, so IT keeps central control.",
+  "AI-26/mcp-extensions/tasks-for-long-running-work-beta": "A way for a server to accept work that takes minutes or hours and report progress, instead of holding one request open.",
+  "AI-28/mlops-principles/classic-mlops-awareness-data-versioning-model-registry": "The practices teams use for models they train themselves: versioned training data and a registry of model versions. Know the terms; they matter only if your team trains models.",
+  "PM-04/agents-as-users-and-channels": "AI agents increasingly find, use and buy products for people. Deciding whether and how agents can reach your product is a product and distribution decision.",
+  "PM-04/agents-as-users-and-channels/your-product-as-an-mcp-server": "Exposing your product's data and actions as an MCP server so customers' AI assistants can use it, with the scopes, permissions and support that implies.",
+  "PM-04/agents-as-users-and-channels/agentic-checkout": "An agent completing a purchase on a customer's behalf through an open protocol, while the merchant keeps control of pricing, fraud checks and the customer relationship."
  },
  "projects": {
   "P1": {
@@ -9362,6 +11116,27 @@
      "SF-07",
      "PM-06",
      "AI-31"
+    ],
+    "deliverables": [
+     "A one-page problem statement: who has the problem, how often, what it costs today, and one success metric with a target (for example, minutes per recall check)",
+     "Git repository with a README (setup, usage, design decisions) and a lockfile",
+     "At least 5 agent-written tests you reviewed, covering bad VINs and API failures",
+     "Structured logs for one full run",
+     "A recall report for 50 fictional VINs, with the success metric measured on that run",
+     "A one-page note on what broke and how you debugged it"
+    ],
+    "criteria": [
+     "A fresh clone runs from the README alone",
+     "Tests fail when you break the VIN validation or the retry logic on purpose",
+     "Handles a timeout, a 429 and a malformed VIN without crashing",
+     "The problem statement names one success metric and the 50-VIN run reports it against the target",
+     "You can explain every function in a 20-minute walkthrough"
+    ],
+    "scope": "Command-line tool, about 300-600 lines. Start with a one-page problem statement. Decode each VIN with the NHTSA vPIC API (public, no key), then look up recalls by make, model and year with the NHTSA recalls API (api.nhtsa.gov/recalls/recallsByVehicle). Input: a CSV of fictional customer VINs. Handle batching, timeouts, retries and malformed VINs, and cache repeated make-model-year lookups. Store results in SQLite. Optional: one FastAPI endpoint that returns the report for a VIN.",
+    "hours": 25,
+    "sources": [
+     "https://vpic.nhtsa.dot.gov/api/",
+     "https://www.nhtsa.gov/nhtsa-datasets-and-apis"
     ]
    }
   },
@@ -9445,7 +11220,7 @@
      "PM-18"
     ],
     "deliverables": [
-     "Repository with the harness, configuration and CI workflow",
+     "A Promptfoo (or Inspect) configuration run against P2, with its results",
      "Annotation guidelines and a labelled set with inter-annotator agreement",
      "Judge calibration report: agreement with humans, bias checks (position, verbosity)",
      "Statistical comparison of two prompt or model versions with intervals",
@@ -9454,7 +11229,32 @@
      "Model-deprecation regression: treat the P2 model as if it had a retirement notice, rerun the P2 suite (and the P3 suite if P3 is done) on a replacement (including any request settings the new API version rejects), and classify each changed result as a model regression, a prompt problem or a product bug",
      "A two-page release decision memo for the switch (first draft, finalised in P5 under EV-16) (go, go with conditions, or no-go) with the evidence, thresholds, residual risks with owners and the rollback trigger"
     ],
-    "scope": "Built on an open-source harness (Promptfoo, open source and owned by OpenAI since 2026, or Inspect from the UK AI Security Institute) or your own Python, plus Langfuse or similar for traces. Applied to P2 first, then P3."
+    "scope": "Built on an open-source harness (Promptfoo, open source and owned by OpenAI since 2026, or Inspect from the UK AI Security Institute) or your own Python, plus Langfuse or similar for traces. Applied to P2 first, then P3.",
+    "outcomes": [
+     "Design evaluation criteria tied to risks",
+     "Build and version golden datasets with annotation guidelines",
+     "Calibrate an LLM judge against human labels and report agreement",
+     "Gate releases on regression results and write a release recommendation with residual risk",
+     "Use the evaluation to decide a forced model change and defend the decision in writing"
+    ],
+    "name": "Evaluation plan and release decision",
+    "hours": 50,
+    "criteria": [
+     "A new model or prompt version is evaluated end to end with one documented command",
+     "Judge agreement with human labels reported (for example Cohen's kappa) and acted on",
+     "The comparison says whether a difference is real, with intervals",
+     "The release recommendation would survive an executive's questions",
+     "The deprecation regression runs with the same single command, and the memo cites its results"
+    ],
+    "portfolio": [
+     "Evaluation configuration and results",
+     "Judge calibration report",
+     "Release recommendation",
+     "Model-change decision memo"
+    ],
+    "summary": "An evaluation plan and the evidence behind a release decision for your LLM features (start with the knowledge assistant, then the follow-up agent, then a commitment-extraction task on fictional conversations): versioned datasets run through code graders, a calibrated LLM judge and human review, ending in a release recommendation you can defend.",
+    "forYou": "This is your three-runs-and-a-rubric method grown into an evaluation plan with statistics, calibrated judges and a release recommendation you could defend to engineering and leadership. A coding agent builds the harness from your spec; the plan, thresholds and decision are yours.",
+    "independence": "The evaluation plan, graders, thresholds, statistics and the recommendation are yours. A coding agent may build the harness configuration from your spec."
    }
   },
   "P5": {
@@ -9667,7 +11467,8 @@
   },
   "book-transformed": {
    "url": "https://www.svpg.com/books/transformed-moving-to-the-product-operating-model/",
-   "source": "https://www.svpg.com/books/transformed-moving-to-the-product-operating-model/"
+   "source": "https://www.svpg.com/books/transformed-moving-to-the-product-operating-model/",
+   "retired": true
   },
   "book-continuous-discovery": {
    "url": "https://www.producttalk.org/continuous-discovery-habits/",
@@ -9733,10 +11534,12 @@
    "note": "Nine in-class lectures of a flipped course whose core content is the Deep Learning Specialization videos."
   },
   "dlai-attention-pytorch": {
-   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro."
+   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro.",
+   "retired": true
   },
   "dlai-building-systems-chatgpt": {
-   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro."
+   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro.",
+   "retired": true
   },
   "dlai-building-toward-computer-use": {
    "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro."
@@ -9745,13 +11548,38 @@
    "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro."
   },
   "dlai-finetuning-llms": {
-   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro."
+   "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro.",
+   "retired": true
   },
   "dlai-mcp-anthropic": {
    "note": "Page opened 2026-12-09: enrolment free for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro. Course page (9 Dec 2026) covers FastMCP servers, clients, Claude Desktop and remote deployment; it lists authorisation only as future roadmap, so use the official MCP docs (2026-07-28 revision) for authorisation."
   },
   "oai-prompt-caching": {
    "note": ""
+  },
+  "langsmith-engine": {
+   "retired": true
+  },
+  "rmkb-measurement": {
+   "type": "article"
+  },
+  "thinkstats-3e": {
+   "retired": true
+  },
+  "stanford-cs336-2026": {
+   "retired": true
+  },
+  "a16z-ai-enterprise-2025": {
+   "retired": true
+  },
+  "facure-causal-inference": {
+   "retired": true
+  },
+  "paper-delta-method": {
+   "retired": true
+  },
+  "hbr-innovation-portfolio": {
+   "retired": true
   }
  },
  "newCompetencies": [
@@ -10124,12 +11952,17 @@
   },
   "2": {
    "set": {
-    "focus": "Working code, data, statistics for decisions, classical ML, calling LLMs from code, directing coding agents safely, first error analysis."
+    "focus": "Data and statistics for decisions, ML literacy, first LLM apps built through coding agents, first error analysis."
    }
   },
   "3": {
    "set": {
     "focus": "How neural networks and transformers work, retrieval and RAG, evaluation design and datasets, security, privacy and regulation."
+   }
+  },
+  "4": {
+   "set": {
+    "focus": "Agents and MCP, LLM judges, adversarial testing, evaluation operations, agent governance."
    }
   }
  }

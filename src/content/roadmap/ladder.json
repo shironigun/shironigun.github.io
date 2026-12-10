@@ -157,7 +157,7 @@
    "yoe": "5-8 years",
    "owns": "A whole product or framework, with a multi-quarter roadmap.",
    "show": [
-    "A whole product or framework you own, for example the AI evaluation framework",
+    "A whole product or framework you own, for example the evaluation and release process for your AI features",
     "A strategy executives funded",
     "Impact across teams, and junior PMs you mentored"
    ],
@@ -527,12 +527,6 @@
      "tier": "core"
     },
     {
-     "res": "hbr-innovation-portfolio",
-     "use": "Paid: the core, adjacent and transformational matrix and its reference allocation. The Steve Blank post covers the horizons for free.",
-     "tier": "optional",
-     "free": "steveblank-three-horizons"
-    },
-    {
      "res": "steveblank-three-horizons",
      "use": "The three horizons, how to fund each, and the critique of the model.",
      "tier": "recommended"
@@ -621,8 +615,8 @@
      "type": "framework",
      "res": [
       {
-       "id": "hbr-innovation-portfolio",
-       "s": "Innovation ambition matrix and 70-20-10 allocation (paid)"
+       "id": "steveblank-three-horizons",
+       "s": "How to fund each horizon"
       }
      ],
      "id": "LD-02/core-adjacent-and-transformational-mix"
