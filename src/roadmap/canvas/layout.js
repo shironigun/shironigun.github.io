@@ -250,6 +250,17 @@ export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narro
   return { nodes, edges, phaseBounds, comps };
 }
 
+// Dependency lines for the focused competency: what it needs, what helps, what it unlocks.
+export function dependencyEdges(idx, focus) {
+  const c = idx.byId.get(focus);
+  if (!c) return [];
+  const out = [];
+  c.prereqs.forEach((p) => out.push({ id: `dep-n-${p}`, source: p, target: focus, sourceHandle: 'b', targetHandle: 't', className: 'rm-dep rm-dep-needs', markerEnd: 'rm-arrow-ink' }));
+  c.recommended.forEach((p) => { if (idx.byId.has(p)) out.push({ id: `dep-h-${p}`, source: p, target: focus, sourceHandle: 'b', targetHandle: 't', className: 'rm-dep rm-dep-helps' }); });
+  (idx.dependents.get(focus) || []).forEach((d) => out.push({ id: `dep-u-${d}`, source: focus, target: d, sourceHandle: 'b', targetHandle: 't', className: 'rm-dep rm-dep-unlocks', markerEnd: 'rm-arrow-cobalt' }));
+  // Drawn beneath the cards: a line may pass under a card but never covers one.
+  return out.map((e) => ({ ...e, type: 'default', focusable: false, selectable: false, zIndex: -1 }));
+}
 
 // Resources map: each resource is a hub on the spine, ordered by the phase it is first used in.
 // It fans out into one row per competency it serves: a label, then a box of the topics it teaches.

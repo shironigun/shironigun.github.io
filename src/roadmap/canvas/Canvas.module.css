@@ -258,10 +258,16 @@
 :global(.rm-dashed .react-flow__edge-path) { stroke-dasharray: 4 4; }
 :global(.rm-leafline .react-flow__edge-path) { stroke: var(--hairline-strong) !important; stroke-width: 1; opacity: 1; }
 :global(.rm-faded) { opacity: 0.15; }
+:global(.rm-dep .react-flow__edge-path) { stroke-width: 2; }
+:global(.rm-dep-needs .react-flow__edge-path) { stroke: var(--ink); opacity: 0.75; }
+:global(.rm-dep-helps .react-flow__edge-path) { stroke: var(--quiet); stroke-dasharray: 5 5; stroke-width: 1.5; }
+:global(.rm-dep-unlocks .react-flow__edge-path) { stroke: var(--cobalt); }
 :global(.react-flow__pane) { cursor: grab; }
 :global(.react-flow__pane.dragging) { cursor: grabbing; }
 :global(.react-flow svg) { max-width: none; }
 :global(.react-flow__attribution) { background: transparent !important; font-size: 10px; opacity: 0.55; }
+.arrowInk { fill: var(--ink); opacity: 0.75; }
+.arrowCobalt { fill: var(--cobalt); }
 
 @media (max-width: 900px) {
   .workspace { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ReactFlow, ReactFlowProvider, Background, BackgroundVariant, MiniMap, Panel, useReactFlow, useViewport } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import { buildLayout, SIZES } from './layout';
+import { buildLayout, dependencyEdges, SIZES } from './layout';
 import { useFontsReady } from './measure';
 import { nodeTypes, CanvasContext } from './nodes';
 import Sidebar from './Sidebar';
@@ -66,6 +66,7 @@ function Canvas({ ctx, selected, selectedTopic, states, visible, currentPhase, i
   const [lod, setLod] = useState('near');
   const path = progress.prefs.path || 'all';
   const detail = progress.prefs.detail?.[path] ?? (path === 'all' ? 1 : 3);
+  const showDeps = progress.prefs.deps !== false;
   const filtering = isFiltering(filters);
   const focus = hover || selected;
   const [narrow, setNarrow] = useState(() => window.matchMedia('(max-width: 700px)').matches);
@@ -94,9 +95,10 @@ function Canvas({ ctx, selected, selectedTopic, states, visible, currentPhase, i
 
   const edges = useMemo(() => {
     const fade = (e) => (rel && e.data?.comp && !rel[e.data.comp]) || (filtering && e.data?.comp && !visible.has(e.data.comp));
-    // No dependency lines on the map (his call, 10 Dec 2026): hovering a card highlights what it needs and unlocks.
-    return layout.edges.map((e) => (fade(e) ? { ...e, className: `${e.className} rm-faded` } : e));
-  }, [layout, rel, filtering, visible]);
+    const base = layout.edges.map((e) => (fade(e) ? { ...e, className: `${e.className} rm-faded` } : e));
+    if (!showDeps || !focus) return base;
+    return [...base, ...dependencyEdges(idx, focus).filter((e) => byId.has(e.source) && byId.has(e.target))];
+  }, [layout, rel, filtering, visible, showDeps, focus, idx, byId]);
 
   // Centre a node in the visible part of the canvas: left of the inspector when it is docked.
   const centreOn = useCallback((id, zoom) => {
@@ -181,6 +183,12 @@ function Canvas({ ctx, selected, selectedTopic, states, visible, currentPhase, i
     <div className={s.workspace}>
       <Sidebar ctx={ctx} states={states} visible={visible} onPhase={fitPhase} onFly={(id) => centreOn(id, 0.95)} currentPhase={currentPhase} path={path} detail={detail} />
       <div className={`${s.canvasArea} ${lod === 'far' ? s.lodFar : lod === 'mid' ? s.lodMid : ''}`}>
+        <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+          <defs>
+            <marker id="rm-arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" className={s.arrowInk} /></marker>
+            <marker id="rm-arrow-cobalt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" className={s.arrowCobalt} /></marker>
+          </defs>
+        </svg>
         <CanvasContext.Provider value={value}>
           <ReactFlow
             nodes={layout.nodes}
@@ -235,7 +243,7 @@ function Canvas({ ctx, selected, selectedTopic, states, visible, currentPhase, i
         )}
         {!progress.prefs.helpSeen && (
           <div className={s.coach} role="note">
-            <span>Scroll to move, Ctrl and scroll or pinch to zoom, drag to pan. Hover a card to highlight what it needs and unlocks. The ? button keeps this help.</span>
+            <span>Scroll to move, Ctrl and scroll or pinch to zoom, drag to pan. Hover a card to see what it needs and unlocks. The ? button keeps this help.</span>
             <button type="button" onClick={() => update((d) => { d.prefs.helpSeen = true; })}>Got it</button>
           </div>
         )}

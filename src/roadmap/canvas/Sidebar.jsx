@@ -3,7 +3,7 @@ import { nextAction, pillarProgress } from '../logic';
 import { update } from '../store';
 import { PILLAR_ORDER, PRIORITY_NAME, LEVEL_NAME, pillarName } from '../ui';
 import { isFiltering } from '../Filters';
-import { Select, Segmented } from '../controls';
+import { Select, Switch, Segmented } from '../controls';
 import { Glyph } from './nodes';
 import s from './Canvas.module.css';
 
@@ -168,6 +168,7 @@ export default function Sidebar({ ctx, states, visible, onPhase, onFly, currentP
           )}
 
           <Section title="Display" defaultOpen={false}>
+            <Switch checked={progress.prefs.deps !== false} onChange={(v) => update((d) => { d.prefs.deps = v; })}>Draw dependency lines on hover</Switch>
             <p className={s.sideNote}>Prefer a list? Use <button type="button" className="link-quiet" onClick={() => update((d) => { d.prefs.layout = 'grid'; })}>the list layout</button>, which suits screen readers.</p>
           </Section>
         </div>
