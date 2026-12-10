@@ -49736,7 +49736,8 @@
     "certificate": "Verified certificate through edX (paid); free submissions need an edX account",
     "source": "https://cs50.harvard.edu/cybersecurity/",
     "verified": "2026-12-09"
-   }
+   },
+   "extras": "Free, with a free CS50 certificate; a verified certificate through edX costs a fee."
   },
   {
    "id": "cs50-sql",
@@ -49763,7 +49764,8 @@
     "certificate": "Verified certificate through edX; the free route ends in a final project",
     "source": "https://cs50.harvard.edu/sql/",
     "verified": "2026-12-09"
-   }
+   },
+   "extras": "Free, with a free CS50 certificate; a verified certificate through edX costs a fee."
   },
   {
    "id": "cs50p",
@@ -49778,7 +49780,8 @@
    "status": "current",
    "source": "https://cs50.harvard.edu/python/",
    "verified": "2026-12-09",
-   "note": "Ten weeks of material; study hours and year are not shown on the page. The edX certificate is optional and its price was not shown."
+   "note": "Ten weeks of material; study hours and year are not shown on the page. The edX certificate is optional and its price was not shown.",
+   "extras": "Free, with a free CS50 certificate; a verified certificate through edX costs a fee."
   },
   {
    "id": "cs50x",
@@ -49805,7 +49808,8 @@
     "certificate": "Verified certificate through edX; the free route ends in a final project",
     "source": "https://cs50.harvard.edu/x/",
     "verified": "2026-12-09"
-   }
+   },
+   "extras": "Free, with a free CS50 certificate; a verified certificate through edX costs a fee."
   },
   {
    "id": "csa-ai-caiq",
@@ -51432,7 +51436,7 @@
    "id": "langchain-academy-improving-agents-evals",
    "title": "Agent Evals",
    "provider": "LangChain Academy",
-   "url": "https://academy.langchain.com/courses/building-reliable-agents",
+   "url": "https://academy.langchain.com/courses/improving-agents-with-evals",
    "type": "course",
    "cost": "free",
    "why": "A free structured walkthrough of agent evaluation; Module 3 covers online evaluators, aligning your judge, dashboards and alerts, keeping costs down and online to offline.",
@@ -52968,7 +52972,8 @@
    "status": "current",
    "source": "https://www.py4e.com/lessons",
    "verified": "2026-12-09",
-   "note": "CC BY 4.0. Python version not stated. Lessons: Installing Python; Why Program?; Variables; Conditionals; Functions; Loops; Strings; Files; Lists; Dictionaries; Tuples; Regular Expressions; Network Programming; Using Web Services; OOP; Databases; Data Visualization."
+   "note": "CC BY 4.0. Python version not stated. Lessons: Installing Python; Why Program?; Variables; Conditionals; Functions; Loops; Strings; Files; Lists; Dictionaries; Tuples; Regular Expressions; Network Programming; Using Web Services; OOP; Databases; Data Visualization.",
+   "extras": "Free on py4e.com; the same course on Coursera charges a fee for its certificate track (financial aid available)."
   },
   {
    "id": "pydantic-docs",
