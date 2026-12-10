@@ -73,6 +73,15 @@ for (const c of cur.competencies) {
 for (const id of new Set(JSON.stringify([cur.projects, ladder.rungs, cur.phases]).match(ID) || [])) if (!comp.has(id)) errors.push(`projects, rungs or phases mention ${id}, which does not exist`);
 const shown = JSON.stringify([ladder.rungs, cur.projects]);
 for (const r of cur.resources) if (!used.has(r.id) && !shown.includes(`"${r.id}"`)) errors.push(`${r.id}: resource is not used anywhere`);
+// The roadmap is for any PM in any industry (his call, 10 Dec 2026): no wording tied to one company or industry, and no personal "For you" notes.
+const TIED = /dealer|dealership|rooftop|\bVINs?\b|\bBDC\b|\bDMS\b|service advisor/i;
+for (const x of [...cur.competencies, ...cur.projects]) {
+  const { forYou, ...rest } = x;
+  if (forYou) errors.push(`${x.id}: has a personal "For you" note`);
+  const m = JSON.stringify(rest).match(TIED);
+  if (m) errors.push(`${x.id}: says "${m[0]}"; use the generic customer-support example`);
+}
+for (const r of cur.resources) { const m = `${r.why || ''} ${r.gaps || ''} ${r.note || ''}`.match(TIED); if (m) errors.push(`${r.id}: resource text says "${m[0]}"`); }
 // The portfolio's copy rules (no product name, no "SaaS") do not apply here: the roadmap is a separate learning tool (his call, 10 Dec 2026).
 
 // No cycles through prerequisites or recommendations.

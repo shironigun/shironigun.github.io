@@ -159,6 +159,7 @@ export function mergeLadder(cur, lad, ov) {
       const h = all.filter((c) => c.phase === ph.id).reduce((a, c) => a + c.hours, 0) + patched.projects.filter((x) => x.phase === ph.id).reduce((a, x) => a + (x.hours || 0), 0);
       return { ...ph, ...(ov?.phases?.[ph.id]?.set || {}), hours: h, months: monthsFor(h, patched.meta.hoursPerWeek) || ph.months };
     }),
+    paths: (cur.paths || []).filter((x) => !(ov?.retiredPaths || []).includes(x.id)), // retiredPaths: course choosers no longer offered
     projects: patched.projects,
     competencies: all,
     resources: [...cur.resources, ...lad.resources, ...(ov?.resources || [])].map((r) => (ov?.resourcePatch?.[r.id] ? { ...r, ...ov.resourcePatch[r.id] } : r)).filter((r) => !r.retired), // retired: dropped from a generated layer

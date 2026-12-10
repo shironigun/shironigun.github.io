@@ -367,7 +367,7 @@
      "tier": "reference"
     }
    ],
-   "exercise": "For a fictional dealership CRM company growing from one product team to five (core CRM, AI assistant, data platform, integrations, evaluation and quality), design the product organisation: team boundaries, who reports to whom, spans of control and where the AI evaluation specialists sit. Write a one-page product career ladder (APM to Group PM) with observable signals per rung, then calibrate four fictional PM profiles against it and record the reasoning. Finish with the operating cadence for the org: planning, monthly business review, metrics and who decides what, with a delegation table for the group leads: the decisions each owns, the check-in rhythm and when you step in. Then write the hiring scorecard and interview loop for a Group PM to lead the AI assistant and evaluation teams, and a 90-day onboarding plan.",
+   "exercise": "For a fictional B2B customer-support software company growing from one product team to several (core platform, AI assistant, analytics, integrations, plus an evaluation and quality team), design the product organisation: team boundaries, who reports to whom, spans of control and where the AI evaluation specialists sit. Write a one-page product career ladder (APM to Group PM) with observable signals per rung, then calibrate four fictional PM profiles against it and record the reasoning. Finish with the operating cadence for the org: planning, monthly business review, metrics and who decides what, with a delegation table for the group leads: the decisions each owns, the check-in rhythm and when you step in. Then write the hiring scorecard and interview loop for a Group PM to lead the AI assistant and evaluation teams, and a 90-day onboarding plan.",
    "criteria": [
     "The org design names every team's mission, its manager and the decisions it owns, with spans of control between 4 and 8 and the reason for each exception",
     "The career ladder has at least three observable signals per rung that separate it from the rung below",
@@ -379,7 +379,7 @@
    ],
    "evidence": "Org design, career ladder with calibrations, hiring scorecard and onboarding plan, and operating cadence (fictional company), with review notes.",
    "projects": [],
-   "forYou": "This comes after Senior and Group PM. Until then, the useful practice is helping your manager with hiring loops, writing role expectations and running planning for more than one team.",
+   "forYou": null,
    "industry": "Director postings ask for years of managing managers (one asks 5+ of direct PM management), and promotion to Director is described as becoming a manager of leads.",
    "phase": 6,
    "prereqs": [
@@ -547,7 +547,7 @@
      "use": "The gross-margin section: how inference and human support costs sit in cost of revenue."
     }
    ],
-   "exercise": "For a fictional dealership CRM company with four products (core CRM, AI assistant, analytics add-on, a legacy desktop tool), build a one-page portfolio view with made-up revenue, growth, gross margin and cost to serve, including model inference cost for the AI assistant. Propose next year's investment split across core, adjacent and new bets, write a two-page business case for one new AI bet with a kill criterion, and write a sunset case for the legacy tool. Then reforecast after one quarter in which AI usage doubles and inference cost per conversation falls by a third.",
+   "exercise": "For a fictional B2B customer-support software company with four products (core platform, AI assistant, analytics add-on, a legacy on-premise tool), build a one-page portfolio view with made-up revenue, growth, gross margin and cost to serve, including model inference cost for the AI assistant. Propose next year's investment split across core, adjacent and new bets, write a two-page business case for one new AI bet with a kill criterion, and write a sunset case for the legacy tool. Then reforecast after one quarter in which AI usage doubles and inference cost per conversation falls by a third.",
    "criteria": [
     "The portfolio view shows revenue, growth, gross margin and cost to serve for every product, with the assumptions stated",
     "The investment split names a percentage and a budget per horizon and the reason, and says what is not funded",
@@ -557,7 +557,7 @@
    ],
    "evidence": "Portfolio view, investment split, business case, sunset case and reforecast (fictional company).",
    "projects": [],
-   "forYou": "PM-14 already gives you unit economics and inference cost for one product. This competency scales that up to a portfolio and a budget you answer for.",
+   "forYou": null,
    "industry": "Director and VP postings describe owning a portfolio's business outcome and the P&L; Head of AI Product postings name AI strategy and P&L together.",
    "phase": 6,
    "prereqs": [
@@ -729,7 +729,7 @@
      "tier": "reference"
     }
    ],
-   "exercise": "Write the AI product strategy for a fictional dealership CRM company for the next three years: a diagnosis of where AI changes its market, three to five guiding choices, the actions that follow and what it will not do. Turn it into a six-page narrative memo for the executive team and a one-page board summary covering value, cost, risk and competitive position. Run a mock review with at least two people playing executives or board members, then record their questions and how the memo changed.",
+   "exercise": "Write the AI product strategy for a fictional B2B customer-support software company for the next three years: a diagnosis of where AI changes its market, three to five guiding choices, the actions that follow and what it will not do. Turn it into a six-page narrative memo for the executive team and a one-page board summary covering value, cost, risk and competitive position. Run a mock review with at least two people playing executives or board members, then record their questions and how the memo changed.",
    "criteria": [
     "The strategy has a diagnosis, guiding choices and actions that follow from them, and names at least two things the company will not do",
     "The memo reads as prose with data, not bullet slides, and fits in six pages",
@@ -740,7 +740,7 @@
    ],
    "evidence": "Strategy, narrative memo, board summary and review notes (fictional company).",
    "projects": [],
-   "forYou": "PM-02 builds strategy for one product and PM-19 leads adoption. This is the same craft at company scope, written for executives and a board.",
+   "forYou": null,
    "industry": "Head of AI Product and VP postings describe owning the company's AI product strategy; at that level the gate is track record, so the written strategy and review practice are what can be learned ahead of time.",
    "phase": 6,
    "prereqs": [
