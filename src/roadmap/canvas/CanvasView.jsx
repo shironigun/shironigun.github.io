@@ -149,8 +149,13 @@ function Canvas({ ctx, selected, selectedTopic, states, visible, currentPhase, i
       if (target && !narrow) { fitBlock(target, 0); return; }
       const ms = byId.get(`ms-${currentPhase}`);
       if (narrow) {
-        const first = layout.nodes.find((n) => n.type === 'comp');
-        if (first) rf.setCenter(first.position.x + 120, first.position.y + 160, { zoom: 0.7 });
+        // Like roadmap.sh on a phone: the whole width of the map on screen, pinch to zoom in.
+        const first = byId.get(target) || layout.nodes.find((n) => n.type === 'comp');
+        const xs = layout.nodes.filter((n) => n.type !== 'tnode' && n.type !== 'tcluster');
+        const minX = Math.min(...xs.map((n) => n.position.x));
+        const maxX = Math.max(...xs.map((n) => n.position.x + (n.width || 0)));
+        const z = Math.min(1, (window.innerWidth - 8) / (maxX - minX));
+        if (first) rf.setCenter((minX + maxX) / 2, first.position.y + (window.innerHeight * 0.3) / z, { zoom: z });
       } else if (ms) rf.setCenter(ms.position.x + ms.width / 2, ms.position.y + 380, { zoom: 0.92 });
     }, 0);
   }, [selected, fitBlock, nextUp, byId, currentPhase, rf, narrow, layout]);

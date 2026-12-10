@@ -105,7 +105,9 @@ const rows = (n) => (n.kids?.length ? n.kids.reduce((a, k) => a + rows(k), 0) : 
 
 export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narrow = false, currentPhase = 1 }) {
   const maxDepth = narrow ? 0 : detail;
-  const W = narrow ? { milestone: 470, project: 470 } : { milestone: SIZES.milestone, project: SIZES.project };
+  // A phone shows the same two-sided map as a wide screen (as roadmap.sh does), opened zoomed to fit the width;
+  // only the topic trees are left out, and each card lists its topics as chips instead.
+  const W = { milestone: SIZES.milestone, project: SIZES.project };
   const comps = pathCompetencies(idx, path).filter((c) => !pillars.length || pillars.includes(c.pillar));
   const nodes = [];
   const edges = [];
@@ -196,19 +198,19 @@ export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narro
       spine.push(hubId); spinePhase.push(ph.id);
 
       const cols = { left: [], right: [] };
-      sec.list.forEach((c, i) => cols[narrow ? 'right' : (i % 2 === 0) === firstLeft ? 'left' : 'right'].push(c));
+      sec.list.forEach((c, i) => cols[(i % 2 === 0) === firstLeft ? 'left' : 'right'].push(c));
       let bottom = y + HUB_H;
       for (const dirName of ['left', 'right']) {
         const dir = dirName === 'right' ? 1 : -1;
-        let cy = narrow ? y + HUB_H + 20 : y;
+        let cy = y;
         for (const c of cols[dirName]) {
           const tree = trim(c.treeResolved || [], 1, maxDepth);
           const ch = compHeight(c, narrow);
-          const inner0 = narrow ? hw / 2 + 36 : hw / 2 + HUB_GAP;
+          const inner0 = hw / 2 + HUB_GAP;
           const cx0 = dir > 0 ? inner0 : -inner0 - SIZES.comp;
           const th = tree.length ? layTree(c, tree, dir > 0 ? cx0 + SIZES.comp + LEVEL_GAP : cx0 - LEVEL_GAP, cy, dir) : 0;
           const bh = Math.max(ch, th);
-          const inner = narrow ? hw / 2 + 36 : hw / 2 + HUB_GAP;
+          const inner = hw / 2 + HUB_GAP;
           const cx = dir > 0 ? inner : -inner - SIZES.comp;
           place({ id: c.id, type: 'comp', position: { x: cx, y: cy }, data: { id: c.id, side: dirName, inline: narrow }, width: SIZES.comp, height: ch });
           edges.push({
@@ -240,7 +242,7 @@ export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narro
   for (let i = 0; i < spine.length - 1; i += 1) {
     edges.push({ id: `sp-${i}`, source: spine[i], target: spine[i + 1], sourceHandle: 'b', targetHandle: 't', type: 'straight', className: spinePhase[i + 1] <= currentPhase ? 'rm-spine rm-spine-done' : 'rm-spine', focusable: false, selectable: false });
   }
-  const reach = narrow ? W.milestone / 2 + 420 : maxReach + 40;
+  const reach = maxReach + 40;
   for (const id of Object.keys(phaseBounds)) {
     const b = phaseBounds[id];
     phaseBounds[id] = { x: -reach, y: b.top - 40, width: reach * 2, height: b.bottom - b.top };
@@ -256,7 +258,8 @@ export function dependencyEdges(idx, focus) {
   c.prereqs.forEach((p) => out.push({ id: `dep-n-${p}`, source: p, target: focus, sourceHandle: 'b', targetHandle: 't', className: 'rm-dep rm-dep-needs', markerEnd: 'rm-arrow-ink' }));
   c.recommended.forEach((p) => { if (idx.byId.has(p)) out.push({ id: `dep-h-${p}`, source: p, target: focus, sourceHandle: 'b', targetHandle: 't', className: 'rm-dep rm-dep-helps' }); });
   (idx.dependents.get(focus) || []).forEach((d) => out.push({ id: `dep-u-${d}`, source: focus, target: d, sourceHandle: 'b', targetHandle: 't', className: 'rm-dep rm-dep-unlocks', markerEnd: 'rm-arrow-cobalt' }));
-  return out.map((e) => ({ ...e, type: 'default', focusable: false, selectable: false, zIndex: 5 }));
+  // Drawn beneath the cards: a line may pass under a card but never covers one.
+  return out.map((e) => ({ ...e, type: 'default', focusable: false, selectable: false, zIndex: -1 }));
 }
 
 // Resources map: each resource is a hub on the spine, ordered by the phase it is first used in.
