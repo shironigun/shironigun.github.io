@@ -104,7 +104,8 @@ const trim = (list, depth, max) => (depth > max ? [] : list.map((n) => ({ ...n, 
 const rows = (n) => (n.kids?.length ? n.kids.reduce((a, k) => a + rows(k), 0) : 1);
 
 export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narrow = false, currentPhase = 1 }) {
-  const maxDepth = narrow ? 0 : detail;
+  const maxDepth = detail;
+  const inline = narrow && detail === 0; // phone at competency level: each card lists its topics as chips
   // A phone shows the same two-sided map as a wide screen (as roadmap.sh does), opened zoomed to fit the width;
   // only the topic trees are left out, and each card lists its topics as chips instead.
   const W = { milestone: SIZES.milestone, project: SIZES.project };
@@ -205,14 +206,14 @@ export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narro
         let cy = y;
         for (const c of cols[dirName]) {
           const tree = trim(c.treeResolved || [], 1, maxDepth);
-          const ch = compHeight(c, narrow);
+          const ch = compHeight(c, inline);
           const inner0 = hw / 2 + HUB_GAP;
           const cx0 = dir > 0 ? inner0 : -inner0 - SIZES.comp;
           const th = tree.length ? layTree(c, tree, dir > 0 ? cx0 + SIZES.comp + LEVEL_GAP : cx0 - LEVEL_GAP, cy, dir) : 0;
           const bh = Math.max(ch, th);
           const inner = hw / 2 + HUB_GAP;
           const cx = dir > 0 ? inner : -inner - SIZES.comp;
-          place({ id: c.id, type: 'comp', position: { x: cx, y: cy }, data: { id: c.id, side: dirName, inline: narrow }, width: SIZES.comp, height: ch });
+          place({ id: c.id, type: 'comp', position: { x: cx, y: cy }, data: { id: c.id, side: dirName, inline }, width: SIZES.comp, height: ch });
           edges.push({
             id: `br-${c.id}`, source: hubId, target: c.id,
             sourceHandle: dir > 0 ? 'r' : 'l', targetHandle: dir > 0 ? 'l' : 'r',

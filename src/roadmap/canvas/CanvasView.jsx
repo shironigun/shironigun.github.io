@@ -65,11 +65,12 @@ function Canvas({ ctx, selected, selectedTopic, states, visible, currentPhase, i
   const [hover, setHover] = useState(null);
   const [lod, setLod] = useState('near');
   const path = progress.prefs.path || 'all';
-  const detail = progress.prefs.detail?.[path] ?? (path === 'all' ? 1 : 3);
   const showDeps = progress.prefs.deps !== false;
   const filtering = isFiltering(filters);
   const focus = hover || selected;
   const [narrow, setNarrow] = useState(() => window.matchMedia('(max-width: 700px)').matches);
+  // Detail level: the saved choice on any screen; by default competencies only on a phone (topics as chips in each card).
+  const detail = progress.prefs.detail?.[path] ?? (narrow ? 0 : path === 'all' ? 1 : 3);
   useEffect(() => {
     const m = window.matchMedia('(max-width: 700px)');
     const on = () => setNarrow(m.matches);
