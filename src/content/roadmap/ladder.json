@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "1.3.0",
-  "researched": "2026-12-09",
+  "researched": "2026-12-11",
   "title": "Career ladder",
   "statement": "From Associate PM to VP or Head of AI Product. Each rung is a real job level: what tech giants and AI companies ask for, the titles they use for it, the part of this roadmap it needs, and what you have to show at work.",
   "caveats": [
@@ -49,7 +49,111 @@
     "label": "Future of Jobs Report 2027 (World Economic Forum)",
     "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027/"
    }
-  ]
+  ],
+  "wef": {
+   "source": "Future of Jobs Report 2027, World Economic Forum (3 December 2026)",
+   "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027/",
+   "figures": "Core in 2027: share of employers calling the skill core (Fig. 3.3, p. 37). Rising: net share expecting more use, 2027 to 2032 (Fig. 3.6, p. 43). Hard to hire: share of employers who find it hard to hire (Fig. 3.10, p. 50).",
+   "caveat": "The report ranks 34 skills across all jobs and industries, not by job level. Which skills fit each rung is this roadmap's matching, from what the rung owns; the figures are the report's.",
+   "skills": {
+    "aiLiteracy": {
+     "name": "AI literacy",
+     "core": 53,
+     "net": 77,
+     "hard": 33
+    },
+    "aiData": {
+     "name": "AI, automation and data application",
+     "core": 52,
+     "net": 75,
+     "hard": 33
+    },
+    "agility": {
+     "name": "Agility, flexibility and resilience",
+     "core": 46,
+     "net": 57,
+     "hard": 18
+    },
+    "analytical": {
+     "name": "Analytical and systems thinking",
+     "core": 45,
+     "net": 53,
+     "hard": 21
+    },
+    "creative": {
+     "name": "Creative thinking",
+     "core": 42,
+     "net": 55,
+     "hard": 23
+    },
+    "leadership": {
+     "name": "Leadership and social influence",
+     "core": 39,
+     "net": 50,
+     "hard": 21
+    },
+    "curiosity": {
+     "name": "Curiosity and lifelong learning",
+     "core": 39,
+     "net": 50,
+     "hard": 15
+    },
+    "collaboration": {
+     "name": "Collaboration",
+     "core": 39,
+     "net": 44,
+     "hard": 8
+    },
+    "listening": {
+     "name": "Active listening and empathy",
+     "core": 30,
+     "net": 38,
+     "hard": 11
+    },
+    "talent": {
+     "name": "Talent management",
+     "core": 29,
+     "net": 42,
+     "hard": 12
+    },
+    "ethics": {
+     "name": "Business ethics and governance",
+     "core": 29,
+     "net": 38,
+     "hard": 7
+    },
+    "cyber": {
+     "name": "Cybersecurity and networks",
+     "core": 27,
+     "net": 63,
+     "hard": 22
+    },
+    "quality": {
+     "name": "Quality and risk management",
+     "core": 26,
+     "net": 41,
+     "hard": 10
+    },
+    "finance": {
+     "name": "Financial and operations management",
+     "core": 20,
+     "net": 23,
+     "hard": 5
+    },
+    "mentoring": {
+     "name": "Mentoring and teaching",
+     "core": 18,
+     "net": 29,
+     "hard": 6
+    },
+    "stats": {
+     "name": "Mathematical and statistical thinking",
+     "core": 16,
+     "net": 28,
+     "hard": 11
+    }
+   }
+  }
  },
  "tracks": [
   {
@@ -99,6 +203,14 @@
    "outlook": {
     "tag": "Near term",
     "text": "The World Economic Forum expects software tester roles to shrink 16% by 2032, and testers to have fewer close pathways into growing roles by 2032 than today (Future of Jobs Report 2027, pp. 22 and 70-75). This rung and the next are easier to reach now than later."
+   },
+   "wef": {
+    "skills": [
+     "aiLiteracy",
+     "curiosity",
+     "collaboration"
+    ],
+    "text": "An Associate PM ships features under guidance and learns fast. AI literacy is the skill most employers call core and the fastest rising, and curiosity and collaboration are in the top ten for both."
    }
   },
   {
@@ -133,6 +245,15 @@
    "outlook": {
     "tag": "Near term",
     "text": "The World Economic Forum expects software tester roles to shrink 16% by 2032, and testers to have fewer close pathways into growing roles by 2032 than today (Future of Jobs Report 2027, pp. 22 and 70-75). This rung and the next are easier to reach now than later."
+   },
+   "wef": {
+    "skills": [
+     "aiData",
+     "analytical",
+     "quality",
+     "stats"
+    ],
+    "text": "An AI PM owns a feature area end to end, including whether the AI works. Applying AI and data is the second most core and second fastest rising skill; quality and risk management and statistical thinking are what evaluation rests on."
    }
   },
   {
@@ -162,7 +283,16 @@
     "Impact across teams, and junior PMs you mentored"
    ],
    "gate": "Impact across teams rather than within one area, and new bets pitched to executives that won resources.",
-   "note": "Sources disagree on where Google and Meta put this rung. Many PMs spend the rest of their careers here, and that is a normal outcome."
+   "note": "Sources disagree on where Google and Meta put this rung. Many PMs spend the rest of their careers here, and that is a normal outcome.",
+   "wef": {
+    "skills": [
+     "creative",
+     "leadership",
+     "cyber",
+     "ethics"
+    ],
+    "text": "A Senior AI PM owns a whole product and pitches new bets. Creative thinking is the third hardest skill to hire; cybersecurity is the third fastest rising, and governance matters for the Responsible AI and AI Security variants."
+   }
   },
   {
    "id": "group",
@@ -190,7 +320,16 @@
     "The planning cadence for the area"
    ],
    "gate": "You manage managers.",
-   "note": "Postings judge breadth here (launches from zero, owning an area) more than tenure. No governance Group PM postings were found."
+   "note": "Postings judge breadth here (launches from zero, owning an area) more than tenure. No governance Group PM postings were found.",
+   "wef": {
+    "skills": [
+     "talent",
+     "leadership",
+     "mentoring",
+     "listening"
+    ],
+    "text": "A Group PM leads product managers. Talent management and leadership both rise faster than most skills, and leadership is the fifth hardest to hire."
+   }
   },
   {
    "id": "staff",
@@ -218,7 +357,16 @@
     "Other PMs grown through recruiting and mentoring"
    ],
    "gate": "Company-level strategy and a multi-year vision, with a business case for the promotion.",
-   "note": "Same level as Group PM. Microsoft and Amazon call this rung Principal. Evaluation postings run all the way up this track."
+   "note": "Same level as Group PM. Microsoft and Amazon call this rung Principal. Evaluation postings run all the way up this track.",
+   "wef": {
+    "skills": [
+     "analytical",
+     "leadership",
+     "creative",
+     "aiData"
+    ],
+    "text": "A Staff AI PM leads a domain across teams without reports, so influence matters as much as depth. Analytical and systems thinking, creative thinking and leadership are all among the ten hardest skills to hire."
+   }
   },
   {
    "id": "director",
@@ -246,7 +394,16 @@
     "Years managing product managers (postings ask 5+)"
    ],
    "gate": "Company AI product strategy and a P&L.",
-   "note": "Responsible AI directorships exist (Salesforce Agentforce and governance-software companies). No evaluation-titled directorships were found; that work sits inside AI platform directorships."
+   "note": "Responsible AI directorships exist (Salesforce Agentforce and governance-software companies). No evaluation-titled directorships were found; that work sits inside AI platform directorships.",
+   "wef": {
+    "skills": [
+     "finance",
+     "talent",
+     "ethics",
+     "leadership"
+    ],
+    "text": "A Director owns a portfolio and its business result. Financial and operations management is core for one employer in five; talent and governance carry the people and risk side."
+   }
   },
   {
    "id": "principal",
@@ -274,7 +431,16 @@
     "Technical depth the research and engineering leads trust"
    ],
    "gate": "Above this, only Microsoft documents an individual PM rung (Partner, 68-69).",
-   "note": "Meta pairs this level with a manager of managers, one step short of Director."
+   "note": "Meta pairs this level with a manager of managers, one step short of Director.",
+   "wef": {
+    "skills": [
+     "analytical",
+     "creative",
+     "aiData",
+     "cyber"
+    ],
+    "text": "A Principal AI PM takes on company-level problems such as platforms and new lines of business. These four skills combine the fastest rising technology skills with the cognitive skills employers find hardest to hire."
+   }
   },
   {
    "id": "vp",
@@ -302,7 +468,16 @@
     "A product organisation you built"
    ],
    "gate": "The top of this ladder.",
-   "note": "The learn half is thin here: the gate is track record. Governance heads appear mainly at governance-software companies; at big tech, governance leadership usually sits in legal or policy."
+   "note": "The learn half is thin here: the gate is track record. Governance heads appear mainly at governance-software companies; at big tech, governance leadership usually sits in legal or policy.",
+   "wef": {
+    "skills": [
+     "leadership",
+     "agility",
+     "talent",
+     "finance"
+    ],
+    "text": "A VP owns AI product strategy and a P&L. Leadership, agility and talent management are all top-ten core or fastest-rising skills; financial management carries the P&L."
+   }
   }
  ],
  "competencies": [
@@ -567,15 +742,28 @@
    "recommended": [],
    "tree": [
     {
-     "t": "Annual financial plan and budget",
-     "type": "practice",
+     "t": "Reading a product P&L",
+     "type": "skill",
+     "id": "LD-02/reading-a-product-p-l",
      "res": [
       {
-       "id": "larson-how-to-plan",
-       "s": "Establishing your financial plan; Why should financial planning be an annual process?"
+       "id": "a16z-new-business-of-ai"
+      },
+      {
+       "id": "a16z-16-startup-metrics"
+      }
+     ]
+    },
+    {
+     "t": "Product unit economics",
+     "type": "concept",
+     "res": [
+      {
+       "id": "a16z-16-startup-metrics",
+       "s": "#3 Gross profit, #5 Lifetime value, #8 Customer acquisition cost"
       }
      ],
-     "id": "LD-02/annual-financial-plan-and-budget"
+     "id": "LD-02/product-unit-economics"
     },
     {
      "t": "Cost attribution to business lines",
@@ -587,6 +775,17 @@
       }
      ],
      "id": "LD-02/cost-attribution-to-business-lines"
+    },
+    {
+     "t": "Annual financial plan and budget",
+     "type": "practice",
+     "res": [
+      {
+       "id": "larson-how-to-plan",
+       "s": "Establishing your financial plan; Why should financial planning be an annual process?"
+      }
+     ],
+     "id": "LD-02/annual-financial-plan-and-budget"
     },
     {
      "t": "Portfolio allocation and its granularity",
@@ -622,17 +821,6 @@
      "id": "LD-02/core-adjacent-and-transformational-mix"
     },
     {
-     "t": "Product unit economics",
-     "type": "concept",
-     "res": [
-      {
-       "id": "a16z-16-startup-metrics",
-       "s": "#3 Gross profit, #5 Lifetime value, #8 Customer acquisition cost"
-      }
-     ],
-     "id": "LD-02/product-unit-economics"
-    },
-    {
      "t": "Planning failure modes",
      "type": "concept",
      "res": [
@@ -653,19 +841,6 @@
       }
      ],
      "id": "LD-02/sunsetting-products"
-    },
-    {
-     "t": "Reading a product P&L",
-     "type": "skill",
-     "id": "LD-02/reading-a-product-p-l",
-     "res": [
-      {
-       "id": "a16z-new-business-of-ai"
-      },
-      {
-       "id": "a16z-16-startup-metrics"
-      }
-     ]
     }
    ]
   },
@@ -753,26 +928,14 @@
    ],
    "tree": [
     {
-     "t": "PR/FAQ for an AI bet",
-     "type": "tool",
+     "t": "Strategy kernel (diagnosis, guiding policy, coherent action)",
+     "type": "framework",
+     "id": "LD-03/strategy-kernel-diagnosis-guiding-policy-coherent-action",
      "res": [
       {
-       "id": "wb-prfaq-template",
-       "s": "Press release; External FAQ; Internal FAQ"
+       "id": "larson-llm-strategy"
       }
-     ],
-     "id": "LD-03/pr-faq-for-an-ai-bet"
-    },
-    {
-     "t": "Investment case in the internal FAQ",
-     "type": "skill",
-     "res": [
-      {
-       "id": "wb-prfaq-template",
-       "s": "Economics and Risks questions"
-      }
-     ],
-     "id": "LD-03/investment-case-in-the-internal-faq"
+     ]
     },
     {
      "t": "Company AI strategy document",
@@ -808,6 +971,28 @@
      "id": "LD-03/narrative-review-meeting"
     },
     {
+     "t": "PR/FAQ for an AI bet",
+     "type": "tool",
+     "res": [
+      {
+       "id": "wb-prfaq-template",
+       "s": "Press release; External FAQ; Internal FAQ"
+      }
+     ],
+     "id": "LD-03/pr-faq-for-an-ai-bet"
+    },
+    {
+     "t": "Investment case in the internal FAQ",
+     "type": "skill",
+     "res": [
+      {
+       "id": "wb-prfaq-template",
+       "s": "Economics and Risks questions"
+      }
+     ],
+     "id": "LD-03/investment-case-in-the-internal-faq"
+    },
+    {
      "t": "Operating reviews and input metrics",
      "type": "practice",
      "res": [
@@ -828,16 +1013,6 @@
       }
      ],
      "id": "LD-03/board-communication-for-product"
-    },
-    {
-     "t": "Strategy kernel (diagnosis, guiding policy, coherent action)",
-     "type": "framework",
-     "id": "LD-03/strategy-kernel-diagnosis-guiding-policy-coherent-action",
-     "res": [
-      {
-       "id": "larson-llm-strategy"
-      }
-     ]
     }
    ]
   }

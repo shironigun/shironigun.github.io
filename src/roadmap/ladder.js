@@ -211,6 +211,13 @@ export function ladderErrors(cur, lad) {
     if (!tracks.has(r.track)) errors.push(`ladder ${r.id}: unknown track ${r.track}`);
     for (const k of ['title', 'short', 'owns', 'yoe', 'gate']) if (!r[k]) errors.push(`ladder ${r.id}: missing ${k}`);
     if (!r.show?.length) errors.push(`ladder ${r.id}: no show items`);
+    // World Economic Forum skills: every rung lists some, each one in the report table with all three figures.
+    if (!r.wef?.skills?.length || !r.wef.text) errors.push(`ladder ${r.id}: no World Economic Forum skills`);
+    for (const k of r.wef?.skills || []) {
+      const s = lad.meta.wef?.skills?.[k];
+      if (!s) errors.push(`ladder ${r.id}: unknown World Economic Forum skill ${k}`);
+      else if (![s.core, s.net, s.hard].every(Number.isFinite)) errors.push(`ladder: World Economic Forum skill ${k} is missing a figure`);
+    }
   }
   for (const c of cur.competencies) if (!lad.rungs.some((r) => requiredLevel(r, c) > 0)) errors.push(`ladder: ${c.id} is not required at any rung`);
   // The matrix: one row per competency, one column per rung, levels within the target, and no rung

@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ExternalIcon } from '../components/Icons';
 import { rank, stateOf, statusOf, textKey, weight } from './logic';
 import { prevRung, rungHours, rungRequirements } from './ladder';
 import { update } from './store';
 import { LEVEL_NAME, PILLAR_ORDER, PILLAR_SHORT } from './ui';
-import { Checkbox } from './controls';
+import { Checkbox, Segmented } from './controls';
+import RungMap from './canvas/RungMap';
+import cs from './canvas/Canvas.module.css';
 import { Glyph } from './canvas/nodes';
 import v from './Views.module.css';
 import l from './Ladder.module.css';
@@ -18,6 +20,58 @@ export function readiness(idx, progress, ladder, rung) {
   const checks = progress.ladder?.show?.[rung.id] || {};
   const shown = rung.show.filter((s) => checks[textKey(s)]).length;
   return { reqs, met, pct: reqs.length ? score / reqs.length : 0, shown, hours: rungHours(reqs) };
+}
+
+// Where you stand: a rung is reached when every competency it asks is Demonstrated and every Show item
+// is ticked, and the rung below it is reached too. Your level is the highest rung reached; on the forked
+// rungs both tracks can be reached at once. Next: the lowest rung not reached whose rung below is,
+// preferring the track of your target.
+export function standing(idx, progress, ladder) {
+  const memo = new Map();
+  const reached = (rung) => {
+    if (!memo.has(rung.id)) {
+      const r = readiness(idx, progress, ladder, rung);
+      const below = prevRung(ladder, rung);
+      memo.set(rung.id, r.met === r.reqs.length && r.shown === rung.show.length && (!below || reached(below)));
+    }
+    return memo.get(rung.id);
+  };
+  const top = Math.max(0, ...ladder.rungs.filter(reached).map((x) => x.n));
+  const current = ladder.rungs.filter((x) => x.n === top && reached(x));
+  const targetTrack = ladder.rungs.find((x) => x.id === progress.ladder?.target)?.track;
+  const open = ladder.rungs.filter((x) => !reached(x) && (!prevRung(ladder, x) || reached(prevRung(ladder, x))))
+    .sort((a, b) => a.n - b.n || (b.track === targetTrack) - (a.track === targetTrack));
+  const next = open[0] || null;
+  const nr = next && readiness(idx, progress, ladder, next);
+  return { reached: new Set(ladder.rungs.filter(reached).map((x) => x.id)), current, next, learnLeft: nr ? nr.reqs.length - nr.met : 0, showLeft: nr ? next.show.length - nr.shown : 0 };
+}
+
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const signed = (n) => (n > 0 ? `+${n}` : String(n));
+
+function WefSkills({ ladder, rung }) {
+  const w = ladder.meta.wef;
+  if (!w || !rung.wef) return null;
+  return (
+    <section className={l.wef} aria-labelledby="h-wef">
+      <h3 id="h-wef" className={v.h2}>What the World Economic Forum says</h3>
+      <p className={l.wefText}>{rung.wef.text}</p>
+      <div className={l.wefTableWrap}>
+        <table className={l.wefTable}>
+          <thead>
+            <tr><th scope="col">Skill</th><th scope="col">Core in 2027</th><th scope="col">Rising to 2032</th><th scope="col">Hard to hire</th></tr>
+          </thead>
+          <tbody>
+            {rung.wef.skills.map((k) => {
+              const s = w.skills[k];
+              return <tr key={k}><th scope="row">{s.name}</th><td>{s.core}%</td><td>{signed(s.net)} pts</td><td>{s.hard}%</td></tr>;
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className={l.wefNote}>{w.figures} {w.caveat} Source: <a href={w.url} target="_blank" rel="noreferrer">{w.source} <ExternalIcon className={v.ext} /></a></p>
+    </section>
+  );
 }
 
 // What a rung adds over the one below it: new competencies, or a higher level than before.
@@ -54,52 +108,148 @@ function ReqList({ ctx, list, showFrom }) {
   );
 }
 
-function RungCard({ ctx, ladder, rung, selected, onSelect }) {
+// A rung on the career map: everything the old rung card showed, as a node of the map.
+function RungNode({ ctx, ladder, rung, onSelect, here, next, reached, nodeRef }) {
   const { idx, progress } = ctx;
   const r = readiness(idx, progress, ladder, rung);
   const target = progress.ladder?.target === rung.id;
+  const track = ladder.tracks.find((t) => t.id === rung.track).name;
   return (
-    <button type="button" className={`${l.rung} ${l[`t_${rung.track}`]} ${selected ? l.rungOn : ''}`} aria-pressed={selected} onClick={() => onSelect(rung.id)} style={{ gridArea: rung.id }}>
-      <span className={l.rungTop}>
-        <span className={l.rungN} aria-hidden="true">{rung.n}</span>
-        <span className={l.rungTrack}>{ladder.tracks.find((t) => t.id === rung.track).name}</span>
-        {rung.outlook && <span className={l.outlookTag}>{rung.outlook.tag}</span>}
-        {target && <span className={l.targetTag}>Your target</span>}
+    <button
+      ref={nodeRef}
+      type="button"
+      className={[l.node, l[`t_${rung.track}`], here ? l.nodeHere : '', next ? l.nodeNext : '', reached ? l.nodeReached : ''].join(' ')}
+      style={{ gridArea: rung.id }}
+      onClick={() => onSelect(rung.id)}
+      aria-label={`Rung ${rung.n}, ${track}: ${rung.title}. ${here ? 'You are here. ' : ''}${next ? 'Working towards. ' : ''}${target ? 'Your target. ' : ''}Learn ${r.met} of ${r.reqs.length} demonstrated, show ${r.shown} of ${rung.show.length}. Open its map.`}
+    >
+      <span className={l.nodeTop}>
+        <span className={l.nodeN}>Rung {rung.n}</span>
+        <span className={l.nodeTrack}>{track}</span>
+        <span className={l.nodeTags}>
+          {rung.outlook && <span className={l.outlookTag}>{rung.outlook.tag}</span>}
+          {here && <span className={l.hereTag}>You are here</span>}
+          {next && <span className={l.nextTag}>Working towards</span>}
+          {target && <span className={l.targetTag}>Your target</span>}
+        </span>
       </span>
-      <span className={l.rungTitle}>{rung.title}</span>
-      <span className={l.rungAlso}>{rung.also.join(' · ')}</span>
+      <span className={l.nodeTitle}>{rung.title}</span>
+      <span className={l.nodeAlso}>{rung.also.join(' · ')}</span>
+      <span className={l.nodeOwns}>{rung.owns}</span>
       <span className={l.meter} aria-hidden="true"><span style={{ width: `${Math.round(r.pct * 100)}%` }} /></span>
-      <span className={l.rungStat}>{rung.yoe.split(',')[0]} · Learn {r.met}/{r.reqs.length} · Show {r.shown}/{rung.show.length}</span>
+      <span className={l.nodeStat}>{rung.yoe.split(',')[0]} · Learn {r.met}/{r.reqs.length} · Show {r.shown}/{rung.show.length}</span>
     </button>
   );
 }
 
-export default function LadderView({ ctx, rungId }) {
+// A rounded right-angle line from the bottom of one node to the top of the next.
+function link(a, b) {
+  if (Math.abs(a.x - b.x) < 2) return `M${a.x} ${a.y}V${b.y}`;
+  const mid = (a.y + b.y) / 2;
+  const r = Math.min(14, Math.abs(b.x - a.x) / 2, (b.y - a.y) / 2);
+  const dx = b.x > a.x ? 1 : -1;
+  return `M${a.x} ${a.y}V${mid - r}Q${a.x} ${mid} ${a.x + dx * r} ${mid}H${b.x - dx * r}Q${b.x} ${mid} ${b.x} ${mid + r}V${b.y}`;
+}
+
+// The career map: roadmap.sh style, read top to bottom from the first rung. Your level opens the spine like a
+// phase milestone; the shared rungs follow, then the spine forks into the management and individual tracks.
+function CareerMap({ ctx, st, open }) {
+  const { ladder } = ctx;
+  const box = useRef(null);
+  const refs = useRef({});
+  const [paths, setPaths] = useState([]);
+  const reached = st.reached;
+  const hereIds = new Set(st.current.map((x) => x.id));
+  const byTrack = (t) => ladder.rungs.filter((x) => x.track === t).sort((a, b) => a.n - b.n);
+  const spine = byTrack('spine');
+  const forks = ladder.tracks.filter((t) => t.id !== 'spine').map((t) => ({ t, rungs: byTrack(t.id) }));
+  const trackOf = Object.fromEntries(ladder.tracks.map((t) => [t.id, t]));
+
+  // The lines, as [from, to, done]: a line turns blue once the rung it leads to is reached.
+  const linkList = (() => {
+    const out = [['start', 'hub-spine', reached.has(spine[0]?.id)]];
+    let last = 'hub-spine';
+    for (const x of spine) { out.push([last, x.id, reached.has(x.id)]); last = x.id; }
+    out.push([last, 'fork', forks.some((f) => reached.has(f.rungs[0]?.id))]);
+    for (const f of forks) {
+      out.push(['fork', `hub-${f.t.id}`, reached.has(f.rungs[0]?.id)]);
+      let prev = `hub-${f.t.id}`;
+      for (const x of f.rungs) { out.push([prev, x.id, reached.has(x.id)]); prev = x.id; }
+    }
+    return out;
+  })();
+  // Keyed on the lines themselves, so they are measured again only when one changes (not on every render).
+  const linksKey = JSON.stringify(linkList);
+  const links = useMemo(() => JSON.parse(linksKey), [linksKey]);
+
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return undefined;
+    const draw = () => {
+      const o = el.getBoundingClientRect();
+      const at = (id, end) => {
+        const n = refs.current[id]?.getBoundingClientRect();
+        return n && { x: n.left - o.left + n.width / 2, y: (end ? n.top : n.bottom) - o.top };
+      };
+      setPaths(links.map(([a, b, d]) => ({ key: `${a}-${b}`, d: (() => { const p = at(a, false); const q = at(b, true); return p && q ? link(p, q) : ''; })(), done: d })));
+    };
+    draw();
+    const ro = new ResizeObserver(draw);
+    ro.observe(el);
+    document.fonts?.ready.then(draw);
+    return () => ro.disconnect();
+  }, [links]);
+
+  const set = (id) => (n) => { refs.current[id] = n; };
+  const areas = [
+    "'start start'", "'hub-spine hub-spine'", ...spine.map((x) => `'${x.id} ${x.id}'`), "'fork fork'",
+    `'${forks.map((f) => `hub-${f.t.id}`).join(' ')}'`,
+    ...Array.from({ length: Math.max(...forks.map((f) => f.rungs.length)) }, (_, i) => `'${forks.map((f) => f.rungs[i]?.id || '.').join(' ')}'`),
+  ].join(' ');
+  const left = [st.learnLeft && `${plural(st.learnLeft, 'competency', 'competencies')} to demonstrate`, st.showLeft && `${plural(st.showLeft, 'evidence item', 'evidence items')} to tick`].filter(Boolean).join(', ');
+
+  return (
+    <div className={l.mapPanel}>
+      <div ref={box} className={l.career} style={{ gridTemplateAreas: areas }}>
+        <svg className={l.lines} aria-hidden="true">
+          {paths.map((p) => p.d && <path key={p.key} d={p.d} className={p.done ? l.lineDone : l.line} />)}
+        </svg>
+
+        <section ref={set('start')} className={l.start} style={{ gridArea: 'start' }} aria-live="polite" aria-label="Where you stand">
+          <span className={l.startBadge}>Your level</span>
+          <p className={l.startName}>{st.current.length ? st.current.map((x) => x.title).join(' or ') : `Not yet at ${ladder.rungs[0].title}`}</p>
+          {st.next && (
+            <p className={l.startNext}>
+              Working towards <button type="button" className={l.startLink} onClick={() => open(st.next.id)}>{st.next.title}</button>
+              {left ? `: ${left}.` : ': complete once the rung below is.'}
+            </p>
+          )}
+          <p className={l.startNote}>Based on your roadmap evidence: a rung counts when every competency it asks is Demonstrated and every Show at work item is ticked. Years of experience are not counted.</p>
+        </section>
+
+        <p ref={set('hub-spine')} className={`${l.hub} ${l.t_spine}`} style={{ gridArea: 'hub-spine' }}><strong>{trackOf.spine.name}</strong><span>{trackOf.spine.text}</span></p>
+        {spine.map((x) => <RungNode key={x.id} ctx={ctx} ladder={ladder} rung={x} onSelect={open} here={hereIds.has(x.id)} next={st.next?.id === x.id} reached={reached.has(x.id)} nodeRef={set(x.id)} />)}
+        <span ref={set('fork')} className={l.forkTag} style={{ gridArea: 'fork' }}>Tracks fork after {spine[spine.length - 1].title.replace(' AI Product Manager', '')}</span>
+        {forks.map((f) => (
+          <p key={f.t.id} ref={set(`hub-${f.t.id}`)} className={`${l.hub} ${l[`t_${f.t.id}`]}`} style={{ gridArea: `hub-${f.t.id}` }}><strong>{f.t.name}</strong><span>{f.t.text}</span></p>
+        ))}
+        {forks.flatMap((f) => f.rungs).map((x) => <RungNode key={x.id} ctx={ctx} ladder={ladder} rung={x} onSelect={open} here={hereIds.has(x.id)} next={st.next?.id === x.id} reached={reached.has(x.id)} nodeRef={set(x.id)} />)}
+      </div>
+      <p className={l.mapHint}>Open a rung to see its own map of the competencies it asks for, what to show at work, its titles and level codes, and what the World Economic Forum says about its skills.</p>
+    </div>
+  );
+}
+
+// The Ladder tab: the career map, and a page of its own for each rung.
+export default function LadderView({ ctx, rungId, states, currentPhase, selected }) {
+  const rung = ctx.ladder.rungs.find((r) => r.id === rungId);
+  return rung ? <RungPage ctx={ctx} rung={rung} states={states} currentPhase={currentPhase} selected={selected} /> : <LadderOverview ctx={ctx} />;
+}
+
+function LadderOverview({ ctx }) {
   const { idx, progress, go, ladder } = ctx;
-  const rung = ladder.rungs.find((r) => r.id === rungId) || ladder.rungs.find((r) => r.id === progress.ladder?.target) || ladder.rungs[0];
-  const prev = prevRung(ladder, rung);
-  const r = readiness(idx, progress, ladder, rung);
-  const gap = useMemo(() => gapFrom(idx, rung, prev), [idx, rung, prev]);
-  const checks = progress.ladder?.show?.[rung.id] || {};
-  const isTarget = progress.ladder?.target === rung.id;
-  const select = (id) => go({ view: 'ladder', rung: id }, false);
-  const gapLeft = gap.filter((x) => !done(progress, x.c.id)).length;
-  const stripRef = useRef(null);
-  // On phones the rungs are a horizontal strip: keep the chosen one in view.
-  useEffect(() => {
-    const el = stripRef.current?.querySelector('[aria-pressed="true"]');
-    if (el && stripRef.current.scrollWidth > stripRef.current.clientWidth) stripRef.current.scrollTo({ left: el.offsetLeft - 16, behavior: 'auto' });
-  }, [rung.id]);
-
-  const tick = (item, on) => update((d) => {
-    d.ladder ||= { target: null, show: {} };
-    const k = textKey(item);
-    const cur = { ...(d.ladder.show[rung.id] || {}) };
-    if (on) cur[k] = true; else delete cur[k];
-    if (Object.keys(cur).length) d.ladder.show[rung.id] = cur; else delete d.ladder.show[rung.id];
-  });
-  const setTarget = () => update((d) => { d.ladder ||= { target: null, show: {} }; d.ladder.target = isTarget ? null : rung.id; }, { toast: isTarget ? 'Target cleared.' : `Target set: ${rung.title}.` });
-
+  const st = standing(idx, progress, ladder);
+  const open = (id) => go({ view: 'ladder', rung: id });
   return (
     <div className={v.page}>
       <header className={v.pageHead}>
@@ -109,70 +259,200 @@ export default function LadderView({ ctx, rungId }) {
         </div>
       </header>
 
-      <div className={l.layout}>
-        <nav ref={stripRef} className={l.ladder} aria-label="Rungs, highest first">
-          {[...ladder.rungs].sort((a, b) => b.n - a.n).map((x) => <RungCard key={x.id} ctx={ctx} ladder={ladder} rung={x} selected={x.id === rung.id} onSelect={select} />)}
-          <span className={l.fork} aria-hidden="true">Tracks fork after Senior</span>
-        </nav>
+      <CareerMap ctx={ctx} st={st} open={open} />
 
-        <section className={l.detail} aria-labelledby="rung-title">
-          <div className={l.detailHead}>
-            <p className={v.crumb}>Rung {rung.n} · {ladder.tracks.find((t) => t.id === rung.track).name}</p>
-            <h2 id="rung-title" className={l.detailTitle}>{rung.title}</h2>
-            <p className={l.alsoLabel}>Also titled</p>
-            <ul className={l.also}>{rung.also.map((t) => <li key={t}>{t}</li>)}</ul>
-            <div className={l.headActions}>
-              <button type="button" className={isTarget ? v.btnSecondary : v.btnPrimary} onClick={setTarget}>{isTarget ? 'Clear my target' : 'Set as my target'}</button>
-              <span className={v.headMeta}>Learn {r.met} of {r.reqs.length} demonstrated · about {r.hours} h in all</span>
-            </div>
-          </div>
+      <details className={`${l.more} ${l.readMore}`}>
+        <summary>How to read this ladder, and sources</summary>
+        <ul className={v.list}>{ladder.meta.caveats.map((c) => <li key={c}>{c}</li>)}<li>{ladder.meta.counting}</li></ul>
+        <p className={l.alsoLabel}>Sources (accessed {new Date(ladder.meta.researched).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })})</p>
+        <ul className={l.sources}>{ladder.meta.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label} <ExternalIcon className={v.ext} /></a></li>)}</ul>
+      </details>
+    </div>
+  );
+}
 
-          <dl className={l.facts}>
-            <div><dt>Experience</dt><dd>{rung.yoe}</dd></div>
-            <div><dt>Owns</dt><dd>{rung.owns}</dd></div>
-            <div><dt>To move up</dt><dd>{rung.gate}</dd></div>
-          </dl>
+// Everything a rung page needs, shared by its Map and List views.
+function useRung(ctx, rung) {
+  const { idx, progress, go, ladder } = ctx;
+  const prev = prevRung(ladder, rung);
+  const above = ladder.rungs.filter((x) => prevRung(ladder, x)?.id === rung.id);
+  const r = readiness(idx, progress, ladder, rung);
+  const st = standing(idx, progress, ladder);
+  const gap = useMemo(() => gapFrom(idx, rung, prev), [idx, rung, prev]);
+  const isTarget = progress.ladder?.target === rung.id;
+  const checks = progress.ladder?.show?.[rung.id] || {};
+  const trackName = (id) => ladder.tracks.find((t) => t.id === id).name;
+  return {
+    prev, above, r, gap, isTarget, checks, trackName,
+    here: st.current.some((x) => x.id === rung.id),
+    top: Math.max(...ladder.rungs.map((x) => x.n)),
+    gapLeft: gap.filter((x) => !done(progress, x.c.id)).length,
+    open: (id) => go({ view: 'ladder', rung: id }),
+    back: () => go({ view: 'ladder', rung: null }),
+    tick: (item, on) => update((d) => {
+      d.ladder ||= { target: null, show: {} };
+      const k = textKey(item);
+      const cur = { ...(d.ladder.show[rung.id] || {}) };
+      if (on) cur[k] = true; else delete cur[k];
+      if (Object.keys(cur).length) d.ladder.show[rung.id] = cur; else delete d.ladder.show[rung.id];
+    }),
+    setTarget: () => update((d) => { d.ladder ||= { target: null, show: {} }; d.ladder.target = isTarget ? null : rung.id; }, { toast: isTarget ? 'Target cleared.' : `Target set: ${rung.title}.` }),
+    mode: progress.prefs.rungView === 'list' ? 'list' : 'map',
+    setMode: (m) => update((d) => { d.prefs.rungView = m; }),
+  };
+}
 
-          <div className={l.codes}>
-            <p className={l.alsoLabel}>Commonly mapped levels</p>
-            <ul>{Object.entries(rung.codes).map(([co, code]) => <li key={co}><span>{co}</span><strong>{code}</strong></li>)}</ul>
-          </div>
-          {rung.outlook && <p className={l.outlook}><strong>{rung.outlook.tag}.</strong> {rung.outlook.text}</p>}
-          {rung.note && <p className={v.muted}>{rung.note}</p>}
+function ShowList({ rung, x }) {
+  return (
+    <ul className={l.showList}>
+      {rung.show.map((s) => (
+        <li key={s}><Checkbox checked={Boolean(x.checks[textKey(s)])} onChange={(on) => x.tick(s, on)}>{s}</Checkbox></li>
+      ))}
+    </ul>
+  );
+}
 
-          <div className={l.halves}>
-            <section className={l.half} aria-labelledby="h-show">
-              <h3 id="h-show" className={v.h2}>Show at work <span className={v.count}>{r.shown}/{rung.show.length}</span></h3>
-              <p className={v.muted}>What promotions at this rung are decided on. Tick what you can point to.</p>
-              <ul className={l.showList}>
-                {rung.show.map((s) => (
-                  <li key={s}><Checkbox checked={Boolean(checks[textKey(s)])} onChange={(on) => tick(s, on)}>{s}</Checkbox></li>
-                ))}
-              </ul>
-            </section>
-
-            <section className={l.half} aria-labelledby="h-gap">
-              <h3 id="h-gap" className={v.h2}>{prev ? `New since ${prev.title}` : 'What to learn'} <span className={v.count}>{gap.length - gapLeft}/{gap.length}</span></h3>
-              <p className={v.muted}>{prev ? 'Competencies this rung adds, or asks at a higher level than the rung below.' : 'Everything this rung asks of the roadmap.'}</p>
-              {gap.length ? <ReqList ctx={ctx} list={gap} showFrom /> : <p className={v.muted}>Nothing new to learn: this rung is decided by what you show.</p>}
-            </section>
-          </div>
-
-          {prev && (
-            <details className={l.more}>
-              <summary>Everything this rung asks of the roadmap ({r.reqs.length} competencies)</summary>
-              <ReqList ctx={ctx} list={r.reqs} />
-            </details>
-          )}
-
-          <details className={l.more}>
-            <summary>How to read this ladder, and sources</summary>
-            <ul className={v.list}>{ladder.meta.caveats.map((c) => <li key={c}>{c}</li>)}<li>{ladder.meta.counting}</li></ul>
-            <p className={l.alsoLabel}>Sources (accessed {new Date(ladder.meta.researched).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })})</p>
-            <ul className={l.sources}>{ladder.meta.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label} <ExternalIcon className={v.ext} /></a></li>)}</ul>
-          </details>
-        </section>
+function Pager({ x }) {
+  return (
+    <nav className={l.pager} aria-label="Neighbouring rungs">
+      {x.prev ? <button type="button" className={l.pageBtn} onClick={() => x.open(x.prev.id)}><span>↑ Rung below</span>{x.prev.title}</button> : <span />}
+      <div className={l.pagerUp}>
+        {x.above.map((a) => <button key={a.id} type="button" className={`${l.pageBtn} ${l.pageUp}`} onClick={() => x.open(a.id)}><span>Rung above{x.above.length > 1 ? `, ${x.trackName(a.track).toLowerCase()}` : ''} ↓</span>{a.title}</button>)}
       </div>
+    </nav>
+  );
+}
+
+function RungPage({ ctx, rung, states, currentPhase, selected }) {
+  const x = useRung(ctx, rung);
+  return x.mode === 'map'
+    ? <RungMapPage ctx={ctx} rung={rung} x={x} states={states} currentPhase={currentPhase} selected={selected} />
+    : <RungListPage ctx={ctx} rung={rung} x={x} />;
+}
+
+const viewOptions = [{ value: 'map', label: 'Map' }, { value: 'list', label: 'List' }];
+
+// Map view: the rung's own map in the full-screen frame, with the rung and its checklist in a side panel that hides.
+function RungMapPage({ ctx, rung, x, states, currentPhase, selected }) {
+  const [collapsed, setCollapsed] = useState(() => window.matchMedia('(max-width: 900px)').matches);
+  const [scope, setScope] = useState('all');
+  const all = x.r.reqs;
+  const list = scope === 'new' && x.prev ? x.gap : all;
+  // Keyed on the ids themselves, so the map redraws (and re-centres) only when the set of competencies changes.
+  const idsKey = list.map((q) => q.c.id).join(',');
+  const ids = useMemo(() => (idsKey ? idsKey.split(',') : []), [idsKey]);
+  const before = useMemo(() => new Map(x.prev ? rungRequirements(ctx.idx.competencies, x.prev).map((q) => [q.c.id, q.level]) : []), [ctx.idx, x.prev]);
+  const need = useMemo(() => Object.fromEntries(all.map((q) => [q.c.id, { level: q.level, from: before.get(q.c.id) || 0 }])), [all, before]);
+  const trackLabel = x.trackName(rung.track);
+  const end = useMemo(() => ({ badge: `Rung ${rung.n} · ${trackLabel}`, title: rung.title, text: `To move up: ${rung.gate}` }), [rung, trackLabel]);
+  return (
+    <div className={cs.workspace}>
+      <aside className={`${cs.sidebar} ${collapsed ? cs.sidebarCollapsed : ''}`} aria-label="Rung and view">
+        <button type="button" className={cs.collapse} onClick={() => setCollapsed(!collapsed)} aria-expanded={!collapsed} aria-label={collapsed ? 'Show the rung panel' : 'Hide the rung panel'}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={collapsed ? 'M9 6l6 6-6 6' : 'M15 6l-6 6 6 6'} fill="none" stroke="currentColor" strokeWidth="2" /></svg>
+          <span className={cs.collapseLabel}>{collapsed ? rung.title : 'Hide'}</span>
+        </button>
+        {!collapsed && (
+          <div className={cs.sideScroll}>
+            <div className={l.sideRung}>
+              <button type="button" className={v.backLink} onClick={x.back}>← Career ladder</button>
+              <p className={v.crumb}>Rung {rung.n} of {x.top} · {x.trackName(rung.track)}</p>
+              <h1 className={l.sideTitle}>{rung.title}</h1>
+              <p className={l.sideTags}>
+                {rung.outlook && <span className={l.outlookTag}>{rung.outlook.tag}</span>}
+                {x.here && <span className={l.hereTag}>You are here</span>}
+                {x.isTarget && <span className={l.targetTag}>Your target</span>}
+              </p>
+              <p className={cs.statsSub}>Learn {x.r.met} of {x.r.reqs.length} demonstrated · Show {x.r.shown} of {rung.show.length} ticked · about {x.r.hours} h in all</p>
+              <button type="button" className={x.isTarget ? v.btnSecondary : v.btnPrimary} onClick={x.setTarget}>{x.isTarget ? 'Clear my target' : 'Set as my target'}</button>
+            </div>
+            <Segmented label="View" value="map" onChange={x.setMode} options={viewOptions} />
+            {x.prev && <Segmented label="Competencies" value={scope} onChange={setScope} options={[{ value: 'all', label: `All it asks (${all.length})` }, { value: 'new', label: `New (${x.gap.length})` }]} />}
+            <p className={cs.sideNote}>Each card shows the level this rung needs. Blue means new at this rung or higher than on the rung below{x.prev ? ` (${x.prev.title})` : ''}.</p>
+            <div className={l.sideBlock}>
+              <h2 className={l.sideH}>Show at work <span className={v.count}>{x.r.shown}/{rung.show.length}</span></h2>
+              <ShowList rung={rung} x={x} />
+            </div>
+            <dl className={l.sideFacts}>
+              <div><dt>Experience</dt><dd>{rung.yoe}</dd></div>
+              <div><dt>Owns</dt><dd>{rung.owns}</dd></div>
+              <div><dt>To move up</dt><dd>{rung.gate}</dd></div>
+            </dl>
+            <p className={cs.sideNote}>The List view has the other titles, level codes, what the World Economic Forum says about this rung&apos;s skills, and every competency as a list.</p>
+            <Pager x={x} />
+          </div>
+        )}
+      </aside>
+      <RungMap ctx={ctx} ids={ids} need={need} end={end} states={states} currentPhase={currentPhase} selected={selected} />
+    </div>
+  );
+}
+
+// List view: the rung as a page.
+function RungListPage({ ctx, rung, x }) {
+  const { ladder } = ctx;
+  const headRef = useRef(null);
+  // A new rung is a new page: start at the top, with focus on its title.
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'auto' }); headRef.current?.focus({ preventScroll: true }); }, [rung.id]);
+  const { prev, r, gap, gapLeft } = x;
+
+  return (
+    <div className={v.page}>
+      <div className={l.listTop}>
+        <button type="button" className={v.backLink} onClick={x.back}>← Career ladder</button>
+        <Segmented label="View" value="list" onChange={x.setMode} options={viewOptions} />
+      </div>
+
+      <section className={`${l.detail} ${l.rungPage} ${l[`t_${rung.track}`]}`} aria-labelledby="rung-title">
+        <div className={l.detailHead}>
+          <p className={v.crumb}>Rung {rung.n} of {x.top} · {x.trackName(rung.track)}{x.here && <span className={`${l.hereTag} ${l.crumbTag}`}>You are here</span>}{x.isTarget && <span className={`${l.targetTag} ${l.crumbTag}`}>Your target</span>}</p>
+          <h1 id="rung-title" ref={headRef} tabIndex={-1} className={l.detailTitle}>{rung.title}</h1>
+          <p className={l.alsoLabel}>Also titled</p>
+          <ul className={l.also}>{rung.also.map((t) => <li key={t}>{t}</li>)}</ul>
+          <div className={l.headActions}>
+            <button type="button" className={x.isTarget ? v.btnSecondary : v.btnPrimary} onClick={x.setTarget}>{x.isTarget ? 'Clear my target' : 'Set as my target'}</button>
+            <span className={v.headMeta}>Learn {r.met} of {r.reqs.length} demonstrated · Show {r.shown} of {rung.show.length} ticked · about {r.hours} h in all</span>
+          </div>
+        </div>
+
+        <dl className={l.facts}>
+          <div><dt>Experience</dt><dd>{rung.yoe}</dd></div>
+          <div><dt>Owns</dt><dd>{rung.owns}</dd></div>
+          <div><dt>To move up</dt><dd>{rung.gate}</dd></div>
+        </dl>
+
+        <div className={l.codes}>
+          <p className={l.alsoLabel}>Commonly mapped levels</p>
+          <ul>{Object.entries(rung.codes).map(([co, code]) => <li key={co}><span>{co}</span><strong>{code}</strong></li>)}</ul>
+        </div>
+        {rung.outlook && <p className={l.outlook}><strong>{rung.outlook.tag}.</strong> {rung.outlook.text}</p>}
+        {rung.note && <p className={v.muted}>{rung.note}</p>}
+
+        <WefSkills ladder={ladder} rung={rung} />
+
+        <div className={l.halves}>
+          <section className={l.half} aria-labelledby="h-show">
+            <h2 id="h-show" className={v.h2}>Show at work <span className={v.count}>{r.shown}/{rung.show.length}</span></h2>
+            <p className={v.muted}>What promotions at this rung are decided on. Tick what you can point to.</p>
+            <ShowList rung={rung} x={x} />
+          </section>
+
+          <section className={l.half} aria-labelledby="h-gap">
+            <h2 id="h-gap" className={v.h2}>{prev ? `New since ${prev.title}` : 'What to learn'} <span className={v.count}>{gap.length - gapLeft}/{gap.length}</span></h2>
+            <p className={v.muted}>{prev ? 'Competencies this rung adds, or asks at a higher level than the rung below.' : 'Everything this rung asks of the roadmap.'}</p>
+            {gap.length ? <ReqList ctx={ctx} list={gap} showFrom /> : <p className={v.muted}>Nothing new to learn: this rung is decided by what you show.</p>}
+          </section>
+        </div>
+
+        {prev && (
+          <details className={l.more}>
+            <summary>Everything this rung asks of the roadmap ({r.reqs.length} competencies)</summary>
+            <ReqList ctx={ctx} list={r.reqs} />
+          </details>
+        )}
+      </section>
+
+      <Pager x={x} />
     </div>
   );
 }

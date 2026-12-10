@@ -64,7 +64,7 @@ export default function TodayView({ ctx }) {
 
       <p className={v.ladderLine}>
         {targetRung
-          ? <>Career target: <strong>{targetRung.title}</strong> · learn {rr.met} of {rr.reqs.length} demonstrated · show {rr.shown} of {targetRung.show.length}. <button type="button" className={v.linkBtn} onClick={() => go({ view: 'ladder', rung: targetRung.id })}>Open the ladder</button></>
+          ? <>Career target: <strong>{targetRung.title}</strong> · learn {rr.met} of {rr.reqs.length} demonstrated · show {rr.shown} of {targetRung.show.length}. <button type="button" className={v.linkBtn} onClick={() => go({ view: 'ladder', rung: targetRung.id })}>Open the rung</button></>
           : <>No career target yet. <button type="button" className={v.linkBtn} onClick={() => go({ view: 'ladder' })}>Pick a rung on the ladder</button> to see what it asks of you.</>}
       </p>
 

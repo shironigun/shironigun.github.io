@@ -181,6 +181,7 @@
 .compTopics span { font-size: 12px; line-height: 18px; color: var(--graphite); padding: 0 6px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--pc) 28%, var(--hairline)); }
 .compMeta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 500; color: var(--graphite); font-variant-numeric: tabular-nums; }
 .compOpt { margin-left: auto; font-weight: 600; }
+.compNew { color: var(--cobalt-text); }
 .tracker { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
 .tracker span { height: 4px; border-radius: 2px; background: var(--sunken); }
 .tracker .segOn { background: var(--pc); }

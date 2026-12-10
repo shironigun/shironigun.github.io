@@ -1,39 +1,93 @@
-/* /roadmap career ladder: rungs on the left (highest first, tracks forking after Senior), the chosen rung on the right. */
+/* /roadmap career ladder. The Ladder tab is a career map drawn like the main map (roadmap.sh style), read from
+   the first rung down; each rung opens on a page of its own, as a map of its competencies or as a list. */
 
-.layout { display: grid; grid-template-columns: minmax(340px, 440px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.t_spine { --tc: var(--quiet); --tc-fill: #5B6577; }
+.t_mgmt { --tc: var(--c-product); --tc-fill: var(--cobalt); }
+.t_ic { --tc: var(--c-quality); --tc-fill: #B45309; }
 
-.ladder {
-  display: grid; gap: 10px; grid-template-columns: 1fr 1fr;
-  grid-template-areas: 'vp .' 'director principal' 'group staff' 'fork fork' 'senior senior' 'pm pm' 'apm apm';
+/* ─── The career map ─── */
+.mapPanel {
+  display: grid; gap: 16px; margin-top: 20px; padding: 32px 24px 24px; border: 1px solid var(--hairline); border-radius: 16px;
+  background-color: var(--paper); background-image: radial-gradient(var(--dot) 1px, transparent 1.2px); background-size: 24px 24px;
 }
-.fork { grid-area: fork; justify-self: center; font-size: 12px; font-weight: 600; color: var(--graphite); padding: 2px 10px; border: 1px dashed var(--hairline-strong); border-radius: 999px; }
-
-.rung {
-  --tc: var(--cobalt);
-  display: grid; gap: 4px; text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--hairline);
-  border-left: 4px solid var(--tc); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; min-width: 0;
+.career {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; row-gap: 44px;
+  width: 100%; max-width: 960px; margin: 0 auto; justify-items: center; align-items: start;
 }
-.t_spine { --tc: var(--quiet); }
-.t_mgmt { --tc: var(--c-product); }
-.t_ic { --tc: var(--c-quality); }
-.rung:hover { border-color: var(--hairline-strong); border-left-color: var(--tc); }
-.rung:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
-.rungOn { box-shadow: 0 0 0 2px var(--cobalt); border-color: var(--cobalt); border-left-color: var(--tc); }
-.rungTop { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.rungN { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--sunken); color: var(--ink); flex: none; font-variant-numeric: tabular-nums; }
-.rungTrack { font-size: 11.5px; font-weight: 600; color: var(--graphite); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.targetTag { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--cobalt-text); background: var(--cobalt-wash); border: 1px solid var(--cobalt-line); border-radius: 999px; padding: 0 8px; white-space: nowrap; }
-.rungTitle { font-family: var(--font-display); font-size: 15px; font-weight: 700; line-height: 1.25; }
-.rungAlso { font-size: 12.5px; color: var(--graphite); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.rungMeta { font-size: 12.5px; color: var(--graphite); }
+.lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.line { fill: none; stroke: #A9AEB7; stroke-width: 3; }
+.lineDone { fill: none; stroke: var(--cobalt); stroke-width: 3; }
+:global(:root[data-theme='dark']) .line { stroke: #3A404C; }
+.career > :not(svg) { position: relative; z-index: 1; }
+
+/* Your level opens the spine, like a phase milestone on the main map. */
+.start {
+  width: min(100%, 560px); display: grid; gap: 6px; padding: 18px 24px 20px; border-radius: 16px; box-sizing: border-box;
+  background: var(--night); color: var(--on-night); border: 1px solid var(--night-line); border-top: 4px solid var(--rm-ok);
+}
+.startBadge { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cobalt-on-night); }
+.startName { font-family: var(--font-display); font-size: 26px; font-weight: 700; line-height: 1.15; }
+.startNext { font-size: 14px; line-height: 1.5; color: var(--on-night-muted); }
+.startLink { font: inherit; font-weight: 700; color: #fff; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.startLink:focus-visible { outline: 2px solid var(--cobalt-on-night); outline-offset: 2px; border-radius: 2px; }
+.startNote { font-size: 12.5px; line-height: 1.5; color: var(--on-night-muted); opacity: 0.85; }
+
+/* Track hubs: like the pillar hubs on the main map, with the track's one-line description. */
+.hub {
+  display: grid; justify-items: center; gap: 1px; padding: 8px 18px; border-radius: 10px; background: var(--tc-fill); color: #fff; text-align: center; max-width: 100%;
+}
+.hub strong { font-family: var(--font-display); font-size: 15px; font-weight: 600; }
+.hub span { font-size: 12px; line-height: 1.35; opacity: 0.9; }
+.forkTag { font-size: 12px; font-weight: 600; color: var(--graphite); padding: 3px 12px; border: 1px dashed var(--hairline-strong); border-radius: 999px; background: var(--paper); }
+
+/* A rung: a card on the map, as on the main map's competency cards. */
+.node {
+  width: 100%; max-width: 440px; box-sizing: border-box; display: grid; gap: 5px; text-align: left; padding: 14px 16px 12px; border-radius: 12px;
+  border: 1px solid var(--hairline-strong); border-top: 4px solid var(--tc); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; min-width: 0;
+  box-shadow: 0 6px 18px -14px rgba(20, 22, 27, 0.45); transition: box-shadow 0.15s, transform 0.15s;
+}
+.node:hover { box-shadow: 0 10px 26px -14px rgba(20, 22, 27, 0.55); transform: translateY(-1px); }
+.node:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+.nodeReached { border-top-color: var(--rm-ok); }
+.nodeHere { box-shadow: 0 0 0 2px var(--rm-ok), 0 10px 26px -14px rgba(20, 22, 27, 0.55); }
+.nodeNext { box-shadow: 0 0 0 2px var(--cobalt), 0 10px 26px -14px rgba(20, 22, 27, 0.55); }
+.nodeTop { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
+.nodeN { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink); background: var(--sunken); border-radius: 5px; padding: 1px 6px; font-variant-numeric: tabular-nums; }
+.nodeTrack { font-size: 11.5px; font-weight: 600; color: var(--graphite); white-space: nowrap; }
+.nodeTags { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
+.nodeTitle { font-family: var(--font-display); font-size: 17px; font-weight: 700; line-height: 1.25; }
+.nodeAlso { font-size: 12.5px; color: var(--graphite); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nodeOwns { font-size: 13px; line-height: 1.45; }
+.nodeStat { font-size: 12px; font-weight: 600; color: var(--graphite); font-variant-numeric: tabular-nums; }
 .meter { height: 5px; border-radius: 3px; background: var(--sunken); overflow: hidden; margin-top: 4px; }
 .meter span { display: block; height: 100%; background: var(--rm-ok); border-radius: 3px; }
-.rungStat { font-size: 12px; font-weight: 600; color: var(--graphite); font-variant-numeric: tabular-nums; }
+.mapHint { text-align: center; font-size: 13px; color: var(--graphite); max-width: 70ch; justify-self: center; line-height: 1.5; }
+.readMore { margin-top: 20px; }
 
+.outlookTag { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--hairline-strong); color: var(--graphite); white-space: nowrap; }
+.hereTag { font-size: 11px; font-weight: 700; color: var(--ink); background: color-mix(in srgb, var(--rm-ok) 16%, transparent); border: 1px solid color-mix(in srgb, var(--rm-ok) 45%, transparent); border-radius: 999px; padding: 0 8px; white-space: nowrap; }
+.nextTag, .targetTag { font-size: 11px; font-weight: 700; color: var(--cobalt-text); background: var(--cobalt-wash); border: 1px solid var(--cobalt-line); border-radius: 999px; padding: 0 8px; white-space: nowrap; }
+.crumbTag { margin-left: 8px; }
+
+/* ─── A rung's map: its side panel ─── */
+.sideRung { display: grid; gap: 8px; padding: 0 0 12px; border-bottom: 1px solid var(--hairline); margin-bottom: 4px; justify-items: start; }
+.sideTitle { font-family: var(--font-display); font-size: 21px; line-height: 1.2; }
+.sideTags { display: flex; flex-wrap: wrap; gap: 4px; }
+.sideTags:empty { display: none; }
+.sideBlock { display: grid; gap: 8px; padding: 10px 0; border-top: 1px solid var(--hairline); margin-top: 6px; }
+.sideH { font-size: 14px; font-weight: 700; }
+.sideBlock .showList li { padding: 8px 10px; font-size: 13px; }
+.sideFacts { display: grid; gap: 8px; margin: 0 0 6px; padding-top: 10px; border-top: 1px solid var(--hairline); }
+.sideFacts dt { font-size: 12px; font-weight: 600; color: var(--graphite); }
+.sideFacts dd { margin: 0; font-size: 13px; line-height: 1.45; }
+
+/* ─── A rung's list ─── */
+.listTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.rungPage { border-top: 4px solid var(--tc); margin-top: 8px; }
 .detail { display: grid; gap: 16px; min-width: 0; padding: 20px 24px 24px; border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface); }
 .detailHead { display: grid; gap: 8px; }
 .detailTitle { font-family: var(--font-display); font-size: 24px; line-height: 1.2; }
-.outlookTag { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--hairline-strong); color: var(--graphite); white-space: nowrap; }
+.detailTitle:focus { outline: none; }
 .outlook { font-size: 14px; line-height: 1.5; padding: 10px 12px; border-left: 3px solid var(--hairline-strong); background: var(--sunken); border-radius: 4px; }
 .alsoLabel { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--graphite); }
 .also { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; }
@@ -73,15 +127,51 @@
 .sources { list-style: none; padding: 0; display: grid; gap: 4px; font-size: 13px; }
 .sources a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--hairline-strong); text-underline-offset: 3px; }
 
+/* What the World Economic Forum says about the skills this rung uses. */
+.wef { display: grid; gap: 8px; }
+.wefText { font-size: 14px; line-height: 1.5; max-width: 75ch; }
+.wefTableWrap { overflow-x: auto; }
+.wefTable { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.wefTable th, .wefTable td { padding: 7px 10px; border-bottom: 1px solid var(--hairline); text-align: right; white-space: nowrap; }
+.wefTable th:first-child { text-align: left; white-space: normal; font-weight: 600; }
+.wefTable thead th { font-size: 12px; font-weight: 700; color: var(--graphite); border-bottom-color: var(--hairline-strong); }
+.wefNote { font-size: 12.5px; line-height: 1.5; color: var(--graphite); max-width: 90ch; }
+.wefNote a { color: var(--cobalt-text); }
+
+/* Neighbouring rungs. */
+.pager { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.pagerUp { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+.pageBtn { display: grid; gap: 2px; text-align: left; font: inherit; font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--ink); background: var(--surface); border: 1px solid var(--hairline); border-radius: 10px; padding: 10px 14px; cursor: pointer; min-width: 0; }
+.pageBtn span { font-family: var(--font-body, inherit); font-size: 12px; font-weight: 600; color: var(--graphite); }
+.pageUp { text-align: right; }
+.pageBtn:hover { border-color: var(--hairline-strong); }
+.pageBtn:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+aside .pager { flex-direction: column; align-items: stretch; margin-top: 8px; }
+aside .pagerUp { flex-direction: column; align-items: stretch; }
+aside .pageUp { text-align: left; }
+aside .pageBtn { font-size: 14px; padding: 8px 12px; }
+
 @media (max-width: 1000px) {
-  .layout { grid-template-columns: 1fr; }
   .halves { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .ladder { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 8px; scroll-snap-type: x proximity; scrollbar-width: thin; }
-  .rung { flex: 0 0 168px; scroll-snap-align: start; padding: 10px 12px; }
-  .rungAlso, .rungTrack, .fork { display: none; }
-  .rungTitle { font-size: 14px; }
+  .mapPanel { padding: 20px 10px 16px; margin-left: -6px; margin-right: -6px; }
+  .career { column-gap: 10px; row-gap: 32px; }
+  .start { padding: 14px 16px 16px; }
+  .startName { font-size: 21px; }
+  .node { padding: 10px 10px 10px; gap: 4px; }
+  .nodeTitle { font-size: 14.5px; }
+  .nodeAlso, .nodeOwns, .nodeTrack { display: none; }
+  .nodeTags { margin-left: 0; }
+  .hub { padding: 6px 10px; }
+  .hub strong { font-size: 13.5px; }
+  .hub span { display: none; }
+  .pager, .pagerUp { flex-direction: column; align-items: stretch; }
+  .pageUp { text-align: left; }
+  .wefTable { font-size: 12.5px; }
+  .wefTable th, .wefTable td { padding: 6px 4px; }
+  .wefTable thead th { white-space: normal; vertical-align: bottom; }
+  .wefTable td { white-space: nowrap; }
   .detail { padding: 16px; }
   .facts { grid-template-columns: 1fr; }
   .detailTitle { font-size: 21px; }

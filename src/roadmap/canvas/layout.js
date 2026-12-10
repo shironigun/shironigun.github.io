@@ -103,13 +103,14 @@ export function pathCompetencies(idx, path) {
 const trim = (list, depth, max) => (depth > max ? [] : list.map((n) => ({ ...n, kids: trim(n.kids || [], depth + 1, max) })));
 const rows = (n) => (n.kids?.length ? n.kids.reduce((a, k) => a + rows(k), 0) : 1);
 
-export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narrow = false, currentPhase = 1 }) {
+// only: a set of competency ids to draw (a rung's map); projects are left out and end names the destination card.
+export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narrow = false, currentPhase = 1, only = null, end = null }) {
   const maxDepth = detail;
   const inline = narrow && detail === 0; // phone at competency level: each card lists its topics as chips
   // A phone shows the same two-sided map as a wide screen (as roadmap.sh does), opened zoomed to fit the width;
   // at Competencies level each card lists its topics as chips; deeper levels draw the topic trees as on desktop.
   const W = { milestone: SIZES.milestone, project: SIZES.project };
-  const comps = pathCompetencies(idx, path).filter((c) => !pillars.length || pillars.includes(c.pillar));
+  const comps = pathCompetencies(idx, path).filter((c) => (!pillars.length || pillars.includes(c.pillar)) && (!only || only.has(c.id)));
   const nodes = [];
   const edges = [];
   const spine = [];
@@ -165,7 +166,7 @@ export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narro
 
   for (const ph of idx.phases) {
     const inPhase = comps.filter((c) => c.phase === ph.id);
-    const projects = idx.projects.filter((p) => p.phase === ph.id && (path === 'all' ? !pillars.length : p.competencies.some((x) => idx.byId.get(x)?.pillar === path)));
+    const projects = only ? [] : idx.projects.filter((p) => p.phase === ph.id && (path === 'all' ? !pillars.length : p.competencies.some((x) => idx.byId.get(x)?.pillar === path)));
     if (!inPhase.length && !projects.length) continue;
     const top = y;
     const msH = milestoneHeight(ph, W.milestone);
@@ -237,7 +238,7 @@ export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narro
     phaseBounds[ph.id] = { top, bottom: y };
     y += PHASE_GAP - BLOCK;
   }
-  place({ id: 'destination', type: 'destination', position: { x: -W.milestone / 2, y }, data: { w: W.milestone }, width: W.milestone, height: 136 });
+  place({ id: 'destination', type: 'destination', position: { x: -W.milestone / 2, y }, data: { w: W.milestone, ...(end || {}) }, width: W.milestone, height: 136 });
   spine.push('destination'); spinePhase.push(idx.phases.length + 1);
 
   for (let i = 0; i < spine.length - 1; i += 1) {

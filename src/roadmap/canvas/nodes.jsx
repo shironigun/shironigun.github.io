@@ -63,8 +63,9 @@ const TopicNode = memo(({ data }) => {
 });
 
 const CompNode = memo(({ data }) => {
-  const { idx, progress, states, rel, visible, filtering, openItem, selected, setHover, nextUp, onFocusNode } = useContext(CanvasContext);
+  const { idx, progress, states, rel, visible, filtering, openItem, selected, setHover, nextUp, onFocusNode, need } = useContext(CanvasContext);
   const c = idx.byId.get(data.id);
+  const asks = need?.[c.id]; // on a rung's map: the level this rung asks, and the level the rung below asked
   const st = states[c.id];
   const r = rel?.[c.id];
   const dim = (filtering && !visible.has(c.id)) || (rel && !r);
@@ -83,7 +84,7 @@ const CompNode = memo(({ data }) => {
         onMouseLeave={() => setHover(null)}
         onFocus={() => { setHover(c.id); onFocusNode(c.id); }}
         onBlur={() => setHover(null)}
-        aria-label={`${c.id} ${c.title}. ${STATE_NAME[st]}. ${steps.count} of 5 steps done. ${PRIORITY_NAME[c.priority]}. Target level ${c.target}, ${LEVEL_NAME[c.target]}. About ${c.hours} hours.${focus ? ' In your focus.' : ''}${relText}`}
+        aria-label={`${c.id} ${c.title}. ${STATE_NAME[st]}.${asks ? ` This rung needs level ${asks.level}, ${LEVEL_NAME[asks.level]}${asks.from < asks.level ? asks.from ? `, up from level ${asks.from} on the rung below` : ', new at this rung' : ''}.` : ''} ${steps.count} of 5 steps done. ${PRIORITY_NAME[c.priority]}. Target level ${c.target}, ${LEVEL_NAME[c.target]}. About ${c.hours} hours.${focus ? ' In your focus.' : ''}${relText}`}
       >
         <span className={s.compHead}>
           <Glyph state={st} />
@@ -94,7 +95,7 @@ const CompNode = memo(({ data }) => {
         )}
         <span className={s.compMeta}>
           <span>{c.id}</span><span aria-hidden="true">·</span><span>L{c.target} {LEVEL_NAME[c.target]}</span><span aria-hidden="true">·</span><span>{c.hours} h</span>
-          {c.priority !== 'E' && <span className={s.compOpt}>{PRIORITY_NAME[c.priority]}</span>}
+          {asks ? <span className={`${s.compOpt} ${asks.from < asks.level ? s.compNew : ''}`}>{asks.from && asks.from < asks.level ? `L${asks.from}→` : ''}L{asks.level} needed</span> : c.priority !== 'E' && <span className={s.compOpt}>{PRIORITY_NAME[c.priority]}</span>}
         </span>
         <span className={s.tracker} aria-hidden="true" title={STEP_NAMES.map((n, i) => `${n}: ${steps.done[i] ? 'done' : 'to do'}`).join(', ')}>
           {steps.done.map((d, i) => <span key={STEP_NAMES[i]} className={d ? s.segOn : ''} />)}
@@ -207,9 +208,9 @@ const DestinationNode = memo(({ data }) => {
   return (
     <div className={s.destination} style={{ width: data.w }}>
       <Handles />
-      <span className={s.msBadge}>Destination</span>
-      <h3 className={s.msName}>{idx.meta.destination}</h3>
-      <p className={s.msFocus}>{idx.meta.principle}</p>
+      <span className={s.msBadge}>{data.badge || 'Destination'}</span>
+      <h3 className={s.msName}>{data.title || idx.meta.destination}</h3>
+      <p className={s.msFocus}>{data.text || idx.meta.principle}</p>
     </div>
   );
 });

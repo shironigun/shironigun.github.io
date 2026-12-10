@@ -38,3 +38,4 @@ The whole roadmap and ladder, checked against the report (read from the PDF; pag
 - Security thread (revised the same day, see [the depth audit](roadmap-depth-audit.md)): GV-09 to Lead (36 h) with HTB AI Red Teamer, reverted; HTB AI Red Teamer optional in EV-11; CPTS web modules optional in SF-03.
 - Creative and systems thinking in PM-06 and PM-07. EV-14 was left alone: failure analysis already asks for root causes across a pipeline.
 - Ladder: Near term tag and WEF note on Associate PM and AI PM; AI security title variants; the report added to the sources.
+- 11 Dec: every ladder rung now shows three or four of the report's skills with their core, rising and hard-to-hire figures (pp. 37, 43, 50), matched to what the rung owns. The matching is the roadmap's; the report does not rank skills by level.
