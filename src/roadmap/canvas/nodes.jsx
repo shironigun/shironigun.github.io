@@ -1,6 +1,6 @@
 import { createContext, memo, useContext } from 'react';
 import { Handle, Position } from '@xyflow/react';
-import { LEVEL_NAME, pillarName, PRIORITY_NAME, STATE_NAME } from '../ui';
+import { costLabel, LEVEL_NAME, pillarName, PRIORITY_NAME, STATE_NAME } from '../ui';
 import { missingPrereqs, projectStatusOf, stepsOf, STEP_NAMES } from '../logic';
 import s from './Canvas.module.css';
 
@@ -166,7 +166,7 @@ const ResourceNode = memo(({ data }) => {
   const { idx, progress, openItem } = useContext(CanvasContext);
   const r = idx.resById.get(data.res);
   const done = Boolean(progress.resources[r.id]);
-  const cost = r.cost === 'free' ? 'Free' : r.cost === 'pro' ? 'DeepLearning.AI Pro' : r.price ? 'Paid · ' + r.price : 'Paid';
+  const cost = costLabel(r);
   return (
     <div className={s.resWrap} style={{ width: data.w }}>
       <Handles />

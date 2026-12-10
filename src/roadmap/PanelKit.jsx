@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { pillarName } from './ui';
+import { costLabel, pillarName } from './ui';
 import p from './Panel.module.css';
 import { extraDescriptions } from './data';
 
@@ -95,7 +95,7 @@ export function ResRow({ r, part, done, tier, onDetails, control, more }) {
         <p className={p.rowSub}>
           {part && <span className={p.part}>{part}</span>}
           <span>{r.provider}</span>
-          {r.cost !== 'free' && <span className={p.cost}>{r.cost === 'pro' ? 'DeepLearning.AI Pro' : r.price ? `Paid · ${r.price}` : 'Paid'}</span>}
+          {(r.cost === 'paid' || r.extras) && <span className={p.cost} title={r.extras || undefined}>{costLabel(r)}</span>}
           {onDetails && <button type="button" className={p.rowMore} onClick={onDetails}>What it teaches</button>}
         </p>
         {more}

@@ -1,12 +1,11 @@
 import { useMemo, useState } from 'react';
 import { currentPhase } from './logic';
-import { TIER_NAME } from './ui';
+import { costLabel, FORMATS, platformOf, TIER_NAME } from './ui';
 import { Select, Segmented } from './controls';
 import ResourceMap from './canvas/ResourceMap';
 import v from './Views.module.css';
 
 const TIER_RANK = { core: 0, recommended: 1, optional: 2, visual: 3, reference: 4, alternative: 5 };
-const COST = { free: 'Free', pro: 'Pro', paid: 'Paid' };
 
 // Resources as a data table: one toolbar, sticky header, filters for what matters now.
 export default function ResourcesView({ ctx, states }) {
@@ -15,6 +14,8 @@ export default function ResourcesView({ ctx, states }) {
   const [scope, setScope] = useState(progress.focus.length ? 'focus' : 'phase');
   const [cost, setCost] = useState('');
   const [tier, setTier] = useState('');
+  const [platform, setPlatform] = useState('');
+  const [format, setFormat] = useState('');
   const [done, setDone] = useState('');
   const [mode, setMode] = useState('map');
   const phase = currentPhase(idx, progress);
@@ -27,18 +28,23 @@ export default function ResourcesView({ ctx, states }) {
     return { r, best, comps, firstPhase };
   }), [idx]);
 
+  const finding = Boolean(q.trim() || platform);
   const list = useMemo(() => rows.filter(({ r, best, comps, firstPhase }) => {
-    // Typing a name means "find this", so a search looks across every phase and ignores Show.
-    if (!q.trim() && scope === 'focus' && !comps.some((id) => progress.focus.includes(id))) return false;
-    if (!q.trim() && scope === 'phase' && firstPhase !== phase) return false;
-    if (cost && r.cost !== cost) return false;
+    // Typing a name or picking a platform means "find these", so both look across every phase and ignore Show.
+    if (!finding && scope === 'focus' && !comps.some((id) => progress.focus.includes(id))) return false;
+    if (!finding && scope === 'phase' && firstPhase !== phase) return false;
+    if (cost === 'free' && r.cost !== 'free') return false;
+    if (cost === 'extras' && !(r.cost === 'free' && r.extras)) return false;
+    if (cost === 'paid' && r.cost !== 'paid') return false;
+    if (platform && platformOf(r) !== platform) return false;
+    if (format && !FORMATS.find((f) => f.value === format).types.includes(r.type)) return false;
     if (tier && best !== tier) return false;
     if (done === 'yes' && !progress.resources[r.id]) return false;
     if (done === 'no' && progress.resources[r.id]) return false;
     if (q.trim() && !`${r.title} ${r.provider} ${r.type}`.toLowerCase().includes(q.trim().toLowerCase())) return false;
     return true;
   }).sort((a, b) => a.firstPhase - b.firstPhase || TIER_RANK[a.best] - TIER_RANK[b.best] || a.r.title.localeCompare(b.r.title)),
-    [rows, scope, progress.focus, progress.resources, phase, cost, tier, done, q]);
+    [rows, finding, scope, progress.focus, progress.resources, phase, cost, platform, format, tier, done, q]);
 
   // The map draws only resources that teach a mapped topic; the count follows whichever view is open.
   // Keyed on the ids themselves, so the map only redraws (and re-centres) when the set of resources changes.
@@ -46,15 +52,21 @@ export default function ResourcesView({ ctx, states }) {
   const mapIds = useMemo(() => (mapKey ? mapKey.split(',') : []), [mapKey]);
   const shown = mode === 'map' ? mapIds.length : list.length;
 
-  const counts = { free: 0, pro: 0, paid: 0 };
-  rows.forEach(({ r }) => { counts[r.cost] += 1; });
+  const counts = { free: 0, extras: 0, paid: 0 };
+  rows.forEach(({ r }) => { counts[r.cost] += 1; if (r.cost === 'free' && r.extras) counts.extras += 1; });
+  // Platforms with at least three resources, most first; the rest are one search away.
+  const platforms = useMemo(() => {
+    const n = new Map();
+    rows.forEach(({ r }) => { const k = platformOf(r); n.set(k, (n.get(k) || 0) + 1); });
+    return [...n].filter(([, c]) => c >= 3).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  }, [rows]);
 
   return (
     <div className={`${v.page} ${mode === 'map' ? v.pageWide : ''}`}>
       <header className={v.pageHead}>
         <div>
           <h1 className={v.pageTitle}>Resources</h1>
-          <p className={v.pageSub}>{rows.length} resources: {counts.free} free, {counts.pro} in DeepLearning.AI Pro, {counts.paid} paid. On the map, each resource fans out into the topics, skills and tools it teaches; open a topic to see every resource that covers it.</p>
+          <p className={v.pageSub}>{rows.length} resources: {counts.free} free ({counts.extras} of them sell extras such as certificates), {counts.paid} paid. On the map, each resource fans out into the topics, skills and tools it teaches; open a topic to see every resource that covers it.</p>
         </div>
         <Segmented label="View" value={mode} onChange={setMode} options={[{ value: 'map', label: 'Map' }, { value: 'table', label: 'Table' }]} />
       </header>
@@ -64,16 +76,18 @@ export default function ResourcesView({ ctx, states }) {
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search title, provider or type" />
         </label>
         <Select compact hideLabel label="Show" value={scope} onChange={setScope} options={[{ value: 'focus', label: 'For my focus' }, { value: 'phase', label: `Current phase (${phase})` }, { value: 'all', label: 'All resources' }]} />
-        <Select compact hideLabel label="Cost" value={cost} onChange={setCost} options={[{ value: '', label: 'Any cost' }, { value: 'free', label: 'Free' }, { value: 'pro', label: 'DeepLearning.AI Pro' }, { value: 'paid', label: 'Paid' }]} />
+        <Select compact hideLabel label="Platform" value={platform} onChange={setPlatform} options={[{ value: '', label: 'Any platform' }, ...platforms.map(([k, c]) => ({ value: k, label: `${k} (${c})` }))]} />
+        <Select compact hideLabel label="Format" value={format} onChange={setFormat} options={[{ value: '', label: 'Any format' }, ...FORMATS.map((f) => ({ value: f.value, label: f.label }))]} />
+        <Select compact hideLabel label="Cost" value={cost} onChange={setCost} options={[{ value: '', label: 'Any cost' }, { value: 'free', label: 'Free' }, { value: 'extras', label: 'Free, with paid extras' }, { value: 'paid', label: 'Paid' }]} />
         <Select compact hideLabel label="Importance" value={tier} onChange={setTier} options={[{ value: '', label: 'Any importance' }, { value: 'core', label: 'Core' }, { value: 'recommended', label: 'Recommended' }, { value: 'optional', label: 'Optional' }, { value: 'reference', label: 'Reference' }, { value: 'visual', label: 'Visual' }, { value: 'alternative', label: 'Free alternative' }]} />
         <Select compact hideLabel label="Completed" value={done} onChange={setDone} options={[{ value: '', label: 'Done or not' }, { value: 'no', label: 'Not completed' }, { value: 'yes', label: 'Completed' }]} />
-        <span className={v.toolbarCount} role="status">{shown} shown{q.trim() && scope !== 'all' ? ', searching all phases' : ''}</span>
+        <span className={v.toolbarCount} role="status">{shown} shown{finding && scope !== 'all' ? ', across all phases' : ''}</span>
       </div>
-      {mode === 'map' ? <ResourceMap ctx={ctx} ids={mapIds} scope={scope} searching={!!q.trim()} states={states} /> : list.length === 0 ? (
+      {mode === 'map' ? <ResourceMap ctx={ctx} ids={mapIds} scope={scope} searching={finding} states={states} /> : list.length === 0 ? (
         <div className={v.emptyBox}>
           <p className={v.emptyTitle}>No resources match</p>
-          <p>{q.trim() ? 'Nothing matches that search with these filters.' : scope === 'focus' && !progress.focus.length ? 'Nothing is in your focus yet.' : 'Try fewer filters.'}</p>
-          <button type="button" className={v.btnSecondary} onClick={() => { setScope('all'); setCost(''); setTier(''); setDone(''); setQ(''); }}>Show all resources</button>
+          <p>{finding ? 'Nothing matches with these filters.' : scope === 'focus' && !progress.focus.length ? 'Nothing is in your focus yet.' : 'Try fewer filters.'}</p>
+          <button type="button" className={v.btnSecondary} onClick={() => { setScope('all'); setCost(''); setPlatform(''); setFormat(''); setTier(''); setDone(''); setQ(''); }}>Show all resources</button>
         </div>
       ) : (
         <div className={v.tableWrap}>
@@ -89,7 +103,7 @@ export default function ResourcesView({ ctx, states }) {
                     <button type="button" className={v.cellTitle} onClick={() => openItem('r', r.id)}>{r.title}</button>
                     <span className={v.cellSub}>{r.provider} · {r.type}{r.duration ? ` · ${r.duration}` : ''}</span>
                   </td>
-                  <td><span className={`${v.costDot} ${v[`cost_${r.cost}`]}`}>{COST[r.cost]}{r.price ? ` · ${r.price}` : ''}</span></td>
+                  <td><span className={`${v.costDot} ${v[`cost_${r.cost}`]}`}>{costLabel(r)}</span></td>
                   <td className={best === 'core' ? v.strong : ''}>{TIER_NAME[best]}</td>
                   <td>
                     <span className={v.useChips}>

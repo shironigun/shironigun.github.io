@@ -5,8 +5,6 @@ import { Chips, FullCourse, TopicChip, TypeBadge } from './PanelKit';
 import { Checkbox } from './controls';
 import v from './Views.module.css';
 
-const PRO = { verified: 'Verified included in DeepLearning.AI Pro', unverified: 'Availability unverified', external: 'External or separately paid' };
-
 export default function ResourceDetail({ ctx, id, back }) {
   const { idx, progress, openItem } = ctx;
   const r = idx.resById.get(id);
@@ -15,7 +13,6 @@ export default function ResourceDetail({ ctx, id, back }) {
   const rows = [
     ['Provider', r.provider],
     ['Type', r.type],
-    ['DeepLearning.AI Pro', r.pro ? PRO[r.pro] : null],
     ['Duration', r.duration],
     ['Prerequisites', r.prereqs],
     ['Status', r.status && r.status !== 'current' ? r.status : null],
@@ -38,6 +35,7 @@ export default function ResourceDetail({ ctx, id, back }) {
       <div className={v.panel}>
         <h3 className={v.h3}>Why it is here</h3>
         <p>{r.why}</p>
+        {r.extras && (<><h3 className={v.h3}>Free, with paid extras</h3><p>{r.extras}</p></>)}
         {r.gaps && (<><h3 className={v.h3}>What it does not cover</h3><p>{r.gaps}</p></>)}
         {r.full && (<><h3 className={v.h3}>If you take the whole course</h3><FullCourse full={r.full} open /></>)}
         {r.note && <div className={v.lockNote} role="note"><p><strong>Note:</strong> {r.note}</p></div>}

@@ -83,7 +83,7 @@
   {
    "id": "core",
    "name": "Core",
-   "text": "The primary resource: do this to reach the target. Always free or included in DeepLearning.AI Pro."
+   "text": "The primary resource: do this to reach the target. Always free to learn from; some courses charge only for certificates or graded work."
   },
   {
    "id": "recommended",
@@ -49861,7 +49861,7 @@
    "duration": "1h 27m",
    "why": "Builds A2A servers and clients and combines A2A with MCP.",
    "note": "Page opened 2026-12-09: graded work marked PRO; free enrolment not stated.",
-   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+   "extras": "Videos are free with a free account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
   },
   {
    "id": "dlai-agentic-ai",
@@ -49887,7 +49887,7 @@
     "source": "https://www.deeplearning.ai/courses/agentic-ai",
     "verified": "2026-12-09"
    },
-   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+   "extras": "Videos are free with a free account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
   },
   {
    "id": "dlai-ai-for-everyone",
@@ -49900,7 +49900,7 @@
    "duration": "6h54m",
    "prereqs": "None",
    "why": "Andrew Ng's non-technical course on choosing and running AI projects and building AI in a company.",
-   "gaps": "Pre-generative AI in places; introductory level. Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro.",
+   "gaps": "Pre-generative AI in places; introductory level.",
    "status": "current",
    "source": "https://www.deeplearning.ai/courses/ai-for-everyone",
    "verified": "2026-12-09",
@@ -49916,7 +49916,8 @@
     "certificate": "Certificate with DeepLearning.AI Pro",
     "source": "https://www.deeplearning.ai/courses/ai-for-everyone",
     "verified": "2026-12-09"
-   }
+   },
+   "extras": "Videos are free with a free account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
   },
   {
    "type": "course",
@@ -49946,7 +49947,8 @@
     "certificate": "Accomplishment with DeepLearning.AI Pro",
     "source": "https://www.deeplearning.ai/courses/building-toward-computer-use-with-anthropic",
     "verified": "2026-12-09"
-   }
+   },
+   "extras": "Free to enrol for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro."
   },
   {
    "type": "course",
@@ -49971,7 +49973,8 @@
     "certificate": "Accomplishment with DeepLearning.AI Pro",
     "source": "https://www.deeplearning.ai/courses/claude-code-a-highly-agentic-coding-assistant/",
     "verified": "2026-12-09"
-   }
+   },
+   "extras": "Free to enrol for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro."
   },
   {
    "id": "dlai-context-engineering",
@@ -49997,7 +50000,7 @@
     "source": "https://www.deeplearning.ai/courses/context-engineering",
     "verified": "2026-12-09"
    },
-   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+   "extras": "Videos are free with a free account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
   },
   {
    "id": "dlai-deep-learning-specialization",
@@ -50010,7 +50013,7 @@
    "duration": "127h 29m",
    "prereqs": "Comfortable with Python and basic linear algebra; prior ML helps",
    "why": "The most complete structured course on how networks learn, ML project strategy, sequence models and transformers; taken on the selective path by default.",
-   "gaps": "Transformer coverage predates current LLM practice; How Transformer LLMs Work fills that. Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro.",
+   "gaps": "Transformer coverage predates current LLM practice; How Transformer LLMs Work fills that.",
    "status": "current",
    "source": "https://www.deeplearning.ai/specializations/deep-learning",
    "verified": "2026-12-09",
@@ -50029,7 +50032,8 @@
     "certificate": "Whole-specialisation certificate with DeepLearning.AI Pro, after every graded assignment",
     "source": "https://www.deeplearning.ai/specializations/deep-learning",
     "verified": "2026-12-09"
-   }
+   },
+   "extras": "Videos are free with a free account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
   },
   {
    "id": "dlai-eval-agentic-apps",
@@ -50055,7 +50059,7 @@
     "source": "https://www.deeplearning.ai/courses/evaluating-and-improving-agentic-applications",
     "verified": "2026-12-09"
    },
-   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+   "extras": "Videos are free with a free account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
   },
   {
    "id": "dlai-evaluating-ai-agents",
@@ -50072,7 +50076,7 @@
    "source": "https://www.deeplearning.ai/courses/evaluating-ai-agents",
    "verified": "2026-12-09",
    "note": "Subset of dlai-eval-agentic-apps (same partner, tracing, trajectory evals, judges and monitoring, 2h41m against 15h, one graded quiz). Removed from the EV pillar in audit 3; the larger course is the evaluation spine.",
-   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+   "extras": "Videos are free with a free account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
   },
   {
    "id": "dlai-generative-ai-for-everyone",
@@ -50085,7 +50089,7 @@
    "duration": "5h1m",
    "prereqs": "None",
    "why": "Andrew Ng on choosing and scoping generative AI projects and their place in a business.",
-   "gaps": "Introductory; no evidence-based scoring method. Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro.",
+   "gaps": "Introductory; no evidence-based scoring method.",
    "status": "current",
    "source": "https://www.deeplearning.ai/courses/generative-ai-for-everyone",
    "verified": "2026-12-09",
@@ -50101,7 +50105,8 @@
     "certificate": "Certificate with DeepLearning.AI Pro",
     "source": "https://www.deeplearning.ai/courses/generative-ai-for-everyone",
     "verified": "2026-12-09"
-   }
+   },
+   "extras": "Videos are free with a free account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
   },
   {
    "id": "dlai-generative-ai-with-llms",
@@ -50131,7 +50136,7 @@
     "source": "https://www.deeplearning.ai/courses/generative-ai-with-llms",
     "verified": "2026-12-09"
    },
-   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+   "extras": "Videos are free with a free account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
   },
   {
    "id": "dlai-governing-ai-agents",
@@ -50144,7 +50149,7 @@
    "duration": "1h 30m",
    "prereqs": "Basic Python",
    "why": "The only DeepLearning.AI course on agent governance: agent identity, governance in data and model catalogues, and a lab that builds, evaluates and deploys a governed agent.",
-   "gaps": "Technical and platform-flavoured; does not cover policy, regulation or authority design. Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro.",
+   "gaps": "Technical and platform-flavoured; does not cover policy, regulation or authority design.",
    "status": "current",
    "source": "https://www.deeplearning.ai/courses/governing-ai-agents",
    "verified": "2026-12-09",
@@ -50158,7 +50163,8 @@
     "certificate": "Accomplishment with DeepLearning.AI Pro",
     "source": "https://www.deeplearning.ai/courses/governing-ai-agents",
     "verified": "2026-12-09"
-   }
+   },
+   "extras": "Videos are free with a free account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
   },
   {
    "id": "dlai-how-transformer-llms-work",
@@ -50183,7 +50189,7 @@
     "source": "https://www.deeplearning.ai/courses/how-transformer-llms-work",
     "verified": "2026-12-09"
    },
-   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+   "extras": "Videos are free with a free account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
   },
   {
    "id": "dlai-math-for-ml",
@@ -50214,7 +50220,7 @@
     "source": "https://www.deeplearning.ai/specializations/mathematics-for-machine-learning-and-data-science",
     "verified": "2026-12-09"
    },
-   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+   "extras": "Videos are free with a free account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
   },
   {
    "type": "course",
@@ -50240,7 +50246,8 @@
     "certificate": "Accomplishment with DeepLearning.AI Pro",
     "source": "https://www.deeplearning.ai/courses/mcp-build-rich-context-ai-apps-with-anthropic/",
     "verified": "2026-12-09"
-   }
+   },
+   "extras": "Free to enrol for a limited time during the platform beta; the graded quiz and accomplishment need DeepLearning.AI Pro."
   },
   {
    "id": "dlai-ml-specialization",
@@ -50270,7 +50277,7 @@
     "source": "https://www.deeplearning.ai/specializations/machine-learning",
     "verified": "2026-12-09"
    },
-   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+   "extras": "Videos are free with a free account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
   },
   {
    "id": "dlai-open-source-models-hugging-face",
@@ -50299,7 +50306,7 @@
     "source": "https://www.deeplearning.ai/courses/open-source-models-hugging-face",
     "verified": "2026-12-09"
    },
-   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+   "extras": "Videos are free with a free account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
   },
   {
    "id": "dlai-preprocessing-unstructured-data",
@@ -50327,7 +50334,7 @@
     "source": "https://www.deeplearning.ai/courses/preprocessing-unstructured-data-for-llm-applications",
     "verified": "2026-12-09"
    },
-   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+   "extras": "Videos are free with a free account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
   },
   {
    "id": "dlai-pydantic-for-llm-workflows",
@@ -50352,7 +50359,7 @@
     "source": "https://www.deeplearning.ai/courses/pydantic-for-llm-workflows",
     "verified": "2026-12-09"
    },
-   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+   "extras": "Videos are free with a free account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
   },
   {
    "id": "dlai-rag",
@@ -50365,7 +50372,7 @@
    "duration": "26h 3m",
    "prereqs": "Intermediate Python; basic generative AI knowledge helps",
    "why": "The most complete structured course on retrieval, vector databases and RAG in production.",
-   "gaps": "Access-controlled and multi-tenant retrieval need the separate sources listed. Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro.",
+   "gaps": "Access-controlled and multi-tenant retrieval need the separate sources listed.",
    "status": "current",
    "source": "https://www.deeplearning.ai/courses/retrieval-augmented-generation",
    "verified": "2026-12-09",
@@ -50378,7 +50385,8 @@
     "certificate": "Certificate with DeepLearning.AI Pro after the assessments",
     "source": "https://www.deeplearning.ai/courses/retrieval-augmented-generation",
     "verified": "2026-12-09"
-   }
+   },
+   "extras": "Videos are free with a free account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
   },
   {
    "id": "dlai-safe-and-reliable-ai-via-guardrails",
@@ -50393,7 +50401,7 @@
    "status": "current",
    "source": "https://www.deeplearning.ai/courses/safe-and-reliable-ai-via-guardrails",
    "verified": "2026-12-09",
-   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+   "extras": "Videos are free with a free account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
   },
   {
    "id": "dlai-spec-driven-development",
@@ -50419,7 +50427,7 @@
     "source": "https://www.deeplearning.ai/courses/spec-driven-development-with-coding-agents",
     "verified": "2026-12-09"
    },
-   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+   "extras": "Videos are free with a free account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
   },
   {
    "type": "course",
@@ -50448,7 +50456,7 @@
     "source": "https://www.deeplearning.ai/courses/transformers-in-practice/",
     "verified": "2026-12-09"
    },
-   "gaps": "Videos are free with a free DeepLearning.AI account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
+   "extras": "Videos are free with a free account (Access as Audit); graded labs, quizzes and certificates need DeepLearning.AI Pro."
   },
   {
    "id": "docker-get-started",

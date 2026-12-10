@@ -40,14 +40,30 @@ export function StateIcon({ state, validated }) {
   return <RingIcon className={`${s.stateIcon} ${s.iconAvailable}`} />;
 }
 
+// Cost is about learning the material: free, or paid. Some free courses sell extras (graded work, certificates);
+// `extras` says what, and the label carries a short "paid extras" note.
+export const costLabel = (r) => (r.cost === 'paid' ? (r.price ? `Paid · ${r.price}` : 'Paid') : r.extras ? 'Free · paid extras' : 'Free');
+
 export function CostBadge({ r }) {
-  if (r.cost === 'free') return <span className={`${s.badge} ${s.badgeFree}`}>Free</span>;
-  if (r.cost === 'pro') {
-    const label = r.pro === 'verified' ? 'In Pro' : r.pro === 'unverified' ? 'Pro: unverified' : 'Pro';
-    return <span className={`${s.badge} ${s.badgePro}`} title={r.pro === 'unverified' ? 'Inclusion in DeepLearning.AI Pro could not be verified' : 'Verified included in DeepLearning.AI Pro'}>{label}</span>;
-  }
-  return <span className={`${s.badge} ${s.badgePaid}`}>{r.price ? `Paid · ${r.price}` : 'Paid'}</span>;
+  if (r.cost === 'paid') return <span className={`${s.badge} ${s.badgePaid}`}>{costLabel(r)}</span>;
+  if (r.extras) return <span className={`${s.badge} ${s.badgeFree}`} title={r.extras}>Free · paid extras</span>;
+  return <span className={`${s.badge} ${s.badgeFree}`}>Free</span>;
 }
+
+// The platform a resource comes from: its provider without the partner or author in brackets
+// ("DeepLearning.AI (with Arize AI)" and "DeepLearning.AI and Stanford Online" are both DeepLearning.AI).
+export const platformOf = (r) => r.provider.replace(/\s*\(.*?\)/g, '').replace(/\s+(with|and)\s.*$/, '').trim();
+
+// Resource formats, grouped so the filter stays short.
+export const FORMATS = [
+  { value: 'course', label: 'Courses', types: ['course', 'specialization', 'lecture-series'] },
+  { value: 'video', label: 'Videos', types: ['video'] },
+  { value: 'interactive', label: 'Interactive', types: ['interactive', 'explorable', 'simulation', 'game'] },
+  { value: 'doc', label: 'Docs and tools', types: ['doc', 'tool', 'pattern-library'] },
+  { value: 'article', label: 'Articles and papers', types: ['article', 'paper'] },
+  { value: 'book', label: 'Books', types: ['book'] },
+  { value: 'standard', label: 'Standards and law', types: ['standard', 'law'] },
+];
 
 export const TIER_NAME = { core: 'Core', recommended: 'Recommended', optional: 'Optional', reference: 'Reference', visual: 'Visual', alternative: 'Free alternative' };
 
