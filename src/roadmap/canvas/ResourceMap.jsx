@@ -1,10 +1,9 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ReactFlow, ReactFlowProvider, Background, BackgroundVariant, Panel, useReactFlow, useViewport } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { buildResourceLayout } from './layout';
 import { useFontsReady } from './measure';
 import { nodeTypes, CanvasContext } from './nodes';
-import { currentPhase } from '../logic';
 import s from './Canvas.module.css';
 
 function Zoom() {
@@ -23,27 +22,32 @@ function Zoom() {
 
 // Resources as a map: each resource on the spine, fanning out into the topics, skills and tools
 // it teaches (grouped by competency). Clicking a topic opens it, with every resource that covers it.
-function Map({ ctx, scope, cost, states }) {
+function Map({ ctx, ids, scope, states }) {
   const { idx, progress, openItem } = ctx;
-  const phase = currentPhase(idx, progress);
   const fontsV = useFontsReady();
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const layout = useMemo(() => buildResourceLayout(idx, { scope, focus: progress.focus, phase, cost }), [idx, scope, progress.focus, phase, cost, fontsV]);
+  const layout = useMemo(() => buildResourceLayout(idx, { ids }), [idx, ids, fontsV]);
   const [hover, setHover] = useState(null);
   const value = useMemo(() => ({ idx, progress, states, rel: null, visible: new Set(), filtering: false, openItem, selected: null, selectedTopic: null, setHover, onFocusNode: () => {} }),
     [idx, progress, states, openItem]);
   void hover;
   const rf = useReactFlow();
   const started = useRef(false);
-  // Open readable at the first resource; Fit all stays one click away.
+  // Open readable at the first resource, and go back to it whenever the filters change the list; Fit all stays one click away.
+  const toFirst = useCallback(() => {
+    const first = layout.nodes.find((n) => n.type === 'resource');
+    // A wide screen shows the resource with its topics to the right; a phone centres the resource card itself.
+    const wide = window.innerWidth > 700;
+    if (first) setTimeout(() => rf.setCenter(first.position.x + first.width / 2 + (wide ? 420 : 0), first.position.y + (wide ? 260 : first.height / 2 + 40), { zoom: wide ? 0.85 : 0.8 }), 0);
+  }, [layout, rf]);
   const onInit = useCallback(() => {
     if (started.current) return;
     started.current = true;
-    const first = layout.nodes.find((n) => n.type === 'resource');
-    if (first) setTimeout(() => rf.setCenter(first.position.x + first.width / 2 + 420, first.position.y + 260, { zoom: 0.85 }), 0);
-  }, [layout, rf]);
+    toFirst();
+  }, [toFirst]);
+  useEffect(() => { if (started.current) toFirst(); }, [toFirst]);
   if (!layout.count) {
-    return <div className={s.empty}><div className={s.emptyCard}><p>No resources here yet</p><p>{scope === 'focus' ? 'Put something in your focus, or show all resources.' : 'Try a different filter.'}</p></div></div>;
+    return <div className={s.empty}><div className={s.emptyCard}><p>No resources here yet</p><p>{scope === 'focus' && !progress.focus.length ? 'Put something in your focus, or show all resources.' : 'Try fewer filters.'}</p></div></div>;
   }
   return (
     <CanvasContext.Provider value={value}>

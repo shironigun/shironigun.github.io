@@ -265,15 +265,12 @@ export function dependencyEdges(idx, focus) {
 
 // Resources map: each resource is a hub on the spine, ordered by the phase it is first used in.
 // It fans out into one row per competency it serves: a label, then a box of the topics it teaches.
-export function buildResourceLayout(idx, { scope = 'all', focus = [], phase = 1, cost = '' }) {
+// `ids` is the filtered, ordered list from the Resources tab, so the map and the table always show the same set.
+// Resources that teach no mapped topic have nothing to fan out into and are left off the map.
+export function buildResourceLayout(idx, { ids = [] }) {
   const nodes = [];
   const edges = [];
-  const firstPhase = (r) => Math.min(...(idx.usedBy.get(r.id) || []).map((u) => idx.byId.get(u.id)?.phase || 9));
-  let list = idx.resources.filter((r) => (idx.resTopics.get(r.id) || []).length);
-  if (scope === 'focus') list = list.filter((r) => (idx.usedBy.get(r.id) || []).some((u) => focus.includes(u.id)));
-  if (scope === 'phase') list = list.filter((r) => firstPhase(r) === phase);
-  if (cost) list = list.filter((r) => r.cost === cost);
-  list.sort((a, b) => firstPhase(a) - firstPhase(b) || a.title.localeCompare(b.title));
+  const list = ids.map((id) => idx.resById.get(id)).filter((r) => r && (idx.resTopics.get(r.id) || []).length);
   let y = 0;
   let prev = null;
   list.forEach((r, i) => {
