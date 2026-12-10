@@ -928,20 +928,6 @@
    "note": "Published 10 April 2023. Full text is free. Read all sections and subsections."
   },
   {
-   "id": "hbr-innovation-portfolio",
-   "title": "Managing Your Innovation Portfolio",
-   "provider": "Harvard Business Review (Bansi Nagji and Geoff Tuff, May 2012)",
-   "url": "https://hbr.org/2012/05/managing-your-innovation-portfolio",
-   "type": "article",
-   "cost": "paid",
-   "why": "The classic core, adjacent and transformational portfolio matrix and the 70-20-10 allocation benchmark for spreading investment across bets.",
-   "gaps": "Paywalled or metered, written for corporate innovation rather than software product portfolios, and silent on unit economics.",
-   "status": "current",
-   "source": "https://hbr.org/2012/05/managing-your-innovation-portfolio",
-   "verified": "2026-12-09",
-   "note": "May 2012 issue (R1205C). The page is live; only the summary and opening are visible, with Subscribe, Buy Copies and Get PDF options and paywall markers in the HTML. I could not read the body, so the 70-20-10 detail comes from well-known secondary coverage, not this fetch. Free alternative: steveblank-three-horizons. Behind HBR's paywall (a few metered free reads); only the summary was read on 9 Dec 2026."
-  },
-  {
    "id": "steveblank-three-horizons",
    "title": "The Fatal Flaw of the Three Horizons Model",
    "provider": "Steve Blank (steveblank.com; a version also ran in HBR)",

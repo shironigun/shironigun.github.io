@@ -31,7 +31,7 @@ Breadth was not the problem. The map's topic trees (roadmap.sh-level detail) sta
 
 ## Still open
 - 2,634 h is still two and a half years or more. The ladder is the real plan: AI PM needs about 1,200 h.
-- The private fragments still hold the old depth; fold the overrides in on the main machine.
+- Done 10 Dec 2026: the overrides were folded into `curriculum.json`, which is now the source of truth; the private fragments are retired.
 
 ## Second pass (10 Dec, same day)
 His feedback: IDOR was only an example, read the intent; re-audit everything for overkill and weak areas; add interactive visual sources. An independent re-audit ([roadmap-depth-reaudit.md](roadmap-depth-reaudit.md)) checked the roadmap against 2025-2026 AI PM postings and hiring commentary.

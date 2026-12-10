@@ -165,7 +165,7 @@ export function mergeLadder(cur, lad, ov) {
     resources: [...cur.resources, ...lad.resources, ...(ov?.resources || [])].map((r) => (ov?.resourcePatch?.[r.id] ? { ...r, ...ov.resourcePatch[r.id] } : r)).filter((r) => !r.retired), // retired: dropped from a generated layer
     rungIds: lad.rungs.map((r) => r.id),
     overrideErrors: patched.errors,
-    merged: patched.merged,
+    merged: { ...(cur.merged || {}), ...patched.merged }, // cur.merged: redirects already folded into the curriculum
   };
   return { curriculum, ladder: withMatrix(lad) };
 }

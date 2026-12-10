@@ -65,6 +65,9 @@ for (const c of cur.competencies) {
   if (c.levels && top !== c.target) errors.push(`${c.id}: highest level ${top} does not match target ${c.target}`);
   for (const id of c.recommended || []) if (comp.get(id)?.phase > c.phase) errors.push(`${c.id}: recommends ${id}, which comes later`);
   for (const id of c.recommended || []) if (c.prereqs.includes(id)) errors.push(`${c.id}: ${id} is both a prerequisite and recommended`);
+  const tierCount = c.learn.reduce((a, l) => ({ ...a, [l.tier]: (a[l.tier] || 0) + 1 }), {});
+  if (tierCount.core !== 1) errors.push(`${c.id}: Learn needs exactly one core resource, has ${tierCount.core || 0}`);
+  for (const [t, max] of Object.entries({ recommended: 2, optional: 3, visual: 3, reference: 6 })) if ((tierCount[t] || 0) > max) errors.push(`${c.id}: ${tierCount[t]} ${t} resources in Learn (max ${max})`);
   if (new Set(c.learn.map((l) => l.res)).size < c.learn.length) errors.push(`${c.id}: a resource is listed twice in Learn`);
   const text = JSON.stringify({ ...c, id: undefined, prereqs: undefined, recommended: undefined, related: undefined, tree: undefined });
   for (const id of new Set(text.match(ID) || [])) if (!comp.has(id)) errors.push(`${c.id}: text mentions ${id}, which does not exist (merged or renamed?)`);
