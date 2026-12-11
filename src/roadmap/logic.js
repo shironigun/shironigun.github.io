@@ -268,6 +268,7 @@ function stripNestedUnsafeKeys(next) {
   for (const e of values(next.comps)) stripUnsafeKeys(e?.criteria);
   for (const e of values(next.projects)) stripUnsafeKeys(e?.deliverables);
   for (const e of values(next.archived)) if (e && typeof e === 'object' && !Array.isArray(e)) { stripUnsafeKeys(e.criteria); stripUnsafeKeys(e.deliverables); }
+  stripUnsafeKeys(next.archived?.projects); // the map itself, then each entry
   for (const e of values(next.archived?.projects)) { stripUnsafeKeys(e); stripUnsafeKeys(e?.deliverables); }
   for (const checks of values(next.ladder?.show)) stripUnsafeKeys(checks);
   const attemptsIn = (c) => (Array.isArray(c?.attempts) ? c.attempts : []);

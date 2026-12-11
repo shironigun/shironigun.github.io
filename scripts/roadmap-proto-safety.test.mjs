@@ -195,7 +195,7 @@ test('PS-2c enforceWrite strips dangerous keys from the known nested maps and le
     comps: { [compId]: { status: 'in-progress', criteria: { ...evilObj(true), c1: true } } },
     projects: { [projId]: { status: 'in-progress', deliverables: { ...evilObj(true), d1: true } }, Z9: { status: 'in-progress', deliverables: { ...evilObj(true), z1: true } } },
     archived: {
-      projects: { Q7: { status: 'in-progress', deliverables: { ...evilObj(true), q1: true } } },
+      projects: { ...evilObj({ status: 'delivered', deliverables: evilObj(true) }), Q7: { status: 'in-progress', deliverables: { ...evilObj(true), q1: true } } },
       'XX-01': { status: 'in-progress', criteria: { ...evilObj(true), c1: true } },
       challengeConflicts: [{ key: HASH, challengeId: 'CH1', kind: 'draft', attempt: attempt() }],
       challengeOverflow: [{ key: HASH, challengeId: 'CH1', attempt: attempt() }],
@@ -205,7 +205,7 @@ test('PS-2c enforceWrite strips dangerous keys from the known nested maps and le
   };
   // Build the hostile `next` from JSON text so every dangerous key is an own key, then check the preconditions.
   const next = JSON.parse(JSON.stringify(raw));
-  for (const o of [next.comps[compId].criteria, next.projects[projId].deliverables, next.projects.Z9.deliverables, next.archived.projects.Q7.deliverables, next.archived['XX-01'].criteria, next.ladder.show[rung], next.challenges.CH1.attempts[0].scores, next.archived.challengeConflicts[0].attempt.scores, next.archived.challengeOverflow[0].attempt.scores]) {
+  for (const o of [next.archived.projects, next.comps[compId].criteria, next.projects[projId].deliverables, next.projects.Z9.deliverables, next.archived.projects.Q7.deliverables, next.archived['XX-01'].criteria, next.ladder.show[rung], next.challenges.CH1.attempts[0].scores, next.archived.challengeConflicts[0].attempt.scores, next.archived.challengeOverflow[0].attempt.scores]) {
     assert.ok(hasBad(o), 'precondition: hostile own keys');
   }
   // d1 was already ticked, so the lock rule (no new ticks on a locked project) keeps it and the only change is the key strip.
@@ -216,6 +216,8 @@ test('PS-2c enforceWrite strips dangerous keys from the known nested maps and le
   gone(next.comps[compId].criteria, ['c1']);
   gone(next.projects[projId].deliverables, ['d1']);
   gone(next.projects.Z9.deliverables, ['z1']);
+  gone(next.archived.projects, ['Q7']);
+  assert.equal(next.archived.projects.Q7.status, 'in-progress');
   gone(next.archived.projects.Q7.deliverables, ['q1']);
   gone(next.archived['XX-01'].criteria, ['c1']);
   gone(next.ladder.show[rung], ['ab']);
