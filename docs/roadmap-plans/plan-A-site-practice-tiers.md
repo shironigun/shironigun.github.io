@@ -141,8 +141,8 @@ No test compares `rawMetaHours` with `mergedAppHours`.
 | D2 | Mini-project hours count in `mergedAppHours`: M1 = 9 h, M3 = 18 h. |
 | D3 | Challenge time is excluded from all hour measures and shown separately. |
 | D4 | "Next project" means major projects only. |
-| D5 | Challenges appear on the Overview card, competency pages and search, plus a drawer. No new tab; not in Projects. |
-| D6 | **The Map tab's canvas is unchanged:** it draws major projects only, as today. **The Projects tab's transit line keeps every P1–P5 station, position, branch and dependency exactly as today.** M1 and M3 may be added there only as **halts** that move no existing station (test L-2). The Task 9 screenshot is a hard stop for his approval. |
+| D5 | **Amended 12 Dec 2026 (his decision): challenges now also appear in the Projects tab** (transit line, board and header); see the decisions log, "every practical item is on the line and the board". Original: Challenges appear on the Overview card, competency pages and search, plus a drawer. No new tab; not in Projects. |
+| D6 | **Amended 12 Dec 2026 (his decision): P1–P5 keep their relative order, phase membership and branch topology, not their absolute x, and the transit line may add zoom and more horizontal scroll;** see the decisions log. Original: **The Map tab's canvas is unchanged:** it draws major projects only, as today. **The Projects tab's transit line keeps every P1–P5 station, position, branch and dependency exactly as today.** M1 and M3 may be added there only as **halts** that move no existing station (test L-2). The Task 9 screenshot is a hard stop for his approval. |
 | D7 | `mergedAppHours` is derived from merged content. `rawMetaHours` is fixed separately at the private generator source. |
 | D8 (new) | **M3 credits EV-15, GV-14 and AI-28 only.** GV-08 stays an M3 prerequisite and keeps its P5 credit. |
 

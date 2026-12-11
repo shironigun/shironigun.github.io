@@ -1,7 +1,9 @@
 // Tests for the Projects transit line's geometry (Plan A, Task 9). Mini-projects are halts on the main line;
-// they must not move any P1-P5 station, label, branch or dependency.
+// they must not change any P1-P5 station's order, phase, label, branch or dependency.
 // L-2's baseline is scripts/fixtures/projects-layout-baseline.json: the output of the moved-but-unchanged layout
-// function (majors only, release switch off), captured before halts were added.
+// function (majors only, release switch off), captured before halts were added. With the release switch off the layout
+// must still equal it exactly. With it on, the owner amended D6 (12 Dec 2026): P1-P5 keep their relative order, phase
+// membership and branch topology, but their absolute x may shift, because phases widen to fit halts and challenges.
 // Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -21,29 +23,43 @@ const run = (practice) => {
   const full = mergeLadder(content('curriculum.json'), content('ladder.json'), content('overrides.json'), practice).curriculum;
   const idx = L.indexCurriculum(learnerCurriculum(full, practice));
   const views = L.projectViews(idx, { projects: {}, comps: {} });
-  return { idx, views, out: layout(views, idx.phases, L.projectDependencies(idx)) };
+  const items = L.practicalItems(idx, { projects: {}, comps: {}, challenges: {} }, views);
+  return { idx, views, items, out: layout(views, idx.phases, L.projectDependencies(idx), items.filter((it) => it.kind === 'challenge')) };
 };
 const off = run({ ...real, live: false });
 const on = run({ ...real, live: true });
 const stationIds = ['P1', 'P2', 'P3', 'P4', 'P5'];
 const pick = (o, ids) => Object.fromEntries(ids.map((id) => [id, o[id]]));
 
-test('L-1 M1 is a halt on the main line and P1 is where it was without M1', () => {
+test('L-1 M1 is a halt on the main line, after its phase stop and before P1', () => {
   assert.equal(on.out.at.M1, undefined);
   assert.equal(on.out.halts.M1.y, Y);
-  assert.deepEqual(on.out.at.P1, off.out.at.P1);
-  assert.equal(on.out.at.P1.x, baseline.at.P1.x);
+  const stop2 = on.out.stops.find((s) => s.phase.id === on.views.find((v) => v.id === 'P1').phase);
+  assert.ok(on.out.halts.M1.x > stop2.x && on.out.halts.M1.x < on.out.at.P1.x);
+  assert.equal(on.out.at.P1.y, off.out.at.P1.y);
 });
 
-test('L-2 at and branches for P1-P5 deep-equal the baseline captured from the unchanged function', () => {
-  for (const o of [off.out, on.out]) {
-    assert.deepEqual(pick(o.at, stationIds), baseline.at);
-    assert.deepEqual(Object.keys(o.at).sort(), stationIds);
-    assert.deepEqual(o.branches, baseline.branches);
-    assert.equal(o.width, baseline.width);
-    assert.equal(o.height, baseline.height);
-    assert.deepEqual(o.stops.map((s) => ({ phase: s.phase.id, x: s.x })), baseline.stops);
-  }
+test('L-2 (amended D6) with the switch off P1-P5 equal the baseline exactly; with it on they keep order, phase and branch topology', () => {
+  const o = off.out;
+  assert.deepEqual(pick(o.at, stationIds), baseline.at);
+  assert.deepEqual(Object.keys(o.at).sort(), stationIds);
+  assert.deepEqual(o.branches, baseline.branches);
+  assert.equal(o.width, baseline.width);
+  assert.equal(o.height, baseline.height);
+  assert.deepEqual(o.stops.map((s) => ({ phase: s.phase.id, x: s.x })), baseline.stops);
+  // On: the same stations, in the same left-to-right order, on the same rows, one branch from P2 to P5 under P3.
+  const n = on.out;
+  assert.deepEqual(Object.keys(pick(n.at, stationIds)).filter((id) => n.at[id]), stationIds);
+  assert.deepEqual(stationIds.map((id) => n.at[id].y), stationIds.map((id) => baseline.at[id].y));
+  assert.deepEqual(stationIds.map((id) => n.at[id].branch), stationIds.map((id) => baseline.at[id].branch));
+  const byX = [...stationIds].sort((a, b) => n.at[a].x - n.at[b].x || n.at[a].y - n.at[b].y);
+  assert.deepEqual(byX, [...stationIds].sort((a, b) => baseline.at[a].x - baseline.at[b].x || baseline.at[a].y - baseline.at[b].y));
+  assert.equal(n.at.P4.x, n.at.P3.x);
+  assert.equal(n.height, baseline.height);
+  assert.deepEqual(n.branches.map((b) => b.id), baseline.branches.map((b) => b.id));
+  assert.equal(n.branches[0].sx, n.at.P2.x + ST.w / 2);
+  assert.ok(n.branches[0].d.endsWith(`${n.at.P5.x - 70} ${Y}`));
+  assert.deepEqual(n.stops.map((s) => s.phase.id), baseline.stops.map((s) => s.phase));
 });
 
 test('L-3 with the release switch off the layout has no halts and equals the baseline', () => {
@@ -52,15 +68,13 @@ test('L-3 with the release switch off the layout has no halts and equals the bas
   assert.deepEqual(off.out.branches, baseline.branches);
 });
 
-test('L-4 M3 is a halt at the midpoint of phase 5, a phase with no major, so it reads as its own phase', () => {
+test('L-4 M3 is a halt in phase 5, a phase with no major, after its stop and before the next one, so it reads as its own phase', () => {
   assert.equal(on.views.find((v) => v.id === 'M3').phase, 5);
   assert.ok(!on.views.some((v) => v.kind !== 'mini' && v.phase === 5));
   assert.equal(on.out.halts.M3.y, Y);
   assert.equal(on.out.at.M3, undefined);
   const stop5 = on.out.stops.find((s) => s.phase.id === 5);
   const stop6 = on.out.stops.find((s) => s.phase.id === 6);
-  assert.equal(on.out.halts.M3.x, (stop5.x + stop6.x) / 2);
-  assert.ok(Math.abs(on.out.halts.M3.x - stop5.x) <= Math.abs(on.out.halts.M3.x - stop6.x));
   assert.ok(on.out.halts.M3.x - HALT / 2 > stop5.x + 15 && on.out.halts.M3.x + HALT / 2 < stop6.x - 15);
 });
 

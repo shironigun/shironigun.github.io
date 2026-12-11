@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { STATUS_ORDER, PROJECT_STATUSES, enforceWrite, indexCurriculum, isHeld, pillarProgress, satisfied } from './logic';
 import { cleanEvidenceRun } from './simulatorReport';
+import { restoreZoom } from './projectsLayout';
 import { safeEntries } from './safeKey';
 import { attemptCount, countUnusableAttempts, emptyReset, latestStart, mergeChallengeState, mergeForRestore, mergeReset, resetCutoff, sameChallengeState, sanitizeChallenges, withChallengeMerge } from './challengeMerge';
 
@@ -154,6 +155,7 @@ export function sanitize(raw, cur) {
   out.prefs.helpSeen = raw.prefs?.helpSeen === true;
   out.prefs.resView = raw.prefs?.resView === 'table' ? 'table' : 'map';
   out.prefs.projView = raw.prefs?.projView === 'board' ? 'board' : 'line';
+  { const z = restoreZoom(raw.prefs?.projZoom); if (z !== null) out.prefs.projZoom = z; } // the Projects line's zoom, clamped; absent means Fit
   out.prefs.rungView = raw.prefs?.rungView === 'list' ? 'list' : 'map';
   out.prefs.zoomDock = raw.prefs?.zoomDock === true; // the zoom bar in the side panel, on every map
   out.prefs.path = ['all', 'PM', 'AI', 'EV', 'GV'].includes(raw.prefs?.path) ? raw.prefs.path : 'all';

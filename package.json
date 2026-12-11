@@ -10,7 +10,7 @@
     "seo:check": "node scripts/seo-check.mjs",
     "roadmap:check": "node scripts/roadmap-check.mjs",
     "test:guard": "node --import ./scripts/lib/resolve-hook.mjs --test scripts/roadmap-p1p5-guard.test.mjs",
-    "test": "node --import ./scripts/lib/resolve-hook.mjs --test scripts/roadmap-progress.test.mjs scripts/roadmap-edits.test.mjs scripts/roadmap-sync.test.mjs scripts/roadmap-p1p5-guard.test.mjs scripts/roadmap-practice.test.mjs scripts/roadmap-release-switch.test.mjs scripts/roadmap-sync-schema.test.mjs scripts/roadmap-challenges.test.mjs scripts/roadmap-path-guard.test.mjs scripts/roadmap-projects-layout.test.mjs scripts/roadmap-reset-tombstone.test.mjs scripts/roadmap-simulator-report.test.mjs scripts/roadmap-challenge-visibility.test.mjs scripts/roadmap-challenge-content.test.mjs scripts/roadmap-switch-off.test.mjs scripts/roadmap-release-rehearsal.test.mjs scripts/roadmap-proto-safety.test.mjs"
+    "test": "node --import ./scripts/lib/resolve-hook.mjs --test scripts/roadmap-progress.test.mjs scripts/roadmap-edits.test.mjs scripts/roadmap-sync.test.mjs scripts/roadmap-p1p5-guard.test.mjs scripts/roadmap-practice.test.mjs scripts/roadmap-release-switch.test.mjs scripts/roadmap-sync-schema.test.mjs scripts/roadmap-challenges.test.mjs scripts/roadmap-path-guard.test.mjs scripts/roadmap-projects-layout.test.mjs scripts/roadmap-projects-all-items.test.mjs scripts/roadmap-reset-tombstone.test.mjs scripts/roadmap-simulator-report.test.mjs scripts/roadmap-challenge-visibility.test.mjs scripts/roadmap-challenge-content.test.mjs scripts/roadmap-switch-off.test.mjs scripts/roadmap-release-rehearsal.test.mjs scripts/roadmap-proto-safety.test.mjs"
   },
   "dependencies": {
     "@xyflow/react": "^13.0.3",

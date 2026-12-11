@@ -162,3 +162,33 @@
 }
 .toggle { flex: none; }
 .toggle [role='radio'] { flex: 1 0 auto; white-space: nowrap; padding: 6px 14px; }
+
+/* Practice challenges on the line and the board (added 12 Dec 2026). The line's design is unchanged: a challenge is a
+   diamond (a 24 px square turned 45 degrees) on the main line, in the state colours with challenge meanings:
+   neutral = not started, dashed = best after not met yet (a suggestion, never a lock), cobalt = draft open, green = submitted. */
+.stageBox { position: relative; margin: 0 auto; }
+.zoomBar { position: absolute; top: 6px; right: 12px; z-index: 6; display: inline-flex; align-items: center; gap: 4px; padding: 3px; border: 1px solid var(--hairline-strong); border-radius: 8px; background: var(--surface); font-size: 12.5px; color: var(--graphite); }
+.zoomBtn { min-width: 28px; height: 26px; padding: 0 6px; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; line-height: 1; cursor: pointer; }
+.zoomBtn:hover:not(:disabled) { background: var(--sunken); color: var(--cobalt-text); }
+.zoomBtn:disabled { opacity: 0.4; cursor: default; }
+.zoomBtn:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 1px; }
+.zoomBtn[aria-pressed='true'] { background: var(--cobalt-wash); color: var(--cobalt-text); }
+.zoomFit { font-size: 12.5px; }
+.zoomPct { min-width: 38px; text-align: center; font-variant-numeric: tabular-nums; }
+.station.chDia { border-radius: 4px; border-width: 2px; transform: rotate(45deg); font-size: 10px; font-weight: 700; letter-spacing: -0.02em; }
+.station.chDia:hover { transform: translateY(-2px) rotate(45deg); }
+.chTxt { display: block; transform: rotate(-45deg); white-space: nowrap; line-height: 1; pointer-events: none; }
+.chLbl { overflow: hidden; text-overflow: ellipsis; }
+.chLbl.haltName { line-height: 14px; }
+.station.ch_new { border-color: color-mix(in srgb, var(--graphite) 55%, var(--surface)); }
+.station.ch_later { border-style: dashed; border-color: color-mix(in srgb, var(--graphite) 55%, var(--surface)); color: var(--graphite); background: color-mix(in srgb, var(--graphite) 6%, var(--surface)); }
+.station.ch_draft { border-color: var(--cobalt); background: var(--cobalt-wash); color: var(--cobalt-text); }
+.station.ch_submitted { border-color: var(--ok); background: var(--ok); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .station.chDia:hover { transform: rotate(45deg); } }
+.kChallenge { width: 17px; height: 17px; margin: 0 6px; border-radius: 3px; border: 2px solid color-mix(in srgb, var(--graphite) 55%, var(--surface)); background: var(--surface); transform: rotate(45deg); }
+.chSection { display: grid; gap: 10px; }
+.chCards { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.cdc_later { border-style: dashed; }
+.cdc_submitted { border-color: var(--ok); }
+.cdc_draft { border-color: var(--cobalt); }
+.tagLater { border-style: dashed; color: var(--graphite); }

@@ -146,7 +146,7 @@ export default function RoadmapRoute() {
             {canvas && loc.view === 'map' && <CanvasView ctx={ctx} selected={selected} selectedTopic={selectedTopic} states={states} visible={visible} currentPhase={phase} inspectorWidth={0} />}
             {loc.view === 'map' && !canvas && <MapView ctx={ctx} selected={selected} />}
             {loc.view === 'ladder' && <LadderView ctx={ctx} rungId={loc.rung} atId={loc.at} states={states} currentPhase={phase} selected={selected} />}
-            {loc.view === 'projects' && <ProjectsView ctx={ctx} selectedProject={loc.open?.kind === 'p' ? loc.open.id : null} />}
+            {loc.view === 'projects' && <ProjectsView ctx={ctx} selectedProject={loc.open?.kind === 'p' ? loc.open.id : null} selectedChallenge={loc.open?.kind === 'h' ? loc.open.id : null} />}
             {loc.view === 'resources' && <ResourcesView ctx={ctx} states={states} />}
           </main>
           <Drawer ctx={ctx} open={loc.open} onClose={close} docked={docked} back={back} />
