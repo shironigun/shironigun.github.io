@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { STATUS_ORDER, PROJECT_STATUSES, enforceWrite, indexCurriculum, isHeld, pillarProgress, satisfied } from './logic';
-import { attemptCount, countUnusableAttempts, mergeChallengeState, sameChallengeState, sanitizeChallenges, withChallengeMerge } from './challengeMerge';
+import { cleanEvidenceRun } from './simulatorReport';
+import { attemptCount, countUnusableAttempts, emptyReset, latestStart, mergeChallengeState, mergeForRestore, mergeReset, resetCutoff, sameChallengeState, sanitizeChallenges, withChallengeMerge } from './challengeMerge';
 
 export { mergeChallengeState };
 
@@ -12,6 +13,7 @@ const KEY = 'roadmap-progress';
 // Schema 3 (v1.4) adds practice-challenge attempts and their conflict archives. A schema-2 file loads unchanged.
 let SCHEMA = 3;
 export const __setSchemaForTest = (n) => { SCHEMA = n; }; // tests only: act as an older app
+export const __clearTombstoneForTest = () => { state.challengeReset = emptyReset(); }; // tests only: a browser that never cleared its progress
 const PILLARS = ['SF', 'PM', 'AI', 'EV', 'GV'];
 
 const empty = () => ({
@@ -28,6 +30,7 @@ const empty = () => ({
   meta: { onboarded: false, weeklyHours: 15, lastExported: null },
   archived: { challengeConflicts: [], challengeOverflow: [] },
   challenges: {},
+  challengeReset: emptyReset(), // the reset tombstone (Plan A, Task 10): see challengeMerge.js
   ladder: { target: null, show: {} },
   updated: null,
 });
@@ -75,7 +78,8 @@ export function sanitize(raw, cur) {
   for (const [id, e] of Object.entries(raw.archived || {})) if (!CHALLENGE_ARCHIVES.includes(id) && !out.comps[id] && !compIds.has(id)) out.archived[id] = e;
   // Challenge attempts are kept for any well-formed challenge id, even one this build does not list (the practice
   // content is behind a release switch), so no switch can ever cost recorded work.
-  const kept = sanitizeChallenges(raw.challenges, raw.archived?.challengeConflicts, raw.archived?.challengeOverflow);
+  const kept = sanitizeChallenges(raw.challenges, raw.archived?.challengeConflicts, raw.archived?.challengeOverflow, raw.challengeReset);
+  out.challengeReset = kept.challengeReset;
   out.challenges = kept.challenges;
   out.archived.challengeConflicts = kept.archived.challengeConflicts;
   out.archived.challengeOverflow = kept.archived.challengeOverflow;
@@ -92,6 +96,9 @@ export function sanitize(raw, cur) {
       link: str(e.link),
       validatedBy: str(e.validatedBy, 200),
     };
+    // The pasted simulator-report header belongs to a simulation mini-project (M3). A malformed one is dropped.
+    const evidenceRun = cur.projects.find((p) => p.id === id)?.simulation === true ? cleanEvidenceRun(e.evidenceRun) : null;
+    if (evidenceRun) out.projects[id].evidenceRun = evidenceRun;
   }
   out.focus = Array.isArray(raw.focus) ? raw.focus.filter((id) => compIds.has(id)).slice(0, 3) : [];
   const refs = new Set([...compIds, ...projIds]);
@@ -238,7 +245,7 @@ export function undo() {
   if (!prev) return;
   // Everything goes back except challenge attempts and their archives, which are merged, so attempts made after the
   // snapshot survive (Plan A, path P4).
-  state = { ...withChallengeMerge(prev, mergeChallengeState(state, prev)), updated: new Date().toISOString() };
+  state = { ...withChallengeMerge(prev, mergeForRestore(state, prev)), updated: new Date().toISOString() };
   markChanged();
   save();
   saved();
@@ -288,7 +295,7 @@ const isObj = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
 export function inspectBackup(raw, curriculum) {
   if (!isObj(raw) || !isObj(raw.comps)) throw new Error('That file is not a roadmap backup: it has no competency progress.');
   if (Number.isFinite(raw.schema) && raw.schema > SCHEMA) throw new Error('That backup was made by a newer version of the roadmap. Reload the page and try again.');
-  for (const k of ['projects', 'resources', 'topics', 'archived', 'ladder', 'prefs', 'meta', 'challenges']) {
+  for (const k of ['projects', 'resources', 'topics', 'archived', 'ladder', 'prefs', 'meta', 'challenges', 'challengeReset']) {
     if (raw[k] !== undefined && raw[k] !== null && !isObj(raw[k])) throw new Error(`That backup is damaged: "${k}" is not in the expected shape.`);
   }
   for (const k of ['archived.challengeConflicts', 'archived.challengeOverflow']) {
@@ -333,7 +340,7 @@ export function inspectBackup(raw, curriculum) {
   add(countUnusableAttempts(raw), 'challenge attempt without a valid start time was skipped', 'challenge attempts without a valid start time were skipped');
 
   // Challenge attempts here are never replaced by a backup: they are merged with it (Plan A, path P6). Say what is kept.
-  const merge = mergeChallengeState(state, next);
+  const merge = mergeForRestore(state, next);
   const kept = attemptCount(state);
   const challengeNotes = [];
   if (kept > 0) challengeNotes.push(`kept your ${kept} challenge ${kept === 1 ? 'attempt' : 'attempts'}`);
@@ -354,7 +361,7 @@ export async function readBackup(file) {
 export function applyBackup(next) {
   undoStack = [state, ...undoStack].slice(0, 20);
   // The backup wins for everything except challenge attempts and their archives, which are merged (path P6).
-  state = { ...withChallengeMerge(next, mergeChallengeState(state, next)), updated: new Date().toISOString() };
+  state = { ...withChallengeMerge(next, mergeForRestore(state, next)), updated: new Date().toISOString() };
   markChanged();
   save();
   saved();
@@ -384,7 +391,7 @@ export function replaceFromSync(next) {
 // Returns whether this browser's state changed.
 export function mergeRemoteChallenges(raw) {
   if (Number.isFinite(raw?.schema) && raw.schema > SCHEMA) throw new Error('The copy on GitHub was saved by a newer version of the roadmap. Reload the page to update it. Nothing was changed.');
-  const remote = sanitizeChallenges(raw?.challenges, raw?.archived?.challengeConflicts, raw?.archived?.challengeOverflow);
+  const remote = sanitizeChallenges(raw?.challenges, raw?.archived?.challengeConflicts, raw?.archived?.challengeOverflow, raw?.challengeReset);
   const merged = withChallengeMerge(state, mergeChallengeState(state, remote));
   if (sameChallengeState(merged, state)) return false;
   state = { ...merged, updated: new Date().toISOString() };
@@ -396,7 +403,11 @@ export function mergeRemoteChallenges(raw) {
 
 export function resetProgress() {
   undoStack = [state, ...undoStack].slice(0, 20);
-  state = { ...empty(), curriculum: cur.meta.version, meta: { ...empty().meta, onboarded: true } };
+  // The reset leaves a tombstone (Plan A, Task 10): the instant is later than every earlier reset and every attempt held
+  // here, so a sync can never bring the cleared attempts back from GitHub's copy. Undo lifts it.
+  const was = resetCutoff({ resets: state.challengeReset?.resets || [], undone: [] });
+  const at = new Date(Math.max(Date.now(), was + 1, latestStart(state) + 1)).toISOString();
+  state = { ...empty(), curriculum: cur.meta.version, challengeReset: mergeReset(state.challengeReset, { resets: [at], undone: [] }), meta: { ...empty().meta, onboarded: true } };
   markChanged();
   save();
   saved();

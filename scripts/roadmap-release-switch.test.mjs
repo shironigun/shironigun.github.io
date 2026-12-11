@@ -98,5 +98,14 @@ test('RS-5 only live false hides practice: turning it on is the one switch', () 
 test('RS-6 activation gate: practice cannot go live until the reset-tombstone tests exist', () => {
   const live = content('practice.json').live === true;
   const gate = fs.existsSync(new URL('./roadmap-reset-tombstone.test.mjs', import.meta.url));
-  assert.ok(!live || gate, 'practice.json has "live": true but scripts/roadmap-reset-tombstone.test.mjs does not exist (Plan A, Task 10 gate)');
+  // The file must also run: it has to be named in the "test" script of package.json, or it guards nothing.
+  const script = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).scripts.test;
+  const runs = script.split(/\s+/).includes('scripts/roadmap-reset-tombstone.test.mjs');
+  assert.ok(!live || (gate && runs), 'practice.json has "live": true but the reset-tombstone tests are missing or not in the "test" script (Plan A, Task 10 gate)');
+});
+
+test('RS-6b the reset-tombstone tests exist and are part of npm test (checked now, whether or not practice is live)', () => {
+  assert.ok(fs.existsSync(new URL('./roadmap-reset-tombstone.test.mjs', import.meta.url)), 'scripts/roadmap-reset-tombstone.test.mjs is missing');
+  const script = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).scripts.test;
+  assert.ok(script.split(/\s+/).includes('scripts/roadmap-reset-tombstone.test.mjs'), 'package.json "test" does not run scripts/roadmap-reset-tombstone.test.mjs');
 });

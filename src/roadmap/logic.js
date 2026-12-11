@@ -140,6 +140,12 @@ export function guardProjectWrite(idx, progress, id, before, next) {
     for (const k of Object.keys(next.deliverables || {})) if (!before.deliverables?.[k]) delete next.deliverables[k];
     if (PROJECT_STATUSES.indexOf(next.status) > PROJECT_STATUSES.indexOf(before.status)) next.status = before.status;
   }
+  // The pasted simulator-report header (evidenceRun) is kept only for a simulation mini-project whose kit is ready;
+  // anywhere else an edit cannot add or change it.
+  const proj = idx.projById.get(id) || {};
+  if (!reportBoxOffered(proj) && next.evidenceRun !== undefined && JSON.stringify(next.evidenceRun) !== JSON.stringify(before.evidenceRun)) {
+    if (before.evidenceRun === undefined) delete next.evidenceRun; else next.evidenceRun = before.evidenceRun;
+  }
   if (!isLocked(idx, progress, id)) return next;
   for (const k of Object.keys(next.deliverables || {})) if (!before.deliverables?.[k]) delete next.deliverables[k];
   const order = (s) => PROJECT_STATUSES.indexOf(s);
@@ -178,6 +184,8 @@ export const projectDependencies = (idx) => idx.projects.flatMap((p) => p.prereq
 // never shown as startable or completed before that. Every other project is startable.
 export const KIT_NOT_READY = "The simulator kit is not ready yet. This mini-project can't be started.";
 export const kitReady = (p) => !p.simulation || Boolean(p.kitUrl);
+// The box for pasting the simulator report header is offered only for a simulation whose kit is ready.
+export const reportBoxOffered = (p) => p.simulation === true && kitReady(p);
 
 // One view model per project, in curriculum order, for every Projects view (Transit Line, Board, focus panel).
 // Everything is read from the logic above, never recomputed in the views; it holds no state of its own.
@@ -258,10 +266,10 @@ export function enforceWrite(idx, before, next) {
     for (const [id, x] of Object.entries(next.projects || {})) {
       if (!idx.projById.has(id) || !x) continue;
       const b = before.projects?.[id] || { status: 'not-started', deliverables: {} };
-      const key = `${x.status}|${Object.keys(x.deliverables || {}).length}`;
+      const key = `${x.status}|${Object.keys(x.deliverables || {}).length}|${JSON.stringify(x.evidenceRun)}`;
       x.deliverables ||= {};
       guardProjectWrite(idx, view, id, b, x);
-      if (key !== `${x.status}|${Object.keys(x.deliverables).length}`) { refused.add(id); changed = true; }
+      if (key !== `${x.status}|${Object.keys(x.deliverables).length}|${JSON.stringify(x.evidenceRun)}`) { refused.add(id); changed = true; }
     }
     if (!changed) break; // repeat so a rise refused here also holds back anything that relied on it
   }

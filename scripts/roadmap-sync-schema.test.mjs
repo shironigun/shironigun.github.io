@@ -67,11 +67,13 @@ const permutations = (xs) => (xs.length < 2 ? [xs] : xs.flatMap((x, i) => permut
 // updated stamps have millisecond resolution: wait for the next one, so a change is never mistaken for none
 const tick = () => { const t = Date.now(); while (Date.now() === t); };
 const upd = (fn, o) => { tick(); S.update(fn, o); };
+// A brand-new browser. resetProgress now leaves a reset tombstone (Task 10), so tests that only need an empty store clear it.
+const blank = () => { S.resetProgress(); S.__clearTombstoneForTest(); };
 const fresh = () => {
   Y.disconnect();
   quotaFull = false;
   gh.content = null; gh.patches = []; gh.posts = 0; gh.fail = 0;
-  S.resetProgress();
+  blank();
   storage.delete('roadmap-sync');
   S.retrySave();
   upd((d) => { d.meta.weeklyHours = 14; }); // a first change, so this browser has an updated stamp
@@ -219,13 +221,13 @@ test('MG-7 archives survive export, import and sync: 2 conflicts and 3 overflow 
   const total = (s) => s.archived.challengeConflicts.length + s.archived.challengeOverflow.length;
   assert.equal(total(S.getProgress()), 5);
   const exported = JSON.parse(JSON.stringify(S.getProgress()));
-  S.resetProgress();
+  blank();
   assert.equal(total(S.getProgress()), 0);
   S.applyBackup(S.inspectBackup(exported, cur).next); // import on a fresh device
   assert.equal(total(S.getProgress()), 5);
   await Y.connect('tok'); // sync it up, then bring it to another fresh device
   assert.equal(JSON.parse(gh.content).archived.challengeConflicts.length + JSON.parse(gh.content).archived.challengeOverflow.length, 5);
-  Y.disconnect(); S.resetProgress(); storage.delete('roadmap-sync');
+  Y.disconnect(); blank(); storage.delete('roadmap-sync');
   await Y.connect('tok');
   assert.equal(total(S.getProgress()), 5);
 });
@@ -389,7 +391,7 @@ test('SY-4 two current devices: A records and syncs, B pulls, and B\'s challenge
   give('CH1', m.challenges.CH1.attempts, m.archived);
   await Y.connect('tok');
   const a = S.getProgress();
-  Y.disconnect(); S.resetProgress(); storage.delete('roadmap-sync'); // B: a fresh browser
+  Y.disconnect(); blank(); storage.delete('roadmap-sync'); // B: a fresh browser
   await Y.connect('tok');
   const b = S.getProgress();
   assert.equal(JSON.stringify([b.challenges, b.archived]), JSON.stringify([a.challenges, a.archived]));
@@ -561,7 +563,7 @@ test('MG-15 no silent cap: 70 valid challenge ids, some beyond the 10-attempt li
   assert.equal(Object.keys(merged.challenges).length, 70);
   assert.equal(count(merged), total);
   await Y.connect('tok');
-  Y.disconnect(); S.resetProgress(); storage.delete('roadmap-sync');
+  Y.disconnect(); blank(); storage.delete('roadmap-sync');
   await Y.connect('tok');
   assert.equal(Object.keys(S.getProgress().challenges).length, 70);
   assert.equal(count(S.getProgress()), total);

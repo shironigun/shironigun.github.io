@@ -20,6 +20,43 @@ export const hashOf = (v) => sha256(canonical(v));
 
 // A missing or invalid timestamp sorts as the earliest possible.
 export const ts = (v) => { const t = typeof v === 'string' ? Date.parse(v) : NaN; return Number.isNaN(t) ? -Infinity : t; };
+
+// ── The reset tombstone (Plan A, Task 10) ──
+// "Clear all progress" must stay cleared across sync, but a merge never removes work. So a reset leaves a tombstone:
+// { resets, undone }, two grow-only sets of reset instants (ISO strings). Both sets merge by union, which keeps the merge
+// commutative, idempotent and order-free. The effective cutoff is the latest reset that has not been undone; an attempt
+// (or archive entry) that started at or before it is dropped, and one that started after it survives. Undoing a reset
+// (or importing an older backup) adds that reset to `undone`, so it is lifted everywhere, including on GitHub's copy.
+// Both sets are unbounded on purpose: they are tiny (a reset is rare) and dropping any instant could drop the effective
+// cutoff or the undo history of a reset at or after it, letting cleared work come back.
+const instant = (v) => { const t = typeof v === 'string' ? Date.parse(v) : NaN; return Number.isNaN(t) ? null : new Date(t).toISOString(); };
+export const emptyReset = () => ({ resets: [], undone: [] });
+const cleanInstants = (raw) => [...new Set((Array.isArray(raw) ? raw : []).map(instant).filter(Boolean))].sort();
+export const cleanReset = (raw) => (raw && typeof raw === 'object' && !Array.isArray(raw) ? { resets: cleanInstants(raw.resets), undone: cleanInstants(raw.undone) } : emptyReset());
+export const mergeReset = (a, b) => {
+  const x = cleanReset(a);
+  const y = cleanReset(b);
+  return { resets: cleanInstants([...x.resets, ...y.resets]), undone: cleanInstants([...x.undone, ...y.undone]) };
+};
+// The latest reset not undone, as a time (-Infinity when none).
+export const resetCutoff = (r) => {
+  const t = cleanReset(r);
+  const undone = new Set(t.undone);
+  return t.resets.filter((x) => !undone.has(x)).reduce((m, x) => Math.max(m, Date.parse(x)), -Infinity);
+};
+// Restoring an earlier copy (undo, import) lifts every reset this copy holds that the earlier one does not.
+export const liftResets = (current, earlier) => {
+  const both = mergeReset(current, earlier);
+  const had = new Set(cleanReset(earlier).resets);
+  return { resets: both.resets, undone: cleanInstants([...both.undone, ...cleanReset(current).resets.filter((x) => !had.has(x))]) };
+};
+// The newest start time held in a state, so a new reset is never earlier than work this browser already holds.
+export const latestStart = (s) => {
+  let m = -Infinity;
+  for (const c of Object.values(s?.challenges || {})) for (const x of c?.attempts || []) m = Math.max(m, ts(x.startedAt));
+  for (const k of ['challengeConflicts', 'challengeOverflow']) for (const e of s?.archived?.[k] || []) m = Math.max(m, ts(e?.attempt?.startedAt));
+  return m;
+};
 const isSub = (x) => typeof x.submittedAt === 'string' && x.submittedAt !== '';
 
 const immOf = (x) => ({ id: x.id, startedAt: x.startedAt, submittedAt: x.submittedAt, answer: x.answer, questions: x.questions, qa: x.qa });
@@ -123,7 +160,7 @@ export function countUnusableAttempts(raw) {
 }
 
 // Raw challenges and archives (anything) to the clean, merged, limited shape.
-export function sanitizeChallenges(rawChallenges, rawConflicts, rawOverflow) {
+export function sanitizeChallenges(rawChallenges, rawConflicts, rawOverflow, rawReset) {
   const challenges = {};
   if (isObj(rawChallenges)) {
     for (const id of Object.keys(rawChallenges).filter(challengeIdOk).sort()) { // every well-formed id is kept: no cap
@@ -133,7 +170,7 @@ export function sanitizeChallenges(rawChallenges, rawConflicts, rawOverflow) {
     }
   }
   return mergeChallengeState(
-    { challenges, archived: { challengeConflicts: cleanEntries(rawConflicts, false), challengeOverflow: cleanEntries(rawOverflow, true) } },
+    { challenges, archived: { challengeConflicts: cleanEntries(rawConflicts, false), challengeOverflow: cleanEntries(rawOverflow, true) }, challengeReset: cleanReset(rawReset) },
     null,
   );
 }
@@ -188,7 +225,7 @@ const byKey = (a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
 const entriesOf = (s, k) => (Array.isArray(s?.archived?.[k]) ? s.archived[k].filter((e) => isObj(e) && typeof e.key === 'string') : []);
 const attemptsOfState = (s, id) => (Array.isArray(s?.challenges?.[id]?.attempts) ? s.challenges[id].attempts.filter((x) => isObj(x) && typeof x.id === 'string') : []);
 
-// mergeChallengeState(a, b) -> { challenges, archived: { challengeConflicts, challengeOverflow } }
+// mergeChallengeState(a, b) -> { challenges, archived: { challengeConflicts, challengeOverflow }, challengeReset }
 // Deterministic, commutative and idempotent. Attempts are fully order-independent (any order, any grouping). The archive
 // is too, except in one documented edge case: when a losing version is identical in content to the final winner, the
 // archive can hold one redundant entry depending on merge order. No data is lost either way.
@@ -196,6 +233,20 @@ export function mergeChallengeState(a, b) {
   const conflicts = new Map();
   const overflow = new Map();
   const put = (map, e) => { const c = map.get(e.key); if (!c || earlier(e, c)) map.set(e.key, e); };
+  // The reset tombstone: union both sides, then drop anything that started at or before the latest reset not undone.
+  const challengeReset = mergeReset(a?.challengeReset, b?.challengeReset);
+  const cutoff = resetCutoff(challengeReset);
+  const cleared = (t) => Number.isFinite(cutoff) && t <= cutoff; // no valid start time counts as before the reset (sanitize drops such attempts anyway)
+  // Every attempt the reset clears, wherever it lives: active attempts, the overflow archive, and submission or draft
+  // conflict entries, judged by each one's startedAt. A review entry follows its attempt: it goes when its id is here.
+  const droppedIds = new Set(); // `${challengeId}/${attemptId}`
+  if (Number.isFinite(cutoff)) {
+    for (const s of [a, b]) {
+      for (const cid of Object.keys(s?.challenges || {})) for (const x of attemptsOfState(s, cid)) if (cleared(ts(x.startedAt))) droppedIds.add(`${cid}/${x.id}`);
+      for (const e of entriesOf(s, 'challengeOverflow')) if (cleared(ts(e.attempt?.startedAt))) droppedIds.add(`${e.challengeId}/${e.attempt?.id}`);
+      for (const e of entriesOf(s, 'challengeConflicts')) if (e.kind !== 'review' && cleared(ts(e.attempt?.startedAt))) droppedIds.add(`${e.challengeId}/${e.attempt?.id}`);
+    }
+  }
   for (const s of [a, b]) {
     for (const e of entriesOf(s, 'challengeConflicts')) put(conflicts, e);
     for (const e of entriesOf(s, 'challengeOverflow')) put(overflow, e);
@@ -205,6 +256,7 @@ export function mergeChallengeState(a, b) {
   for (const cid of ids) {
     const byId = new Map();
     for (const x of [...attemptsOfState(a, cid), ...attemptsOfState(b, cid)]) {
+      if (cleared(ts(x.startedAt))) { droppedIds.add(`${cid}/${x.id}`); continue; }
       const cur = byId.get(x.id);
       if (!cur) { byId.set(x.id, x); continue; }
       const r = resolve(cur, x);
@@ -222,11 +274,27 @@ export function mergeChallengeState(a, b) {
     }
     if (attempts.length) challenges[cid] = { attempts };
   }
-  return { challenges, archived: { challengeConflicts: [...conflicts.values()].sort(byKey), challengeOverflow: [...overflow.values()].sort(byKey) } };
+  // Archive entries from before the reset go too. A review entry holds no start time: it goes when its scoring is at or before
+  // the reset (or has no time), or when the attempt it belongs to was dropped here.
+  const survives = (e) => {
+    if (!Number.isFinite(cutoff)) return true;
+    const at = e.kind === 'review' ? ts(e.attempt?.scoredAt) : ts(e.attempt?.startedAt);
+    if (e.kind === 'review' && droppedIds.has(`${e.challengeId}/${e.attempt?.id}`)) return false;
+    return !cleared(at);
+  };
+  const keep = (map) => [...map.values()].filter(survives).sort(byKey);
+  return { challenges, archived: { challengeConflicts: keep(conflicts), challengeOverflow: keep(overflow) }, challengeReset };
+}
+
+// Merge for restoring an earlier copy (undo, import): the resets that copy predates are lifted first, so the work they
+// cleared comes back, and stays back when the lift reaches GitHub.
+export function mergeForRestore(current, earlier) {
+  const challengeReset = liftResets(current?.challengeReset, earlier?.challengeReset);
+  return mergeChallengeState({ ...current, challengeReset }, { ...earlier, challengeReset });
 }
 
 // A state with the merged challenge parts put in. The competency archive in `archived` is kept as it is.
-export const withChallengeMerge = (base, m) => ({ ...base, challenges: m.challenges, archived: { ...base.archived, ...m.archived } });
+export const withChallengeMerge = (base, m) => ({ ...base, challenges: m.challenges, archived: { ...base.archived, ...m.archived }, challengeReset: m.challengeReset });
 // Do two states hold the same challenge attempts and archives?
-export const sameChallengeState = (x, y) => canonical([x.challenges, x.archived?.challengeConflicts, x.archived?.challengeOverflow]) === canonical([y.challenges, y.archived?.challengeConflicts, y.archived?.challengeOverflow]);
+export const sameChallengeState = (x, y) => canonical([x.challenges, x.archived?.challengeConflicts, x.archived?.challengeOverflow, cleanReset(x.challengeReset)]) === canonical([y.challenges, y.archived?.challengeConflicts, y.archived?.challengeOverflow, cleanReset(y.challengeReset)]);
 export const attemptCount = (s) => Object.values(s?.challenges || {}).reduce((n, c) => n + (c.attempts?.length || 0), 0);

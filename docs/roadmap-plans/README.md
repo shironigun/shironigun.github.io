@@ -20,8 +20,8 @@ These are the working plans for the roadmap's practice layer: mini-projects, pra
 |---|---|
 | 0–4: P1–P5 guard, hour measures, practice merge, validation, content | **Done:** merged to `main` (PR #16) and deployed. The practice content sits behind the **release switch** (`practice.json` `"live": false`), so learners see 2,195 h and no mini-projects or challenges |
 | 5–8: saved progress schema 3, challenge lifecycle, write rules, Map and Overview | **Done:** merged into `dev` (PR #19). Still behind the release switch |
-| 9: transit line and board | **In progress (awaiting screenshot approval)** on branch `roadmap-practice-task-9`. **Hard stop:** his approval before going on |
-| 10: mini-project detail | Not started. **Owns activation:** set `"live": true` in the same change that ships these screens, never earlier. **Gate:** a reset tombstone (Clear all progress then sync must not bring attempts back; tests in `scripts/roadmap-reset-tombstone.test.mjs`, enforced by RS-6) must exist first |
+| 9: transit line and board | **Done:** merged into `dev` (PR #20). Still behind the release switch |
+| 10: mini-project detail, and the reset tombstone | **In progress** on branch `roadmap-practice-task-10`. Delivers the activation gate (the reset tombstone, with `scripts/roadmap-reset-tombstone.test.mjs`, enforced by RS-6) and the mini-project panel with the simulator report header. **Hard requirement before `"live": true`:** switching practice off must not silently destroy progress (`sanitize` currently drops project entries, such as a stored M3 with its `evidenceRun`, that are not in the learner curriculum; keep them aside instead). **Follow-up, not blocking:** after a reset is pushed, `updated` is null, so the next local change meets the sync conflict prompt. **Does not set `"live": true`:** the switch goes on only when the challenge screens (Task 11) and their materials (Task 12) also exist |
 | 11–14: challenge detail, materials, version and docs, release verification | Not started. Task 12 also delivers PV-7, PV-8 and PV-11 |
 
 **Plan B prerequisites still open:**
