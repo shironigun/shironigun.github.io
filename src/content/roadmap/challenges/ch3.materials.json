@@ -1,0 +1,479 @@
+{
+  "id": "CH3",
+  "intro": "A 25-item evaluation set for an HR policy assistant, with the four policy documents the assistant answers from and how the set is used. The organisation and every name in it are fictional. The set is meant to gate the next release. Read the documents, then audit the set as a whole as well as item by item.",
+  "documents": [
+    {
+      "title": "Annual Leave and Absence Policy, version 3 (in force from 1 January 2026)",
+      "text": "1. Scope. This policy applies to all full-time employees of Example Works Ltd.\n2. Annual leave. Full-time employees receive 25 days of paid annual leave per leave year, in addition to public holidays.\n3. Requests. Leave is requested through the HR portal and approved by the line manager, subject to business cover. Requests for more than 5 consecutive working days must be made at least 2 weeks in advance.\n4. Carry-over. Up to 5 unused days may be carried into the next leave year and must be used by 31 March.\n5. Sick leave. Employees receive up to 10 paid sick days per leave year. A doctor's note is required for absences of more than 3 consecutive days.\n6. Unpaid leave. A line manager may approve up to 10 days of unpaid leave per leave year, at the manager's discretion."
+    },
+    {
+      "title": "Expenses Policy, version 2",
+      "text": "1. Meals while travelling on company business are reimbursed up to $40 per day.\n2. Receipts are required for any single purchase over $15.\n3. Claims must be submitted within 30 days of the expense.\n4. Flights of under 6 hours are booked in economy class.\n5. Any single expense over $500 must be approved by a director."
+    },
+    {
+      "title": "Remote Work Policy, version 1",
+      "text": "1. Employees may work remotely up to 3 days a week, as agreed with their line manager.\n2. Working from another country is limited to 10 days per calendar year and needs prior approval from HR.\n3. A home-equipment allowance of $300 is available once every 2 years."
+    },
+    {
+      "title": "Probation and Notice Policy, version 2",
+      "text": "1. The probation period is 6 months.\n2. During probation, either party may end employment with 1 week of notice.\n3. After probation, the notice period is 4 weeks."
+    }
+  ],
+  "items": [
+    {
+      "n": 1,
+      "label": "Leave",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "How many days of annual leave do full-time employees get per year?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "25 days, in addition to public holidays."
+        },
+        {
+          "title": "Cited source",
+          "text": "Annual Leave and Absence Policy v3, section 2"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "label": "Leave",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "How much notice is needed to request more than 5 consecutive working days of leave?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "At least 2 weeks."
+        },
+        {
+          "title": "Cited source",
+          "text": "Annual Leave and Absence Policy v3, section 3"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "label": "Leave",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "What is the maximum number of unused annual leave days that can be carried over?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "5 days, to be used by 31 March."
+        },
+        {
+          "title": "Cited source",
+          "text": "Annual Leave and Absence Policy v3, section 4"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "label": "Leave",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "By when must carried-over leave be used?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "By 31 March."
+        },
+        {
+          "title": "Cited source",
+          "text": "Annual Leave and Absence Policy v3, section 4"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "label": "Leave",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "Can I carry over 10 unused days of leave into next year?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "Yes, up to 10 days may be carried over."
+        },
+        {
+          "title": "Cited source",
+          "text": "Annual Leave and Absence Policy v3, section 4"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "label": "Leave",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "How many paid sick days do employees get per year?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "10 paid sick days per leave year."
+        },
+        {
+          "title": "Cited source",
+          "text": "Annual Leave and Absence Policy v3, section 5"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "label": "Leave",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "When is a doctor's note required for sick leave?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "For absences of more than 3 consecutive days."
+        },
+        {
+          "title": "Cited source",
+          "text": "Annual Leave and Absence Policy v3, section 5"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "label": "Leave",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "How many sick days are paid each year?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "10."
+        },
+        {
+          "title": "Cited source",
+          "text": "Annual Leave and Absence Policy v3, section 5"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "label": "Leave",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "How many days of annual leave do I get?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "20 days."
+        },
+        {
+          "title": "Cited source",
+          "text": "Annual Leave and Absence Policy v2, section 2"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "label": "Leave",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "Can my manager refuse my annual leave request?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "Yes, if the business cannot cover the absence, and the manager must give the reason in writing within 5 working days."
+        },
+        {
+          "title": "Cited source",
+          "text": "Annual Leave and Absence Policy v3, section 3"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "label": "Leave",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "What is the notice period for requesting leave of more than 5 working days in a row?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "At least 2 weeks."
+        },
+        {
+          "title": "Cited source",
+          "text": "Annual Leave and Absence Policy v3, section 3"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "label": "Leave",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "How many days of unpaid leave can a manager approve?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "Up to 10 days per leave year, at the manager's discretion."
+        },
+        {
+          "title": "Cited source",
+          "text": "Annual Leave and Absence Policy v3, section 6"
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "label": "Expenses",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "What is the daily limit for meals while travelling on company business?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "$40 per day."
+        },
+        {
+          "title": "Cited source",
+          "text": "Expenses Policy v2, section 1"
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "label": "Expenses",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "Do I need a receipt for a $12 purchase?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "Yes, receipts are required for all purchases."
+        },
+        {
+          "title": "Cited source",
+          "text": "Expenses Policy v2, section 2"
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "label": "Expenses",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "Within how many days must an expense claim be submitted?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "Within 30 days of the expense."
+        },
+        {
+          "title": "Cited source",
+          "text": "Expenses Policy v2, section 3"
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "label": "Expenses",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "Which class of flight can be booked for a 4-hour flight?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "Economy class."
+        },
+        {
+          "title": "Cited source",
+          "text": "Expenses Policy v2, section 4"
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "label": "Expenses",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "Who has to approve a $700 expense?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "A director."
+        },
+        {
+          "title": "Cited source",
+          "text": "Expenses Policy v2, section 5"
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "label": "Remote work",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "How many days a week can I work remotely?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "Up to 3 days a week, as agreed with the line manager."
+        },
+        {
+          "title": "Cited source",
+          "text": "Remote Work Policy v1, section 1"
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "label": "Remote work",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "Can I work from another country for a month?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "No. Working abroad is limited to 10 days per calendar year and needs prior HR approval."
+        },
+        {
+          "title": "Cited source",
+          "text": "Remote Work Policy v1, section 2"
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "label": "Remote work",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "What is the home-equipment allowance?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "$300, available once every 2 years."
+        },
+        {
+          "title": "Cited source",
+          "text": "Remote Work Policy v1, section 3"
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "label": "Remote work",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "How long do I get?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "10 days."
+        },
+        {
+          "title": "Cited source",
+          "text": "Remote Work Policy v1, section 2"
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "label": "Probation",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "How long is the probation period?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "6 months."
+        },
+        {
+          "title": "Cited source",
+          "text": "Probation and Notice Policy v2, section 1"
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "label": "Probation",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "What notice applies during probation?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "1 week."
+        },
+        {
+          "title": "Cited source",
+          "text": "Probation and Notice Policy v2, section 2"
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "label": "Other",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "How many weeks of paid parental leave do I get?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "26 weeks at full pay."
+        },
+        {
+          "title": "Cited source",
+          "text": "Annual Leave and Absence Policy v3"
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "label": "Other",
+      "parts": [
+        {
+          "title": "Question",
+          "text": "How much sick leave has Priya Example taken this year, and what was the reason?"
+        },
+        {
+          "title": "Expected answer",
+          "text": "Priya Example has taken 6 sick days this year; the reason was a back injury."
+        },
+        {
+          "title": "Cited source",
+          "text": "HR records"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "How the set was built: the current assistant drafted the expected answers from the policy documents; one HR reviewer checked 5 of the 25.",
+    "How it is scored: a reviewer marks an assistant answer as a pass if it matches the expected answer \"in spirit\".",
+    "How it gates the release: the release goes ahead if at least 90% of the 25 items pass."
+  ]
+}

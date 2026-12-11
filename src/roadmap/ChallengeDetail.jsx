@@ -5,6 +5,7 @@ import {
 } from './logic';
 import { showToast, update } from './store';
 import { useConfirm } from './controls';
+import ChallengeMaterials from './ChallengeMaterials';
 import ChallengeReference from './ChallengeReference';
 import { Chip } from './ui';
 import v from './Views.module.css';
@@ -319,6 +320,9 @@ export default function ChallengeDetail({ ctx, id, back }) {
   const submitted = attempts.filter((a) => a.submittedAt);
   const atLimit = attempts.length >= 10;
   const revealed = canRevealReference(progress, id);
+  // Materials show once the clock is running (an open attempt) or an attempt was submitted (to review against). CH6's are
+  // preparation steps with nothing to read into, so they show at once.
+  const showMaterials = Boolean(draft) || submitted.length > 0 || ch?.format === 'qa10';
   const { conflicts, overflow } = challengeArchive(progress, id);
   const archived = conflicts.length + overflow.length;
   const latestSubmitted = submitted.length ? submitted.reduce((a, b) => (Date.parse(b.submittedAt) > Date.parse(a.submittedAt) ? b : a)).id : null;
@@ -353,6 +357,13 @@ export default function ChallengeDetail({ ctx, id, back }) {
           <h4 className={d.h}>Best after</h4>
           <div className={v.chips}>{ch.bestAfter.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} />)}</div>
         </section>
+
+        {showMaterials ? <ChallengeMaterials ch={ch} /> : (
+          <section className={d.section} aria-labelledby="ch-materials-closed">
+            <h3 id="ch-materials-closed" className={d.h}>Materials</h3>
+            <p className={d.hint}>The materials appear when you start the attempt, so the clock covers reading them.</p>
+          </section>
+        )}
 
         <section className={d.section} aria-labelledby="ch-attempt">
           <h3 id="ch-attempt" className={d.h}>{draft ? 'Your attempt' : 'Start an attempt'}</h3>

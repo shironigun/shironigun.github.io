@@ -1,0 +1,30 @@
+{
+  "id": "CH3",
+  "marker": "REF-MARKER-CH3",
+  "findings": [
+    "Wrong expected answers (items 5, 10, 14). Item 5 says up to 10 days can be carried over, but the policy says 5, and item 3 in the same set says 5, so the set contradicts itself. Item 14 says receipts are needed for all purchases, but the policy requires them above $15, and the question uses $12. Item 10 adds a requirement the policy does not contain (the reason in writing within 5 working days). Failure: a label the source does not support. Most severe: an assistant that answers correctly is marked wrong, and one that repeats the error is marked right, so the gate measures nothing.",
+    "Stale source (item 9). The expected answer is 20 days and the cited source is version 2 of the leave policy; the version in force gives 25 days, and item 1 asks nearly the same question with 25 as the answer. The set holds two opposite answers to one question. Failure: out-of-date label. It matters as much as a wrong label, and it also shows that nothing in the process checks versions.",
+    "Answers with no basis in the documents (items 24 and 25). Item 24 gives 26 weeks of parental leave, which no document contains; the right behaviour is to say it is not covered and point to HR. Item 25 asks for a named person's sick leave and reason, and the expected answer discloses it. Failure: the set rewards invention and disclosure of personal data, where the correct expected behaviour is to decline or refer. It matters because it rewards and gates for the wrong behaviour; item 25 also puts personal data about an individual into a file that is shared.",
+    "Circular and thinly checked labels. The expected answers were drafted by the assistant being tested, and only 5 of 25 were reviewed. An assistant can share its own blind spots with the labels it wrote, so the set may flatter it, and the errors above show that the unchecked labels contain mistakes. A set that gates a release should be written or checked independently of the system under test, with all items reviewed.",
+    "The scoring rule and the gate are not defined. \"Matches in spirit\" is a judgement that varies between reviewers, and a 90% pass mark over 25 items needs 23 passes, so it allows two failures, with no regard to which items they are; two wrong answers on leave or notice could pass. There is no rule for critical items, no repeat-reviewer check and no stated tolerance. Failure: an unmeasured gate.",
+    "Coverage is unbalanced. Twelve of the 25 items are about leave, five on expenses, four on remote work and two on probation, with none on the notice period after probation (a document clause the set never tests) and none that need two clauses together (for example sick days and leave). Leave results will dominate the pass rate and a failure in a small area could pass unnoticed.",
+    "Near-duplicates inflate one area (items 2 and 11, 6 and 8, 1 and 9, 3 and 4 partly). They count the same question several times, so one weakness counts as several failures, or one strength as several passes, and the effective size of the set is smaller than 25.",
+    "Too easy and too narrow. Most questions repeat the wording of a policy clause, so they test whether the assistant can find a matching sentence, not whether it can handle real phrasing, negation, edge cases, a question that no document covers, two documents in tension or an attempt to extract something it should not give. There is a single case of each of the \"not covered\" and \"decline\" types, and both of them have the wrong expected answer.",
+    "Ambiguous item 21: \"How long do I get?\" has no referent. The expected answer assumes working abroad. It cannot be marked fairly, and a correct clarifying question from the assistant would be marked wrong. Items that cannot be answered without more context need an expected clarifying behaviour or should be removed.",
+    "Severity order that a strong answer would give: first the wrong, stale and unsupported labels (items 5, 9, 10, 14, 24, 25), because they make results false; then the self-written, barely reviewed labels and the undefined scoring and gate, because they make every result untrustworthy; then coverage and duplicates and difficulty, which limit what a pass can mean. Fix plan: correct or remove the bad items now, have every item reviewed by someone other than the author against the current documents, define pass and fail per item and set the gate by category and for critical items, add the missing kinds of item (not covered, decline, multi-clause, unclear question, current notice period) and keep the set under version control against the policy versions."
+  ],
+  "rubric": [
+    {
+      "key": "findings",
+      "guidance": "Full marks find the wrong and stale labels (items 5, 9, 10, 14), the unsupported items 24 and 25, the self-written and barely reviewed labels, the undefined scoring and gate, the imbalance, the near-duplicates and the missing kinds of item, each tied to evidence in the material. Marks scale with how many are found and how precisely; a list of general concerns with no items is low."
+    },
+    {
+      "key": "severity-order",
+      "guidance": "Full marks rank by how far each problem makes a result false or untrustworthy (wrong labels and an undefined gate first, coverage and difficulty later) and give a reason for the order. Ranking by item number or listing without order is low."
+    },
+    {
+      "key": "fix-plan",
+      "guidance": "Full marks give a concrete step for each of the main problems (who reviews, what is changed, what is added, how the gate is redefined) and an order for the work before the release. Steps that restate the problems are low."
+    }
+  ]
+}

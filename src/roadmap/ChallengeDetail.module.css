@@ -55,3 +55,18 @@ header.headStatic { position: static; padding-bottom: 14px; }
 .archiveExcerpt { margin: 0; font-size: 13px; color: var(--graphite); overflow-wrap: anywhere; }
 .archiveNote { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--warn); }
 .archiveDone { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--ok); }
+
+/* Materials (Plan A, Task 12): the numbered items a challenge works from. */
+.matIntro { margin: 0; }
+.matDoc { border: 1px solid var(--hairline); border-radius: 10px; background: var(--paper); }
+.matDoc summary { cursor: pointer; padding: 10px 12px; font-size: 13.5px; font-weight: 700; }
+.matDoc summary:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 1px; }
+.matText { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 13.5px; line-height: 1.55; }
+.matDoc .matText { padding: 0 12px 12px; }
+.matItems { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.matItem { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--hairline); border-radius: 10px; background: var(--paper); }
+.matItemHead { margin: 0; font-size: 13.5px; font-weight: 700; }
+.matN { color: var(--quiet); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.matParts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px; }
+.matPart { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.matPartTitle { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; color: var(--graphite); }

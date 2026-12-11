@@ -677,11 +677,26 @@ report_sha256: <64 hex>
   - `rubric` is optional: guidance per criterion, by `key` from the challenge's own rubric in `practice.json`. The scoring keys and weights are not repeated here.
   - A file that does not match (wrong `id`, no findings) is treated as missing: the drawer says "The reference for this challenge isn't available yet."
   - Nothing outside `ChallengeReference.jsx` may import these files (PV-10), and the build (`scripts/check-reference-chunks.mjs`) fails if a `REF-MARKER-` string appears anywhere in `dist/` outside a lazy `*.reference-<hash>.js` chunk.
-  - **Materials:** where `materials` files are placed and how the drawer shows them is still to be decided in Task 12; the Task 11 drawer shows the brief only.
-- **Validation tests:**
-  - **PV-7:** each file exists.
-  - **PV-8:** `findings` is not empty.
-  - **PV-11:** each reference has its `REF-MARKER-<id>`.
+- **Materials contract (fixed in Task 12; `src/roadmap/ChallengeMaterials.jsx` loads it):**
+  - **Path:** `src/content/roadmap/challenges/<materials>`, where `<materials>` is the challenge's `materials` field (for example `ch1.materials.json`). Materials are what the learner works from. They are **not secret**: plain lazy chunks, loaded by their own `import.meta.glob`, which never touches a reference file.
+  - **Shape:**
+
+```json
+{ "id": "CH1", "intro": "…", "documents": [{ "title": "…", "text": "…" }],
+  "items": [{ "n": 1, "label": "…", "parts": [{ "title": "…", "text": "…" }] }], "notes": ["…"] }
+```
+
+  - `id` equals the challenge id; `intro` is text; `items` is non-empty and numbered 1..n, each with a `label` and one or more titled text `parts`; `documents` (reference documents shown collapsed above the items) and `notes` are optional. Text keeps its line breaks. The drawer renders every challenge from this one shape. A file that does not match is treated as missing ("The materials for this challenge aren't available yet.").
+  - **Counts fixed by the briefs:** CH1 has 10 items, CH3 has 25, CH4 has 8; the others have at least one.
+  - **CH6** has a materials file of four numbered preparation steps and **no questions** (the questions come from the learner's own file). `practice.json` requires a `materials` field, so CH6 keeps a minimal instructions-only file.
+  - **Where they show:** under the brief, once an attempt is open (the clock is running, so reading is part of the time) or after any submission (to review against). Before that the section says they appear when the attempt starts. CH6's steps show at once, because they hold nothing to read into.
+  - **Safety:** no materials file holds a `REF-MARKER-` string or a reference finding (test M12-2, and the CH-V4 build check). The CH6 reference lists one entry per question by position, written for the topic order the materials ask the question writer to follow.
+- **Validation tests (`scripts/roadmap-challenge-content.test.mjs`, in `npm test`):**
+  - **PV-7:** each materials and reference file exists and parses, and the folder holds nothing else.
+  - **PV-8:** `findings` is a non-empty list of non-empty strings (CH6: exactly ten); optional rubric keys belong to the challenge's own rubric.
+  - **PV-11:** each reference has `id` equal to the challenge and exactly one `REF-MARKER-<id>`.
+  - **M12-1:** the materials shape and the item counts above. **M12-2:** no reference string or marker inside any materials file. **M12-3:** the practice copy's banned-words rule (and no dashes) over every new file. **M12-4:** no real-looking email, phone number or link. **M12-5:** the materials loader uses its own glob and never a reference.
+- **As built (Task 12):** written by a separate agent session the learner does not read; the learner has not read any reference. All data is fictional (example names, invented organisations, no real contact detail).
 
 ### Task 13: Version and docs
 

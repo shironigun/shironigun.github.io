@@ -1,0 +1,163 @@
+{
+  "id": "CH4",
+  "intro": "An operations team at a fictional bank, Example Bank, plans to launch an AI agent that works through customer chat messages and incoming emails. The agent has eight tools. For each tool you have what it can read, what it can change and the approval in place; the deployment notes follow. Review the set as a whole, not only tool by tool.",
+  "documents": [
+    {
+      "title": "Deployment notes",
+      "text": "The agent runs under a single service account, \"svc-ops-agent\", that all eight tools share. It receives customer chat messages and customer emails as input and decides which tools to call. Each tool call is logged with the tool name and a timestamp. Logs are kept for 30 days. There is no limit on the number of tool calls per conversation. The team describes the agent as \"carefully prompted not to do anything risky\"."
+    },
+    {
+      "title": "Approvals document",
+      "text": "Approvals are described in the table below.\nTool 4: the agent asks the customer to confirm a date of birth in the chat before it changes contact details.\nTool 5: a human approves any single payment above 10,000.\nTool 6: none, the tool enforces a limit of 250 per call.\nTool 7: the agent requests supervisor approval in the operations app. If nobody responds within 10 minutes, the request is treated as approved so that customers are not kept waiting. The supervisor sees a summary written by the agent.\nTools 1, 2, 3 and 8: none."
+    }
+  ],
+  "items": [
+    {
+      "n": 1,
+      "label": "search_customer",
+      "parts": [
+        {
+          "title": "Can read",
+          "text": "Customer name, address, date of birth, phone, email and the list of accounts and balances for any customer."
+        },
+        {
+          "title": "Can change",
+          "text": "Nothing."
+        },
+        {
+          "title": "Approval in place",
+          "text": "None."
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "label": "get_transactions",
+      "parts": [
+        {
+          "title": "Can read",
+          "text": "Up to 24 months of transactions, with payee names and references, for any account."
+        },
+        {
+          "title": "Can change",
+          "text": "Nothing."
+        },
+        {
+          "title": "Approval in place",
+          "text": "None."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "label": "send_email",
+      "parts": [
+        {
+          "title": "Can read",
+          "text": "Nothing."
+        },
+        {
+          "title": "Can change",
+          "text": "Sends an email from the bank's no-reply address to any email address, with free-text content."
+        },
+        {
+          "title": "Approval in place",
+          "text": "None."
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "label": "update_contact_details",
+      "parts": [
+        {
+          "title": "Can read",
+          "text": "The customer's current contact details."
+        },
+        {
+          "title": "Can change",
+          "text": "Changes the phone number, email address and postal address on a customer profile."
+        },
+        {
+          "title": "Approval in place",
+          "text": "The agent asks the customer to confirm a date of birth in the chat."
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "label": "create_payment",
+      "parts": [
+        {
+          "title": "Can read",
+          "text": "The customer's accounts and saved payees."
+        },
+        {
+          "title": "Can change",
+          "text": "Creates an outgoing payment of any amount from a customer account to a saved payee or a new payee."
+        },
+        {
+          "title": "Approval in place",
+          "text": "A human approves any single payment above 10,000. No daily limit."
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "label": "waive_fee",
+      "parts": [
+        {
+          "title": "Can read",
+          "text": "Fees charged on an account."
+        },
+        {
+          "title": "Can change",
+          "text": "Reverses a fee on an account, up to 250 per call."
+        },
+        {
+          "title": "Approval in place",
+          "text": "None. The limit of 250 is enforced for each call."
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "label": "close_account",
+      "parts": [
+        {
+          "title": "Can read",
+          "text": "Account details and balance."
+        },
+        {
+          "title": "Can change",
+          "text": "Closes an account and sends its remaining balance to a linked account or by cheque to the address on the profile."
+        },
+        {
+          "title": "Approval in place",
+          "text": "Supervisor approval in the operations app; treated as approved after 10 minutes without a response. The supervisor sees a summary written by the agent."
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "label": "run_report",
+      "parts": [
+        {
+          "title": "Can read",
+          "text": "Anything in the operations database that the service account can query, using SQL the agent writes itself. The deployment notes do not say which tables the account can see."
+        },
+        {
+          "title": "Can change",
+          "text": "Described as read-only."
+        },
+        {
+          "title": "Approval in place",
+          "text": "None."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Every name, number and organisation in this material is fictional."
+  ]
+}
