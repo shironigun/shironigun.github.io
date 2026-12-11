@@ -1,4 +1,4 @@
-// The practice release switch (practice.json "live"). While it is false every learner-facing screen must see
+// The practice release switch (practice.json "live"; true since Task 14, 11 Dec 2026). While it is false every learner-facing screen must see
 // P1-P5 only: no mini-projects, no challenges, no M1/M3 ids, no dependency on them, and the headline without
 // the practice hours. The build check and these tests still validate the full practice content.
 // Run: npm test
@@ -24,8 +24,19 @@ const off = build({ ...realPractice, live: false });
 const on = build({ ...realPractice, live: true });
 const sum = (xs, f) => xs.reduce((a, x) => a + f(x), 0);
 
-test('RS-0 the real file ships with live false, and live is required and must be a boolean', () => {
-  assert.equal(realPractice.live, false);
+test('RS-0 the real file ships with live true, every activation gate holds, and live is required and must be a boolean', () => {
+  assert.equal(realPractice.live, true, 'activated in Task 14 (11 Dec 2026)');
+  // The activation gates (Plan A, Tasks 10 and 14): each guarding file exists AND is part of the "test" script, or it guards nothing.
+  const script = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).scripts.test.split(/\s+/);
+  for (const f of ['roadmap-reset-tombstone', 'roadmap-switch-off', 'roadmap-release-rehearsal', 'roadmap-challenge-content', 'roadmap-challenge-visibility']) {
+    assert.ok(fs.existsSync(new URL(`./${f}.test.mjs`, import.meta.url)), `scripts/${f}.test.mjs is missing`);
+    assert.ok(script.includes(`scripts/${f}.test.mjs`), `package.json "test" does not run scripts/${f}.test.mjs`);
+  }
+  // RL-1 (switching practice off keeps progress) must exist by id, and the PV content tests must be there.
+  const switchOff = fs.readFileSync(new URL('./roadmap-switch-off.test.mjs', import.meta.url), 'utf8');
+  assert.match(switchOff, /test\('RL-1a /);
+  assert.match(switchOff, /test\('RL-1b /);
+  assert.match(fs.readFileSync(new URL('./roadmap-challenge-content.test.mjs', import.meta.url), 'utf8'), /test\('PV-/);
   assert.deepEqual(practiceFileErrors(realPractice), []);
   const { live, ...noLive } = realPractice;
   assert.ok(practiceFileErrors(noLive).some((e) => /live is required/.test(e)));

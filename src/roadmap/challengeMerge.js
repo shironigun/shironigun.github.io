@@ -57,6 +57,10 @@ export const latestStart = (s) => {
   for (const k of ['challengeConflicts', 'challengeOverflow']) for (const e of s?.archived?.[k] || []) m = Math.max(m, ts(e?.attempt?.startedAt));
   return m;
 };
+// A mutable part with nothing recorded: no scores, no (non-blank) review notes, no scoredAt. Losing a merge costs nothing.
+const noScores = (s) => !s || typeof s !== 'object' || Object.keys(s).length === 0;
+const noNotes = (r) => !Array.isArray(r) || r.every((n) => !n || typeof n.note !== 'string' || n.note.trim() === '');
+const emptyMut = (x) => noScores(x.scores) && noNotes(x.review) && !x.scoredAt;
 const isSub = (x) => typeof x.submittedAt === 'string' && x.submittedAt !== '';
 
 const immOf = (x) => ({ id: x.id, startedAt: x.startedAt, submittedAt: x.submittedAt, answer: x.answer, questions: x.questions, qa: x.qa });
@@ -215,7 +219,9 @@ function resolve(x, y) {
     const cx = ts(x.scoredAt);
     const cy = ts(y.scoredAt);
     const xWins = cx !== cy ? cx > cy : mx < my;
-    return { win: xWins ? x : y, kind: 'review', lost: reviewPart(xWins ? y : x) };
+    const loser = xWins ? y : x;
+    if (emptyMut(loser)) return { win: xWins ? x : y }; // scoring over an unscored copy is not a conflict: nothing is lost
+    return { win: xWins ? x : y, kind: 'review', lost: reviewPart(loser) };
   }
   return { win: hx < hy ? x : y }; // differs only in editedAt or afterReveal: nothing recorded is lost
 }

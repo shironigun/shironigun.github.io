@@ -193,7 +193,7 @@ test('Import: malformed backups are rejected with a clear reason and the active 
 test('Import: unknown IDs and invalid statuses are handled safely and reported', () => {
   const raw = {
     comps: { 'AI-01': { status: 'finished', notes: 'kept' }, 'ZZ-99': { status: 'demonstrated', notes: 'old' }, 'AI-02': 'garbage' },
-    projects: { P1: { status: 'shipped', link: 'x' }, P9: { status: 'delivered' } },
+    projects: { P1: { status: 'shipped', link: 'x' }, P9: { status: 'delivered' }, 'no-such-project': { status: 'delivered' } },
     resources: { 'no-such': true }, sessions: [{ id: 's', date: '2026-01-01', minutes: 30, ref: 'ZZ-99' }],
   };
   const { next, summary } = S.inspectBackup(raw, cur);
@@ -202,8 +202,10 @@ test('Import: unknown IDs and invalid statuses are handled safely and reported',
   assert.equal(next.archived['ZZ-99'].notes, 'old', 'unknown competency kept aside');
   assert.equal(next.projects.P1.status, 'not-started');
   assert.equal(next.projects.P9, undefined);
+  assert.equal(next.archived.projects.P9.status, 'delivered', 'a project-shaped id this curriculum lacks is kept aside (Task 14), not dropped');
+  assert.equal(next.archived.projects['no-such-project'], undefined);
   const text = summary.notes.join(' | ');
-  for (const re of [/1 competency no longer in the roadmap was kept aside/, /1 damaged competency entry/, /2 unknown statuses were reset/, /1 project that is not in the roadmap/, /1 resource or topic tick/, /1 session/]) assert.match(text, re);
+  for (const re of [/1 competency no longer in the roadmap was kept aside/, /1 damaged competency entry/, /2 unknown statuses were reset/, /1 project that this version of the roadmap does not list was kept aside/, /1 project that is not in the roadmap was ignored/, /1 resource or topic tick/, /1 session/]) assert.match(text, re);
 });
 
 test('Import: export and re-import round trip is identical', () => {
