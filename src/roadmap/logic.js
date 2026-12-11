@@ -1,6 +1,9 @@
 // Pure functions over the curriculum and the learner's progress. No React, no storage:
 // everything here is easy to test and to reason about.
 
+import { MAX_ATTEMPTS, canonical, entryKey, mutOf, reviewPart } from './challengeMerge';
+import { isSafeKey } from './safeKey';
+
 export const STATUS_ORDER = ['not-started', 'in-progress', 'resources-done', 'exercise-done', 'demonstrated', 'validated'];
 export const rank = (status) => Math.max(0, STATUS_ORDER.indexOf(status));
 
@@ -57,7 +60,11 @@ export function indexCurriculum(cur) {
     };
     walk(tree, 1, null, c.learn.filter((l) => l.tier === 'core').map((l) => ({ id: l.res, s: l.use })));
   }
-  return { ...cur, byId, resById, projById, dependents, usedBy, projectsOf, topicById, resTopics };
+  // Practice challenges (empty while the practice content is switched off) and the five major projects.
+  const challenges = cur.challenges || [];
+  const chById = new Map(challenges.map((c) => [c.id, c]));
+  const majors = cur.projects.filter((p) => p.kind !== 'mini');
+  return { ...cur, challenges, byId, resById, projById, chById, majors, dependents, usedBy, projectsOf, topicById, resTopics };
 }
 
 export const statusOf = (progress, id) => progress.comps[id]?.status || 'not-started';
@@ -122,13 +129,36 @@ export function lockReason(idx, progress, id) {
   return `Locked until ${missing.join(', ')} ${missing.length === 1 ? 'is' : 'are'} done, with ${missing.length === 1 ? 'its' : 'their'} own prerequisites. You can still read ahead and draft your evidence.`;
 }
 export const projectLockReason = (idx, progress, id) => lockReason(idx, progress, id);
+// Why a project edit is refused, if it is: the kit is not ready, or prerequisites are missing.
+export const projectWriteReason = (idx, progress, id) => (kitReady(idx.projById.get(id) || {}) ? lockReason(idx, progress, id) : KIT_NOT_READY);
 
 // Write-side rule for projects, applied by every project edit: while the project is locked, an edit may not add
 // a deliverable tick or raise the status to delivered or validated. What was already stored stays as it was.
 // `before` is the entry before the edit, `next` the edited entry (mutated in place).
 export function guardProjectWrite(idx, progress, id, before, next) {
+  // An id that names an Object.prototype slot is never a project: nothing is written through it.
+  if (id === '__proto__' || id === 'constructor' || id === 'prototype') return next;
+  // Whatever the lock state, a dangerous key never stays in the deliverables map.
+  for (const k of Object.keys(next.deliverables || {})) if (!isSafeKey(k)) delete next.deliverables[k];
+  // A mini-project whose simulator kit is not published cannot be started: no new tick, no rise in status.
+  if (!kitReady(idx.projById.get(id) || {})) {
+    for (const k of Object.keys(next.deliverables || {})) {
+      if (!isSafeKey(k)) { delete next.deliverables[k]; continue; }
+      if (!before.deliverables?.[k]) delete next.deliverables[k];
+    }
+    if (PROJECT_STATUSES.indexOf(next.status) > PROJECT_STATUSES.indexOf(before.status)) next.status = before.status;
+  }
+  // The pasted simulator-report header (evidenceRun) is kept only for a simulation mini-project whose kit is ready;
+  // anywhere else an edit cannot add or change it.
+  const proj = idx.projById.get(id) || {};
+  if (!reportBoxOffered(proj) && next.evidenceRun !== undefined && JSON.stringify(next.evidenceRun) !== JSON.stringify(before.evidenceRun)) {
+    if (before.evidenceRun === undefined) delete next.evidenceRun; else next.evidenceRun = before.evidenceRun;
+  }
   if (!isLocked(idx, progress, id)) return next;
-  for (const k of Object.keys(next.deliverables || {})) if (!before.deliverables?.[k]) delete next.deliverables[k];
+  for (const k of Object.keys(next.deliverables || {})) {
+    if (!isSafeKey(k)) { delete next.deliverables[k]; continue; }
+    if (!before.deliverables?.[k]) delete next.deliverables[k];
+  }
   const order = (s) => PROJECT_STATUSES.indexOf(s);
   if (order(next.status) > order(before.status) && order(next.status) >= 2) next.status = before.status;
   return next;
@@ -138,7 +168,8 @@ export function guardProjectWrite(idx, progress, id, before, next) {
 // curriculum order, that does not count yet and can be started now; if none can, the first that does not count yet
 // (a held project stays next until its prerequisites are done). Null once every project counts.
 export function nextProject(idx, progress) {
-  const open = idx.projects.filter((p) => !satisfied(idx, progress, p.id));
+  // Majors only (D4): a mini-project is never "the next project".
+  const open = idx.projects.filter((p) => p.kind !== 'mini' && !satisfied(idx, progress, p.id));
   if (!open.length) return null;
   const ready = open.find((p) => !isLocked(idx, progress, p.id));
   return ready ? { id: ready.id, ready: true } : { id: open[0].id, ready: false };
@@ -164,6 +195,8 @@ export const projectDependencies = (idx) => idx.projects.flatMap((p) => p.prereq
 // never shown as startable or completed before that. Every other project is startable.
 export const KIT_NOT_READY = "The simulator kit is not ready yet. This mini-project can't be started.";
 export const kitReady = (p) => !p.simulation || Boolean(p.kitUrl);
+// The box for pasting the simulator report header is offered only for a simulation whose kit is ready.
+export const reportBoxOffered = (p) => p.simulation === true && kitReady(p);
 
 // One view model per project, in curriculum order, for every Projects view (Transit Line, Board, focus panel).
 // Everything is read from the logic above, never recomputed in the views; it holds no state of its own.
@@ -204,6 +237,96 @@ export function projectViews(idx, progress) {
   });
 }
 
+// The Projects page's one-line summary. Mini-projects are optional practice: every count is of the five major
+// projects, and mini-projects are only mentioned (and only when there are any). Practice challenges are mentioned the
+// same way, from the challenge items of practicalItems (none while the practice content is off); "n submitted" counts
+// distinct challenges with at least one submitted attempt. Challenges never count toward the majors (D4).
+export function projectSummary(views, challenges = []) {
+  const majors = views.filter((v) => v.kind !== 'mini');
+  const minis = views.length - majors.length;
+  const count = (k) => majors.filter((v) => v.state === k).length;
+  const done = challenges.filter((c) => c.submitted > 0).length;
+  return [
+    `${count('counts')} of ${majors.length} count`,
+    count('ready') && `${count('ready')} ready`,
+    count('active') && `${count('active')} in progress`,
+    count('held') && `${count('held')} waiting on prerequisites`,
+    count('locked') && `${count('locked')} locked`,
+    minis > 0 && `${minis} mini-project${minis === 1 ? '' : 's'}`,
+    challenges.length > 0 && `${challenges.length} challenge${challenges.length === 1 ? '' : 's'} (${done} submitted)`,
+  ].filter(Boolean).join(' · ');
+}
+
+// Short labels for the transit line (the full name is in the preview and the panel).
+const PROJECT_SHORT = { P1: 'Invoice checker', P2: 'RAG assistant', P3: 'Ticket agent', P4: 'Eval plan', P5: 'Proposal', M1: 'Refund app', M3: 'Ops lifecycle' };
+export const projectShort = (p) => PROJECT_SHORT[p.id] || p.name.split(' ').slice(0, 2).join(' ');
+// A challenge's caption: at most 14 characters. Kept here (practice.json's schema has no such field); an unknown
+// challenge falls back to its title, cut at a word.
+export const SHORT_LEN = 14;
+const CHALLENGE_SHORT = { CH1: 'Claim failures', CH2: 'Metric review', CH3: 'Eval set audit', CH4: 'Agent access', CH5: 'Release call', CH6: 'Defend release' };
+export function challengeShort(c) {
+  if (CHALLENGE_SHORT[c.id]) return CHALLENGE_SHORT[c.id];
+  let out = '';
+  for (const w of String(c.title || c.id).split(/\s+/)) { const next = out ? `${out} ${w}` : w; if (next.length > SHORT_LEN) break; out = next; }
+  return out || String(c.title || c.id).slice(0, SHORT_LEN);
+}
+
+// One list of every practical item (major project, mini-project, practice challenge) for the Projects line, board and
+// header. It only reads: majors and minis come from projectViews (their own lifecycle, held and locked included),
+// challenges from challengeState, attemptsOf and attemptScore (theirs). The two lifecycles are never merged, and a
+// challenge never gates or counts. Each item: { id, kind: 'major'|'mini'|'challenge', title, short, phase, order,
+// state, destination: { kind: 'p'|'h', id } } plus the project view (v) or the challenge's own facts. A challenge's
+// phase is the explicit phase in practice.json, never inferred. `order` is the learner's progression order: by phase,
+// then mini-projects, then the major projects, then that phase's challenges; the line, the keys and the tests share it.
+// A challenge's state: 'new' (not started), 'later' (not started, and its "best after" items are not done: a
+// suggestion, never a lock), 'draft' (a draft is open, even after earlier submissions) or 'submitted'.
+export const KIND_RANK = { mini: 0, major: 1, challenge: 2 };
+export const challengeItem = (idx, progress, c) => {
+  const list = attemptsOf(progress, c.id);
+  const submitted = list.filter((a) => a.submittedAt);
+  const scores = submitted.map((a) => attemptScore(c, a)).filter((r) => r.scored).map((r) => r.total);
+  const name = (id) => idx.byId.get(id)?.title || idx.projById.get(id)?.name || id;
+  const bestAfter = c.bestAfter.map((id) => ({ id, title: name(id), met: satisfied(idx, progress, id) }));
+  const draft = list.some((a) => !a.submittedAt);
+  const base = challengeState(progress, c.id);
+  const met = bestAfter.every((b) => b.met);
+  return {
+    id: c.id, kind: 'challenge', title: c.title, short: challengeShort(c), phase: c.phase,
+    state: base === 'draft' ? 'draft' : base === 'submitted' ? 'submitted' : met ? 'new' : 'later',
+    destination: { kind: 'h', id: c.id },
+    type: c.type, minutes: c.minutes, attempts: list.length, submitted: submitted.length, draft,
+    best: scores.length ? Math.max(...scores) : null, max: c.rubric.reduce((n, r) => n + r.weight, 0),
+    bestAfter, bestAfterMet: met,
+  };
+};
+export function practicalItems(idx, progress, views = projectViews(idx, progress)) {
+  const items = [
+    ...views.map((v) => ({
+      id: v.id, kind: v.kind === 'mini' ? 'mini' : 'major', title: v.project.name, short: projectShort(v.project), phase: v.phase,
+      state: v.state, destination: { kind: 'p', id: v.id }, v,
+    })),
+    ...(idx.challenges || []).map((c) => challengeItem(idx, progress, c)),
+  ].map((it, i) => ({ ...it, seq: i }));
+  items.sort((a, b) => (a.phase - b.phase) || (KIND_RANK[a.kind] - KIND_RANK[b.kind]) || (a.seq - b.seq));
+  return items.map(({ seq, ...it }, order) => ({ ...it, order }));
+}
+// What hovering a challenge shows, as plain lines: title, type, minutes, state, attempts, best after. Built field by
+// field from the item, so no brief, rubric, material or reference can reach it.
+export const challengePreview = (it) => [
+  `${it.id} · ${it.title}`,
+  `${it.type === 'defence' ? 'Defence' : 'Diagnostic'} · ${it.minutes} min · Phase ${it.phase}`,
+  `${challengeStatus(it)}${it.draft && it.submitted > 0 ? ' · Draft in progress' : ''}`,
+  `${it.attempts} of ${MAX_ATTEMPTS} attempts`,
+  `Best after ${it.bestAfter.map((b) => `${b.id}${b.met ? ' (done)' : ''}`).join(', ')}`,
+];
+// The words for a challenge's state, shared by the line's note, the preview and the board.
+export const challengeNote = (it) => (it.state === 'draft' ? 'draft open' : it.state === 'submitted' ? `submitted · ${it.submitted}` : it.state === 'later' ? `after ${it.bestAfter.filter((b) => !b.met)[0].id}` : 'not started');
+export const challengeStatus = (it) => {
+  const s = `Submitted · ${it.submitted} attempt${it.submitted === 1 ? '' : 's'}${it.best === null ? '' : ` · best ${it.best}/${it.max}`}`;
+  if (it.state === 'draft') return it.submitted > 0 ? s : 'In progress';
+  return it.state === 'submitted' ? s : 'Not started';
+};
+
 // The authoritative write rule. The store applies it to every write (store.update), whatever the screen
 // did: a competency that is locked once the write is done cannot rise above resources-done (it keeps its
 // earlier status if that was higher, so held work stays held), and a locked project cannot gain a
@@ -211,12 +334,37 @@ export function projectViews(idx, progress) {
 // lowered here. Rises whose prerequisites are complete, in this write or before, go through.
 // `before` is the progress before the write; `next` is the written copy, corrected in place.
 // Returns the ids that were held back.
+const stripUnsafeKeys = (o) => {
+  if (o && typeof o === 'object') for (const k of Object.keys(o)) if (!isSafeKey(k)) delete o[k];
+};
+// The known maps one level down (not a generic walk): each competency's criteria, each project's deliverables (live and
+// kept aside), each ladder rung's show ticks, each challenge attempt's scores, and the archived attempts' scores.
+function stripNestedUnsafeKeys(next) {
+  const values = (o) => (o && typeof o === 'object' ? Object.values(o) : []);
+  for (const e of values(next.comps)) stripUnsafeKeys(e?.criteria);
+  for (const e of values(next.projects)) stripUnsafeKeys(e?.deliverables);
+  for (const e of values(next.archived)) if (e && typeof e === 'object' && !Array.isArray(e)) { stripUnsafeKeys(e.criteria); stripUnsafeKeys(e.deliverables); }
+  stripUnsafeKeys(next.archived?.projects); // the map itself, then each entry
+  for (const e of values(next.archived?.projects)) { stripUnsafeKeys(e); stripUnsafeKeys(e?.deliverables); }
+  for (const checks of values(next.ladder?.show)) stripUnsafeKeys(checks);
+  const attemptsIn = (c) => (Array.isArray(c?.attempts) ? c.attempts : []);
+  for (const c of values(next.challenges)) for (const a of attemptsIn(c)) stripUnsafeKeys(a?.scores);
+  for (const list of [next.archived?.challengeConflicts, next.archived?.challengeOverflow]) {
+    for (const e of Array.isArray(list) ? list : []) { stripUnsafeKeys(e?.attempt?.scores); stripUnsafeKeys(e?.scores); }
+  }
+}
 export function enforceWrite(idx, before, next) {
   const refused = new Set();
+  // Dangerous keys never stay in a map keyed by data, including entries this function would otherwise pass through untouched.
+  for (const map of ['comps', 'projects', 'resources', 'topics', 'archived', 'challenges']) stripUnsafeKeys(next[map]);
+  stripUnsafeKeys(next.prefs?.detail);
+  stripUnsafeKeys(next.ladder?.show);
+  stripNestedUnsafeKeys(next);
   for (let pass = 0; pass < 200; pass += 1) {
     const view = { ...next }; // a fresh object each pass: satisfied() caches per progress object
     let changed = false;
     for (const [id, e] of Object.entries(next.comps || {})) {
+      if (id === '__proto__' || id === 'constructor' || id === 'prototype') continue;
       if (!idx.byId.has(id) || !e) continue;
       const was = before.comps?.[id]?.status || 'not-started';
       if (rank(e.status) > rank(was) && rank(e.status) > rank('resources-done') && isLocked(idx, view, id)) {
@@ -226,15 +374,17 @@ export function enforceWrite(idx, before, next) {
       }
     }
     for (const [id, x] of Object.entries(next.projects || {})) {
+      if (id === '__proto__' || id === 'constructor' || id === 'prototype') continue;
       if (!idx.projById.has(id) || !x) continue;
       const b = before.projects?.[id] || { status: 'not-started', deliverables: {} };
-      const key = `${x.status}|${Object.keys(x.deliverables || {}).length}`;
+      const key = `${x.status}|${Object.keys(x.deliverables || {}).length}|${JSON.stringify(x.evidenceRun)}`;
       x.deliverables ||= {};
       guardProjectWrite(idx, view, id, b, x);
-      if (key !== `${x.status}|${Object.keys(x.deliverables).length}`) { refused.add(id); changed = true; }
+      if (key !== `${x.status}|${Object.keys(x.deliverables).length}|${JSON.stringify(x.evidenceRun)}`) { refused.add(id); changed = true; }
     }
     if (!changed) break; // repeat so a rise refused here also holds back anything that relied on it
   }
+  guardChallenges(before, next, refused);
   return [...refused];
 }
 
@@ -246,6 +396,7 @@ export function enforceWrite(idx, before, next) {
 // Projects. `before` is the stored entry before the edit, `next` the edited copy (mutated in place).
 // Returns { downgraded } so the caller can explain the change and offer Undo.
 export function projectAfterEdit(idx, progress, id, before, next) {
+  if (id === '__proto__' || id === 'constructor' || id === 'prototype') return { downgraded: false };
   guardProjectWrite(idx, progress, id, before, next);
   const removed = Object.keys(before.deliverables || {}).some((k) => before.deliverables[k] && !next.deliverables?.[k]);
   let downgraded = false;
@@ -489,4 +640,286 @@ export function demonstratedHistory(progress, weeks = 12, now = new Date()) {
     out.push({ week: new Date(end.getTime() - 7 * 86400000).toISOString().slice(0, 10), count: dates.filter((d) => !d || d < end).length });
   }
   return out;
+}
+
+// ─── Practice challenges (Plan A, Task 6) ───
+// Attempts live in progress.challenges[id].attempts. These functions change the progress they are given (the draft copy
+// inside store.update), exactly as the screens do, and return what happened. None of them touches isLocked or satisfied:
+// challenges never gate anything. Practice is honour system; the label says so wherever a challenge appears.
+export const attemptsOf = (progress, id) => progress.challenges?.[id]?.attempts || [];
+export const challengeById = (idx, id) => idx.chById?.get(id) || null;
+export const challengesAfter = (idx, id) => (idx.challenges || []).filter((c) => c.bestAfter.includes(id));
+const iso = (now) => new Date(now ?? Date.now()).toISOString();
+const byStart = (a, b) => (Date.parse(a.startedAt) - Date.parse(b.startedAt)) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+const put = (progress, cid, attempt) => {
+  if (cid === '__proto__' || cid === 'constructor' || cid === 'prototype') return;
+  progress.challenges ||= {};
+  const list = (progress.challenges[cid] ||= { attempts: [] }).attempts;
+  list.push(attempt);
+  list.sort(byStart);
+};
+const findAttempt = (progress, cid, attemptId) => attemptsOf(progress, cid).find((a) => a.id === attemptId);
+
+// 'draft' while one is open (even after an earlier submission), else 'submitted' once any attempt was submitted.
+export function challengeState(progress, id) {
+  const list = attemptsOf(progress, id);
+  if (list.some((a) => !a.submittedAt)) return 'draft';
+  return list.length ? 'submitted' : 'new';
+}
+
+// The reference answers are shown only after an attempt at that same challenge was submitted.
+export const canRevealReference = (progress, id) => attemptsOf(progress, id).some((a) => Boolean(a.submittedAt));
+
+// A questions file for the qa10 format: { "questions": [10 non-empty strings] }, as an object or JSON text.
+export function parseQuestionsFile(raw) {
+  let v = raw;
+  if (typeof raw === 'string') { try { v = JSON.parse(raw); } catch { return null; } }
+  const q = v?.questions;
+  if (!Array.isArray(q) || q.length !== 10 || !q.every((x) => typeof x === 'string' && x.trim() && x.length <= 2000)) return null;
+  return q.map((x) => x.trim());
+}
+
+// What the screen keeps after loading a questions file, in the shape startAttempt takes as opts: { questions: <the file> }.
+// parseQuestionsFile returns the bare list of ten, which startAttempt would reject, so the list is wrapped back into the
+// file's shape here, in one tested place. Null when the file is not a valid questions file.
+export function questionsStartOpts(raw) {
+  const questions = parseQuestionsFile(raw);
+  return questions ? { questions: { questions } } : null;
+}
+
+const newAttemptId = (at) => `a${Date.parse(at).toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+
+// Start, or resume the open draft (one draft per challenge). 10 attempts per challenge, drafts included.
+// opts.questions is the loaded questions file, needed by qa10 challenges.
+export function startAttempt(progress, ch, now, opts = {}) {
+  const list = attemptsOf(progress, ch.id);
+  const open = list.find((a) => !a.submittedAt);
+  if (open) return { attemptId: open.id };
+  if (list.length >= MAX_ATTEMPTS) return { refused: 'limit' };
+  let questions = null;
+  if (ch.format === 'qa10') {
+    questions = parseQuestionsFile(opts.questions);
+    if (!questions) return { refused: 'questions-missing' };
+  }
+  const at = iso(now);
+  const attempt = { id: newAttemptId(at), startedAt: at, editedAt: at, submittedAt: null, scores: {}, afterReveal: list.some((a) => a.submittedAt) };
+  if (questions) Object.assign(attempt, { questions, qa: [], review: [] }); else attempt.answer = '';
+  put(progress, ch.id, attempt);
+  return { attemptId: attempt.id };
+}
+
+// Text format: save the draft answer.
+export function setAnswer(progress, ch, attemptId, text, now) {
+  const a = findAttempt(progress, ch.id, attemptId);
+  if (!a || a.submittedAt || ch.format === 'qa10') return { refused: 'not-editable' };
+  a.answer = String(text).slice(0, 20000);
+  a.editedAt = iso(now);
+  return { ok: true };
+}
+
+// qa10: record the answer to the current question and lock it. The next question is revealed only after this.
+export function answerNext(progress, ch, attemptId, text, now) {
+  const a = findAttempt(progress, ch.id, attemptId);
+  if (!a || a.submittedAt || !Array.isArray(a.questions)) return { refused: 'not-open' };
+  if (a.qa.length >= a.questions.length) return { refused: 'all-answered' };
+  const at = iso(now);
+  const index = a.qa.length;
+  a.qa.push({ index, answer: String(text).slice(0, 20000), answeredAt: at });
+  a.editedAt = at;
+  return { index };
+}
+
+// qa10: the one question to show now, or null once all are answered. Later questions are never returned.
+export function currentQuestion(progress, ch, attemptId) {
+  const a = findAttempt(progress, ch.id, attemptId);
+  if (!a || a.submittedAt || !Array.isArray(a.questions) || a.qa.length >= a.questions.length) return null;
+  return { index: a.qa.length, text: a.questions[a.qa.length], total: a.questions.length };
+}
+
+// Overtime is computed, never stored.
+export const isOvertime = (attempt, ch) => Boolean(attempt.submittedAt) && Date.parse(attempt.submittedAt) - Date.parse(attempt.startedAt) > ch.minutes * 60000;
+// What the screen asks the learner to confirm before submitting (the confirmation itself is UI-only).
+export const isIncomplete = (attempt) => (Array.isArray(attempt.questions) ? attempt.qa.length < 10 : !String(attempt.answer || '').trim());
+
+// Submission is always allowed, overtime or incomplete; what was written is recorded exactly.
+export function submitAttempt(progress, ch, attemptId, now) {
+  const a = findAttempt(progress, ch.id, attemptId);
+  if (!a) return { refused: 'not-found' };
+  if (a.submittedAt) return { refused: 'already-submitted' };
+  const at = iso(now);
+  a.submittedAt = at;
+  a.editedAt = at;
+  return { submitted: true, overtime: isOvertime(a, ch), incomplete: isIncomplete(a) };
+}
+
+// Self-scoring and review notes, after submission only. Each edit sets scoredAt (enforceWrite also guarantees it).
+export function setScores(progress, ch, attemptId, patch, now) {
+  const a = findAttempt(progress, ch.id, attemptId);
+  if (!a || !a.submittedAt) return { refused: 'not-submitted' };
+  if (patch.scores) a.scores = { ...patch.scores };
+  if (patch.review) a.review = patch.review.map((r) => ({ ...r }));
+  a.scoredAt = iso(now);
+  return { ok: true };
+}
+
+// Bring back what a conflict or the ten-attempt limit archived. The archive entry is never removed or edited.
+// Returns { attemptId } (also when it was already restored), or { refused }.
+export function restoreConflict(progress, key, now) {
+  const arch = (progress.archived ||= {});
+  const conflicts = (arch.challengeConflicts ||= []);
+  const overflow = (arch.challengeOverflow ||= []);
+  const entry = conflicts.find((e) => e.key === key);
+  const over = entry ? null : overflow.find((e) => e.key === key);
+  const e = entry || over;
+  if (!e) return { refused: 'not-found' };
+  const cid = e.challengeId;
+  if (cid === '__proto__' || cid === 'constructor' || cid === 'prototype') return { refused: 'not-found' };
+  const at = iso(now);
+  const list = attemptsOf(progress, cid);
+  if (over) { // overflow: back with its original id, if there is room
+    if (list.some((a) => a.id === e.attempt.id)) return { attemptId: e.attempt.id };
+    if (list.length >= MAX_ATTEMPTS) return { refused: 'limit' };
+    put(progress, cid, structuredClone(e.attempt));
+    return { attemptId: e.attempt.id };
+  }
+  if (e.kind === 'review') { // swap the scores and notes in; the ones replaced are archived first
+    const target = list.find((a) => a.id === e.attempt.id);
+    if (!target || !target.submittedAt) return { refused: 'attempt-missing' };
+    if (canonical([target.scores, target.review]) === canonical([e.attempt.scores, e.attempt.review])) return { attemptId: target.id };
+    const current = reviewPart(target);
+    const k = entryKey(cid, 'review', current);
+    if (!conflicts.some((x) => x.key === k)) { conflicts.push({ key: k, challengeId: cid, kind: 'review', archivedAt: at, attempt: current }); conflicts.sort((a, b) => (a.key < b.key ? -1 : 1)); }
+    target.scores = structuredClone(e.attempt.scores);
+    if (e.attempt.review) target.review = structuredClone(e.attempt.review); else delete target.review;
+    target.scoredAt = at;
+    return { attemptId: target.id };
+  }
+  const id = `r-${e.key.slice(0, 12)}`;
+  if (list.some((a) => a.id === id)) return { attemptId: id };
+  if (list.length >= MAX_ATTEMPTS) return { refused: 'limit' };
+  if (e.kind === 'draft') {
+    if (list.some((a) => !a.submittedAt)) return { refused: 'draft-open' };
+    put(progress, cid, { ...structuredClone(e.attempt), id, editedAt: at, submittedAt: null });
+  } else {
+    put(progress, cid, { ...structuredClone(e.attempt), id });
+  }
+  return { attemptId: id };
+}
+
+// ─── The challenge drawer's helpers (Plan A, Task 11). Pure, so the screen only draws what these decide. ───
+export const LIMIT_MESSAGE = "You've made 10 attempts at this challenge. Earlier ones are kept; no new attempt can start.";
+
+// The rubric comes from the challenge itself (practice.json), so scoring never waits for a reference file. A score is a
+// whole number from 0 up to the criterion's weight; the total is out of the weights' sum.
+export const clampScore = (weight, n) => Math.max(0, Math.min(weight, Math.round(Number(n))));
+export function attemptScore(ch, attempt) {
+  let total = 0;
+  for (const r of ch.rubric) { const s = attempt.scores?.[r.key]; if (Number.isFinite(s)) total += clampScore(r.weight, s); }
+  return { total, max: ch.rubric.reduce((n, r) => n + r.weight, 0), scored: Boolean(attempt.scoredAt) };
+}
+
+// This challenge's archived entries: sync or import conflicts, and attempts pushed past the ten-attempt limit.
+export function challengeArchive(progress, id) {
+  const a = progress.archived || {};
+  return {
+    conflicts: (a.challengeConflicts || []).filter((e) => e.challengeId === id),
+    overflow: (a.challengeOverflow || []).filter((e) => e.challengeId === id),
+  };
+}
+
+// What each restore does, in the learner's words (Plan A Task 11's table). The entry itself is always kept.
+export const RESTORE_LABEL = {
+  submission: 'Restore as a separate attempt',
+  draft: 'Continue this draft',
+  review: 'Use these scores and notes',
+  overflow: 'Bring back',
+};
+const REFUSAL_TEXT = {
+  limit: LIMIT_MESSAGE,
+  'draft-open': 'This challenge already has a draft open. Submit it first.',
+  'attempt-missing': 'The attempt these scores belong to is not here.',
+  'not-found': 'That archived entry is no longer here.',
+};
+export const restoreRefusal = (reason) => REFUSAL_TEXT[reason] || 'That could not be restored.';
+
+// For one archived entry (isOverflow: it came from challengeOverflow): the button's label, whether it is already
+// restored (a second press would do nothing) and why it is blocked right now, if it is. Mirrors restoreConflict.
+export function restoreOption(progress, entry, isOverflow = false) {
+  const kind = isOverflow ? 'overflow' : entry.kind;
+  const list = attemptsOf(progress, entry.challengeId);
+  const derived = `r-${entry.key.slice(0, 12)}`;
+  let done = false;
+  let blocked = null;
+  if (kind === 'review') {
+    const target = list.find((a) => a.id === entry.attempt.id);
+    if (!target || !target.submittedAt) blocked = 'attempt-missing';
+    else done = canonical([target.scores, target.review]) === canonical([entry.attempt.scores, entry.attempt.review]);
+  } else {
+    done = list.some((a) => a.id === (kind === 'overflow' ? entry.attempt.id : derived));
+    if (!done && list.length >= MAX_ATTEMPTS) blocked = 'limit';
+    else if (!done && kind === 'draft' && list.some((a) => !a.submittedAt)) blocked = 'draft-open';
+  }
+  return { kind, label: RESTORE_LABEL[kind], done, blocked, message: blocked ? restoreRefusal(blocked) : null };
+}
+
+// The challenge to offer next on the Overview: a draft in progress first, then the first one (in curriculum order) that
+// is not submitted yet and whose "best after" competencies and projects are all satisfied; if none is ready, the first
+// not yet submitted (ready: false, like nextProject). Null when there are no challenges or all are submitted.
+export function nextChallenge(idx, progress) {
+  const open = (idx.challenges || []).filter((c) => challengeState(progress, c.id) !== 'submitted');
+  if (!open.length) return null;
+  const draft = open.find((c) => challengeState(progress, c.id) === 'draft');
+  const ready = (c) => c.bestAfter.every((id) => satisfied(idx, progress, id));
+  const pick = draft || open.find(ready);
+  const c = pick || open[0];
+  return { id: c.id, challenge: c, state: challengeState(progress, c.id), ready: Boolean(draft) || ready(c) };
+}
+
+// The write rule for challenges, applied to every write (inside enforceWrite). Pins what must never change: an attempt's
+// start and afterReveal flag, the questions once loaded, every locked qa answer, and, once submitted, the whole of
+// answer, qa, questions and submittedAt. Scores and notes are for after submission; each edit sets scoredAt.
+// Attempts cannot be removed by a write. Corrections are made in place; the challenge ids touched are reported.
+function guardChallenges(before, next, refused) {
+  for (const [cid, bc] of Object.entries(before.challenges || {})) {
+    if (cid === '__proto__' || cid === 'constructor' || cid === 'prototype') continue;
+    next.challenges ||= {};
+    const nl = (next.challenges[cid] ||= { attempts: [] });
+    if (!Array.isArray(nl.attempts)) nl.attempts = [];
+    for (const b of bc.attempts || []) {
+      const n = nl.attempts.find((x) => x?.id === b.id);
+      if (!n) { nl.attempts.push(structuredClone(b)); nl.attempts.sort(byStart); refused.add(cid); continue; }
+      const pinned = () => canonical([n.startedAt, n.afterReveal, n.questions, n.qa?.slice(0, b.qa?.length ?? 0), b.submittedAt ? [n.submittedAt, n.answer, n.qa] : null, b.submittedAt ? null : [n.scores, n.review, n.scoredAt]]);
+      const was = pinned();
+      const mirror = (k) => { if (b[k] === undefined) delete n[k]; else n[k] = structuredClone(b[k]); };
+      mirror('startedAt'); mirror('afterReveal');
+      if (b.questions !== undefined) mirror('questions');
+      if (b.qa !== undefined) n.qa = [...structuredClone(b.qa), ...(Array.isArray(n.qa) ? n.qa.slice(b.qa.length) : [])];
+      if (b.submittedAt) { mirror('submittedAt'); mirror('answer'); if (b.qa !== undefined) mirror('qa'); } else { mirror('scores'); mirror('review'); mirror('scoredAt'); }
+      if (pinned() !== was) refused.add(cid);
+      if (b.submittedAt && canonical(mutOf(n)) !== canonical(mutOf(b)) && !(Date.parse(n.scoredAt) > Date.parse(b.scoredAt || 0))) n.scoredAt = new Date().toISOString();
+    }
+  }
+}
+
+// The challenge label, verbatim, wherever a challenge appears (Plan A, global constraints).
+export const CHALLENGE_LABEL = "Self-study, honour system. The reference answers are in this site's public source. The app shows them only after you submit, but it does not protect them.";
+
+// What the Overview's "Practice challenge" card shows, and nothing more: title, type, minutes, what it is best after,
+// the label. It is built field by field, so no brief, rubric, materials or reference can reach the card. Null when there
+// is no challenge to offer (including while the practice content is switched off).
+export function challengeCard(idx, progress) {
+  const next = nextChallenge(idx, progress);
+  if (!next) return null;
+  const c = next.challenge;
+  const name = (id) => idx.byId.get(id)?.title || idx.projById.get(id)?.name || id;
+  return {
+    id: c.id,
+    title: c.title,
+    type: c.type,
+    minutes: c.minutes,
+    bestAfter: c.bestAfter.map((id) => ({ id, title: name(id) })),
+    state: next.state,
+    ready: next.ready,
+    label: CHALLENGE_LABEL,
+  };
 }

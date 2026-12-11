@@ -1,0 +1,50 @@
+{
+  "about": "PATH-1 (Plan A, Task 5). Every place that can write, replace or publish the learner's saved progress, found by scripts/lib/progress-write-scan.mjs. Each entry names the file, the mechanism, a piece of the line it matches, and the path (P1 to P10, from the plan's table) whose rule governs it, or non-progress. Adding a path means adding an entry here and a rule row in the plan, both reviewed. 'count' is how many lines must match (default 1), so a second copy of a registered line fails too. P9 (sync: already equal) takes no action, so it has no code.",
+  "exemptions": [
+    { "file": "src/lib/theme.js", "operations": ["setItem", "getItem"], "key": "theme", "why": "the light or dark choice; its key constant is resolved to the literal" },
+    { "file": "src/components/RopeAgent.jsx", "operations": ["setItem", "getItem"], "key": "ropeAgent", "why": "where the page mascot rests, kept for the tab (sessionStorage); ROAM_KEY is resolved to the literal" },
+    { "file": "src/roadmap/sync.js", "operations": ["setItem", "removeItem", "getItem"], "key": "roadmap-sync", "why": "the gist sync settings (readCfg and writeCfg); CFG_KEY is resolved to the literal. Its progress writes go through store.js" }
+  ],
+  "entries": [
+    { "file": "src/roadmap/store.js", "mechanism": "progress-key", "context": "const KEY = 'roadmap-progress'", "path": "P1" },
+    { "file": "src/roadmap/store.js", "mechanism": "storage", "context": "localStorage.setItem(KEY, JSON.stringify(state))", "path": "P3", "note": "the one save, used by every path that changes state" },
+
+    { "file": "src/roadmap/store.js", "mechanism": "state-assign", "context": "let state = empty();", "path": "P1" },
+    { "file": "src/roadmap/store.js", "mechanism": "state-assign", "context": "state = sanitize(load(), cur);", "path": "P1", "note": "initial load: sanitize only" },
+    { "file": "src/roadmap/store.js", "mechanism": "state-assign", "context": "state = merged;", "path": "P2", "note": "another tab saved: merge challenges, save back" },
+    { "file": "src/roadmap/store.js", "mechanism": "state-assign", "context": "state = next;", "path": "P3", "note": "update(): the edit, through enforceWrite" },
+    { "file": "src/roadmap/store.js", "mechanism": "state-assign", "context": "state = { ...withChallengeMerge(prev,", "path": "P4", "note": "undo: everything back except challenges and archives, which merge" },
+    { "file": "src/roadmap/store.js", "mechanism": "state-assign", "context": "state = { ...state, meta: { ...state.meta, lastExported", "path": "P5", "note": "export: records lastExported only" },
+    { "file": "src/roadmap/store.js", "mechanism": "state-assign", "context": "state = { ...withChallengeMerge(next,", "path": "P6", "note": "import: the backup wins except challenges and archives" },
+    { "file": "src/roadmap/store.js", "mechanism": "state-assign", "context": "state = differs ? {", "path": "P7", "note": "pull and use GitHub's copy: remote wins, local challenge attempts kept" },
+    { "file": "src/roadmap/store.js", "mechanism": "state-assign", "context": "state = { ...merged, updated", "path": "P8", "note": "before a push: GitHub's challenge attempts folded in" },
+    { "file": "src/roadmap/store.js", "mechanism": "state-assign", "context": "state = { ...empty(), curriculum", "path": "P10", "note": "clear all progress: the one intended deletion" },
+
+    { "file": "src/roadmap/store.js", "mechanism": "state-call", "context": "export function retrySave()", "path": "P3", "note": "the same save as an edit, on request; changes nothing" },
+    { "file": "src/roadmap/store.js", "mechanism": "state-call", "context": "export function undo()", "path": "P4" },
+    { "file": "src/roadmap/store.js", "mechanism": "state-call", "context": "export function applyBackup(", "path": "P6" },
+    { "file": "src/roadmap/store.js", "mechanism": "state-call", "context": "export function replaceFromSync(", "path": "P7" },
+    { "file": "src/roadmap/store.js", "mechanism": "state-call", "context": "export function mergeRemoteChallenges(", "path": "P8" },
+    { "file": "src/roadmap/store.js", "mechanism": "state-call", "context": "export function resetProgress()", "path": "P10" },
+    { "file": "src/roadmap/store.js", "mechanism": "store-export", "context": "applyBackup", "path": "P6" },
+    { "file": "src/roadmap/store.js", "mechanism": "store-export", "context": "replaceFromSync", "path": "P7" },
+    { "file": "src/roadmap/store.js", "mechanism": "store-export", "context": "resetProgress", "path": "P10" },
+
+    { "file": "src/roadmap/Drawer.jsx", "mechanism": "state-call", "context": "undo();", "path": "P4" },
+    { "file": "src/roadmap/Toolbar.jsx", "mechanism": "state-call", "context": "applyBackup(next);", "path": "P6" },
+    { "file": "src/roadmap/Toolbar.jsx", "mechanism": "state-call", "context": "resetProgress();", "path": "P10" },
+    { "file": "src/roadmap/DurabilityBanner.jsx", "mechanism": "state-call", "context": "retrySave()", "path": "P3" },
+
+    { "file": "src/roadmap/sync.js", "mechanism": "state-call", "context": "replaceFromSync(next)", "path": "P7" },
+    { "file": "src/roadmap/sync.js", "mechanism": "state-call", "context": "mergeRemoteChallenges(remoteRaw)", "path": "P8" },
+    { "file": "src/roadmap/sync.js", "mechanism": "sync-write", "context": "async function writeGist(", "path": "P8" },
+    { "file": "src/roadmap/sync.js", "mechanism": "sync-write", "context": "await writeGist(snapshot)", "path": "P8" },
+    { "file": "src/roadmap/sync.js", "mechanism": "sync-write", "context": "method: 'PATCH'", "path": "P8", "note": "the gist update" },
+    { "file": "src/roadmap/sync.js", "mechanism": "sync-write", "context": "gh('/gists', { method: 'POST'", "path": "P8", "note": "the first gist" },
+    { "file": "src/roadmap/sync.js", "mechanism": "sync-write", "context": "gh(`/gists/${id}`)", "path": "non-progress", "note": "reads the gist (the input to P7)" },
+    { "file": "src/roadmap/sync.js", "mechanism": "sync-write", "context": "gh(`/gists?per_page=100", "path": "non-progress", "note": "lists gists to find the roadmap file; reads only" },
+
+    { "file": "src/roadmap/canvas/measure.js", "mechanism": "idb-mutation", "context": "cache.clear()", "path": "non-progress", "note": "an in-memory Map of measured text widths, not a browser cache" },
+    { "file": "scripts/make-p1p5-baseline.mjs", "mechanism": "storage", "context": "globalThis.localStorage = {", "path": "non-progress", "note": "a no-op stand-in so store.js can be imported in Node" }
+  ]
+}

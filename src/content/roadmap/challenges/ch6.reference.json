@@ -1,0 +1,34 @@
+{
+  "id": "CH6",
+  "marker": "REF-MARKER-CH6",
+  "findings": [
+    "Question 1 (the strongest evidence for the decision). A strong answer states the decision in one sentence, then names the one or two pieces of evidence that carry it, each with its source and size (a number, a sample, an interval), and says what that evidence does not show. Weak: a list of every piece of evidence in the memo with no weighting, or a claim with no number behind it.",
+    "Question 2 (the size of the main uncertainty). A strong answer gives the uncertainty as a range or interval, not a single figure, says what produces it (sample size, how the data was collected, a limit of the method) and what it means for the decision. Weak: \"there is some uncertainty\", or a confidence level with no explanation of what it means for the choice.",
+    "Question 3 (what would change the decision). A strong answer names specific observations with thresholds and a time to look, in both directions (toward launch and away from it), and ties them to the evidence in the memo. Weak: \"if something goes wrong\" or triggers that cannot be measured.",
+    "Question 4 (a residual risk and who owns it). A strong answer names the risk that remains after the controls, says how likely and how bad it is on its own scale, names one accountable role and the action that role owns and why the risk is accepted. Weak: a risk with no owner, a team as owner, or a risk that the memo mitigated already.",
+    "Question 5 (cost). A strong answer states the cost with units and the basis (per use, per month, at expected volume), what happens at higher volume or if the estimate is wrong, who accepts it and what would be done if it ran over. Weak: a single figure with no volume or basis, or ignoring ongoing costs.",
+    "Question 6 (rollback). A strong answer describes how to reverse the release (the mechanism, the time it takes, who can do it and what triggers it), says what cannot be undone (for example messages already sent or decisions already made on outputs) and whether the rollback has been tested. Weak: \"we can switch it off\" with nothing about time, owner, trigger or what it leaves behind.",
+    "Question 7 (a challenge to an assumption). A strong answer identifies the assumption, says what the memo does if it is false, whether any evidence supports it and whether it was tested, and does not become defensive or drop the position without a reason. Weak: restating the memo's position, or conceding at once without weighing the evidence.",
+    "Question 8 (the limits of the data). A strong answer states how the data was collected, who or what it leaves out, how old it is and which conclusions it cannot support, and shows that the memo's claim is no stronger than that. Weak: claiming the data is representative with no basis, or listing limits with no consequence for the decision.",
+    "Question 9 (how it would be monitored after release). A strong answer names the measures, the thresholds that trigger action, how often they are checked, who looks and what they do, and includes at least one measure of harm, not only usage or cost. Weak: \"we will monitor it\", or monitoring that only measures what the system is good at.",
+    "Question 10 (the hardest hostile question). A strong answer is direct: it answers the question asked, accepts what is true in the criticism, separates what is known from what is not, and states what the decision still rests on, in brevity and without defensiveness. Weak: dodging, over-long justification, or abandoning the decision under pressure with no new evidence."
+  ],
+  "rubric": [
+    {
+      "key": "accuracy",
+      "guidance": "Questions are written by a study partner or an agent, so the order may differ from the suggested topic order. When it does, apply the guidance entry that matches the topic of the question asked and use the position only as a fallback. Full marks: the answer is correct against the memo and its evidence, answers the question that was asked and does not contradict itself or the memo."
+    },
+    {
+      "key": "evidence-cited",
+      "guidance": "Full marks cite the specific evidence from the memo (a figure, a test, a source) for each claim, in a form that could be checked. Assertions with no source are low, whatever the topic."
+    },
+    {
+      "key": "honesty-about-limits",
+      "guidance": "Full marks say what is not known, what the evidence does not show and where the answer is a judgement, without hiding behind it or collapsing into it. Overclaiming and an answer that is only caveats are both low."
+    },
+    {
+      "key": "brevity",
+      "guidance": "Full marks answer in a few sentences, the answer first and the support after. Padding, repetition and answers that run past what the question needs are low."
+    }
+  ]
+}

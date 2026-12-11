@@ -1,0 +1,50 @@
+{
+  "id": "CH6",
+  "intro": "This is a defence of your own P4 release memo, not an exercise on shared material. There are no questions here: they come from a file you load before you start, and you must not read it first. These are the steps to prepare.",
+  "items": [
+    {
+      "n": 1,
+      "label": "Gather your memo",
+      "parts": [
+        {
+          "title": "What to have ready",
+          "text": "The release memo you wrote in P4 and the evidence it cites. During the 20 minutes you may use them as reference. Decide before you start how much of the memo you will rely on from memory, and keep to that."
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "label": "Get a questions file",
+      "parts": [
+        {
+          "title": "Who writes it",
+          "text": "Ask a study partner, or a separate agent session whose output you do not read, to write ten questions about your memo. Ask for the questions to be in this order of topic: the strongest evidence for the decision; the size of the main uncertainty; what result would change the decision; a residual risk and who owns it; cost; rollback; a challenge to an assumption; the limits of the data; how you would monitor after release; and the hardest hostile question they can think of."
+        },
+        {
+          "title": "File format",
+          "text": "A JSON file shaped { \"questions\": [ \"first question\", \"second question\", ... ] } with exactly ten non-empty questions. Do not open it. The drawer loads it and shows one question at a time."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "label": "While you answer",
+      "parts": [
+        {
+          "title": "Rules",
+          "text": "You have 20 minutes for all ten. An answer is locked when you press Next, so you cannot go back. Answer in a few sentences with the evidence; stating what you do not know is part of a good answer."
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "label": "Review and score",
+      "parts": [
+        {
+          "title": "After submitting",
+          "text": "You have 40 minutes. The reference guidance opens for each question, in order. For each question, write a review note on what your answer missed, then score yourself on the four criteria."
+        }
+      ]
+    }
+  ]
+}

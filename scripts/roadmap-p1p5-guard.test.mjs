@@ -64,6 +64,7 @@ const withoutApproved = (p) => {
   assert.ok(q.schema === 2 || q.schema === 3, `schema is ${q.schema}`);
   q.schema = 2;
   for (const k of NEW_PROGRESS_KEYS) { if (k in q) assert.deepEqual(q[k], {}, `${k} must be empty for a fixture without challenges`); delete q[k]; }
+  if ('challengeReset' in q) { assert.deepEqual(q.challengeReset, { resets: [], undone: [] }, 'challengeReset (Task 10) must be empty for a fixture without a reset'); delete q.challengeReset; }
   for (const k of NEW_ARCHIVE_KEYS) { if (k in q.archived) assert.deepEqual(q.archived[k], [], `archived.${k} must be empty`); delete q.archived[k]; }
   return q;
 };
@@ -76,6 +77,9 @@ for (const name of ['p1p5-progress', 'schema2-full']) {
     assert.equal(bytes(twice), bytes(once), 'a round trip changes the progress');
     const was = baseline.progress[name].sanitized;
     const now = withoutApproved(twice);
+    // The stored version stamp follows the curriculum (1.4.0, Task 13): approved, so check it against the merged version, then set it aside.
+    assert.equal(now.curriculum, cur.meta.version, 'the progress is stamped with the merged curriculum version');
+    now.curriculum = was.curriculum;
     assert.deepEqual(Object.keys(now), Object.keys(was));
     for (const k of Object.keys(was)) assert.equal(bytes(now[k]), bytes(was[k]), `${name}: key ${k} differs from the baseline`);
     for (const id of Object.keys(was.projects)) assert.equal(bytes(twice.projects[id]), bytes(was.projects[id]), `${name}: projects.${id} is not byte-identical`);

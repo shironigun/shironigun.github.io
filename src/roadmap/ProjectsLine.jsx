@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { dailyHistory, projectDependencies } from './logic';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { dailyHistory, projectDependencies, challengeNote, challengePreview, challengeStatus } from './logic';
 import { Chip } from './ui';
+import { layout, hereTop, hereCentre, labelWidth, haltCaptionBoxes, challengeCaptionBoxes, Y, ST, HALT, DIA, ZOOM, fitZoom, restoreZoom, stepZoom } from './projectsLayout';
+import { update } from './store';
 import s from './Projects.module.css';
 
 // One label and glyph per computed state, shared by the line, the board and the focus panel.
@@ -12,10 +14,10 @@ export const STATE_UI = {
   ready: { label: 'Ready to start', glyph: 'available' },
 };
 export const stateLabel = (v) => (v.state === 'counts' && v.status === 'validated' ? 'Validated' : STATE_UI[v.state].label);
+// A challenge's own states (never a lock): the glyph the board draws for each.
+export const CHALLENGE_GLYPH = { new: 'available', later: 'available', draft: 'active', submitted: 'done' };
 
-// Short station labels (the full name is in the preview and the panel).
-const SHORT = { P1: 'Invoice checker', P2: 'RAG assistant', P3: 'Ticket agent', P4: 'Eval plan', P5: 'Proposal' };
-const shortName = (v) => SHORT[v.id] || v.project.name.split(' ').slice(0, 2).join(' ');
+// Short station labels come from the item (practicalItems); the full name is in the preview and the panel.
 const stationNote = (v) => {
   const blockers = [...v.missingProjects, ...v.missingCompetencies];
   if (v.state === 'held') return `held · needs ${blockers.slice(0, 2).join(', ')}${blockers.length > 2 ? ` +${blockers.length - 2}` : ''}`;
@@ -25,46 +27,16 @@ const stationNote = (v) => {
   return v.status === 'validated' ? 'validated' : 'counts';
 };
 
-// The track is laid out from the data: each phase is a stop, each project a station after its phase's stop.
-// A second project in the same phase goes on a branch under the first; the branch leaves after the project it
-// needs and rejoins before the first project that needs it (P2 to P4 to P5).
-const Y = 110;           // the main track
-const BY = 220;          // the branch track
-const ST = { w: 64, h: 46 };
-function layout(views, phases, deps) {
-  let x = 70;
-  const stops = [];
-  const at = {};
-  for (const ph of phases) {
-    stops.push({ phase: ph, x });
-    const here = views.filter((v) => v.phase === ph.id);
-    if (!here.length) { x += 170; continue; }
-    x += 110;
-    const [main, ...rest] = here;
-    at[main.id] = { x, y: Y, branch: false };
-    for (const b of rest) at[b.id] = { x, y: BY, branch: true };
-    x += 150;
-  }
-  const width = x - 40;
-  // Branch route for each branch station: from the project it needs on the main line to the first one that needs it.
-  const branches = views.filter((v) => at[v.id].branch).map((v) => {
-    const from = deps.filter((d) => d.to === v.id && !at[d.from].branch).map((d) => d.from).pop();
-    const to = deps.filter((d) => d.from === v.id).map((d) => d.to)[0];
-    const sx = at[from].x + ST.w / 2;
-    const jx = at[to].x - 70;
-    const bx = at[v.id].x;
-    return { id: v.id, sx, d: `M${sx} ${Y} C${sx + 45} ${Y}, ${sx + 45} ${BY}, ${sx + 95} ${BY} L${jx - 95} ${BY} C${jx - 45} ${BY}, ${jx - 45} ${Y}, ${jx} ${Y}`, bx };
-  });
-  return { stops, at, branches, width, height: BY + 112 };
-}
-
-function Preview({ v, pos }) {
+// A preview opens at its anchor; inside the zoomed stage it is scaled back up so it stays readable at any zoom.
+function Preview({ v, pos, inv }) {
   const needs = [...v.missingProjects, ...v.missingCompetencies];
   // Main-line stations sit near the top of the card, so their preview opens below the label; the branch's opens above.
+  const up = pos.branch;
   return (
-    <div className={`${s.preview} ${pos.branch ? s.previewUp : ''}`} style={{ left: pos.x, top: pos.branch ? pos.y - ST.h / 2 - 10 : pos.y + ST.h / 2 + 58 }} role="tooltip">
+    <div className={`${s.preview} ${up ? s.previewUp : ''}`} style={{ left: pos.x, top: up ? pos.y - ST.h / 2 - 10 : pos.y + ST.h / 2 + 58, transform: `${up ? 'translate(-50%, -100%)' : 'translateX(-50%)'} scale(${inv})`, transformOrigin: up ? 'bottom center' : 'top center' }} role="tooltip">
       <p className={s.pvTitle}>{v.id} · {v.project.name}</p>
       <p className={s.pvLine}>{stateLabel(v)}{v.isNext ? ' · you are here' : ''}</p>
+      {v.startable === false && <p className={s.pvLine}>Not ready: {v.startableReason}</p>}
       <p className={s.pvLine}>Required {v.requiredMet}/{v.required.length} · Deliverables {v.deliverablesDone}/{v.deliverablesTotal}</p>
       {needs.length > 0 && <p className={s.pvLine}>{v.state === 'held' ? 'Counts once' : 'Needs'} {needs.slice(0, 4).join(', ')}{needs.length > 4 ? ` +${needs.length - 4}` : ''}</p>}
       <p className={s.pvHint}>Click for details</p>
@@ -72,10 +44,78 @@ function Preview({ v, pos }) {
   );
 }
 
-function Track({ ctx, views, selectedProject }) {
+// A challenge's preview: title, type, minutes, state, attempts, best after. Never any reference content.
+function ChallengePreview({ it, pos, inv }) {
+  const [title, ...lines] = challengePreview(it);
+  return (
+    <div className={s.preview} style={{ left: pos.x, top: pos.y + ST.h / 2 + 58, transform: `translateX(-50%) scale(${inv})`, transformOrigin: 'top center' }} role="tooltip">
+      <p className={s.pvTitle}>{title}</p>
+      {lines.map((l) => <p key={l} className={s.pvLine}>{l}</p>)}
+      <p className={s.pvHint}>Practice only, it never counts. Click to open</p>
+    </div>
+  );
+}
+
+const HALT_NOTE = { counts: 'counts', held: 'held', locked: 'locked', active: 'in progress', ready: 'ready' };
+const caption = (cap, p, text, cls, onClick, setHover, id) => (
+  <span className={`${cls} ${s.haltLbl} ${s.chLbl}`} style={{ left: (cap.x0 + cap.x1) / 2, width: p.capW, top: cap.y0, height: cap.y1 - cap.y0 }} onClick={onClick} onMouseEnter={() => setHover(id)} onMouseLeave={() => setHover(null)}>{text}</span>
+);
+// A mini-project halt: a small rounded square on the main line, with the same states, preview and click as a station.
+function Halt({ v, short, p, selected, openItem, onKey, setHover }) {
+  const note = v.startable === false ? 'Not ready' : HALT_NOTE[v.state];
+  const cap = haltCaptionBoxes(p);
+  return (
+    <div>
+      <button type="button" data-station={v.id} className={`${s.station} ${s.halt} ${s[`st_${v.state}`]} ${selected ? s.isSelected : ''}`}
+        style={{ left: p.x - HALT / 2, top: p.y - HALT / 2, width: HALT, height: HALT }}
+        onClick={() => openItem('p', v.id)} onKeyDown={(e) => onKey(e, v.id)} onMouseEnter={() => setHover(v.id)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(v.id)} onBlur={() => setHover(null)}
+        aria-current={selected ? 'true' : undefined}
+        aria-label={`${v.id} ${v.project.name}, mini-project, phase ${v.phase}. ${v.startable === false ? 'Not ready. ' : ''}${stateLabel(v)}. Open details.`}>
+        {v.id}
+      </button>
+      {caption(cap.name, p, short, s.haltName, () => openItem('p', v.id), setHover, v.id)}
+      {caption(cap.note, p, note, s.haltNote, () => openItem('p', v.id), setHover, v.id)}
+    </div>
+  );
+}
+
+// A practice challenge: a diamond on the main line in its own phase. Click opens the challenge drawer (?h=).
+function Mark({ it, p, selected, openItem, onKey, setHover }) {
+  const cap = challengeCaptionBoxes(p);
+  const open = () => openItem(it.destination.kind, it.destination.id);
+  return (
+    <div>
+      <button type="button" data-station={it.id} className={`${s.station} ${s.chDia} ${s[`ch_${it.state}`]} ${selected ? s.isSelected : ''}`}
+        style={{ left: p.x - DIA / 2, top: p.y - DIA / 2, width: DIA, height: DIA }}
+        onClick={open} onKeyDown={(e) => onKey(e, it.id)} onMouseEnter={() => setHover(it.id)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(it.id)} onBlur={() => setHover(null)}
+        aria-current={selected ? 'true' : undefined}
+        aria-label={`${it.id} ${it.title}, practice challenge, ${it.type}, ${it.minutes} minutes, phase ${it.phase}. ${challengeStatus(it)}${it.draft && it.submitted > 0 ? ', draft in progress' : ''}. Best after ${it.bestAfter.map((b) => b.id).join(', ')}. Open the challenge.`}>
+        <span className={s.chTxt}>{it.id}</span>
+      </button>
+      {caption(cap.name, p, it.short, s.haltName, open, setHover, it.id)}
+      {caption(cap.note, p, challengeNote(it), s.haltNote, open, setHover, it.id)}
+    </div>
+  );
+}
+
+function ZoomBar({ pct, fit, onStep, onFit }) {
+  return (
+    <div className={s.zoomBar} role="group" aria-label="Zoom the line">
+      <button type="button" className={s.zoomBtn} onClick={() => onStep(-1)} disabled={pct <= ZOOM.min} aria-label="Zoom out">−</button>
+      <span className={s.zoomPct} role="status" aria-label={`Zoom ${pct} percent${fit ? ', fitted to the width' : ''}`}>{pct}%</span>
+      <button type="button" className={s.zoomBtn} onClick={() => onStep(1)} disabled={pct >= ZOOM.max} aria-label="Zoom in">+</button>
+      <button type="button" className={`${s.zoomBtn} ${s.zoomFit}`} onClick={onFit} aria-pressed={fit} aria-label="Fit the line to the width">Fit</button>
+    </div>
+  );
+}
+
+function Track({ ctx, items, selectedProject, selectedChallenge }) {
   const { openItem } = ctx;
+  const views = useMemo(() => items.filter((it) => it.kind !== 'challenge').map((it) => it.v), [items]);
+  const itemOf = useMemo(() => new Map(items.map((it) => [it.id, it])), [items]);
+  const chs = useMemo(() => items.filter((it) => it.kind === 'challenge'), [items]);
   const deps = useMemo(() => projectDependencies(ctx.idx), [ctx.idx]);
-  const L = useMemo(() => layout(views, ctx.idx.phases, deps), [views, ctx.idx.phases, deps]);
+  const L = useMemo(() => layout(views, ctx.idx.phases, deps, chs), [views, ctx.idx.phases, deps, chs]);
   const [hover, setHover] = useState(null);
   const next = views.find((v) => v.isNext);
   const nextPos = next ? L.at[next.id] : null;
@@ -83,37 +123,65 @@ function Track({ ctx, views, selectedProject }) {
   // The blue stretch runs to your position; a branch station colours the main line up to where the branch leaves.
   const reached = !next ? lastX : nextPos.branch ? L.branches.find((b) => b.id === next.id).sx : nextPos.x;
   const branchDone = (id) => { const v = views.find((x) => x.id === id); return v.isNext || v.state === 'counts' || v.state === 'active'; };
-  // Open scrolled to your position; when the line overflows, fade the cut edges and offer scroll buttons.
+  // Zoom: Fit (the default, not stored) scales to the width; a chosen zoom is kept in prefs.projZoom and clamped on restore.
   const scroller = useRef(null);
+  const [avail, setAvail] = useState(null);
+  const chosen = restoreZoom(ctx.progress.prefs.projZoom);
+  const fitPct = avail === null ? 100 : fitZoom(avail, L.width);
+  const pct = chosen ?? fitPct;
+  const z = pct / 100;
+  const setZoom = (n) => update((d) => { if (n === null) delete d.prefs.projZoom; else d.prefs.projZoom = n; });
+  // Open scrolled to your position; when the line overflows, fade the cut edges and offer scroll buttons.
   const [edges, setEdges] = useState({ left: false, right: false });
   const measure = () => {
     const el = scroller.current;
-    if (el) setEdges({ left: el.scrollLeft > 4, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
+    if (!el) return;
+    setEdges({ left: el.scrollLeft > 4, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
+    setAvail(el.clientWidth - 16);
   };
+  useLayoutEffect(() => { measure(); }, []);
+  // A zoom change keeps the middle of the view where it was.
+  const prevZ = useRef(z);
   useEffect(() => {
     const el = scroller.current;
-    if (el && el.scrollWidth > el.clientWidth) el.scrollLeft = Math.max(0, reached - el.clientWidth / 2);
+    if (el && prevZ.current !== z) el.scrollLeft = Math.max(0, (el.scrollLeft + el.clientWidth / 2) * (z / prevZ.current) - el.clientWidth / 2);
+    prevZ.current = z;
+    measure();
+  }, [z]);
+  const ready = avail !== null;
+  useEffect(() => {
+    const el = scroller.current;
+    if (el && el.scrollWidth > el.clientWidth) el.scrollLeft = Math.max(0, reached * z - el.clientWidth / 2);
     measure();
     const ro = new ResizeObserver(measure);
     if (el) ro.observe(el);
     return () => ro.disconnect();
-  }, [reached]);
+  }, [reached, ready]);
   const scrollBy = (dir) => scroller.current?.scrollBy({ left: dir * Math.max(240, scroller.current.clientWidth * 0.6), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  // Arrow keys move between stations in order.
-  const order = views.map((v) => v.id);
+  // Arrow keys visit every item once, in the order a learner meets them (phase, mini-project, major project, challenge).
+  const order = items.map((it) => it.id); // practicalItems is already in that order
   const onKey = (e, id) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     e.preventDefault();
     const i = order.indexOf(id) + (e.key === 'ArrowRight' ? 1 : -1);
     if (i >= 0 && i < order.length) scroller.current?.querySelector(`[data-station="${order[i]}"]`)?.focus();
   };
-  const hv = hover && views.find((v) => v.id === hover);
+  const onRegionKey = (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === '+' || e.key === '=') { e.preventDefault(); setZoom(stepZoom(pct, 1)); }
+    else if (e.key === '-' || e.key === '_') { e.preventDefault(); setZoom(stepZoom(pct, -1)); }
+    else if (e.key === '0') { e.preventDefault(); setZoom(null); }
+  };
+  const hv = hover && itemOf.get(hover);
+  const posOf = (id) => L.at[id] || L.halts[id] || L.challenges[id];
   return (
     <div className={`${s.trackWrap} ${edges.left ? s.fadeL : ''} ${edges.right ? s.fadeR : ''}`}>
-    {edges.left && <button type="button" className={`${s.scrollBtn} ${s.scrollL}`} onClick={() => scrollBy(-1)} aria-label="Scroll the line left">‹</button>}
-    {edges.right && <button type="button" className={`${s.scrollBtn} ${s.scrollR}`} onClick={() => scrollBy(1)} aria-label="Scroll the line right">›</button>}
-    <div ref={scroller} className={s.scroller} onScroll={measure} role="region" aria-label="Project journey, phase by phase. Scroll sideways to see it all; use the arrow keys to move between projects." tabIndex={0}>
-      <div className={s.stage} style={{ width: L.width, height: L.height }}>
+    <ZoomBar pct={pct} fit={chosen === null} onStep={(d) => setZoom(stepZoom(pct, d))} onFit={() => setZoom(null)} />
+    {edges.left && <button type="button" className={`${s.scrollBtn} ${s.scrollL}`} style={{ top: Math.round(Y * z) - 15 }} onClick={() => scrollBy(-1)} aria-label="Scroll the line left">‹</button>}
+    {edges.right && <button type="button" className={`${s.scrollBtn} ${s.scrollR}`} style={{ top: Math.round(Y * z) - 15 }} onClick={() => scrollBy(1)} aria-label="Scroll the line right">›</button>}
+    <div ref={scroller} className={s.scroller} onScroll={measure} onKeyDown={onRegionKey} role="region" aria-label="Project journey, phase by phase. Scroll sideways to see it all; use the arrow keys to move between projects and challenges, and plus, minus and zero to zoom." tabIndex={0}>
+      <div className={s.stageBox} style={{ width: L.width * z, height: L.height * z }}>
+      <div className={s.stage} style={{ width: L.width, height: L.height, transform: `scale(${z})`, transformOrigin: '0 0', margin: 0 }}>
         <svg className={s.svg} width={L.width} height={L.height} aria-hidden="true">
           {L.branches.map((b) => <path key={b.id} d={b.d} className={branchDone(b.id) ? s.trackDone : s.track} />)}
           <line x1={L.stops[0].x} y1={Y} x2={lastX} y2={Y} className={s.track} />
@@ -123,14 +191,17 @@ function Track({ ctx, views, selectedProject }) {
         {L.stops.map((st) => (
           <div key={st.phase.id}>
             <span className={s.phaseLbl} style={{ left: st.x, top: Y - 52 }} title={st.phase.name}>Phase {st.phase.id}</span>
-            {!views.some((v) => v.phase === st.phase.id) && <span className={s.noProj} style={{ left: st.x, top: Y + 28 }}>no project</span>}
+            {!items.some((it) => it.phase === st.phase.id && it.kind !== 'challenge') && <span className={s.noProj} style={{ left: st.x, top: Y + 28 }}>no project</span>}
           </div>
         ))}
-        {views.map((v) => {
+        {items.map((it) => {
+          if (it.kind === 'challenge') return <Mark key={it.id} it={it} p={L.challenges[it.id]} selected={selectedChallenge === it.id} openItem={openItem} onKey={onKey} setHover={setHover} />;
+          const v = it.v;
+          if (v.kind === 'mini') return <Halt key={v.id} v={v} short={it.short} p={L.halts[v.id]} selected={selectedProject === v.id} openItem={openItem} onKey={onKey} setHover={setHover} />;
           const p = L.at[v.id];
           return (
             <div key={v.id}>
-              {v.isNext && <span className={`${s.here} ${v.state === 'held' ? s.hereHeld : ''}`} style={{ left: p.x, top: p.y - ST.h / 2 - 34 }}>You are here</span>}
+              {v.isNext && <span className={`${s.here} ${p.branch ? s.hereSide : ''} ${v.state === 'held' ? s.hereHeld : ''}`} style={{ left: hereCentre(p), top: hereTop(p) }}>You are here</span>}
               <button type="button" data-station={v.id} className={`${s.station} ${s[`st_${v.state}`]} ${v.isNext ? s.isNext : ''} ${selectedProject === v.id ? s.isSelected : ''}`}
                 style={{ left: p.x - ST.w / 2, top: p.y - ST.h / 2, width: ST.w, height: ST.h }}
                 onClick={() => openItem('p', v.id)} onKeyDown={(e) => onKey(e, v.id)} onMouseEnter={() => setHover(v.id)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(v.id)} onBlur={() => setHover(null)}
@@ -138,14 +209,16 @@ function Track({ ctx, views, selectedProject }) {
                 aria-label={`${v.id} ${v.project.name}, phase ${v.phase}. ${stateLabel(v)}.${v.isNext ? ' You are here.' : ''} Open details.`}>
                 {v.id}
               </button>
-              <span className={s.stLbl} style={{ left: p.x, top: p.y + ST.h / 2 + 10 }} onClick={() => openItem('p', v.id)} onMouseEnter={() => setHover(v.id)} onMouseLeave={() => setHover(null)}>
-                <span className={s.stLblName}>{shortName(v)}</span>
-                <span className={s.stLblNote}>{stationNote(v)}{p.branch ? ` · branch from ${deps.filter((d) => d.to === v.id).map((d) => d.from).join(', ')}` : ''}</span>
+              <span className={s.stLbl} style={{ left: p.x, top: p.y + ST.h / 2 + 10, width: labelWidth(p) }} onClick={() => openItem('p', v.id)} onMouseEnter={() => setHover(v.id)} onMouseLeave={() => setHover(null)}>
+                <span className={s.stLblName}>{it.short}</span>
+                <span className={s.stLblNote}>{stationNote(v)}</span>
+                {p.branch && <span className={s.stLblNote}>branch from {deps.filter((d) => d.to === v.id).map((d) => d.from).join(', ')}</span>}
               </span>
             </div>
           );
         })}
-        {hv && <Preview v={hv} pos={L.at[hv.id]} />}
+        {hv && (hv.kind === 'challenge' ? <ChallengePreview it={hv} pos={posOf(hv.id)} inv={1 / z} /> : <Preview v={hv.v} pos={posOf(hv.id)} inv={1 / z} />)}
+      </div>
       </div>
     </div>
     </div>
@@ -153,11 +226,13 @@ function Track({ ctx, views, selectedProject }) {
 }
 
 // The key: what every element of the line means, drawn with the line's own shapes.
-function Key() {
+function Key({ halts, challenges }) {
   const items = [
     [s.kTrackDone, 'Track behind you: the suggested order, coloured up to where you are'],
     [s.kTrack, 'Track ahead'],
     [s.kStop, 'Phase stop (a phase with no project says so)'],
+    ...(halts ? [[s.kHalt, 'Mini-project halt: a short practice project on the main line, not a station']] : []),
+    ...(challenges ? [[s.kChallenge, 'Practice challenge: a timed self-study task in its phase. Optional, it never counts and never locks anything']] : []),
     [s.kBranch, 'Branch: a project that needs an earlier one and feeds a later one (P4 needs P2, and P5 needs P4)'],
     [s.kNext, 'You are here: your next project'],
     [s.kReady, 'Ready or in progress'],
@@ -257,10 +332,10 @@ function Activity({ progress }) {
   );
 }
 
-export default function ProjectsLine({ ctx, views, stateOf, selectedProject }) {
+export default function ProjectsLine({ ctx, views, items, stateOf, selectedProject, selectedChallenge }) {
   return (
     <>
-      <div className={s.lineCard}><Track ctx={ctx} views={views} selectedProject={selectedProject} /><Key /></div>
+      <div className={s.lineCard}><Track ctx={ctx} items={items} selectedProject={selectedProject} selectedChallenge={selectedChallenge} /><Key halts={views.some((v) => v.kind === 'mini')} challenges={items.some((it) => it.kind === 'challenge')} /></div>
       <div className={s.panels}>
         <Activity progress={ctx.progress} />
         <Focus ctx={ctx} views={views} stateOf={stateOf} />

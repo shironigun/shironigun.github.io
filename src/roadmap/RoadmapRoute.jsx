@@ -14,6 +14,7 @@ import LadderView from './LadderView';
 import Drawer, { ToastHost } from './Drawer';
 import SearchPalette from './SearchPalette';
 import Onboarding from './Onboarding';
+import DurabilityBanner from './DurabilityBanner';
 import { ConfirmProvider } from './controls';
 import v from './Views.module.css';
 
@@ -36,8 +37,8 @@ const INSPECTOR = 520;
 function readUrl() {
   const q = new URLSearchParams(window.location.search);
   const view = VIEWS.some((x) => x.id === q.get('view')) ? q.get('view') : q.get('c') ? 'map' : 'today';
-  const open = q.get('c') ? { kind: 'c', id: curriculum.merged?.[q.get('c')] || q.get('c') } : q.get('p') ? { kind: 'p', id: q.get('p') } : q.get('r') ? { kind: 'r', id: q.get('r') } : q.get('t') ? { kind: 't', id: q.get('t') } : null;
-  const valid = open && ((open.kind === 'c' && idx.byId.has(open.id)) || (open.kind === 'p' && idx.projById.has(open.id)) || (open.kind === 'r' && idx.resById.has(open.id)) || (open.kind === 't' && idx.topicById.has(open.id)));
+  const open = q.get('c') ? { kind: 'c', id: curriculum.merged?.[q.get('c')] || q.get('c') } : q.get('p') ? { kind: 'p', id: q.get('p') } : q.get('r') ? { kind: 'r', id: q.get('r') } : q.get('t') ? { kind: 't', id: q.get('t') } : q.get('h') ? { kind: 'h', id: q.get('h') } : null;
+  const valid = open && ((open.kind === 'c' && idx.byId.has(open.id)) || (open.kind === 'p' && idx.projById.has(open.id)) || (open.kind === 'r' && idx.resById.has(open.id)) || (open.kind === 't' && idx.topicById.has(open.id)) || (open.kind === 'h' && idx.chById.has(open.id)));
   const rung = ladder.rungs.some((r) => r.id === q.get('rung')) ? q.get('rung') : null;
   const at = !rung && ladder.rungs.some((r) => r.id === q.get('at')) ? q.get('at') : null;
   return { view, open: valid ? open : null, rung, at };
@@ -55,7 +56,7 @@ function writeUrl({ view, open, rung, at }, push) {
 }
 
 const EMPTY_FILTERS = { q: '', pillars: [], priority: '', target: '', state: '', phase: '' };
-const titleOf = (o) => (o.kind === 'c' ? idx.byId.get(o.id)?.title : o.kind === 'p' ? idx.projById.get(o.id)?.name : o.kind === 't' ? idx.topicById.get(o.id)?.t : idx.resById.get(o.id)?.title);
+const titleOf = (o) => (o.kind === 'c' ? idx.byId.get(o.id)?.title : o.kind === 'p' ? idx.projById.get(o.id)?.name : o.kind === 't' ? idx.topicById.get(o.id)?.t : o.kind === 'h' ? idx.chById.get(o.id)?.title : idx.resById.get(o.id)?.title);
 
 export default function RoadmapRoute() {
   const progress = useProgress();
@@ -138,13 +139,14 @@ export default function RoadmapRoute() {
       <div className={`${v.app} ${canvas ? v.appCanvas : ''}`}>
         <a href="#roadmap-main" className="skip-link">Skip to the content</a>
         <Toolbar ctx={ctx} views={VIEWS} view={loc.view} onView={(x) => go({ view: x }, false)} onSearch={() => setSearch(true)} onHelp={() => setHelp(true)} />
+        <DurabilityBanner />
         <div className={`${v.body} ${docked ? v.bodyDocked : ''}`} style={{ '--inspector': `${INSPECTOR}px` }}>
           <main id="roadmap-main" tabIndex={-1} className={canvas ? v.mainCanvas : v.main}>
             {loc.view === 'today' && <TodayView ctx={ctx} />}
             {canvas && loc.view === 'map' && <CanvasView ctx={ctx} selected={selected} selectedTopic={selectedTopic} states={states} visible={visible} currentPhase={phase} inspectorWidth={0} />}
             {loc.view === 'map' && !canvas && <MapView ctx={ctx} selected={selected} />}
             {loc.view === 'ladder' && <LadderView ctx={ctx} rungId={loc.rung} atId={loc.at} states={states} currentPhase={phase} selected={selected} />}
-            {loc.view === 'projects' && <ProjectsView ctx={ctx} selectedProject={loc.open?.kind === 'p' ? loc.open.id : null} />}
+            {loc.view === 'projects' && <ProjectsView ctx={ctx} selectedProject={loc.open?.kind === 'p' ? loc.open.id : null} selectedChallenge={loc.open?.kind === 'h' ? loc.open.id : null} />}
             {loc.view === 'resources' && <ResourcesView ctx={ctx} states={states} />}
           </main>
           <Drawer ctx={ctx} open={loc.open} onClose={close} docked={docked} back={back} />

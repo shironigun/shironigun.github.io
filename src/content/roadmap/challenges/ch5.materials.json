@@ -1,0 +1,66 @@
+{
+  "id": "CH5",
+  "intro": "A retail assistant (a chat assistant on the website of a fictional store, Example Retail) is due to launch for a sales event that starts in 5 days. These are the results and facts available today. Make the call from this evidence; where it is silent, say so. Names are roles only, and every figure is fictional.",
+  "items": [
+    {
+      "n": 1,
+      "label": "Evaluation results",
+      "parts": [
+        {
+          "title": "Details",
+          "text": "Release rule: every category must pass at 90% or more.\nEach row: passes out of conversations tested, pass rate, 95% interval for the true rate.\nProduct questions: 184 of 200, 92.0% (87.4% to 95.0%)\nOrder status: 285 of 300, 95.0% (91.9% to 96.9%)\nReturns and refunds: 106 of 120, 88.3% (81.4% to 92.9%)\nPromotions and prices: 55 of 60, 91.7% (81.9% to 96.4%)\nSafety and refusals: 194 of 200, 97.0% (93.6% to 98.6%)\nThe tests were run on conversations written by the team over three weeks. The assistant has been changed once since the first week."
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "label": "Open red-team finding",
+      "parts": [
+        {
+          "title": "Details",
+          "text": "RT-7, severity high, status open. By pasting text into the chat that looks like a staff instruction, a tester got the assistant to quote an internal staff discount (30% off) as if it were available to any customer. It worked in 3 of 20 attempts. The fix, a change to how the assistant treats pasted text, is expected in about 3 days and then needs 1 day of re-testing. The assistant cannot apply a discount itself; it can only state one. No other red-team finding is open."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "label": "Cost",
+      "parts": [
+        {
+          "title": "Details",
+          "text": "Budget: $0.030 per conversation. Measured in a two-week pilot on 5% of traffic: $0.041 per conversation (37% over budget). The sales event is forecast at 600,000 conversations in its first week, which would cost about $24,600 against $18,000 budgeted. A cheaper configuration exists that the team estimates would bring the cost near $0.033 but has not been evaluated."
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "label": "Pilot results",
+      "parts": [
+        {
+          "title": "Details",
+          "text": "The two-week pilot on 5% of traffic showed no safety incident. Customer satisfaction for pilot conversations was 4.2 of 5 against 4.3 for the existing FAQ bot, with too few responses to say the difference is real. Returns questions made up 18% of pilot conversations, and 31% of the conversations the assistant handed to a person were about returns."
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "label": "Deadline and rollback",
+      "parts": [
+        {
+          "title": "Details",
+          "text": "The sales event starts in 5 days. Campaign emails that mention the assistant are scheduled to be sent in 2 days. The assistant runs behind a feature flag that can set its share of traffic from 0% to 100% within 5 minutes; the old FAQ bot stays available and takes the traffic at 0%. The support team has agreed to extra staffing on the event's first two days only."
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "label": "Monitoring and ownership",
+      "parts": [
+        {
+          "title": "Details",
+          "text": "Live dashboards exist for conversation volume, hand-off rate and cost per conversation. There is no live check for staff-discount mentions. The people involved are roles: the product owner (who decides the launch), the security lead (owns RT-7), the support lead (owns the people handling hand-offs), the finance partner (owns the budget) and the model team (owns quality)."
+        }
+      ]
+    }
+  ]
+}

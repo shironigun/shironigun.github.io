@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { projectViews, stateOf } from './logic';
+import { practicalItems, projectSummary, projectViews, stateOf } from './logic';
 import { update } from './store';
 import { Segmented } from './controls';
 import ProjectsLine, { stateLabel } from './ProjectsLine';
@@ -8,23 +8,18 @@ import s from './Projects.module.css';
 
 const viewOptions = [{ value: 'line', label: 'Transit line' }, { value: 'board', label: 'Board' }];
 
-// Projects: two views of one model. projectViews (logic.js) computes every project's state, blockers and progress
-// once; the Transit line and the Board only draw it, so they can never disagree.
-export default function ProjectsView({ ctx, selectedProject }) {
+// Projects: two views of one model. projectViews (logic.js) computes every project's state, blockers and progress and
+// practicalItems adds the practice challenges (each with its own lifecycle); the Transit line, the Board and this
+// header only draw them, so they can never disagree.
+export default function ProjectsView({ ctx, selectedProject, selectedChallenge }) {
   const { idx, progress, openItem } = ctx;
   const views = useMemo(() => projectViews(idx, progress), [idx, progress]);
+  const items = useMemo(() => practicalItems(idx, progress, views), [idx, progress, views]);
   const mode = progress.prefs.projView === 'board' ? 'board' : 'line';
   const setMode = (m) => update((d) => { d.prefs.projView = m; });
   const st = (id) => (idx.byId.has(id) ? stateOf(idx, progress, id) : null);
   const next = views.find((v) => v.isNext);
-  const count = (k) => views.filter((v) => v.state === k).length;
-  const summary = [
-    `${count('counts')} of ${views.length} count`,
-    count('ready') && `${count('ready')} ready`,
-    count('active') && `${count('active')} in progress`,
-    count('held') && `${count('held')} waiting on prerequisites`,
-    count('locked') && `${count('locked')} locked`,
-  ].filter(Boolean).join(' · ');
+  const summary = projectSummary(views, items.filter((it) => it.kind === 'challenge'));
   return (
     <div className={s.page}>
       <header className={s.head}>
@@ -41,7 +36,7 @@ export default function ProjectsView({ ctx, selectedProject }) {
           </button>
         )}
       </div>
-      {mode === 'line' ? <ProjectsLine ctx={ctx} views={views} stateOf={st} selectedProject={selectedProject} /> : <ProjectsBoard ctx={ctx} views={views} />}
+      {mode === 'line' ? <ProjectsLine ctx={ctx} views={views} items={items} stateOf={st} selectedProject={selectedProject} selectedChallenge={selectedChallenge} /> : <ProjectsBoard ctx={ctx} views={views} items={items} />}
     </div>
   );
 }

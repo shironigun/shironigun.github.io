@@ -38,6 +38,12 @@
 .st_held { border-style: dashed; border-color: var(--c-quality); background: color-mix(in srgb, var(--c-quality) 18%, var(--surface)); }
 .st_counts { border-color: var(--ok); background: var(--ok); color: #fff; }
 .station.isNext:not(.st_held) { border-color: var(--cobalt); background: var(--cobalt); color: #fff; }
+/* A mini-project halt: a small rounded square on the main line; states come from the station classes. */
+.station.halt { border-radius: 7px; border-width: 2px; font-size: 11px; font-weight: 700; letter-spacing: -0.02em; }
+.haltLbl { position: absolute; z-index: 2; transform: translateX(-50%); box-sizing: border-box; text-align: center; white-space: nowrap; cursor: pointer; }
+.haltName { font-size: 12px; font-weight: 600; line-height: 15px; color: var(--ink); }
+.haltNote { font-size: 11px; line-height: 14px; color: var(--graphite); }
+.haltLbl:hover { color: var(--cobalt-text); }
 .here { position: absolute; z-index: 3; isolation: isolate; transform: translateX(-50%); white-space: nowrap; font-size: 13px; font-weight: 600; line-height: 1; padding: 6px 12px; border-radius: 999px; background: var(--cobalt-wash); color: var(--cobalt-text); }
 .hereHeld { background: color-mix(in srgb, var(--c-quality) 18%, var(--surface)); color: var(--warn); }
 .here::after { content: ''; position: absolute; left: 50%; bottom: -5px; width: 8px; height: 8px; transform: translateX(-50%) rotate(45deg); background: inherit; }
@@ -67,6 +73,7 @@
 .kSw { flex: none; box-sizing: border-box; }
 .kTrackDone, .kTrack { width: 30px; height: 8px; border-radius: 4px; background: var(--cobalt); }
 .kTrack { background: color-mix(in srgb, var(--graphite) 55%, var(--surface)); }
+.kHalt { width: 26px; height: 26px; border-radius: 7px; border: 2px solid var(--cobalt); background: var(--surface); margin: 0 2px; }
 .kStop { width: 18px; height: 18px; border-radius: 50%; border: 4px solid var(--cobalt); background: var(--surface); margin: 0 6px; }
 .kBranch { width: 30px; height: 16px; border: 6px solid color-mix(in srgb, var(--graphite) 55%, var(--surface)); border-top: 0; border-right: 0; border-radius: 0 0 0 12px; }
 .kNext, .kReady, .kLocked, .kHeld, .kCounts { width: 26px; height: 20px; border-radius: 6px; border: 3px solid color-mix(in srgb, var(--graphite) 55%, var(--surface)); background: var(--surface); margin: 0 2px; }
@@ -139,6 +146,7 @@
 .cd_held .cardBar > span { background: var(--c-quality); }
 .blockers { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; }
 .blockLabel { font-weight: 600; color: var(--graphite); margin-right: 2px; }
+.miniChip { padding: 0 6px; border-radius: 999px; background: var(--cobalt-wash); color: var(--cobalt-text); font-size: 11px; font-weight: 700; line-height: 18px; white-space: nowrap; }
 .tag { padding: 0 6px; border: 1px solid var(--hairline-strong); border-radius: 5px; background: var(--surface); font-size: 11.5px; line-height: 18px; color: var(--ink); }
 .tagMore { font-size: 11.5px; color: var(--quiet); }
 .colEmpty { font-size: 13px; line-height: 1.5; color: var(--quiet); border: 1px dashed var(--hairline-strong); border-radius: 10px; padding: 14px; }
@@ -154,3 +162,38 @@
 }
 .toggle { flex: none; }
 .toggle [role='radio'] { flex: 1 0 auto; white-space: nowrap; padding: 6px 14px; }
+
+/* Practice challenges on the line and the board (added 12 Dec 2026). The line's design is unchanged: a challenge is a
+   diamond (a 24 px square turned 45 degrees) on the main line, in the state colours with challenge meanings:
+   neutral = not started, dashed = best after not met yet (a suggestion, never a lock), cobalt = draft open, green = submitted. */
+.stageBox { position: relative; margin: 0 auto; }
+.zoomBar { position: absolute; top: 6px; right: 12px; z-index: 6; display: inline-flex; align-items: center; gap: 4px; padding: 3px; border: 1px solid var(--hairline-strong); border-radius: 8px; background: var(--surface); font-size: 12.5px; color: var(--graphite); }
+.zoomBtn { min-width: 28px; height: 26px; padding: 0 6px; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; line-height: 1; cursor: pointer; }
+.zoomBtn:hover:not(:disabled) { background: var(--sunken); color: var(--cobalt-text); }
+.zoomBtn:disabled { opacity: 0.4; cursor: default; }
+.zoomBtn:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 1px; }
+.zoomBtn[aria-pressed='true'] { background: var(--cobalt-wash); color: var(--cobalt-text); }
+.zoomFit { font-size: 12.5px; }
+.zoomPct { min-width: 38px; text-align: center; font-variant-numeric: tabular-nums; }
+.station.chDia { border-radius: 4px; border-width: 2px; transform: rotate(45deg); font-size: 10px; font-weight: 700; letter-spacing: -0.02em; }
+.station.chDia:hover { transform: translateY(-2px) rotate(45deg); }
+.chTxt { display: block; transform: rotate(-45deg); white-space: nowrap; line-height: 1; pointer-events: none; }
+.chLbl { overflow: hidden; text-overflow: ellipsis; }
+.chLbl.haltName { line-height: 14px; }
+.station.ch_new { border-color: color-mix(in srgb, var(--graphite) 55%, var(--surface)); }
+.station.ch_later { border-style: dashed; border-color: color-mix(in srgb, var(--graphite) 55%, var(--surface)); color: var(--graphite); background: color-mix(in srgb, var(--graphite) 6%, var(--surface)); }
+.station.ch_draft { border-color: var(--cobalt); background: var(--cobalt-wash); color: var(--cobalt-text); }
+.station.ch_submitted { border-color: var(--ok); background: var(--ok); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .station.chDia:hover { transform: rotate(45deg); } }
+.kChallenge { width: 17px; height: 17px; margin: 0 6px; border-radius: 3px; border: 2px solid color-mix(in srgb, var(--graphite) 55%, var(--surface)); background: var(--surface); transform: rotate(45deg); }
+.chSection { display: grid; gap: 10px; }
+.chCards { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.cdc_later { border-style: dashed; }
+.cdc_submitted { border-color: var(--ok); }
+.cdc_draft { border-color: var(--cobalt); }
+.tagLater { border-style: dashed; color: var(--graphite); }
+
+/* A branch station's "You are here" sits to the right of the station, so the pointer is on its left. Notes never wrap. */
+.here.hereSide { transform: translateX(-50%) translateY(0); }
+.here.hereSide::after { left: -1px; bottom: auto; top: 50%; transform: translate(-50%, -50%) rotate(45deg); }
+.stLblNote { white-space: nowrap; }

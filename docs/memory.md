@@ -93,12 +93,23 @@ Built by `node resume/build.mjs` from `src/content`; never edit the PDFs or the 
 
 ## How he works
 
-- Short, direct requests. "Push to main" means commit and publish; otherwise don't commit or push.
+- Short, direct requests.
+- **Delivery flow (11 Dec 2026):** deploys are slow, so work goes through `dev`:
+  1. A feature branch off `dev`.
+  2. A Sonnet 5.5 agent at medium effort implements it.
+  3. Local verification.
+  4. ChatGPT reviews the agent's report and the verification **before** any PR.
+  5. A PR into `dev` (no deploy), approved and merged by Claude.
+  6. Only a finished big feature goes `dev` → `main`, which deploys, then the live site is verified.
+
+  Never push straight to `main` or `dev`. See [roadmap-plans/](roadmap-plans/README.md) for the roadmap work in progress.
 - Check changes in the browser (desktop, phone, light and dark) before calling them done.
 - **Search (6 Dec 2026):** titles and descriptions live in `src/content/seo.js`, the areas of practice in `src/content/expertise.js`; `npm run build` prerenders every page and fails on SEO errors. Topics, never titles: he is an AI Product Analyst, and pages show evidence in AI product management, AI evaluation, AI agents and quality engineering. Never publish a timestamp with an offset. See `docs/seo/`.
 - Prefers action to questions, except for genuine taste decisions.
 - Keep the docs current: [decisions.md](decisions.md), [content/about-mahmood.md](content/about-mahmood.md) and the [site guide](design/site-guide.md).
 - **READMEs** (3 Dec 2026): open with a hero picture; pictures are real art (generated SVG or screenshots) with short labels, never Mermaid; How it works is always shown expanded, never folded. This repository's README pictures come from `src/content` (`node assets/readme/generate.mjs`); retake the hero (`node assets/readme/screens.mjs`) after a visible change to Home's first screen.
+
+- **/roadmap practice tiers (11 Dec 2026):** the v1.4.0 practice layer (mini-projects M1 and M3, six self-study challenges) is built on `dev` behind the release switch (`practice.json` `"live": false`); Task 14 verifies and activates it. Plans, status and the open follow-ups are in `docs/roadmap-plans/`. The site displays what a pasted simulator report states and verifies nothing.
 
 ## Open items
 

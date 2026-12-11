@@ -86,6 +86,16 @@ export function Chip({ idx, progress, id, onOpen, stateOf, label }) {
   );
 }
 
+// A practice challenge as a chip (a "Practise" list on a competency page). Only an id and a title: no brief or reference.
+export function ChallengeChip({ challenge, onOpen }) {
+  return (
+    <button type="button" className={s.chip} onClick={() => onOpen('h', challenge.id)}>
+      <span className={s.chipId}>{challenge.id}</span>
+      <span>{challenge.title}</span>
+    </button>
+  );
+}
+
 export function Bar({ value, label, segments }) {
   return (
     <div className={s.bar} role="img" aria-label={label}>

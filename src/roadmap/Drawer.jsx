@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { CloseIcon } from '../components/Icons';
+import ChallengeDetail from './ChallengeDetail';
 import CompetencyDetail from './CompetencyDetail';
 import ProjectDetail from './ProjectDetail';
 import ResourceDetail from './ResourceDetail';
@@ -79,6 +80,7 @@ export default function Drawer({ ctx, open, onClose, docked, back }) {
       {open.kind === 'p' && <ProjectDetail ctx={ctx} id={open.id} back={back} expanded={full} />}
       {open.kind === 'r' && <ResourceDetail ctx={ctx} id={open.id} back={back} />}
       {open.kind === 't' && <TopicDetail ctx={ctx} id={open.id} back={back} />}
+      {open.kind === 'h' && <ChallengeDetail ctx={ctx} id={open.id} back={back} />}
     </div>
   );
   if (docked) return body;
