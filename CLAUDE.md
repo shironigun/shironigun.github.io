@@ -38,7 +38,7 @@ npm run build    # dist/, plus dist/404.html for GitHub Pages
 node resume/build.mjs   # the Jake's-template resume (.tex, compiled to the main PDF with Tectonic) and the dark PDF, from src/content
 ```
 
-The **Deploy to GitHub Pages** workflow runs on every push to `main`, which happens only by merging a `dev` → `main` PR. **PR checks** run the full build on every PR into `dev` or `main`. With several `gh` accounts on the machine, push branches as `shironigun`:
+The **Deploy to GitHub Pages** workflow runs on every push to `main`. The normal production release is merging a finished `dev` → `main` PR. The workflow can also be run by hand (`workflow_dispatch`); don't use that for routine releases. **PR checks** run the full build on every PR into `dev` or `main`. With several `gh` accounts on the machine, push branches as `shironigun`:
 
 ```bash
 GH_TOKEN="$(gh auth token --user shironigun)" git -c credential.helper= -c "credential.helper=!gh auth git-credential" push origin HEAD:<branch>
