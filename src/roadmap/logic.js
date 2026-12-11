@@ -1,6 +1,8 @@
 // Pure functions over the curriculum and the learner's progress. No React, no storage:
 // everything here is easy to test and to reason about.
 
+import { MAX_ATTEMPTS, canonical, entryKey, mutOf, reviewPart } from './challengeMerge';
+
 export const STATUS_ORDER = ['not-started', 'in-progress', 'resources-done', 'exercise-done', 'demonstrated', 'validated'];
 export const rank = (status) => Math.max(0, STATUS_ORDER.indexOf(status));
 
@@ -57,7 +59,11 @@ export function indexCurriculum(cur) {
     };
     walk(tree, 1, null, c.learn.filter((l) => l.tier === 'core').map((l) => ({ id: l.res, s: l.use })));
   }
-  return { ...cur, byId, resById, projById, dependents, usedBy, projectsOf, topicById, resTopics };
+  // Practice challenges (empty while the practice content is switched off) and the five major projects.
+  const challenges = cur.challenges || [];
+  const chById = new Map(challenges.map((c) => [c.id, c]));
+  const majors = cur.projects.filter((p) => p.kind !== 'mini');
+  return { ...cur, challenges, byId, resById, projById, chById, majors, dependents, usedBy, projectsOf, topicById, resTopics };
 }
 
 export const statusOf = (progress, id) => progress.comps[id]?.status || 'not-started';
@@ -122,11 +128,18 @@ export function lockReason(idx, progress, id) {
   return `Locked until ${missing.join(', ')} ${missing.length === 1 ? 'is' : 'are'} done, with ${missing.length === 1 ? 'its' : 'their'} own prerequisites. You can still read ahead and draft your evidence.`;
 }
 export const projectLockReason = (idx, progress, id) => lockReason(idx, progress, id);
+// Why a project edit is refused, if it is: the kit is not ready, or prerequisites are missing.
+export const projectWriteReason = (idx, progress, id) => (kitReady(idx.projById.get(id) || {}) ? lockReason(idx, progress, id) : KIT_NOT_READY);
 
 // Write-side rule for projects, applied by every project edit: while the project is locked, an edit may not add
 // a deliverable tick or raise the status to delivered or validated. What was already stored stays as it was.
 // `before` is the entry before the edit, `next` the edited entry (mutated in place).
 export function guardProjectWrite(idx, progress, id, before, next) {
+  // A mini-project whose simulator kit is not published cannot be started: no new tick, no rise in status.
+  if (!kitReady(idx.projById.get(id) || {})) {
+    for (const k of Object.keys(next.deliverables || {})) if (!before.deliverables?.[k]) delete next.deliverables[k];
+    if (PROJECT_STATUSES.indexOf(next.status) > PROJECT_STATUSES.indexOf(before.status)) next.status = before.status;
+  }
   if (!isLocked(idx, progress, id)) return next;
   for (const k of Object.keys(next.deliverables || {})) if (!before.deliverables?.[k]) delete next.deliverables[k];
   const order = (s) => PROJECT_STATUSES.indexOf(s);
@@ -138,7 +151,8 @@ export function guardProjectWrite(idx, progress, id, before, next) {
 // curriculum order, that does not count yet and can be started now; if none can, the first that does not count yet
 // (a held project stays next until its prerequisites are done). Null once every project counts.
 export function nextProject(idx, progress) {
-  const open = idx.projects.filter((p) => !satisfied(idx, progress, p.id));
+  // Majors only (D4): a mini-project is never "the next project".
+  const open = idx.projects.filter((p) => p.kind !== 'mini' && !satisfied(idx, progress, p.id));
   if (!open.length) return null;
   const ready = open.find((p) => !isLocked(idx, progress, p.id));
   return ready ? { id: ready.id, ready: true } : { id: open[0].id, ready: false };
@@ -235,6 +249,7 @@ export function enforceWrite(idx, before, next) {
     }
     if (!changed) break; // repeat so a rise refused here also holds back anything that relied on it
   }
+  guardChallenges(before, next, refused);
   return [...refused];
 }
 
@@ -489,4 +504,219 @@ export function demonstratedHistory(progress, weeks = 12, now = new Date()) {
     out.push({ week: new Date(end.getTime() - 7 * 86400000).toISOString().slice(0, 10), count: dates.filter((d) => !d || d < end).length });
   }
   return out;
+}
+
+// ─── Practice challenges (Plan A, Task 6) ───
+// Attempts live in progress.challenges[id].attempts. These functions change the progress they are given (the draft copy
+// inside store.update), exactly as the screens do, and return what happened. None of them touches isLocked or satisfied:
+// challenges never gate anything. Practice is honour system; the label says so wherever a challenge appears.
+export const attemptsOf = (progress, id) => progress.challenges?.[id]?.attempts || [];
+export const challengeById = (idx, id) => idx.chById?.get(id) || null;
+export const challengesAfter = (idx, id) => (idx.challenges || []).filter((c) => c.bestAfter.includes(id));
+const iso = (now) => new Date(now ?? Date.now()).toISOString();
+const byStart = (a, b) => (Date.parse(a.startedAt) - Date.parse(b.startedAt)) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+const put = (progress, cid, attempt) => {
+  progress.challenges ||= {};
+  const list = (progress.challenges[cid] ||= { attempts: [] }).attempts;
+  list.push(attempt);
+  list.sort(byStart);
+};
+const findAttempt = (progress, cid, attemptId) => attemptsOf(progress, cid).find((a) => a.id === attemptId);
+
+// 'draft' while one is open (even after an earlier submission), else 'submitted' once any attempt was submitted.
+export function challengeState(progress, id) {
+  const list = attemptsOf(progress, id);
+  if (list.some((a) => !a.submittedAt)) return 'draft';
+  return list.length ? 'submitted' : 'new';
+}
+
+// The reference answers are shown only after an attempt at that same challenge was submitted.
+export const canRevealReference = (progress, id) => attemptsOf(progress, id).some((a) => Boolean(a.submittedAt));
+
+// A questions file for the qa10 format: { "questions": [10 non-empty strings] }, as an object or JSON text.
+export function parseQuestionsFile(raw) {
+  let v = raw;
+  if (typeof raw === 'string') { try { v = JSON.parse(raw); } catch { return null; } }
+  const q = v?.questions;
+  if (!Array.isArray(q) || q.length !== 10 || !q.every((x) => typeof x === 'string' && x.trim() && x.length <= 2000)) return null;
+  return q.map((x) => x.trim());
+}
+
+const newAttemptId = (at) => `a${Date.parse(at).toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+
+// Start, or resume the open draft (one draft per challenge). 10 attempts per challenge, drafts included.
+// opts.questions is the loaded questions file, needed by qa10 challenges.
+export function startAttempt(progress, ch, now, opts = {}) {
+  const list = attemptsOf(progress, ch.id);
+  const open = list.find((a) => !a.submittedAt);
+  if (open) return { attemptId: open.id };
+  if (list.length >= MAX_ATTEMPTS) return { refused: 'limit' };
+  let questions = null;
+  if (ch.format === 'qa10') {
+    questions = parseQuestionsFile(opts.questions);
+    if (!questions) return { refused: 'questions-missing' };
+  }
+  const at = iso(now);
+  const attempt = { id: newAttemptId(at), startedAt: at, editedAt: at, submittedAt: null, scores: {}, afterReveal: list.some((a) => a.submittedAt) };
+  if (questions) Object.assign(attempt, { questions, qa: [], review: [] }); else attempt.answer = '';
+  put(progress, ch.id, attempt);
+  return { attemptId: attempt.id };
+}
+
+// Text format: save the draft answer.
+export function setAnswer(progress, ch, attemptId, text, now) {
+  const a = findAttempt(progress, ch.id, attemptId);
+  if (!a || a.submittedAt || ch.format === 'qa10') return { refused: 'not-editable' };
+  a.answer = String(text).slice(0, 20000);
+  a.editedAt = iso(now);
+  return { ok: true };
+}
+
+// qa10: record the answer to the current question and lock it. The next question is revealed only after this.
+export function answerNext(progress, ch, attemptId, text, now) {
+  const a = findAttempt(progress, ch.id, attemptId);
+  if (!a || a.submittedAt || !Array.isArray(a.questions)) return { refused: 'not-open' };
+  if (a.qa.length >= a.questions.length) return { refused: 'all-answered' };
+  const at = iso(now);
+  const index = a.qa.length;
+  a.qa.push({ index, answer: String(text).slice(0, 20000), answeredAt: at });
+  a.editedAt = at;
+  return { index };
+}
+
+// qa10: the one question to show now, or null once all are answered. Later questions are never returned.
+export function currentQuestion(progress, ch, attemptId) {
+  const a = findAttempt(progress, ch.id, attemptId);
+  if (!a || a.submittedAt || !Array.isArray(a.questions) || a.qa.length >= a.questions.length) return null;
+  return { index: a.qa.length, text: a.questions[a.qa.length], total: a.questions.length };
+}
+
+// Overtime is computed, never stored.
+export const isOvertime = (attempt, ch) => Boolean(attempt.submittedAt) && Date.parse(attempt.submittedAt) - Date.parse(attempt.startedAt) > ch.minutes * 60000;
+// What the screen asks the learner to confirm before submitting (the confirmation itself is UI-only).
+export const isIncomplete = (attempt) => (Array.isArray(attempt.questions) ? attempt.qa.length < 10 : !String(attempt.answer || '').trim());
+
+// Submission is always allowed, overtime or incomplete; what was written is recorded exactly.
+export function submitAttempt(progress, ch, attemptId, now) {
+  const a = findAttempt(progress, ch.id, attemptId);
+  if (!a) return { refused: 'not-found' };
+  if (a.submittedAt) return { refused: 'already-submitted' };
+  const at = iso(now);
+  a.submittedAt = at;
+  a.editedAt = at;
+  return { submitted: true, overtime: isOvertime(a, ch), incomplete: isIncomplete(a) };
+}
+
+// Self-scoring and review notes, after submission only. Each edit sets scoredAt (enforceWrite also guarantees it).
+export function setScores(progress, ch, attemptId, patch, now) {
+  const a = findAttempt(progress, ch.id, attemptId);
+  if (!a || !a.submittedAt) return { refused: 'not-submitted' };
+  if (patch.scores) a.scores = { ...patch.scores };
+  if (patch.review) a.review = patch.review.map((r) => ({ ...r }));
+  a.scoredAt = iso(now);
+  return { ok: true };
+}
+
+// Bring back what a conflict or the ten-attempt limit archived. The archive entry is never removed or edited.
+// Returns { attemptId } (also when it was already restored), or { refused }.
+export function restoreConflict(progress, key, now) {
+  const arch = (progress.archived ||= {});
+  const conflicts = (arch.challengeConflicts ||= []);
+  const overflow = (arch.challengeOverflow ||= []);
+  const entry = conflicts.find((e) => e.key === key);
+  const over = entry ? null : overflow.find((e) => e.key === key);
+  const e = entry || over;
+  if (!e) return { refused: 'not-found' };
+  const cid = e.challengeId;
+  const at = iso(now);
+  const list = attemptsOf(progress, cid);
+  if (over) { // overflow: back with its original id, if there is room
+    if (list.some((a) => a.id === e.attempt.id)) return { attemptId: e.attempt.id };
+    if (list.length >= MAX_ATTEMPTS) return { refused: 'limit' };
+    put(progress, cid, structuredClone(e.attempt));
+    return { attemptId: e.attempt.id };
+  }
+  if (e.kind === 'review') { // swap the scores and notes in; the ones replaced are archived first
+    const target = list.find((a) => a.id === e.attempt.id);
+    if (!target || !target.submittedAt) return { refused: 'attempt-missing' };
+    if (canonical([target.scores, target.review]) === canonical([e.attempt.scores, e.attempt.review])) return { attemptId: target.id };
+    const current = reviewPart(target);
+    const k = entryKey(cid, 'review', current);
+    if (!conflicts.some((x) => x.key === k)) { conflicts.push({ key: k, challengeId: cid, kind: 'review', archivedAt: at, attempt: current }); conflicts.sort((a, b) => (a.key < b.key ? -1 : 1)); }
+    target.scores = structuredClone(e.attempt.scores);
+    if (e.attempt.review) target.review = structuredClone(e.attempt.review); else delete target.review;
+    target.scoredAt = at;
+    return { attemptId: target.id };
+  }
+  const id = `r-${e.key.slice(0, 12)}`;
+  if (list.some((a) => a.id === id)) return { attemptId: id };
+  if (list.length >= MAX_ATTEMPTS) return { refused: 'limit' };
+  if (e.kind === 'draft') {
+    if (list.some((a) => !a.submittedAt)) return { refused: 'draft-open' };
+    put(progress, cid, { ...structuredClone(e.attempt), id, editedAt: at, submittedAt: null });
+  } else {
+    put(progress, cid, { ...structuredClone(e.attempt), id });
+  }
+  return { attemptId: id };
+}
+
+// The challenge to offer next on the Overview: a draft in progress first, then the first one (in curriculum order) that
+// is not submitted yet and whose "best after" competencies and projects are all satisfied; if none is ready, the first
+// not yet submitted (ready: false, like nextProject). Null when there are no challenges or all are submitted.
+export function nextChallenge(idx, progress) {
+  const open = (idx.challenges || []).filter((c) => challengeState(progress, c.id) !== 'submitted');
+  if (!open.length) return null;
+  const draft = open.find((c) => challengeState(progress, c.id) === 'draft');
+  const ready = (c) => c.bestAfter.every((id) => satisfied(idx, progress, id));
+  const pick = draft || open.find(ready);
+  const c = pick || open[0];
+  return { id: c.id, challenge: c, state: challengeState(progress, c.id), ready: Boolean(draft) || ready(c) };
+}
+
+// The write rule for challenges, applied to every write (inside enforceWrite). Pins what must never change: an attempt's
+// start and afterReveal flag, the questions once loaded, every locked qa answer, and, once submitted, the whole of
+// answer, qa, questions and submittedAt. Scores and notes are for after submission; each edit sets scoredAt.
+// Attempts cannot be removed by a write. Corrections are made in place; the challenge ids touched are reported.
+function guardChallenges(before, next, refused) {
+  for (const [cid, bc] of Object.entries(before.challenges || {})) {
+    next.challenges ||= {};
+    const nl = (next.challenges[cid] ||= { attempts: [] });
+    if (!Array.isArray(nl.attempts)) nl.attempts = [];
+    for (const b of bc.attempts || []) {
+      const n = nl.attempts.find((x) => x?.id === b.id);
+      if (!n) { nl.attempts.push(structuredClone(b)); nl.attempts.sort(byStart); refused.add(cid); continue; }
+      const pinned = () => canonical([n.startedAt, n.afterReveal, n.questions, n.qa?.slice(0, b.qa?.length ?? 0), b.submittedAt ? [n.submittedAt, n.answer, n.qa] : null, b.submittedAt ? null : [n.scores, n.review, n.scoredAt]]);
+      const was = pinned();
+      const mirror = (k) => { if (b[k] === undefined) delete n[k]; else n[k] = structuredClone(b[k]); };
+      mirror('startedAt'); mirror('afterReveal');
+      if (b.questions !== undefined) mirror('questions');
+      if (b.qa !== undefined) n.qa = [...structuredClone(b.qa), ...(Array.isArray(n.qa) ? n.qa.slice(b.qa.length) : [])];
+      if (b.submittedAt) { mirror('submittedAt'); mirror('answer'); if (b.qa !== undefined) mirror('qa'); } else { mirror('scores'); mirror('review'); mirror('scoredAt'); }
+      if (pinned() !== was) refused.add(cid);
+      if (b.submittedAt && canonical(mutOf(n)) !== canonical(mutOf(b)) && !(Date.parse(n.scoredAt) > Date.parse(b.scoredAt || 0))) n.scoredAt = new Date().toISOString();
+    }
+  }
+}
+
+// The challenge label, verbatim, wherever a challenge appears (Plan A, global constraints).
+export const CHALLENGE_LABEL = "Self-study, honour system. The reference answers are in this site's public source. The app shows them only after you submit, but it does not protect them.";
+
+// What the Overview's "Practice challenge" card shows, and nothing more: title, type, minutes, what it is best after,
+// the label. It is built field by field, so no brief, rubric, materials or reference can reach the card. Null when there
+// is no challenge to offer (including while the practice content is switched off).
+export function challengeCard(idx, progress) {
+  const next = nextChallenge(idx, progress);
+  if (!next) return null;
+  const c = next.challenge;
+  const name = (id) => idx.byId.get(id)?.title || idx.projById.get(id)?.name || id;
+  return {
+    id: c.id,
+    title: c.title,
+    type: c.type,
+    minutes: c.minutes,
+    bestAfter: c.bestAfter.map((id) => ({ id, title: name(id) })),
+    state: next.state,
+    ready: next.ready,
+    label: CHALLENGE_LABEL,
+  };
 }

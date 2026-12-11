@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTheme } from '../lib/theme';
 import { SunIcon, MoonIcon } from '../components/Icons';
 import { backupState, pillarProgress } from './logic';
-import { applyBackup, exportProgress, readBackup, resetProgress, showToast } from './store';
+import { SIZE_WARN_BYTES, applyBackup, exportProgress, readBackup, resetProgress, showToast, storedSize } from './store';
 import { useConfirm } from './controls';
 import { setConflictResolver, useSync } from './sync';
 import SyncDialog, { SYNC_TEXT } from './SyncDialog';
@@ -83,6 +83,7 @@ export default function Toolbar({ ctx, views, view, onView, onSearch, onHelp }) 
           Backup from {when}: {s.items} competencies touched, {s.sessions} sessions.
           <br />Demonstrated: {s.recorded} recorded, {s.counting} counting now{s.waiting ? `; ${s.waiting} done, waiting on prerequisites` : ''}.
           {s.projectsRecorded > 0 && <><br />Projects delivered: {s.projectsRecorded} recorded, {s.projectsCounting} counting now{s.projectsWaiting ? `; ${s.projectsWaiting} waiting on prerequisites` : ''}.</>}
+          {s.challengeNotes.length > 0 && <><br />Practice challenges: {s.challengeNotes.join('; ')}.</>}
           {s.notes.length > 0 && <><br />Not restored as they were: {s.notes.join('; ')}.</>}
           <br />It replaces what is saved in this browser now. You can undo straight after.
         </>
@@ -136,8 +137,9 @@ export default function Toolbar({ ctx, views, view, onView, onSearch, onHelp }) 
           {menu && (
             <div className={v.menu} role="menu" id="backup-menu" aria-label="Backup" ref={menuRef} onKeyDown={onMenuKey}>
               <p className={v.menuNote}>{syncOn ? 'Synced to a secret gist on GitHub. A file backup is still yours to keep.' : `Progress is saved only in this browser. ${backup.changed ? 'You have changes since your last backup.' : ''}`}</p>
+              <p className={v.menuNote}>{(() => { const b = storedSize(); return `Stored here: about ${b < 1048576 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1048576).toFixed(1)} MB`}.${b >= SIZE_WARN_BYTES ? ' This browser limits storage to about 5 MB: export a backup soon. Nothing is ever removed automatically.' : ''}`; })()}</p>
               <button type="button" role="menuitem" tabIndex={-1} onClick={() => { closeMenu(); setSyncOpen(true); }}>{syncOn ? 'Sync settings…' : 'Sync with GitHub…'}</button>
-              <button type="button" role="menuitem" tabIndex={-1} onClick={() => { exportProgress(); closeMenu(); showToast('Backup exported.'); }}>Export backup</button>
+              <button type="button" role="menuitem" tabIndex={-1} onClick={() => { exportProgress(); closeMenu(); }}>Export backup</button>
               <button type="button" role="menuitem" tabIndex={-1} onClick={() => { closeMenu(); fileRef.current?.click(); }}>Restore from backup…</button>
               <button type="button" role="menuitem" tabIndex={-1} className={v.danger} onClick={async () => { closeMenu(); if (await confirm({ title: 'Clear all progress?', body: 'Everything saved in this browser will be removed. You can undo straight after, but export a backup first if you might need it later.', action: 'Clear progress', danger: true })) { resetProgress(); showToast('Progress cleared.', true); } }}>Clear all progress</button>
             </div>

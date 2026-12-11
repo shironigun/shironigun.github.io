@@ -21,7 +21,7 @@ These are the working plans for the roadmap's practice layer: mini-projects, pra
 | 0–4: P1–P5 guard, hour measures, practice merge, validation, content | **Done:** merged to `main` (PR #16) and deployed. The practice content sits behind the **release switch** (`practice.json` `"live": false`), so learners see 2,195 h and no mini-projects or challenges |
 | 5–8: saved progress schema 3, challenge lifecycle, write rules, Map and Overview | **In progress** on branch `roadmap-practice-tiers-5-8` (from `dev`) |
 | 9: transit line and board | Not started. **Hard stop:** screenshot approval by him before going on |
-| 10: mini-project detail | Not started. **Owns activation:** set `"live": true` in the same change that ships these screens, never earlier |
+| 10: mini-project detail | Not started. **Owns activation:** set `"live": true` in the same change that ships these screens, never earlier. **Gate:** a reset tombstone (Clear all progress then sync must not bring attempts back; tests in `scripts/roadmap-reset-tombstone.test.mjs`, enforced by RS-6) must exist first |
 | 11–14: challenge detail, materials, version and docs, release verification | Not started. Task 12 also delivers PV-7, PV-8 and PV-11 |
 
 **Plan B prerequisites still open:**

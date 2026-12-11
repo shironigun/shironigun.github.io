@@ -14,6 +14,7 @@ import LadderView from './LadderView';
 import Drawer, { ToastHost } from './Drawer';
 import SearchPalette from './SearchPalette';
 import Onboarding from './Onboarding';
+import DurabilityBanner from './DurabilityBanner';
 import { ConfirmProvider } from './controls';
 import v from './Views.module.css';
 
@@ -138,6 +139,7 @@ export default function RoadmapRoute() {
       <div className={`${v.app} ${canvas ? v.appCanvas : ''}`}>
         <a href="#roadmap-main" className="skip-link">Skip to the content</a>
         <Toolbar ctx={ctx} views={VIEWS} view={loc.view} onView={(x) => go({ view: x }, false)} onSearch={() => setSearch(true)} onHelp={() => setHelp(true)} />
+        <DurabilityBanner />
         <div className={`${v.body} ${docked ? v.bodyDocked : ''}`} style={{ '--inspector': `${INSPECTOR}px` }}>
           <main id="roadmap-main" tabIndex={-1} className={canvas ? v.mainCanvas : v.main}>
             {loc.view === 'today' && <TodayView ctx={ctx} />}

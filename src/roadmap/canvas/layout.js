@@ -166,7 +166,7 @@ export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narro
 
   for (const ph of idx.phases) {
     const inPhase = comps.filter((c) => c.phase === ph.id);
-    const projects = only ? [] : idx.projects.filter((p) => p.phase === ph.id && (path === 'all' ? !pillars.length : p.competencies.some((x) => idx.byId.get(x)?.pillar === path)));
+    const projects = only ? [] : idx.majors.filter((p) => p.phase === ph.id && (path === 'all' ? !pillars.length : p.competencies.some((x) => idx.byId.get(x)?.pillar === path)));
     if (!inPhase.length && !projects.length) continue;
     const top = y;
     const msH = milestoneHeight(ph, W.milestone);
