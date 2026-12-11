@@ -101,16 +101,59 @@ test('PS-1d sanitizeChallenges and mergeChallengeState drop the dangerous challe
   assert.deepEqual(Object.keys(merged.challenges), ['CH1']);
 });
 
-test('PS-2a guardProjectWrite with dangerous deliverable keys does not pollute and removes them', () => {
-  const before = { status: 'not-started', deliverables: {} };
-  for (const locked of [true, false]) {
-    const progress = { comps: {}, projects: {}, challenges: {} };
-    const next = { status: 'not-started', deliverables: { ...evilObj(true), d1: true } };
-    const id = locked ? projId : cur.projects.find((p) => p.kind !== 'mini')?.id || projId;
-    L.guardProjectWrite(idx, progress, id, before, next);
-    clean();
-    assert.ok(!hasBad(next.deliverables), 'dangerous keys are removed');
-  }
+// A project with a given prerequisite list, in a copy of the curriculum (the shared one is never touched).
+const indexWith = (id, patch) => {
+  const c = structuredClone(cur);
+  Object.assign(c.projects.find((p) => p.id === id), patch);
+  return L.indexCurriculum(c);
+};
+const hostileWrite = (before, status) => ({ status, deliverables: { ...evilObj(true), d1: true, d2: true } });
+
+test('PS-2a1 guardProjectWrite, project genuinely locked: keeps existing ticks, adds none, strips dangerous keys', () => {
+  const id = 'P1';
+  const progress = { comps: {}, projects: {}, challenges: {} };
+  assert.ok(L.kitReady(idx.projById.get(id)), 'precondition: kit ready, so only the lock branch applies');
+  assert.equal(L.isLocked(idx, progress, id), true, 'precondition: locked');
+  const before = { status: 'in-progress', deliverables: { d1: true } };
+  const next = hostileWrite(before, 'delivered');
+  assert.ok(hasBad(next.deliverables), 'precondition: hostile keys are own keys');
+  L.guardProjectWrite(idx, progress, id, before, next);
+  clean();
+  assert.ok(!hasBad(next.deliverables), 'dangerous keys are absent');
+  assert.deepEqual(Object.keys(next.deliverables), ['d1'], 'existing tick kept, the new tick refused');
+  assert.equal(next.status, 'in-progress', 'status cannot rise to delivered while locked');
+});
+
+test('PS-2a2 guardProjectWrite, project genuinely unlocked: keeps the new tick, strips dangerous keys', () => {
+  const id = 'P1';
+  const open = indexWith(id, { prereqs: [] });
+  const progress = { comps: {}, projects: {}, challenges: {} };
+  assert.ok(L.kitReady(open.projById.get(id)));
+  assert.equal(L.isLocked(open, progress, id), false, 'precondition: unlocked');
+  const before = { status: 'in-progress', deliverables: { d1: true } };
+  const next = hostileWrite(before, 'delivered');
+  assert.ok(hasBad(next.deliverables));
+  L.guardProjectWrite(open, progress, id, before, next);
+  clean();
+  assert.ok(!hasBad(next.deliverables), 'dangerous keys are absent');
+  assert.deepEqual(Object.keys(next.deliverables).sort(), ['d1', 'd2'], 'new tick kept');
+  assert.equal(next.status, 'delivered');
+});
+
+test('PS-2a3 guardProjectWrite, kit not ready (M3, empty kitUrl): no new ticks, no rise in status, dangerous keys stripped', () => {
+  const id = 'M3';
+  const m3 = idx.projById.get(id);
+  assert.equal(L.kitReady(m3), false, 'precondition: the kit is not ready');
+  assert.ok(!m3.kitUrl);
+  const progress = { comps: {}, projects: {}, challenges: {} };
+  const before = { status: 'not-started', deliverables: { d1: true } };
+  const next = hostileWrite(before, 'delivered');
+  assert.ok(hasBad(next.deliverables));
+  L.guardProjectWrite(idx, progress, id, before, next);
+  clean();
+  assert.ok(!hasBad(next.deliverables), 'dangerous keys are absent');
+  assert.deepEqual(Object.keys(next.deliverables), ['d1']);
+  assert.equal(next.status, 'not-started');
 });
 
 test('PS-2b enforceWrite with dangerous keys everywhere does not pollute', () => {

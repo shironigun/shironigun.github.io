@@ -136,6 +136,8 @@ export const projectWriteReason = (idx, progress, id) => (kitReady(idx.projById.
 // a deliverable tick or raise the status to delivered or validated. What was already stored stays as it was.
 // `before` is the entry before the edit, `next` the edited entry (mutated in place).
 export function guardProjectWrite(idx, progress, id, before, next) {
+  // Whatever the lock state, a dangerous key never stays in the deliverables map.
+  for (const k of Object.keys(next.deliverables || {})) if (!isSafeKey(k)) delete next.deliverables[k];
   // A mini-project whose simulator kit is not published cannot be started: no new tick, no rise in status.
   if (!kitReady(idx.projById.get(id) || {})) {
     for (const k of Object.keys(next.deliverables || {})) {
