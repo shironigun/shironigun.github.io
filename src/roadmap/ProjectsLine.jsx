@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { dailyHistory, projectDependencies, challengeNote, challengePreview, challengeStatus } from './logic';
 import { Chip } from './ui';
-import { layout, haltCaptionBoxes, challengeCaptionBoxes, Y, ST, HALT, DIA, ZOOM, fitZoom, restoreZoom, stepZoom } from './projectsLayout';
+import { layout, hereTop, hereCentre, labelWidth, haltCaptionBoxes, challengeCaptionBoxes, Y, ST, HALT, DIA, ZOOM, fitZoom, restoreZoom, stepZoom } from './projectsLayout';
 import { update } from './store';
 import s from './Projects.module.css';
 
@@ -201,7 +201,7 @@ function Track({ ctx, items, selectedProject, selectedChallenge }) {
           const p = L.at[v.id];
           return (
             <div key={v.id}>
-              {v.isNext && <span className={`${s.here} ${v.state === 'held' ? s.hereHeld : ''}`} style={{ left: p.x, top: p.y - ST.h / 2 - 34 }}>You are here</span>}
+              {v.isNext && <span className={`${s.here} ${p.branch ? s.hereSide : ''} ${v.state === 'held' ? s.hereHeld : ''}`} style={{ left: hereCentre(p), top: hereTop(p) }}>You are here</span>}
               <button type="button" data-station={v.id} className={`${s.station} ${s[`st_${v.state}`]} ${v.isNext ? s.isNext : ''} ${selectedProject === v.id ? s.isSelected : ''}`}
                 style={{ left: p.x - ST.w / 2, top: p.y - ST.h / 2, width: ST.w, height: ST.h }}
                 onClick={() => openItem('p', v.id)} onKeyDown={(e) => onKey(e, v.id)} onMouseEnter={() => setHover(v.id)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(v.id)} onBlur={() => setHover(null)}
@@ -209,9 +209,10 @@ function Track({ ctx, items, selectedProject, selectedChallenge }) {
                 aria-label={`${v.id} ${v.project.name}, phase ${v.phase}. ${stateLabel(v)}.${v.isNext ? ' You are here.' : ''} Open details.`}>
                 {v.id}
               </button>
-              <span className={s.stLbl} style={{ left: p.x, top: p.y + ST.h / 2 + 10 }} onClick={() => openItem('p', v.id)} onMouseEnter={() => setHover(v.id)} onMouseLeave={() => setHover(null)}>
+              <span className={s.stLbl} style={{ left: p.x, top: p.y + ST.h / 2 + 10, width: labelWidth(p) }} onClick={() => openItem('p', v.id)} onMouseEnter={() => setHover(v.id)} onMouseLeave={() => setHover(null)}>
                 <span className={s.stLblName}>{it.short}</span>
-                <span className={s.stLblNote}>{stationNote(v)}{p.branch ? ` · branch from ${deps.filter((d) => d.to === v.id).map((d) => d.from).join(', ')}` : ''}</span>
+                <span className={s.stLblNote}>{stationNote(v)}</span>
+                {p.branch && <span className={s.stLblNote}>branch from {deps.filter((d) => d.to === v.id).map((d) => d.from).join(', ')}</span>}
               </span>
             </div>
           );

@@ -192,3 +192,8 @@
 .cdc_submitted { border-color: var(--ok); }
 .cdc_draft { border-color: var(--cobalt); }
 .tagLater { border-style: dashed; color: var(--graphite); }
+
+/* A branch station's "You are here" sits to the right of the station, so the pointer is on its left. Notes never wrap. */
+.here.hereSide { transform: translateX(-50%) translateY(0); }
+.here.hereSide::after { left: -1px; bottom: auto; top: 50%; transform: translate(-50%, -50%) rotate(45deg); }
+.stLblNote { white-space: nowrap; }

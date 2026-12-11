@@ -124,11 +124,23 @@ export const challengeCaptionBoxes = (c) => markerBoxes(c, MARK.challenge);
 export const haltBox = (h) => ({ x0: h.x - HALT / 2, x1: h.x + HALT / 2, y0: h.y - HALT / 2, y1: h.y + HALT / 2 });
 export const challengeBox = (c) => ({ x0: c.x - MARK.challenge.half, x1: c.x + MARK.challenge.half, y0: c.y - MARK.challenge.half, y1: c.y + MARK.challenge.half });
 export const stationBox = (p) => ({ x0: p.x - ST.w / 2, x1: p.x + ST.w / 2, y0: p.y - ST.h / 2, y1: p.y + ST.h / 2 });
-export const stationLabelBox = (p) => ({ x0: p.x - 90, x1: p.x + 90, y0: p.y + ST.h / 2 + 10, y1: p.y + ST.h / 2 + 50 });
+// A station's label, measured from the CSS: the name is 23 px tall, the notes 20 px a line with 2 px between lines.
+// Notes never wrap. A main-line station has one note line; a branch station has two (its state, then "branch from P2")
+// and a wider box, so the whole text always fits and the box is its real height.
+export const LABEL = { name: 23, line: 20, gap: 2, w: 180, branchW: 230 };
+export const labelWidth = (p) => (p.branch ? LABEL.branchW : LABEL.w);
+export const stationLabelBox = (p) => {
+  const y0 = p.y + ST.h / 2 + 10;
+  return { x0: p.x - labelWidth(p) / 2, x1: p.x + labelWidth(p) / 2, y0, y1: y0 + LABEL.name + (p.branch ? 2 : 1) * (LABEL.gap + LABEL.line) };
+};
 export const phaseLabelBox = (stop) => ({ x0: stop.x - 32, x1: stop.x + 32, y0: Y - 52, y1: Y - 34 });
 export const noProjectBox = (stop) => ({ x0: stop.x - 38, x1: stop.x + 38, y0: Y + 28, y1: Y + 48 });
 export const stopBox = (stop) => ({ x0: stop.x - 15, x1: stop.x + 15, y0: Y - 15, y1: Y + 15 });
-export const hereBox = (p) => ({ x0: p.x - 55, x1: p.x + 55, y0: p.y - ST.h / 2 - 34, y1: p.y - ST.h / 2 - 9 });
+// "You are here": above a main-line station. A branch station sits right under P3's label, and its own label needs
+// two lines, so its bubble goes to the right of the station on the branch row (the pointer turns left).
+export const hereCentre = (p) => (p.branch ? p.x + ST.w / 2 + 14 + 55 : p.x);
+export const hereTop = (p) => (p.branch ? p.y - 12.5 : p.y - ST.h / 2 - 34);
+export const hereBox = (p) => ({ x0: hereCentre(p) - 55, x1: hereCentre(p) + 55, y0: hereTop(p), y1: hereTop(p) + 25 });
 
 // Points along a branch track (the leave curve, the flat run, the rejoin curve), as tiny boxes, for overlap checks.
 export function branchBoxes(b, n = 24) {

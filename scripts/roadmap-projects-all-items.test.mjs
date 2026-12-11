@@ -110,9 +110,7 @@ test('TL-04 the track, the phase stops, the halts, "You are here" and the key ar
 function boxes(m) {
   const o = m.out;
   const out = [];
-  // The "You are here" bubble is checked for main-line stations. A branch station's bubble would sit on the main
-  // station's label above it; that is how the line was before this change (P4 is the only branch), so it is not asserted.
-  for (const [id, p] of Object.entries(o.at)) out.push([`${id} station`, P.stationBox(p)], [`${id} label`, P.stationLabelBox(p)], ...(p.branch ? [] : [[`${id} here`, P.hereBox(p)]]));
+  for (const [id, p] of Object.entries(o.at)) out.push([`${id} station`, P.stationBox(p)], [`${id} label`, P.stationLabelBox(p)], [`${id} here`, P.hereBox(p)]);
   for (const [id, h] of Object.entries(o.halts)) { const c = P.haltCaptionBoxes(h); out.push([`${id} halt`, P.haltBox(h)], [`${id} name`, c.name], [`${id} note`, c.note]); }
   for (const [id, c] of Object.entries(o.challenges)) { const b = P.challengeCaptionBoxes(c); out.push([`${id} marker`, P.challengeBox(c)], [`${id} name`, b.name], [`${id} note`, b.note]); }
   for (const st of o.stops) {
@@ -334,4 +332,37 @@ test('TL-C completeness: the learner curriculum, the view model, the line and th
   // Every challenge caption is at most 14 characters.
   for (const c of M.chs) assert.ok(c.short.length > 0 && c.short.length <= 14, `${c.id} "${c.short}"`);
   assert.ok(L.challengeShort({ id: 'CHX', title: 'A very long title that has many words' }).length <= 14);
+});
+
+test('TL-17 with each station next, its "You are here" bubble clears every other box (P4 below its label, off P3\'s label)', () => {
+  const chain = (upto) => ({
+    ...empty(),
+    comps: Object.fromEntries(on.idx.competencies.map((c) => [c.id, { status: 'validated' }])),
+    projects: Object.fromEntries(['P1', 'P2', 'P3', 'P4', 'P5'].slice(0, upto).map((id) => [id, { status: 'delivered' }])),
+  });
+  ['P1', 'P2', 'P3', 'P4', 'P5'].forEach((id, i) => {
+    const progress = chain(i);
+    assert.equal(L.nextProject(on.idx, progress).id, id);
+    const m = model(on, progress);
+    assert.equal(m.views.find((v) => v.isNext).id, id);
+    const here = P.hereBox(m.out.at[id]);
+    for (const [name, box] of boxes(m)) {
+      if (name.endsWith(' here')) continue;   // only the next station's bubble is shown
+      assert.ok(!hit(here, box), `${id}'s bubble meets ${name}`);
+    }
+    for (const q of m.out.branches.flatMap((b) => P.branchBoxes(b))) assert.ok(!hit(here, q), `${id}'s bubble meets the branch`);
+    assert.ok(here.y1 <= m.out.height && here.x0 >= 0 && here.x1 <= m.out.width, `${id}'s bubble is inside the line`);
+  });
+  // P4 next: the bubble is beside the station on the branch row, at least 4 px clear of the station and of the real
+  // (two-line: state, then "branch from P2") label, whose height comes from the CSS metrics.
+  const p4 = M.out.at.P4;
+  const bub = P.hereBox(p4);
+  const lab = P.stationLabelBox(p4);
+  assert.equal(lab.y1 - lab.y0, P.LABEL.name + 2 * (P.LABEL.gap + P.LABEL.line));
+  assert.ok(bub.x0 >= P.stationBox(p4).x1 + 4, 'right of the station');
+  assert.ok(bub.y0 >= lab.y1 + 4 || bub.y1 <= lab.y0 - 4 || bub.x0 >= lab.x1 + 4 || bub.x1 <= lab.x0 - 4, 'clear of the label by 4 px');
+  assert.ok(bub.y1 <= P.stationBox(p4).y1 && bub.y0 >= P.stationBox(p4).y0, 'on the branch row');
+  // The longest P4 note line fits its label box (about 6.4 px a character at the CSS size), so nothing wraps.
+  for (const line of ['ready to start', 'locked', 'in progress · 5/5', 'held · needs GV-08, EV-04 +2', 'branch from P2']) assert.ok(line.length * 6.4 <= P.labelWidth(p4), line);
+  assert.equal(P.hereTop(M.out.at.P1), P.Y - P.ST.h / 2 - 34, 'main-line bubbles are where they were');
 });
