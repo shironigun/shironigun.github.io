@@ -1,6 +1,7 @@
-import { PROJECT_COLUMNS } from './logic';
+import { PROJECT_COLUMNS, challengeStatus } from './logic';
 import { Glyph } from './canvas/nodes';
-import { STATE_UI, stateLabel } from './ProjectsLine';
+import { MAX_ATTEMPTS } from './challengeMerge';
+import { STATE_UI, CHALLENGE_GLYPH, stateLabel } from './ProjectsLine';
 import s from './Projects.module.css';
 
 const COLUMN = {
@@ -48,9 +49,36 @@ function Card({ v, openItem }) {
   );
 }
 
-// The board: the same model as the line, grouped by computed state. Nothing is dragged; order stays P1 to P5.
-export default function ProjectsBoard({ ctx, views }) {
+// A practice challenge: its own card in the same style. Its states are its own (never a lock), and it never counts.
+function ChallengeCard({ it, openItem }) {
+  const open = () => openItem(it.destination.kind, it.destination.id);
   return (
+    <li className={`${s.card} ${s.cdCh} ${s[`cdc_${it.state}`]}`}>
+      <p className={s.cardTop}>
+        <span className={s.cardState}><Glyph state={CHALLENGE_GLYPH[it.state]} size={13} /> {challengeStatus(it)}</span>
+        <span className={s.cardPhase}>Phase {it.phase}</span>
+      </p>
+      <h3 className={s.cardTitle}>
+        <button type="button" className={s.cardOpen} onClick={open}>
+          <span className={s.cardId}>{it.id}</span> {it.title}
+        </button>
+      </h3>
+      {it.draft && it.submitted > 0 && <p className={s.heldNote}>Draft in progress</p>}
+      <p className={s.cardMeta}><span>{it.type === 'defence' ? 'Defence' : 'Diagnostic'}</span><span>{it.minutes} min</span><span>{it.attempts} of {MAX_ATTEMPTS} attempts</span></p>
+      <p className={s.blockers}>
+        <span className={s.blockLabel}>Best after:</span>
+        {it.bestAfter.map((b) => <span key={b.id} className={`${s.tag} ${b.met ? '' : s.tagLater}`} title={b.title}>{b.id}</span>)}
+      </p>
+    </li>
+  );
+}
+
+// The board: the same model as the line, grouped by computed state. Nothing is dragged; order stays P1 to P5.
+// Practice challenges follow the four columns in their own section: optional, and never part of what counts.
+export default function ProjectsBoard({ ctx, views, items = [] }) {
+  const chs = items.filter((it) => it.kind === 'challenge');
+  return (
+    <>
     <div className={s.board}>
       {PROJECT_COLUMNS.map((col) => {
         // Majors keep their P1 to P5 order; mini-projects follow them in each column.
@@ -64,5 +92,12 @@ export default function ProjectsBoard({ ctx, views }) {
         );
       })}
     </div>
+    {chs.length > 0 && (
+      <section className={s.chSection} aria-labelledby="col-challenges">
+        <h2 id="col-challenges" className={s.colHead}>Practice challenges<span className={s.colCount}>{chs.length}</span></h2>
+        <ol className={`${s.cards} ${s.chCards}`}>{chs.map((it) => <ChallengeCard key={it.id} it={it} openItem={ctx.openItem} />)}</ol>
+      </section>
+    )}
+    </>
   );
 }

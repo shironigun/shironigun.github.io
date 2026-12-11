@@ -238,11 +238,14 @@ export function projectViews(idx, progress) {
 }
 
 // The Projects page's one-line summary. Mini-projects are optional practice: every count is of the five major
-// projects, and mini-projects are only mentioned (and only when there are any).
-export function projectSummary(views) {
+// projects, and mini-projects are only mentioned (and only when there are any). Practice challenges are mentioned the
+// same way, from the challenge items of practicalItems (none while the practice content is off); "n submitted" counts
+// distinct challenges with at least one submitted attempt. Challenges never count toward the majors (D4).
+export function projectSummary(views, challenges = []) {
   const majors = views.filter((v) => v.kind !== 'mini');
   const minis = views.length - majors.length;
   const count = (k) => majors.filter((v) => v.state === k).length;
+  const done = challenges.filter((c) => c.submitted > 0).length;
   return [
     `${count('counts')} of ${majors.length} count`,
     count('ready') && `${count('ready')} ready`,
@@ -250,8 +253,79 @@ export function projectSummary(views) {
     count('held') && `${count('held')} waiting on prerequisites`,
     count('locked') && `${count('locked')} locked`,
     minis > 0 && `${minis} mini-project${minis === 1 ? '' : 's'}`,
+    challenges.length > 0 && `${challenges.length} challenge${challenges.length === 1 ? '' : 's'} (${done} submitted)`,
   ].filter(Boolean).join(' · ');
 }
+
+// Short labels for the transit line (the full name is in the preview and the panel).
+const PROJECT_SHORT = { P1: 'Invoice checker', P2: 'RAG assistant', P3: 'Ticket agent', P4: 'Eval plan', P5: 'Proposal', M1: 'Refund app', M3: 'Ops lifecycle' };
+export const projectShort = (p) => PROJECT_SHORT[p.id] || p.name.split(' ').slice(0, 2).join(' ');
+// A challenge's caption: at most 14 characters. Kept here (practice.json's schema has no such field); an unknown
+// challenge falls back to its title, cut at a word.
+export const SHORT_LEN = 14;
+const CHALLENGE_SHORT = { CH1: 'Claim failures', CH2: 'Metric review', CH3: 'Eval set audit', CH4: 'Agent access', CH5: 'Release call', CH6: 'Defend release' };
+export function challengeShort(c) {
+  if (CHALLENGE_SHORT[c.id]) return CHALLENGE_SHORT[c.id];
+  let out = '';
+  for (const w of String(c.title || c.id).split(/\s+/)) { const next = out ? `${out} ${w}` : w; if (next.length > SHORT_LEN) break; out = next; }
+  return out || String(c.title || c.id).slice(0, SHORT_LEN);
+}
+
+// One list of every practical item (major project, mini-project, practice challenge) for the Projects line, board and
+// header. It only reads: majors and minis come from projectViews (their own lifecycle, held and locked included),
+// challenges from challengeState, attemptsOf and attemptScore (theirs). The two lifecycles are never merged, and a
+// challenge never gates or counts. Each item: { id, kind: 'major'|'mini'|'challenge', title, short, phase, order,
+// state, destination: { kind: 'p'|'h', id } } plus the project view (v) or the challenge's own facts. A challenge's
+// phase is the explicit phase in practice.json, never inferred. `order` is the learner's progression order: by phase,
+// then mini-projects, then the major projects, then that phase's challenges; the line, the keys and the tests share it.
+// A challenge's state: 'new' (not started), 'later' (not started, and its "best after" items are not done: a
+// suggestion, never a lock), 'draft' (a draft is open, even after earlier submissions) or 'submitted'.
+export const KIND_RANK = { mini: 0, major: 1, challenge: 2 };
+export const challengeItem = (idx, progress, c) => {
+  const list = attemptsOf(progress, c.id);
+  const submitted = list.filter((a) => a.submittedAt);
+  const scores = submitted.map((a) => attemptScore(c, a)).filter((r) => r.scored).map((r) => r.total);
+  const name = (id) => idx.byId.get(id)?.title || idx.projById.get(id)?.name || id;
+  const bestAfter = c.bestAfter.map((id) => ({ id, title: name(id), met: satisfied(idx, progress, id) }));
+  const draft = list.some((a) => !a.submittedAt);
+  const base = challengeState(progress, c.id);
+  const met = bestAfter.every((b) => b.met);
+  return {
+    id: c.id, kind: 'challenge', title: c.title, short: challengeShort(c), phase: c.phase,
+    state: base === 'draft' ? 'draft' : base === 'submitted' ? 'submitted' : met ? 'new' : 'later',
+    destination: { kind: 'h', id: c.id },
+    type: c.type, minutes: c.minutes, attempts: list.length, submitted: submitted.length, draft,
+    best: scores.length ? Math.max(...scores) : null, max: c.rubric.reduce((n, r) => n + r.weight, 0),
+    bestAfter, bestAfterMet: met,
+  };
+};
+export function practicalItems(idx, progress, views = projectViews(idx, progress)) {
+  const items = [
+    ...views.map((v) => ({
+      id: v.id, kind: v.kind === 'mini' ? 'mini' : 'major', title: v.project.name, short: projectShort(v.project), phase: v.phase,
+      state: v.state, destination: { kind: 'p', id: v.id }, v,
+    })),
+    ...(idx.challenges || []).map((c) => challengeItem(idx, progress, c)),
+  ].map((it, i) => ({ ...it, seq: i }));
+  items.sort((a, b) => (a.phase - b.phase) || (KIND_RANK[a.kind] - KIND_RANK[b.kind]) || (a.seq - b.seq));
+  return items.map(({ seq, ...it }, order) => ({ ...it, order }));
+}
+// What hovering a challenge shows, as plain lines: title, type, minutes, state, attempts, best after. Built field by
+// field from the item, so no brief, rubric, material or reference can reach it.
+export const challengePreview = (it) => [
+  `${it.id} · ${it.title}`,
+  `${it.type === 'defence' ? 'Defence' : 'Diagnostic'} · ${it.minutes} min · Phase ${it.phase}`,
+  `${challengeStatus(it)}${it.draft && it.submitted > 0 ? ' · Draft in progress' : ''}`,
+  `${it.attempts} of ${MAX_ATTEMPTS} attempts`,
+  `Best after ${it.bestAfter.map((b) => `${b.id}${b.met ? ' (done)' : ''}`).join(', ')}`,
+];
+// The words for a challenge's state, shared by the line's note, the preview and the board.
+export const challengeNote = (it) => (it.state === 'draft' ? 'draft open' : it.state === 'submitted' ? `submitted · ${it.submitted}` : it.state === 'later' ? `after ${it.bestAfter.filter((b) => !b.met)[0].id}` : 'not started');
+export const challengeStatus = (it) => {
+  const s = `Submitted · ${it.submitted} attempt${it.submitted === 1 ? '' : 's'}${it.best === null ? '' : ` · best ${it.best}/${it.max}`}`;
+  if (it.state === 'draft') return it.submitted > 0 ? s : 'In progress';
+  return it.state === 'submitted' ? s : 'Not started';
+};
 
 // The authoritative write rule. The store applies it to every write (store.update), whatever the screen
 // did: a competency that is locked once the write is done cannot rise above resources-done (it keeps its
