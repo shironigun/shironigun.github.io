@@ -169,3 +169,31 @@ test('RL-1e restore rules: a live entry wins over an aside one, a malformed asid
   assert.deepEqual(Object.keys(o3.archived.projects).sort(), ['M1', 'M3']);
   assert.ok(!('projects' in o3.comps) && !('sessions' in o3.comps));
 });
+
+test('RL-1f a session without a usable id is counted once: missing and blank ids, aside sessions, and duplicates across sessions and archived.sessions', () => {
+  const sess = (o) => ({ date: '2026-12-03', minutes: 30, note: '', ref: 'M1', ...o });
+  const minutes = (xs) => xs.reduce((n, x) => n + x.minutes, 0);
+  const cases = {
+    'a current project, id missing': { raw: { sessions: [sess({ ref: 'P1' })] }, cur: on, live: 1, aside: 0 },
+    'a current project, id blank': { raw: { sessions: [sess({ ref: 'P1', id: '' })] }, cur: on, live: 1, aside: 0 },
+    'a current competency, id missing': { raw: { sessions: [sess({ ref: 'EV-07' })] }, cur: on, live: 1, aside: 0 },
+    'an aside project, id missing': { raw: { sessions: [sess({ ref: 'M1' })] }, cur: off, live: 0, aside: 1 },
+    'an aside project, id blank': { raw: { sessions: [sess({ ref: 'M1', id: '  '.trim() })] }, cur: off, live: 0, aside: 1 },
+    'the same id in sessions and archived.sessions, project listed': { raw: { sessions: [sess({ id: 'd1' })], archived: { sessions: [sess({ id: 'd1' })] } }, cur: on, live: 1, aside: 0 },
+    'the same id in sessions and archived.sessions, project not listed': { raw: { sessions: [sess({ id: 'd1' })], archived: { sessions: [sess({ id: 'd1' })] } }, cur: off, live: 0, aside: 1 },
+    'a restored session with a missing id': { raw: { archived: { sessions: [sess({})] } }, cur: on, live: 1, aside: 0 },
+  };
+  for (const [name, { raw, cur, live, aside }] of Object.entries(cases)) {
+    const once = S.sanitize(copy(raw), cur);
+    assert.equal(once.sessions.length, live, `${name}: live count`);
+    assert.equal((once.archived.sessions || []).length, aside, `${name}: aside count`);
+    assert.equal(minutes([...once.sessions, ...(once.archived.sessions || [])]), 30, `${name}: minutes unchanged`);
+    const ids = [...once.sessions, ...(once.archived.sessions || [])].map((x) => x.id);
+    assert.ok(ids.every((id) => typeof id === 'string' && id.length > 0) && new Set(ids).size === ids.length, `${name}: ids present and unique`);
+    const twice = S.sanitize(copy(once), cur);
+    assert.deepEqual(twice.sessions, once.sessions, `${name}: stable (same ids and count)`);
+    assert.deepEqual(twice.archived.sessions, once.archived.sessions, `${name}: aside stable`);
+    // and across the switch: off then on restores the same single session
+    if (aside) { const back = S.sanitize(copy(once), on); assert.equal(back.sessions.length, 1, `${name}: restored once`); assert.equal(back.sessions[0].id, ids[0]); }
+  }
+});

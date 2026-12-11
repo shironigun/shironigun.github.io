@@ -125,20 +125,25 @@ export function sanitize(raw, cur) {
   if (Object.keys(asideOut).length) out.archived.projects = asideOut;
   out.focus = Array.isArray(raw.focus) ? raw.focus.filter((id) => compIds.has(id)).slice(0, 3) : [];
   const refs = new Set([...compIds, ...projIds]);
-  out.sessions = (Array.isArray(raw.sessions) ? raw.sessions : [])
-    .filter((x) => x && day(x.date) && Number.isFinite(x.minutes) && x.minutes > 0 && x.minutes <= 24 * 60 && refs.has(x.ref))
-    .map(cleanSession)
-    .slice(-5000);
-  // Sessions logged against a project this build does not list are kept aside too, and come back with the project.
-  const sessionIds = new Set(out.sessions.map((x) => x.id));
+  // Each raw session is cleaned exactly once (a missing id is generated once and reused), then goes to one place: the live
+  // list when its ref is in the curriculum, or aside when it is not but looks like a project id (a heuristic).
+  const sessionOk = (x) => x && typeof x === 'object' && day(x.date) && Number.isFinite(x.minutes) && x.minutes > 0 && x.minutes <= 24 * 60 && typeof x.ref === 'string';
+  const live = [];
   const asideSessions = [];
-  const stash = (x) => {
-    if (!x || !day(x.date) || !Number.isFinite(x.minutes) || x.minutes <= 0 || x.minutes > 24 * 60 || typeof x.ref !== 'string' || !PROJECT_ID.test(x.ref)) return;
-    const c = cleanSession(x);
-    if (refs.has(c.ref)) { if (!sessionIds.has(c.id)) { sessionIds.add(c.id); out.sessions.push(c); } } else if (!asideSessions.some((y) => y.id === c.id)) asideSessions.push(c);
-  };
-  (Array.isArray(raw.archived?.sessions) ? raw.archived.sessions : []).forEach(stash);
-  (Array.isArray(raw.sessions) ? raw.sessions : []).forEach(stash);
+  for (const x of Array.isArray(raw.sessions) ? raw.sessions : []) {
+    if (!sessionOk(x)) continue;
+    if (refs.has(x.ref)) live.push(cleanSession(x));
+    else if (PROJECT_ID.test(x.ref)) asideSessions.push(cleanSession(x));
+  }
+  out.sessions = live.slice(-5000);
+  // Sessions kept aside earlier: back into the list when their project is listed again, unless that id is already there.
+  const sessionIds = new Set(out.sessions.map((x) => x.id));
+  const asideIds = new Set(asideSessions.map((x) => x.id));
+  for (const x of Array.isArray(raw.archived?.sessions) ? raw.archived.sessions : []) {
+    if (!sessionOk(x)) continue;
+    if (refs.has(x.ref)) { const c = cleanSession(x); if (!sessionIds.has(c.id)) { sessionIds.add(c.id); out.sessions.push(c); } }
+    else if (PROJECT_ID.test(x.ref)) { const c = cleanSession(x); if (!asideIds.has(c.id)) { asideIds.add(c.id); asideSessions.push(c); } }
+  }
   if (asideSessions.length) out.archived.sessions = asideSessions.slice(-5000);
   for (const p of PILLARS) if ([0, 1, 2].includes(raw.pillarBaseline?.[p])) out.pillarBaseline[p] = raw.pillarBaseline[p];
   out.prefs.dls = raw.prefs?.dls === 'full' ? 'full' : 'selective';
