@@ -2,6 +2,7 @@
 // everything here is easy to test and to reason about.
 
 import { MAX_ATTEMPTS, canonical, entryKey, mutOf, reviewPart } from './challengeMerge';
+import { isSafeKey } from './safeKey';
 
 export const STATUS_ORDER = ['not-started', 'in-progress', 'resources-done', 'exercise-done', 'demonstrated', 'validated'];
 export const rank = (status) => Math.max(0, STATUS_ORDER.indexOf(status));
@@ -135,9 +136,14 @@ export const projectWriteReason = (idx, progress, id) => (kitReady(idx.projById.
 // a deliverable tick or raise the status to delivered or validated. What was already stored stays as it was.
 // `before` is the entry before the edit, `next` the edited entry (mutated in place).
 export function guardProjectWrite(idx, progress, id, before, next) {
+  // Whatever the lock state, a dangerous key never stays in the deliverables map.
+  for (const k of Object.keys(next.deliverables || {})) if (!isSafeKey(k)) delete next.deliverables[k];
   // A mini-project whose simulator kit is not published cannot be started: no new tick, no rise in status.
   if (!kitReady(idx.projById.get(id) || {})) {
-    for (const k of Object.keys(next.deliverables || {})) if (!before.deliverables?.[k]) delete next.deliverables[k];
+    for (const k of Object.keys(next.deliverables || {})) {
+      if (!isSafeKey(k)) { delete next.deliverables[k]; continue; }
+      if (!before.deliverables?.[k]) delete next.deliverables[k];
+    }
     if (PROJECT_STATUSES.indexOf(next.status) > PROJECT_STATUSES.indexOf(before.status)) next.status = before.status;
   }
   // The pasted simulator-report header (evidenceRun) is kept only for a simulation mini-project whose kit is ready;
@@ -147,7 +153,10 @@ export function guardProjectWrite(idx, progress, id, before, next) {
     if (before.evidenceRun === undefined) delete next.evidenceRun; else next.evidenceRun = before.evidenceRun;
   }
   if (!isLocked(idx, progress, id)) return next;
-  for (const k of Object.keys(next.deliverables || {})) if (!before.deliverables?.[k]) delete next.deliverables[k];
+  for (const k of Object.keys(next.deliverables || {})) {
+    if (!isSafeKey(k)) { delete next.deliverables[k]; continue; }
+    if (!before.deliverables?.[k]) delete next.deliverables[k];
+  }
   const order = (s) => PROJECT_STATUSES.indexOf(s);
   if (order(next.status) > order(before.status) && order(next.status) >= 2) next.status = before.status;
   return next;
@@ -249,8 +258,32 @@ export function projectSummary(views) {
 // lowered here. Rises whose prerequisites are complete, in this write or before, go through.
 // `before` is the progress before the write; `next` is the written copy, corrected in place.
 // Returns the ids that were held back.
+const stripUnsafeKeys = (o) => {
+  if (o && typeof o === 'object') for (const k of Object.keys(o)) if (!isSafeKey(k)) delete o[k];
+};
+// The known maps one level down (not a generic walk): each competency's criteria, each project's deliverables (live and
+// kept aside), each ladder rung's show ticks, each challenge attempt's scores, and the archived attempts' scores.
+function stripNestedUnsafeKeys(next) {
+  const values = (o) => (o && typeof o === 'object' ? Object.values(o) : []);
+  for (const e of values(next.comps)) stripUnsafeKeys(e?.criteria);
+  for (const e of values(next.projects)) stripUnsafeKeys(e?.deliverables);
+  for (const e of values(next.archived)) if (e && typeof e === 'object' && !Array.isArray(e)) { stripUnsafeKeys(e.criteria); stripUnsafeKeys(e.deliverables); }
+  stripUnsafeKeys(next.archived?.projects); // the map itself, then each entry
+  for (const e of values(next.archived?.projects)) { stripUnsafeKeys(e); stripUnsafeKeys(e?.deliverables); }
+  for (const checks of values(next.ladder?.show)) stripUnsafeKeys(checks);
+  const attemptsIn = (c) => (Array.isArray(c?.attempts) ? c.attempts : []);
+  for (const c of values(next.challenges)) for (const a of attemptsIn(c)) stripUnsafeKeys(a?.scores);
+  for (const list of [next.archived?.challengeConflicts, next.archived?.challengeOverflow]) {
+    for (const e of Array.isArray(list) ? list : []) { stripUnsafeKeys(e?.attempt?.scores); stripUnsafeKeys(e?.scores); }
+  }
+}
 export function enforceWrite(idx, before, next) {
   const refused = new Set();
+  // Dangerous keys never stay in a map keyed by data, including entries this function would otherwise pass through untouched.
+  for (const map of ['comps', 'projects', 'resources', 'topics', 'archived', 'challenges']) stripUnsafeKeys(next[map]);
+  stripUnsafeKeys(next.prefs?.detail);
+  stripUnsafeKeys(next.ladder?.show);
+  stripNestedUnsafeKeys(next);
   for (let pass = 0; pass < 200; pass += 1) {
     const view = { ...next }; // a fresh object each pass: satisfied() caches per progress object
     let changed = false;
@@ -540,6 +573,7 @@ export const challengesAfter = (idx, id) => (idx.challenges || []).filter((c) =>
 const iso = (now) => new Date(now ?? Date.now()).toISOString();
 const byStart = (a, b) => (Date.parse(a.startedAt) - Date.parse(b.startedAt)) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 const put = (progress, cid, attempt) => {
+  if (!isSafeKey(cid)) return;
   progress.challenges ||= {};
   const list = (progress.challenges[cid] ||= { attempts: [] }).attempts;
   list.push(attempt);
@@ -767,6 +801,7 @@ export function nextChallenge(idx, progress) {
 // Attempts cannot be removed by a write. Corrections are made in place; the challenge ids touched are reported.
 function guardChallenges(before, next, refused) {
   for (const [cid, bc] of Object.entries(before.challenges || {})) {
+    if (!isSafeKey(cid)) continue;
     next.challenges ||= {};
     const nl = (next.challenges[cid] ||= { attempts: [] });
     if (!Array.isArray(nl.attempts)) nl.attempts = [];

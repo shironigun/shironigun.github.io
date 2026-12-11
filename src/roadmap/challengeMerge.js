@@ -4,6 +4,7 @@
 // conflict is archived under a content key, never deleted; each challenge keeps its 10 latest attempts and
 // the rest go to an overflow archive.
 import { sha256 } from './sha256';
+import { isSafeKey } from './safeKey';
 
 export const MAX_ATTEMPTS = 10;
 export const ARCHIVE_KINDS = ['submission', 'draft', 'review'];
@@ -76,12 +77,12 @@ const str = (v, max) => (typeof v === 'string' ? v.slice(0, max) : '');
 const isoOr = (v) => (typeof v === 'string' && !Number.isNaN(Date.parse(v)) ? v.slice(0, 40) : null);
 const isObj = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
 const idOk = (v) => typeof v === 'string' && /^[A-Za-z0-9_.-]{1,40}$/.test(v);
-const challengeIdOk = (v) => typeof v === 'string' && /^[A-Za-z0-9_-]{1,20}$/.test(v);
+const challengeIdOk = (v) => typeof v === 'string' && isSafeKey(v) && /^[A-Za-z0-9_-]{1,20}$/.test(v);
 const keyOk = (v) => typeof v === 'string' && /^[0-9a-f]{64}$/.test(v);
 
 function cleanScores(raw) {
   const out = {};
-  if (isObj(raw)) for (const k of Object.keys(raw).sort()) if (/^[A-Za-z0-9_-]{1,40}$/.test(k) && Number.isFinite(raw[k]) && raw[k] >= 0 && raw[k] <= 100) out[k] = raw[k];
+  if (isObj(raw)) for (const k of Object.keys(raw).sort()) if (isSafeKey(k) && /^[A-Za-z0-9_-]{1,40}$/.test(k) && Number.isFinite(raw[k]) && raw[k] >= 0 && raw[k] <= 100) out[k] = raw[k];
   return out;
 }
 const cleanReviewNotes = (raw) => {
@@ -257,7 +258,7 @@ export function mergeChallengeState(a, b) {
     for (const e of entriesOf(s, 'challengeConflicts')) put(conflicts, e);
     for (const e of entriesOf(s, 'challengeOverflow')) put(overflow, e);
   }
-  const ids = [...new Set([...Object.keys(a?.challenges || {}), ...Object.keys(b?.challenges || {})])].sort();
+  const ids = [...new Set([...Object.keys(a?.challenges || {}), ...Object.keys(b?.challenges || {})])].filter(isSafeKey).sort();
   const challenges = {};
   for (const cid of ids) {
     const byId = new Map();
