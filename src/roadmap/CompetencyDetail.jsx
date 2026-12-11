@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ExternalIcon } from '../components/Icons';
-import { blockReason, isHeld, lockReason, missingPrereqs, nextAction, stateOf, statusAfterEdit, stepsOf, STEP_NAMES, textKey, minutesOn, rank } from './logic';
+import { blockReason, challengesAfter, isHeld, lockReason, missingPrereqs, nextAction, stateOf, statusAfterEdit, stepsOf, STEP_NAMES, textKey, minutesOn, rank } from './logic';
 import { showToast, update } from './store';
-import { Chip, LEVEL_NAME, PRIORITY_NAME, TIER_NAME, pillarName } from './ui';
+import { ChallengeChip, Chip, LEVEL_NAME, PRIORITY_NAME, TIER_NAME, pillarName } from './ui';
 import { FullCourse, ResBox, ResRow } from './PanelKit';
 import pk from './Panel.module.css';
 import { Checkbox } from './controls';
@@ -104,6 +104,7 @@ export default function CompetencyDetail({ ctx, id, back }) {
   const byTier = ['core', 'visual', 'recommended', 'optional', 'reference'].map((t) => ({ t, items: c.learn.filter((l) => l.tier === t) })).filter((g) => g.items.length);
   const dependents = idx.dependents.get(id) || [];
   const projects = idx.projectsOf.get(id) || [];
+  const practise = challengesAfter(idx, id); // empty while the practice content is switched off
   const canDemonstrate = !locked && steps.done[1] && steps.done[2] && steps.done[3] && !steps.done[4];
 
   return (
@@ -292,6 +293,7 @@ export default function CompetencyDetail({ ctx, id, back }) {
             {dependents.length > 0 && (<><h3 className={v.h3}>Unlocks</h3><div className={v.chips}>{dependents.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}
             {c.related?.length > 0 && (<><h3 className={v.h3}>Related</h3><div className={v.chips}>{c.related.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}
             {projects.length > 0 && (<><h3 className={v.h3}>Applied in projects</h3><div className={v.chips}>{projects.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} />)}</div></>)}
+            {practise.length > 0 && (<><h3 className={v.h3}>Practise</h3><div className={v.chips}>{practise.map((x) => <ChallengeChip key={x.id} challenge={x} onOpen={openItem} />)}</div></>)}
           </>
         )}
       </div>

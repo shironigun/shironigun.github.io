@@ -37,8 +37,8 @@ const INSPECTOR = 520;
 function readUrl() {
   const q = new URLSearchParams(window.location.search);
   const view = VIEWS.some((x) => x.id === q.get('view')) ? q.get('view') : q.get('c') ? 'map' : 'today';
-  const open = q.get('c') ? { kind: 'c', id: curriculum.merged?.[q.get('c')] || q.get('c') } : q.get('p') ? { kind: 'p', id: q.get('p') } : q.get('r') ? { kind: 'r', id: q.get('r') } : q.get('t') ? { kind: 't', id: q.get('t') } : null;
-  const valid = open && ((open.kind === 'c' && idx.byId.has(open.id)) || (open.kind === 'p' && idx.projById.has(open.id)) || (open.kind === 'r' && idx.resById.has(open.id)) || (open.kind === 't' && idx.topicById.has(open.id)));
+  const open = q.get('c') ? { kind: 'c', id: curriculum.merged?.[q.get('c')] || q.get('c') } : q.get('p') ? { kind: 'p', id: q.get('p') } : q.get('r') ? { kind: 'r', id: q.get('r') } : q.get('t') ? { kind: 't', id: q.get('t') } : q.get('h') ? { kind: 'h', id: q.get('h') } : null;
+  const valid = open && ((open.kind === 'c' && idx.byId.has(open.id)) || (open.kind === 'p' && idx.projById.has(open.id)) || (open.kind === 'r' && idx.resById.has(open.id)) || (open.kind === 't' && idx.topicById.has(open.id)) || (open.kind === 'h' && idx.chById.has(open.id)));
   const rung = ladder.rungs.some((r) => r.id === q.get('rung')) ? q.get('rung') : null;
   const at = !rung && ladder.rungs.some((r) => r.id === q.get('at')) ? q.get('at') : null;
   return { view, open: valid ? open : null, rung, at };
@@ -56,7 +56,7 @@ function writeUrl({ view, open, rung, at }, push) {
 }
 
 const EMPTY_FILTERS = { q: '', pillars: [], priority: '', target: '', state: '', phase: '' };
-const titleOf = (o) => (o.kind === 'c' ? idx.byId.get(o.id)?.title : o.kind === 'p' ? idx.projById.get(o.id)?.name : o.kind === 't' ? idx.topicById.get(o.id)?.t : idx.resById.get(o.id)?.title);
+const titleOf = (o) => (o.kind === 'c' ? idx.byId.get(o.id)?.title : o.kind === 'p' ? idx.projById.get(o.id)?.name : o.kind === 't' ? idx.topicById.get(o.id)?.t : o.kind === 'h' ? idx.chById.get(o.id)?.title : idx.resById.get(o.id)?.title);
 
 export default function RoadmapRoute() {
   const progress = useProgress();

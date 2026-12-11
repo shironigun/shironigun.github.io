@@ -284,6 +284,7 @@ export default function TodayView({ ctx }) {
             <div className={o.cardHead}><h2 id="ov-practice" className={o.cardTitle}>Practice challenge</h2><span className={o.cardMeta}>{practice.state === 'draft' ? 'In progress' : practice.ready ? 'Ready' : 'Later'}</span></div>
             <p className={o.tileName} title={practice.title}>{practice.id} · {practice.title}</p>
             <p className={o.tileSub}>{practice.type === 'defence' ? 'Defence' : 'Diagnostic'} · {practice.minutes} min · best after {practice.bestAfter.map((b) => b.title).join(', ')}</p>
+            <div><button type="button" className={v.btnPrimary} onClick={() => openItem('h', practice.id)}>{practice.state === 'draft' ? 'Continue the challenge' : 'Open the challenge'}</button></div>
             <p className={o.cardFoot}>{practice.label}</p>
           </section>
         )}
