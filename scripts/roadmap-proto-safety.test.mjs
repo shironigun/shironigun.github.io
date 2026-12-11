@@ -226,6 +226,23 @@ test('PS-2c enforceWrite strips dangerous keys from the known nested maps and le
   gone(next.archived.challengeOverflow[0].attempt.scores, ['clarity']);
 });
 
+test('PS-2e guardProjectWrite with an Object.prototype id returns without writing anything', () => {
+  for (const id of BAD) {
+    const before = { status: 'not-started', deliverables: {}, evidenceRun: undefined };
+    const next = { status: 'delivered', deliverables: { d1: true }, evidenceRun: { runId: 'r' } };
+    const snapshot = JSON.stringify(next);
+    const progress = { comps: {}, projects: {}, challenges: {} };
+    const out = L.guardProjectWrite(idx, progress, id, before, next);
+    clean();
+    assert.equal(out, next, `${id}: returns the entry it was given`);
+    assert.equal(JSON.stringify(next), snapshot, `${id}: nothing was written`);
+  }
+  // enforceWrite with these ids as project and competency keys also leaves Object.prototype alone
+  const next = { comps: evilObj({ status: 'validated' }), projects: evilObj({ status: 'delivered', deliverables: { d1: true } }), challenges: {} };
+  L.enforceWrite(idx, { comps: {}, projects: {}, challenges: {} }, next);
+  clean();
+});
+
 test('PS-2d the shared key helper', () => {
   for (const k of BAD) assert.equal(isSafeKey(k), false);
   for (const k of ['P1', 'CH1', 'a', 'proto', 'constructors']) assert.equal(isSafeKey(k), true);
