@@ -188,7 +188,43 @@ test('PS-2b2 enforceWrite removes dangerous challenge ids that exist only in nex
   assert.deepEqual(next.challenges.CH1.attempts.map((a) => a.id), ['a1']);
 });
 
-test('PS-2c the shared key helper', () => {
+test('PS-2c enforceWrite strips dangerous keys from the known nested maps and leaves ordinary entries alone', () => {
+  const rung = cur.rungIds[0];
+  const attempt = () => ({ id: 'a1', startedAt: '2026-12-10T10:00:00.000Z', editedAt: '2026-12-10T10:30:00.000Z', answer: 'x', afterReveal: false, scores: { ...evilObj(5), clarity: 4 } });
+  const raw = {
+    comps: { [compId]: { status: 'in-progress', criteria: { ...evilObj(true), c1: true } } },
+    projects: { [projId]: { status: 'in-progress', deliverables: { ...evilObj(true), d1: true } }, Z9: { status: 'in-progress', deliverables: { ...evilObj(true), z1: true } } },
+    archived: {
+      projects: { Q7: { status: 'in-progress', deliverables: { ...evilObj(true), q1: true } } },
+      'XX-01': { status: 'in-progress', criteria: { ...evilObj(true), c1: true } },
+      challengeConflicts: [{ key: HASH, challengeId: 'CH1', kind: 'draft', attempt: attempt() }],
+      challengeOverflow: [{ key: HASH, challengeId: 'CH1', attempt: attempt() }],
+    },
+    ladder: { show: { [rung]: { ...evilObj(true), ab: true } } },
+    challenges: { CH1: { attempts: [attempt()] } },
+  };
+  // Build the hostile `next` from JSON text so every dangerous key is an own key, then check the preconditions.
+  const next = JSON.parse(JSON.stringify(raw));
+  for (const o of [next.comps[compId].criteria, next.projects[projId].deliverables, next.projects.Z9.deliverables, next.archived.projects.Q7.deliverables, next.archived['XX-01'].criteria, next.ladder.show[rung], next.challenges.CH1.attempts[0].scores, next.archived.challengeConflicts[0].attempt.scores, next.archived.challengeOverflow[0].attempt.scores]) {
+    assert.ok(hasBad(o), 'precondition: hostile own keys');
+  }
+  // d1 was already ticked, so the lock rule (no new ticks on a locked project) keeps it and the only change is the key strip.
+  const before = { comps: {}, projects: { [projId]: { status: 'in-progress', deliverables: { d1: true } } }, challenges: {} };
+  L.enforceWrite(idx, before, next);
+  clean();
+  const gone = (o, ok) => { assert.ok(!hasBad(o), 'dangerous keys gone'); assert.deepEqual(Object.keys(o), ok, 'ordinary entries unchanged'); };
+  gone(next.comps[compId].criteria, ['c1']);
+  gone(next.projects[projId].deliverables, ['d1']);
+  gone(next.projects.Z9.deliverables, ['z1']);
+  gone(next.archived.projects.Q7.deliverables, ['q1']);
+  gone(next.archived['XX-01'].criteria, ['c1']);
+  gone(next.ladder.show[rung], ['ab']);
+  gone(next.challenges.CH1.attempts[0].scores, ['clarity']);
+  gone(next.archived.challengeConflicts[0].attempt.scores, ['clarity']);
+  gone(next.archived.challengeOverflow[0].attempt.scores, ['clarity']);
+});
+
+test('PS-2d the shared key helper', () => {
   for (const k of BAD) assert.equal(isSafeKey(k), false);
   for (const k of ['P1', 'CH1', 'a', 'proto', 'constructors']) assert.equal(isSafeKey(k), true);
   assert.deepEqual(safeEntries(evilObj(1)), []);

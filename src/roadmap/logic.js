@@ -261,12 +261,28 @@ export function projectSummary(views) {
 const stripUnsafeKeys = (o) => {
   if (o && typeof o === 'object') for (const k of Object.keys(o)) if (!isSafeKey(k)) delete o[k];
 };
+// The known maps one level down (not a generic walk): each competency's criteria, each project's deliverables (live and
+// kept aside), each ladder rung's show ticks, each challenge attempt's scores, and the archived attempts' scores.
+function stripNestedUnsafeKeys(next) {
+  const values = (o) => (o && typeof o === 'object' ? Object.values(o) : []);
+  for (const e of values(next.comps)) stripUnsafeKeys(e?.criteria);
+  for (const e of values(next.projects)) stripUnsafeKeys(e?.deliverables);
+  for (const e of values(next.archived)) if (e && typeof e === 'object' && !Array.isArray(e)) { stripUnsafeKeys(e.criteria); stripUnsafeKeys(e.deliverables); }
+  for (const e of values(next.archived?.projects)) { stripUnsafeKeys(e); stripUnsafeKeys(e?.deliverables); }
+  for (const checks of values(next.ladder?.show)) stripUnsafeKeys(checks);
+  const attemptsIn = (c) => (Array.isArray(c?.attempts) ? c.attempts : []);
+  for (const c of values(next.challenges)) for (const a of attemptsIn(c)) stripUnsafeKeys(a?.scores);
+  for (const list of [next.archived?.challengeConflicts, next.archived?.challengeOverflow]) {
+    for (const e of Array.isArray(list) ? list : []) { stripUnsafeKeys(e?.attempt?.scores); stripUnsafeKeys(e?.scores); }
+  }
+}
 export function enforceWrite(idx, before, next) {
   const refused = new Set();
   // Dangerous keys never stay in a map keyed by data, including entries this function would otherwise pass through untouched.
   for (const map of ['comps', 'projects', 'resources', 'topics', 'archived', 'challenges']) stripUnsafeKeys(next[map]);
   stripUnsafeKeys(next.prefs?.detail);
   stripUnsafeKeys(next.ladder?.show);
+  stripNestedUnsafeKeys(next);
   for (let pass = 0; pass < 200; pass += 1) {
     const view = { ...next }; // a fresh object each pass: satisfied() caches per progress object
     let changed = false;
