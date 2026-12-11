@@ -77,6 +77,9 @@ for (const name of ['p1p5-progress', 'schema2-full']) {
     assert.equal(bytes(twice), bytes(once), 'a round trip changes the progress');
     const was = baseline.progress[name].sanitized;
     const now = withoutApproved(twice);
+    // The stored version stamp follows the curriculum (1.4.0, Task 13): approved, so check it against the merged version, then set it aside.
+    assert.equal(now.curriculum, cur.meta.version, 'the progress is stamped with the merged curriculum version');
+    now.curriculum = was.curriculum;
     assert.deepEqual(Object.keys(now), Object.keys(was));
     for (const k of Object.keys(was)) assert.equal(bytes(now[k]), bytes(was[k]), `${name}: key ${k} differs from the baseline`);
     for (const id of Object.keys(was.projects)) assert.equal(bytes(twice.projects[id]), bytes(was.projects[id]), `${name}: projects.${id} is not byte-identical`);

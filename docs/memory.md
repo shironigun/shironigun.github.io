@@ -109,6 +109,8 @@ Built by `node resume/build.mjs` from `src/content`; never edit the PDFs or the 
 - Keep the docs current: [decisions.md](decisions.md), [content/about-mahmood.md](content/about-mahmood.md) and the [site guide](design/site-guide.md).
 - **READMEs** (3 Dec 2026): open with a hero picture; pictures are real art (generated SVG or screenshots) with short labels, never Mermaid; How it works is always shown expanded, never folded. This repository's README pictures come from `src/content` (`node assets/readme/generate.mjs`); retake the hero (`node assets/readme/screens.mjs`) after a visible change to Home's first screen.
 
+- **/roadmap practice tiers (11 Dec 2026):** the v1.4.0 practice layer (mini-projects M1 and M3, six self-study challenges) is built on `dev` behind the release switch (`practice.json` `"live": false`); Task 14 verifies and activates it. Plans, status and the open follow-ups are in `docs/roadmap-plans/`. The site displays what a pasted simulator report states and verifies nothing.
+
 ## Open items
 
 - **/roadmap two tabs writing at once (11 Dec 2026):** each tab saves its whole progress, so if two tabs change progress at nearly the same moment, the later save can overwrite the other's change (last write wins). Prerequisite enforcement still holds in each tab; this is a separate consistency issue, documented rather than fixed. Untested.
