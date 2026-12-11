@@ -224,4 +224,6 @@ The repository's README is the portfolio's front page on GitHub. Its pictures li
 
 ## Quality checks
 
+CodeQL alerts are triaged and recorded in [docs/security/codeql-dispositions.md](../security/codeql-dispositions.md).
+
 `scripts/qa-sweep.browser.js` checks every route at five widths (360, 768, 1100, 1440 and 1920 px). With the dev server running, open the site, paste the script into the browser console, and wait for `QA sweep` to print. It reports page overflow, h1 count, heading order, duplicate ids, missing alt text, unnamed controls, text under 12 px, raw document links, and any word listed in `docs/private/blocked-words.txt` (kept out of the public repo, one per line).
