@@ -1,0 +1,109 @@
+/* Overview (11 Dec 2026): a 12-column grid of cards. One accent (cobalt), the site's tokens, no new palette. */
+.page { gap: 18px; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c7 { grid-column: span 7; } .c8 { grid-column: span 8; } .c12 { grid-column: span 12; }
+@media (max-width: 1100px) {
+  .c3, .c4 { grid-column: span 6; } .c5, .c7, .c8 { grid-column: span 12; }
+  .insight, .feedCard { grid-column: span 12; }
+}
+@media (max-width: 760px) { .grid > * { grid-column: 1 / -1 !important; } }
+
+/* Cards and tiles share one surface */
+.card, .tile { min-width: 0; padding: 16px 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--hairline); display: grid; gap: 10px; align-content: start; }
+.cardHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px; }
+.cardTitle { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); display: flex; align-items: baseline; gap: 8px; }
+.cardMeta { font-size: 12.5px; color: var(--quiet); }
+.cardFoot { margin: 0; font-size: 12.5px; color: var(--graphite); padding-top: 8px; border-top: 1px solid var(--hairline); }
+.empty { margin: 0; color: var(--graphite); font-size: 14px; }
+.arrow { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--cobalt-wash); color: var(--cobalt-text); font-size: 12px; font-weight: 700; }
+
+/* Key-figure tiles */
+.tile { gap: 6px; }
+.tileLabel { margin: 0; display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--graphite); }
+.tileRow { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; min-height: 40px; }
+.tileValue { margin: 0; font-family: var(--font-display); font-size: 32px; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--ink); }
+.tileValue span { font-size: 15px; color: var(--graphite); font-weight: 600; }
+.tileName { margin: 0; font-family: var(--font-display); font-size: 16px; font-weight: 700; line-height: 1.3; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 40px; }
+.tileSub { margin: 0; font-size: 12.5px; color: var(--graphite); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tileLink { font: inherit; color: inherit; text-align: left; cursor: pointer; transition: border-color 0.12s; }
+.tileLink:hover, .gaugeCard:hover { border-color: var(--cobalt-line); }
+.tileLink:focus-visible, .gaugeCard:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.meter { display: block; height: 5px; border-radius: 99px; background: var(--sunken); overflow: hidden; }
+.meter > span { display: block; height: 100%; border-radius: inherit; background: var(--cobalt); }
+.spark { width: 96px; height: 32px; flex: none; overflow: visible; }
+.sparkLine { fill: none; stroke: var(--cobalt); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.sparkArea { fill: color-mix(in srgb, var(--cobalt) 16%, transparent); }
+.delta { display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px; border-radius: 99px; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.deltaUp { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+.deltaDown { background: var(--warn-wash); color: var(--warn); }
+.deltaFlat { background: var(--sunken); color: var(--graphite); font-weight: 600; }
+
+/* The accent insight card */
+.insight { min-width: 0; padding: 18px 20px; border-radius: 14px; background: var(--cobalt); color: #fff; display: grid; gap: 8px; align-content: start; position: relative; overflow: hidden; }
+.insight::after { content: ''; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); pointer-events: none; }
+.insightTag { margin: 0; justify-self: start; padding: 3px 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.16); font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.insightTitle { margin: 4px 0 0; font-family: var(--font-display); font-size: 21px; font-weight: 600; line-height: 1.35; }
+.insightTitle strong { font-weight: 800; }
+.insightSub { margin: 0; font-size: 13.5px; color: rgba(255, 255, 255, 0.82); }
+.pill { display: inline-block; padding: 0 9px; border-radius: 99px; border: 1.5px solid rgba(255, 255, 255, 0.7); font-weight: 800; }
+.insightBtn { justify-self: start; margin-top: 6px; padding: 9px 16px; border: 0; border-radius: 9px; background: #fff; color: var(--cobalt-deep, #1d3fd0); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.insightBtn:hover { background: rgba(255, 255, 255, 0.9); }
+.insightBtn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Weekly pace */
+.target { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--graphite); }
+.target input { width: 52px; padding: 4px 6px; border: 1px solid var(--hairline-strong); border-radius: 7px; background: var(--sunken); color: var(--ink); font: inherit; font-size: 13px; text-align: right; }
+.paceStats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.paceStats p { margin: 0; display: grid; gap: 2px; font-size: 12px; color: var(--graphite); }
+.paceStats span { font-family: var(--font-display); font-size: 19px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.bars { position: relative; height: 150px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; align-items: end; padding: 0 0 20px; margin-top: 4px; }
+.barCol { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; }
+.bar { display: block; border-radius: 6px 6px 3px 3px; background: color-mix(in srgb, var(--cobalt) 32%, var(--sunken)); min-height: 2px; transition: background 0.12s; }
+.bar:hover { background: color-mix(in srgb, var(--cobalt) 60%, var(--sunken)); }
+.barNow { background: var(--cobalt); box-shadow: 0 0 0 3px var(--cobalt-wash); }
+.barLabel { position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%); font-size: 11px; color: var(--quiet); white-space: nowrap; }
+.targetLine { position: absolute; left: 0; right: 0; border-top: 1.5px dashed var(--hairline-strong); pointer-events: none; z-index: 1; margin-bottom: 20px; }
+.targetLine span { position: absolute; right: 0; top: -18px; font-size: 11px; font-weight: 600; color: var(--graphite); background: var(--surface); padding: 0 4px; }
+
+/* Learning funnel */
+.funnel { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.funnel li { display: grid; grid-template-columns: 92px minmax(0, 1fr) 32px; align-items: center; gap: 10px; font-size: 13px; }
+.fName { color: var(--graphite); font-weight: 600; }
+.fTrack { height: 14px; border-radius: 5px; background: var(--sunken); overflow: hidden; }
+.fBar { display: block; height: 100%; border-radius: 5px; background: var(--cobalt); }
+.fCount { text-align: right; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* Career readiness gauge */
+.gaugeCard { font: inherit; color: inherit; text-align: left; cursor: pointer; transition: border-color 0.12s; }
+.gaugeWrap { position: relative; width: 100%; max-width: 220px; justify-self: center; }
+.gauge { display: block; width: 100%; height: auto; }
+.gaugeTrack, .gaugeValue { fill: none; stroke-width: 14; stroke-linecap: round; }
+.gaugeTrack { stroke: var(--sunken); }
+.gaugeValue { stroke: var(--cobalt); }
+.gaugeNum { position: absolute; left: 0; right: 0; bottom: 4px; margin: 0; text-align: center; font-family: var(--font-display); font-size: 30px; font-weight: 700; color: var(--ink); }
+.gaugeNum span { font-size: 15px; color: var(--graphite); }
+.gaugeName { margin: 0; text-align: center; font-weight: 700; color: var(--ink); font-size: 14px; }
+.gaugeStats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 10px; border-top: 1px solid var(--hairline); }
+.gaugeStats p { margin: 0; display: grid; gap: 1px; text-align: center; font-size: 11.5px; color: var(--graphite); }
+.gaugeStats span { font-size: 15px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* Activity feed */
+.feed { list-style: none; margin: 0; padding: 0; display: grid; }
+.feed li { position: relative; display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 0; }
+.feed li + li { border-top: 1px solid var(--hairline); }
+.feedDot { width: 8px; height: 8px; border-radius: 50%; background: var(--hairline-strong); justify-self: center; }
+.feedDone .feedDot { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 18%, transparent); }
+.feedText { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 13.5px; text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.feedDone .feedText { font-weight: 600; }
+.feedText:hover { color: var(--cobalt-text); text-decoration: underline; }
+.feedText:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; border-radius: 4px; }
+.feedDate { font-size: 12px; color: var(--quiet); font-variant-numeric: tabular-nums; }
+
+/* Coverage heatmap */
+.scale { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; color: var(--quiet); }
+.scale i { width: 14px; height: 14px; border-radius: 4px; background: color-mix(in srgb, var(--cobalt) calc(10% + var(--h) * 90%), var(--surface)); border: 1px solid var(--hairline); }
+.scale i:first-of-type { margin-left: 4px; } .scale i:last-of-type { margin-right: 4px; }
+.heat td, .heat th { padding: 3px; vertical-align: middle; }
+.heatCell { width: 100%; min-height: 34px; border: 1px solid var(--hairline); border-radius: 8px; background: color-mix(in srgb, var(--cobalt) calc(10% + var(--h) * 90%), var(--surface)); color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; }
+.heatCell:hover { border-color: var(--cobalt); }
+.heatCell:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 1px; }

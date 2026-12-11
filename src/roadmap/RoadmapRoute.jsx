@@ -23,7 +23,7 @@ const idx = indexCurriculum(curriculum);
 initStore(curriculum);
 
 const VIEWS = [
-  { id: 'today', name: 'Today' },
+  { id: 'today', name: 'Overview' },
   { id: 'map', name: 'Map' },
   { id: 'ladder', name: 'Ladder' },
   { id: 'projects', name: 'Projects' },
@@ -65,7 +65,7 @@ export default function RoadmapRoute() {
   const trail = useRef([]);
 
   useEffect(() => {
-    document.title = 'Roadmap: AI Product Manager';
+    document.title = 'Roadmap: AI Product Leadership';
     const robots = document.createElement('meta');
     robots.name = 'robots';
     robots.content = 'noindex, nofollow';
@@ -108,7 +108,9 @@ export default function RoadmapRoute() {
     || (loc.view === 'ladder' && (!loc.rung || progress.prefs.rungView !== 'list')); // the ladder screen, and a rung's own map
   const selected = loc.open?.kind === 'c' ? loc.open.id : null;
   const selectedTopic = loc.open?.kind === 't' ? loc.open.id : null;
-  const docked = wide && Boolean(loc.open);
+  // On Projects the detail is a pop-up side panel at every width (with a backdrop and the page behind it locked);
+  // the map and ladder keep it docked so the map stays in view beside it.
+  const docked = wide && Boolean(loc.open) && loc.view !== 'projects';
 
   // Keyboard shortcuts: / or Ctrl K search; T M L P R switch views (not while typing).
   useEffect(() => {
@@ -116,7 +118,7 @@ export default function RoadmapRoute() {
       const typing = e.target.closest?.('input, textarea, select, [contenteditable="true"], [role="combobox"]');
       if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !typing)) { e.preventDefault(); setSearch(true); return; }
       if (typing || e.ctrlKey || e.metaKey || e.altKey || search || help) return;
-      const map = { t: 'today', m: 'map', l: 'ladder', p: 'projects', r: 'resources' };
+      const map = { o: 'today', t: 'today', m: 'map', l: 'ladder', p: 'projects', r: 'resources' };
       if (map[e.key]) go({ view: map[e.key] }, false);
     };
     document.addEventListener('keydown', onKey);
@@ -140,7 +142,7 @@ export default function RoadmapRoute() {
             {canvas && loc.view === 'map' && <CanvasView ctx={ctx} selected={selected} selectedTopic={selectedTopic} states={states} visible={visible} currentPhase={phase} inspectorWidth={0} />}
             {loc.view === 'map' && !canvas && <MapView ctx={ctx} selected={selected} />}
             {loc.view === 'ladder' && <LadderView ctx={ctx} rungId={loc.rung} atId={loc.at} states={states} currentPhase={phase} selected={selected} />}
-            {loc.view === 'projects' && <ProjectsView ctx={ctx} />}
+            {loc.view === 'projects' && <ProjectsView ctx={ctx} selectedProject={loc.open?.kind === 'p' ? loc.open.id : null} />}
             {loc.view === 'resources' && <ResourcesView ctx={ctx} states={states} />}
           </main>
           <Drawer ctx={ctx} open={loc.open} onClose={close} docked={docked} back={back} />

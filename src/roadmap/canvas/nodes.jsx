@@ -1,7 +1,7 @@
 import { createContext, memo, useContext } from 'react';
 import { Handle, Position } from '@xyflow/react';
 import { costLabel, LEVEL_NAME, pillarName, PRIORITY_NAME, STATE_NAME } from '../ui';
-import { isHeld, missingPrereqs, projectStatusOf, stepsOf, STEP_NAMES } from '../logic';
+import { missingPrereqs, projectState, projectStatusOf, stepsOf, STEP_NAMES } from '../logic';
 import s from './Canvas.module.css';
 
 export const CanvasContext = createContext(null);
@@ -185,23 +185,27 @@ const ResourceNode = memo(({ data }) => {
 });
 
 const PROJECT_NAMES = { 'in-progress': 'In progress', delivered: 'Delivered', validated: 'Validated' };
+// A project checkpoint on the main map. State comes from effective completion (projectState).
 const ProjectNode = memo(({ data }) => {
   const { idx, progress, openItem, filtering, rel } = useContext(CanvasContext);
   const p = idx.projById.get(data.id);
   const ps = projectStatusOf(progress, p.id);
   const missing = missingPrereqs(idx, progress, p.id);
-  const held = isHeld(idx, progress, p.id);
-  const locked = missing.length > 0 && !held;
+  const state = projectState(idx, progress, p.id);
+  const held = state === 'held';
+  const locked = state === 'locked';
+  const counts = state === 'counts';
+  const stateText = held ? 'Done — waiting on prerequisites' : locked ? `Unlocks when ${missing.length} prerequisite${missing.length === 1 ? ' is' : 's are'} met` : PROJECT_NAMES[ps] || 'Ready to start';
   return (
     <div className={`${s.projectWrap} ${(filtering || rel) ? s.dimSoft : ''}`} style={{ width: data.w }}>
       <Handles />
-      <button type="button" className={`${s.project} ${locked ? s.projectLocked : ''}`} onClick={() => openItem('p', p.id)}
-        aria-label={`Project ${p.id.slice(1)} checkpoint: ${p.name}. ${held ? 'Done, waiting on prerequisites' : locked ? `Locked, ${missing.length} prerequisites to go` : PROJECT_NAMES[ps] || 'Ready to start'}.`}>
-        <span className={s.diamond} aria-hidden="true"><span>{held ? <Glyph state="held" size={14} /> : locked ? <Glyph state="locked" size={14} /> : p.id.slice(1)}</span></span>
+      <button type="button" className={[s.project, locked || held ? s.projectLocked : '', held ? s.projectHeld : '', counts ? s.projectDone : ''].join(' ')} onClick={() => openItem('p', p.id)}
+        aria-label={`Project ${p.id.slice(1)} checkpoint: ${p.name}. ${stateText}.`}>
+        <span className={s.diamond} aria-hidden="true"><span>{counts ? <Glyph state="done" size={14} /> : held ? <Glyph state="held" size={14} /> : locked ? <Glyph state="locked" size={14} /> : p.id.slice(1)}</span></span>
         <span className={s.projectText}>
           <span className={s.projectTag}>Checkpoint · P{p.id.slice(1)} · {p.hours} h</span>
           <span className={s.projectName}>{p.name}</span>
-          <span className={s.projectState}>{held ? 'Done — waiting on prerequisites' : locked ? `Unlocks when ${missing.length} prerequisite${missing.length === 1 ? ' is' : 's are'} met` : PROJECT_NAMES[ps] || 'Ready to start'}</span>
+          <span className={s.projectState}>{stateText}</span>
         </span>
       </button>
     </div>

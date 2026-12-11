@@ -7,7 +7,7 @@ import { useConfirm } from './controls';
 import v from './Views.module.css';
 
 const ICONS = {
-  today: <path d="M4 5h16v15H4zM4 9h16M9 3v4M15 3v4" />,
+  today: <path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z" />,
   map: <path d="M12 3v18M12 7H6M12 12h6M12 17H7" />,
   ladder: <path d="M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10" />,
   projects: <path d="M12 3l3 3-3 3-3-3zM12 15l3 3-3 3-3-3zM12 9v6" />,
@@ -80,7 +80,7 @@ export default function Toolbar({ ctx, views, view, onView, onSearch, onHelp }) 
     <header className={v.topbar}>
       <div className={v.brand}>
         <span className={v.logo} aria-hidden="true"><ViewIcon id="map" /></span>
-        <h1 className={v.brandTitle}><span className={v.brandLong}>AI Product Manager roadmap</span><span className={v.brandShort} aria-hidden="true">AI PM roadmap</span></h1>
+        <h1 className={v.brandTitle}><span className={v.brandLong}>AI Product Leadership roadmap</span><span className={v.brandShort} aria-hidden="true">Roadmap</span></h1>
       </div>
 
       <nav className={v.viewNav} aria-label="Roadmap views">
@@ -102,9 +102,8 @@ export default function Toolbar({ ctx, views, view, onView, onSearch, onHelp }) 
         </span>
         <div className={v.menuWrap}>
           <button ref={btnRef} type="button" className={`${v.iconBtn} ${backup.level === 'warn' ? v.iconWarn : ''}`} aria-haspopup="menu" aria-expanded={menu} aria-controls="backup-menu"
-            aria-label={`Backup. ${backupText}`} onClick={() => setMenu(!menu)}>
+            aria-label={`Backup. ${backupText}`} title={`Backup: ${backupText}`} onClick={() => setMenu(!menu)}>
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
-            <span className={v.iconLabel}>{backupText}</span>
           </button>
           {menu && (
             <div className={v.menu} role="menu" id="backup-menu" aria-label="Backup" ref={menuRef} onKeyDown={onMenuKey}>

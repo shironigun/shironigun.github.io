@@ -62,7 +62,7 @@ export default function MapView({ ctx, selected }) {
         <li><span className={`${s.relKey} ${s.rel_unlocks}`} /> Unlocks</li>
       </ul>
       <div className={s.mapBar}>
-        <p className={s.hint}>Hover or select a competency to see what it needs and what it unlocks. Solid branch: Essential. Dashed: Important or Specialised.</p>
+        <p className={s.hint}>Solid branch: Essential. Dashed: Important or Specialised.</p>
         <div className={s.segmented} role="group" aria-label="Layout">
           <button type="button" aria-pressed={false} onClick={() => update((d) => { d.prefs.layout = 'canvas'; })}>Canvas</button>
           <button type="button" aria-pressed={layout === 'grid'} onClick={() => update((d) => { d.prefs.layout = 'grid'; })}>Grid</button>

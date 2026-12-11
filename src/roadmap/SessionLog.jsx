@@ -9,7 +9,7 @@ const today = () => {
 export const fmtMinutes = (m) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`);
 const fmtDate = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
-// Log study time against a competency or project. Feeds weekly pace and history on Today.
+// Log study time against a competency or project. Feeds weekly pace and history on Overview.
 export default function SessionLog({ progress, refId, compact }) {
   const [minutes, setMinutes] = useState('60');
   const [date, setDate] = useState(today);

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CloseIcon } from '../components/Icons';
 import CompetencyDetail from './CompetencyDetail';
 import ProjectDetail from './ProjectDetail';
@@ -12,6 +12,10 @@ import v from './Views.module.css';
 export default function Drawer({ ctx, open, onClose, docked, back }) {
   const panel = useRef(null);
   const returnTo = useRef(null);
+  // A project in the pop-up panel can widen to the full screen; the choice holds while the app is open.
+  const [expanded, setExpanded] = useState(false);
+  const canExpand = !docked && open?.kind === 'p';
+  const full = canExpand && expanded;
 
   useEffect(() => {
     if (!open) return undefined;
@@ -54,16 +58,25 @@ export default function Drawer({ ctx, open, onClose, docked, back }) {
   const body = (
     <div
       ref={panel}
-      className={docked ? v.inspector : v.sheet}
+      className={docked ? v.inspector : `${v.sheet} ${full ? v.sheetFull : ''}`}
       role={docked ? 'complementary' : 'dialog'}
       aria-modal={docked ? undefined : 'true'}
       aria-labelledby="detail-title"
       data-inspector
       tabIndex={-1}
     >
-      <div className={v.closeBar}><button type="button" className={v.close} onClick={onClose} aria-label="Close details"><CloseIcon /></button></div>
+      <div className={v.closeBar}>
+        {canExpand && (
+          <button type="button" className={`${v.close} ${v.expand}`} onClick={() => setExpanded((x) => !x)} aria-pressed={full} aria-label={full ? 'Exit full screen' : 'Full screen'} title={full ? 'Exit full screen' : 'Full screen'}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {full ? <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" /> : <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />}
+            </svg>
+          </button>
+        )}
+        <button type="button" className={v.close} onClick={onClose} aria-label="Close details"><CloseIcon /></button>
+      </div>
       {open.kind === 'c' && <CompetencyDetail ctx={ctx} id={open.id} back={back} />}
-      {open.kind === 'p' && <ProjectDetail ctx={ctx} id={open.id} back={back} />}
+      {open.kind === 'p' && <ProjectDetail ctx={ctx} id={open.id} back={back} expanded={full} />}
       {open.kind === 'r' && <ResourceDetail ctx={ctx} id={open.id} back={back} />}
       {open.kind === 't' && <TopicDetail ctx={ctx} id={open.id} back={back} />}
     </div>

@@ -48,7 +48,6 @@
 .iconBtn:hover, .iconBtn[aria-expanded='true'] { background: var(--sunken); }
 .iconBtn:focus-visible, .searchTop:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 1px; }
 .iconWarn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }
-.iconLabel { font-size: 12.5px; font-weight: 600; }
 .menuWrap { position: relative; }
 .menu { position: absolute; right: 0; top: calc(100% + 6px); width: 280px; padding: 6px; display: grid; background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; box-shadow: var(--shadow-panel); z-index: 40; }
 .menu button { text-align: left; border: 0; background: none; padding: 9px 10px; border-radius: 8px; font: inherit; font-size: 14px; color: var(--ink); cursor: pointer; }
@@ -66,8 +65,14 @@
 .app:not(.appCanvas) .bodyDocked { height: calc(100dvh - 56px); overflow: hidden; }
 .sheetWrap { position: fixed; inset: 0; z-index: 50; }
 .scrim { position: absolute; inset: 0; background: rgba(10, 12, 16, 0.45); }
-.sheet { position: absolute; top: 0; right: 0; bottom: 0; width: min(560px, 100%); overflow-y: auto; overflow-x: hidden; background: var(--surface); box-shadow: var(--shadow-panel); outline: none; }
-.closeBar { position: sticky; top: 0; height: 0; z-index: 4; }
+.sheet { position: absolute; top: 0; right: 0; bottom: 0; width: min(560px, 100%); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; background: var(--surface); border-left: 1px solid var(--hairline); box-shadow: var(--shadow-panel); outline: none; animation: sheetIn 0.18s ease-out; }
+.scrim { animation: scrimIn 0.18s ease-out; }
+@keyframes sheetIn { from { transform: translateX(24px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+@keyframes scrimIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sheet, .scrim { animation: none; } }
+.closeBar { position: sticky; top: 0; height: 0; z-index: 6; }
+.sheetFull { width: 100%; border-left: 0; }
+.close.expand { right: 54px; }
 .close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; border: 0; background: var(--sunken); color: var(--ink); cursor: pointer; }
 .close svg { width: 16px; height: 16px; }
 .close:hover { background: var(--hairline); }
@@ -201,18 +206,26 @@
 
 /* ─── Page frame (Today, Projects, Resources) ─── */
 .page { max-width: 1200px; margin: 0 auto; padding: 32px 24px 96px; display: grid; gap: 24px; }
+/* Today and Projects use the full width, with the top bar's side padding so their edges line up with it. */
+.pageWide { max-width: none; padding-left: 16px; padding-right: 16px; }
 .pageHead { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .pageTitle { font-family: var(--font-display); font-size: 32px; font-weight: 700; line-height: 1.1; }
 .pageSub { margin-top: 6px; font-size: 14px; color: var(--graphite); max-width: 70ch; line-height: 1.5; }
 .banner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 12px 16px; border-radius: 12px; background: var(--warn-wash); border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent); font-size: 14px; }
-.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .kpi { padding: 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--hairline); display: grid; gap: 4px; align-content: start; min-height: 104px; }
 .kpiLabel { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--graphite); }
 .kpiValue { font-family: var(--font-display); font-size: 32px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .kpiValue span { font-size: 16px; color: var(--graphite); font-weight: 600; }
 .kpiValueSm { font-family: var(--font-display); font-size: 17px; font-weight: 700; line-height: 1.3; }
 .kpiSub { font-size: 13px; color: var(--graphite); }
-.kpiMeter { height: 4px; border-radius: 99px; background: var(--sunken); overflow: hidden; margin-top: 6px; }
+.kpiMeter { display: block; height: 4px; border-radius: 99px; background: var(--sunken); overflow: hidden; margin-top: 6px; }
+.kpiLink { font: inherit; color: inherit; text-align: left; cursor: pointer; transition: border-color 0.12s, background 0.12s; }
+.kpiLink:hover { border-color: var(--cobalt-line); background: var(--cobalt-wash); }
+.kpiLink:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.kpiLink .kpiValueSm { color: var(--ink); }
+.clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 1100px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .kpiMeter span { display: block; height: 100%; background: var(--cobalt); }
 .twoCol { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
 .section { display: grid; gap: 12px; align-content: start; }
@@ -353,7 +366,7 @@
 @media (max-width: 1000px) {
   .topbar { grid-template-columns: 1fr auto; }
   .viewNav { display: none; }
-  .searchHint, .iconLabel, .miniStat { display: none; }
+  .searchHint, .miniStat { display: none; }
   .bottomNav {
     display: grid; grid-template-columns: repeat(5, 1fr); position: sticky; bottom: 0; z-index: 30; height: 56px; flex: none;
     background: var(--surface); border-top: 1px solid var(--hairline); padding-bottom: env(safe-area-inset-bottom);
@@ -361,6 +374,7 @@
   .bottomNav button { border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; color: var(--graphite); cursor: pointer; }
   .bottomNav button[aria-current='page'] { color: var(--cobalt-text); box-shadow: inset 0 3px 0 var(--cobalt); }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpis > :last-child { grid-column: 1 / -1; }
   .twoCol { grid-template-columns: 1fr; }
   .toastRegion { bottom: 72px; }
 }
@@ -431,10 +445,12 @@
   .app, .app * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--graphite) 40%, transparent) transparent; }
 }
 .rungLine { display: grid; gap: 6px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--hairline); background: var(--paper); }
-.ladderLine { font-size: 14px; line-height: 1.5; color: var(--graphite); }
-.ladderLine strong { color: var(--ink); }
 
 /* Resource filters stacked in the map's side panel. */
 .sideFilters { display: grid; gap: 10px; margin: 12px 0 8px; }
 .sideFilters .toolbarSearch { width: 100%; min-width: 0; }
 .sideFilters .toolbarCount { margin-left: 0; }
+
+/* Project drawer: deliverables progress (11 Dec 2026) */
+.projBar { display: block; height: 6px; border-radius: 3px; background: var(--sunken); overflow: hidden; }
+.projBar > span { display: block; height: 100%; background: var(--cobalt); }

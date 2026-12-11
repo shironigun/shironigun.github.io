@@ -391,7 +391,6 @@ function RungExplain({ ctx, rung, x, compact = false }) {
 
       <section className={l.half} aria-labelledby="h-show">
         <h3 id="h-show" className={v.h2}>Show at work <span className={v.count}>{r.shown}/{rung.show.length}</span></h3>
-        <p className={v.muted}>What promotions at this rung are decided on. Tick what you can point to.</p>
         <ShowList rung={rung} x={x} />
       </section>
     </section>
@@ -542,7 +541,6 @@ function RungListPage({ ctx, rung, x }) {
 
         <section className={l.half} aria-labelledby="h-gap">
           <h2 id="h-gap" className={v.h2}>{prev ? `New since ${prev.title}` : 'What to learn'} <span className={v.count}>{gap.length - gapLeft}/{gap.length}</span></h2>
-          <p className={v.muted}>{prev ? 'Competencies this rung adds, or asks at a higher level than the rung below.' : 'Everything this rung asks of the roadmap.'}</p>
           {gap.length ? <ReqList ctx={ctx} list={gap} showFrom /> : <p className={v.muted}>Nothing new to learn: this rung is decided by what you show.</p>}
         </section>
 

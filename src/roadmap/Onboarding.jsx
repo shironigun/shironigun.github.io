@@ -51,14 +51,14 @@ export default function Onboarding({ ctx, onDone }) {
 
   const steps = [
     {
-      title: 'Your AI Product Manager roadmap',
+      title: 'Your AI Product Leadership roadmap',
       body: (
         <>
           <p>Six phases and {idx.competencies.length} competencies across four pillars, product, applied AI, evaluation and governance, plus shared foundations.</p>
           <ul className={v.list}>
             <li>You progress by <strong>demonstrating</strong>: learn, do the exercise, meet every criterion, record evidence.</li>
             <li>Finishing a course never counts on its own.</li>
-            <li>Keep up to three competencies in focus. Today shows the next step for each.</li>
+            <li>Keep up to three competencies in focus. Overview shows the next step for each.</li>
             <li>The <strong>Ladder</strong> maps it to real job levels, Associate PM to VP: what each rung asks you to learn here and to show at work.</li>
           </ul>
         </>
@@ -93,7 +93,6 @@ export default function Onboarding({ ctx, onDone }) {
       title: 'Pick your first focus',
       body: (
         <>
-          <p className={v.muted}>These come first: unlocked, essential, and earliest in phase 1.</p>
           <ul className={v.checklist}>
             {recs.map((c) => (
               <li key={c.id}>

@@ -287,7 +287,7 @@ export default function CompetencyDetail({ ctx, id, back }) {
 
         {tab === 'links' && (
           <>
-            {c.prereqs.length > 0 && (<><h3 className={v.h3}>Required first</h3><p className={v.muted}>Each needs its exercise done before this unlocks.</p><div className={v.chips}>{c.prereqs.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}
+            {c.prereqs.length > 0 && (<><h3 className={v.h3}>Required first</h3><div className={v.chips}>{c.prereqs.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}
             {c.recommended.length > 0 && (<><h3 className={v.h3}>Helps to know first</h3><div className={v.chips}>{c.recommended.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}
             {dependents.length > 0 && (<><h3 className={v.h3}>Unlocks</h3><div className={v.chips}>{dependents.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}
             {c.related?.length > 0 && (<><h3 className={v.h3}>Related</h3><div className={v.chips}>{c.related.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}

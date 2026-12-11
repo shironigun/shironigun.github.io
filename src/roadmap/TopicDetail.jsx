@@ -69,7 +69,7 @@ export default function TopicDetail({ ctx, id, back }) {
           </>
         )}
         <h3 className={v.h3}>Part of</h3>
-        <p><button type="button" className={v.linkBtn} onClick={() => openItem('c', c.id)}>{c.id} · {c.title}</button> <span className={v.muted}>· Phase {c.phase}. The competency holds the exercise, criteria and evidence that prove this.</span></p>
+        <p><button type="button" className={v.linkBtn} onClick={() => openItem('c', c.id)}>{c.id} · {c.title}</button> <span className={v.muted}>· Phase {c.phase}</span></p>
         {elsewhere.length > 0 && (
           <>
             <h3 className={v.h3}>Also appears in</h3>

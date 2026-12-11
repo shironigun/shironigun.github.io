@@ -1,50 +1,47 @@
-import { isHeld, missingPrereqs, projectStatusOf, satisfied, textKey, minutesOn } from './logic';
-import { fmtMinutes } from './SessionLog';
-import { pillarName } from './ui';
-import v from './Views.module.css';
+import { useMemo } from 'react';
+import { projectViews, stateOf } from './logic';
+import { update } from './store';
+import { Segmented } from './controls';
+import ProjectsLine, { stateLabel } from './ProjectsLine';
+import ProjectsBoard from './ProjectsBoard';
+import s from './Projects.module.css';
 
-const NAMES = { 'not-started': 'Not started', 'in-progress': 'In progress', delivered: 'Delivered', validated: 'Validated' };
+const viewOptions = [{ value: 'line', label: 'Transit line' }, { value: 'board', label: 'Board' }];
 
-// Projects as a timeline of checkpoints across the six phases, mirroring the map's spine.
-export default function ProjectsView({ ctx }) {
+// Projects: two views of one model. projectViews (logic.js) computes every project's state, blockers and progress
+// once; the Transit line and the Board only draw it, so they can never disagree.
+export default function ProjectsView({ ctx, selectedProject }) {
   const { idx, progress, openItem } = ctx;
+  const views = useMemo(() => projectViews(idx, progress), [idx, progress]);
+  const mode = progress.prefs.projView === 'board' ? 'board' : 'line';
+  const setMode = (m) => update((d) => { d.prefs.projView = m; });
+  const st = (id) => (idx.byId.has(id) ? stateOf(idx, progress, id) : null);
+  const next = views.find((v) => v.isNext);
+  const count = (k) => views.filter((v) => v.state === k).length;
+  const summary = [
+    `${count('counts')} of ${views.length} count`,
+    count('ready') && `${count('ready')} ready`,
+    count('active') && `${count('active')} in progress`,
+    count('held') && `${count('held')} waiting on prerequisites`,
+    count('locked') && `${count('locked')} locked`,
+  ].filter(Boolean).join(' · ');
   return (
-    <div className={v.page}>
-      <header className={v.pageHead}>
-        <div>
-          <h1 className={v.pageTitle}>Projects</h1>
-          <p className={v.pageSub}>Five checkpoints that join the four pillars. Each opens once its prerequisites are done, with their own prerequisites, and each leaves portfolio evidence.</p>
-        <p className={v.pageSub}>Coding agents may write the code and the tests. You own the problem, the design, the acceptance criteria, the evaluation and the review, and you can explain what was built, why it works, how it can fail and how you checked it.</p>
+    <div className={s.page}>
+      <header className={s.head}>
+        <div className={s.headText}>
+          <h1 className={s.title}>Projects</h1>
         </div>
+        <div className={s.toggle}><Segmented label="View" value={mode} onChange={setMode} options={viewOptions} /></div>
       </header>
-      <ol className={v.timeline}>
-        {idx.projects.map((p) => {
-          const status = projectStatusOf(progress, p.id);
-          const missing = missingPrereqs(idx, progress, p.id);
-          const met = p.prereqs.length - missing.length;
-          const done = p.deliverables.filter((d) => progress.projects[p.id]?.deliverables?.[textKey(d)]).length;
-          const held = isHeld(idx, progress, p.id);
-          const locked = missing.length > 0 && !held;
-          const counts = satisfied(idx, progress, p.id); // delivered and its whole chain satisfied
-          const pillars = [...new Set(p.competencies.map((c) => c.slice(0, 2)))];
-          const logged = minutesOn(progress, p.id);
-          return (
-            <li key={p.id} className={`${v.tlItem} ${locked ? v.tlLocked : ''} ${counts ? v.tlDone : ''} ${held ? v.tlHeld : ''}`}>
-              <div className={v.tlAxis}><span className={v.tlPhase}>Phase {p.phase}</span><span className={v.tlDiamond} aria-hidden="true"><span>{p.id.slice(1)}</span></span></div>
-              <button type="button" className={v.tlCard} onClick={() => openItem('p', p.id)}>
-                <span className={v.tlTag}>Checkpoint P{p.id.slice(1)} · {NAMES[status]}{held ? ' · done, waiting on prerequisites' : locked ? ' · locked' : ''} · about {p.hours} h</span>
-                <span className={v.tlName}>{p.name}</span>
-                <span className={v.tlSummary}>{p.summary}</span>
-                <span className={v.tlMeters}>
-                  <span className={v.tlMeter}><span className={v.tlMeterLabel}>Prerequisites {met}/{p.prereqs.length}</span><span className={v.segments}>{p.prereqs.map((x, i) => <span key={x} className={i < met ? v.segOn : ''} />)}</span></span>
-                  <span className={v.tlMeter}><span className={v.tlMeterLabel}>Deliverables {done}/{p.deliverables.length}</span><span className={v.segments}>{p.deliverables.map((x, i) => <span key={x} className={i < done ? v.segOn : ''} />)}</span></span>
-                </span>
-                <span className={v.tlFoot}>{pillars.map((x) => pillarName(idx, x)).join(' · ')}{logged ? ` · ${fmtMinutes(logged)} logged` : ''}</span>
-              </button>
-            </li>
-          );
-        })}
-      </ol>
+      <div className={s.status}>
+        <p className={s.summary}>{summary}</p>
+        {next && (
+          <button type="button" className={s.nextLink} onClick={() => openItem('p', next.id)}>
+            <span className={s.nextLabel}>Next</span> {next.id} · {next.project.name} <span className={s.nextState}>{stateLabel(next)}</span> <span aria-hidden="true">→</span>
+          </button>
+        )}
+      </div>
+      {mode === 'line' ? <ProjectsLine ctx={ctx} views={views} stateOf={st} selectedProject={selectedProject} /> : <ProjectsBoard ctx={ctx} views={views} />}
     </div>
   );
 }

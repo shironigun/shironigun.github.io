@@ -134,6 +134,68 @@ export function guardProjectWrite(idx, progress, id, before, next) {
   return next;
 }
 
+// The project to work on next, by effective completion (never by stored status alone): the first project, in
+// curriculum order, that does not count yet and can be started now; if none can, the first that does not count yet
+// (a held project stays next until its prerequisites are done). Null once every project counts.
+export function nextProject(idx, progress) {
+  const open = idx.projects.filter((p) => !satisfied(idx, progress, p.id));
+  if (!open.length) return null;
+  const ready = open.find((p) => !isLocked(idx, progress, p.id));
+  return ready ? { id: ready.id, ready: true } : { id: open[0].id, ready: false };
+}
+
+// A project's state for display: counts (delivered or validated, chain done), held, locked, active (in progress) or ready.
+export function projectState(idx, progress, id) {
+  if (satisfied(idx, progress, id)) return 'counts';
+  if (isHeld(idx, progress, id)) return 'held';
+  if (isLocked(idx, progress, id)) return 'locked';
+  return projectStatusOf(progress, id) === 'not-started' ? 'ready' : 'active';
+}
+
+// The Projects board's four columns. A held project has a delivery on record, so it sits under Delivered, with its
+// own state (held) saying it does not count yet. No fifth state, and nothing here changes what counts.
+export const PROJECT_COLUMNS = ['locked', 'ready', 'active', 'delivered'];
+export const projectColumn = (state) => (state === 'counts' || state === 'held' ? 'delivered' : state);
+
+// The real project-to-project prerequisites, and nothing else: the Projects views draw these, never the order alone.
+export const projectDependencies = (idx) => idx.projects.flatMap((p) => p.prereqs.filter((x) => idx.projById.has(x)).map((from) => ({ from, to: p.id })));
+
+// One view model per project, in curriculum order, for every Projects view (Transit Line, Board, focus panel).
+// Everything is read from the logic above, never recomputed in the views; it holds no state of its own.
+export function projectViews(idx, progress) {
+  const next = nextProject(idx, progress);
+  return idx.projects.map((p, i) => {
+    const state = projectState(idx, progress, p.id);
+    const missing = missingPrereqs(idx, progress, p.id);
+    const entry = progress.projects[p.id] || {};
+    const done = (d) => Boolean(entry.deliverables?.[textKey(d)]);
+    const required = p.prereqs.map((id) => ({ id, met: satisfied(idx, progress, id), project: idx.projById.has(id) }));
+    return {
+      id: p.id,
+      seq: i + 1,
+      project: p,
+      phase: p.phase,
+      state,
+      column: projectColumn(state),
+      status: projectStatusOf(progress, p.id),
+      isNext: next?.id === p.id,
+      nextReady: next?.id === p.id ? next.ready : null,
+      required,
+      requiredMet: required.filter((r) => r.met).length,
+      missingProjects: missing.filter((x) => idx.projById.has(x)),
+      missingCompetencies: missing.filter((x) => idx.byId.has(x)),
+      preparation: p.recommended.map((id) => ({ id, done: satisfied(idx, progress, id) })),
+      demonstrated: p.competencies.map((id) => ({ id, done: idx.byId.has(id) && effectivelyDemonstrated(idx, progress, id) })),
+      deliverablesDone: p.deliverables.filter(done).length,
+      deliverablesTotal: p.deliverables.length,
+      openDeliverables: p.deliverables.filter((d) => !done(d)),
+      hours: p.hours,
+      hasEvidence: Boolean(entry.link?.trim()),
+      criteria: p.criteria,
+    };
+  });
+}
+
 // The authoritative write rule. The store applies it to every write (store.update), whatever the screen
 // did: a competency that is locked once the write is done cannot rise above resources-done (it keeps its
 // earlier status if that was higher, so held work stays held), and a locked project cannot gain a
@@ -357,6 +419,33 @@ export function weeklyHistory(progress, weeks = 12, now = new Date()) {
   return out;
 }
 
+// A year of logged study, day by day, for the activity graph: 53 weeks of Monday-to-Sunday columns ending this
+// week. Each day has its date, minutes and number of sessions; days after today are marked future. Real data only.
+export function dailyHistory(progress, weeks = 53, now = new Date()) {
+  const iso = (x) => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+  const byDay = new Map();
+  for (const s of progress.sessions || []) {
+    const e = byDay.get(s.date) || { minutes: 0, sessions: 0 };
+    e.minutes += s.minutes; e.sessions += 1;
+    byDay.set(s.date, e);
+  }
+  const today = iso(now);
+  const start = weekStart(now);
+  start.setDate(start.getDate() - 7 * (weeks - 1));
+  const out = [];
+  for (let w = 0; w < weeks; w += 1) {
+    const days = [];
+    for (let i = 0; i < 7; i += 1) {
+      const x = new Date(start); x.setDate(x.getDate() + w * 7 + i);
+      const date = iso(x);
+      const e = byDay.get(date) || { minutes: 0, sessions: 0 };
+      days.push({ date, minutes: e.minutes, sessions: e.sessions, future: date > today });
+    }
+    out.push(days);
+  }
+  return out;
+}
+
 // Backup health: when the progress file was last exported, and whether anything changed since.
 export function backupState(progress, now = new Date()) {
   const last = progress.meta?.lastExported;
@@ -364,4 +453,32 @@ export function backupState(progress, now = new Date()) {
   const days = Math.floor((now - new Date(last)) / 86400000);
   const changed = Boolean(progress.updated && progress.updated > last);
   return { level: changed && days >= 7 ? 'warn' : 'ok', days, changed };
+}
+
+// Overview funnel: how many competencies have reached each step. Counts are cumulative by step (a competency
+// with its exercise done but not its reading still counts at Exercise), so each bar answers "how many got this far".
+export const FUNNEL_STEPS = ['Unlocked', 'Learnt', 'Exercise', 'Criteria', 'Evidence', 'Demonstrated'];
+export function stepFunnel(idx, progress) {
+  const counts = FUNNEL_STEPS.map(() => 0);
+  for (const c of idx.competencies) {
+    if (!isLocked(idx, progress, c.id)) counts[0] += 1;
+    const st = stepsOf(idx, progress, c.id).done;
+    st.slice(0, 4).forEach((d, i) => { if (d) counts[i + 1] += 1; });
+    // The last step counts as the rest of the roadmap does: a held competency is not Demonstrated yet.
+    if (effectivelyDemonstrated(idx, progress, c.id)) counts[5] += 1;
+  }
+  return FUNNEL_STEPS.map((name, i) => ({ name, count: counts[i] }));
+}
+
+// Demonstrated competencies at the end of each of the last `weeks` weeks (Monday to Sunday), from the date
+// each was last updated while Demonstrated or Validated. Cumulative, oldest first.
+export function demonstratedHistory(progress, weeks = 12, now = new Date()) {
+  const start = weekStart(now);
+  const dates = Object.values(progress.comps || {}).filter((e) => ['demonstrated', 'validated'].includes(e.status)).map((e) => (e.updated ? new Date(e.updated) : null));
+  const out = [];
+  for (let i = weeks - 1; i >= 0; i -= 1) {
+    const end = new Date(start); end.setDate(end.getDate() - 7 * i + 7);
+    out.push({ week: new Date(end.getTime() - 7 * 86400000).toISOString().slice(0, 10), count: dates.filter((d) => !d || d < end).length });
+  }
+  return out;
 }

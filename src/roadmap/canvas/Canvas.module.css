@@ -393,3 +393,9 @@
 .chipWrap { white-space: normal; padding-top: 5px; padding-bottom: 5px; }
 .tLearning { border-color: #E8B83A !important; box-shadow: inset 3px 0 0 #E8B83A; }
 .tSkip { opacity: 0.55; text-decoration: line-through; }
+
+/* Checkpoint states on the main map (11 Dec 2026): held is amber and dashed, a counting project gets the done colour. */
+.projectHeld { border-style: dashed; border-color: color-mix(in srgb, var(--c-quality) 60%, var(--hairline-strong)); }
+.projectHeld .diamond { background: var(--c-quality); }
+.projectDone .diamond { background: var(--rm-ok); }
+.projectWrap { position: relative; height: 100%; }
