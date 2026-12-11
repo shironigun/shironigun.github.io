@@ -322,6 +322,7 @@ export function enforceWrite(idx, before, next) {
 // Projects. `before` is the stored entry before the edit, `next` the edited copy (mutated in place).
 // Returns { downgraded } so the caller can explain the change and offer Undo.
 export function projectAfterEdit(idx, progress, id, before, next) {
+  if (id === '__proto__' || id === 'constructor' || id === 'prototype') return { downgraded: false };
   guardProjectWrite(idx, progress, id, before, next);
   const removed = Object.keys(before.deliverables || {}).some((k) => before.deliverables[k] && !next.deliverables?.[k]);
   let downgraded = false;
@@ -698,6 +699,7 @@ export function restoreConflict(progress, key, now) {
   const e = entry || over;
   if (!e) return { refused: 'not-found' };
   const cid = e.challengeId;
+  if (cid === '__proto__' || cid === 'constructor' || cid === 'prototype') return { refused: 'not-found' };
   const at = iso(now);
   const list = attemptsOf(progress, cid);
   if (over) { // overflow: back with its original id, if there is room

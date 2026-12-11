@@ -243,6 +243,25 @@ test('PS-2e guardProjectWrite with an Object.prototype id returns without writin
   clean();
 });
 
+test('PS-2f projectAfterEdit with an Object.prototype id returns { downgraded: false } and writes nothing', () => {
+  for (const id of BAD) {
+    const before = { status: 'delivered', deliverables: { d1: true, d2: true } };
+    const next = { status: 'delivered', deliverables: { d1: true } }; // an untick would normally downgrade
+    const snapshot = JSON.stringify(next);
+    const out = L.projectAfterEdit(idx, { comps: {}, projects: {}, challenges: {} }, id, before, next);
+    clean();
+    assert.deepEqual(out, { downgraded: false }, id);
+    assert.equal(JSON.stringify(next), snapshot, `${id}: next is byte-identical`);
+  }
+  // restoreConflict with an archive entry whose challenge id is dangerous refuses and leaves everything alone
+  for (const id of BAD) {
+    const progress = { challenges: {}, archived: { challengeConflicts: [{ key: HASH, challengeId: id, kind: 'draft', attempt: { id: 'a1' } }], challengeOverflow: [] } };
+    assert.deepEqual(L.restoreConflict(progress, HASH, '2026-12-10T10:00:00.000Z'), { refused: 'not-found' });
+    clean();
+    assert.deepEqual(progress.challenges, {});
+  }
+});
+
 test('PS-2d the shared key helper', () => {
   for (const k of BAD) assert.equal(isSafeKey(k), false);
   for (const k of ['P1', 'CH1', 'a', 'proto', 'constructors']) assert.equal(isSafeKey(k), true);
