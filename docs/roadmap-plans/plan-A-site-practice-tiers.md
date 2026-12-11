@@ -336,13 +336,13 @@ Rubrics come from final-decision §4.
 | P1 | Initial load, `store.js:142` | Sanitize only; no merge needed |
 | P2 | **Another tab saved**, `storage` event, `store.js:143-145` | `state = { ...incoming, ...mergeChallengeState(state, incoming) }`. If the merge differs from `incoming`, **save it back** so both tabs converge. *Not covered in revision 3* |
 | P3 | Edit, `update`, `store.js:158` | The edit itself; the challenge rules are enforced in `enforceWrite` (Task 6) |
-| P4 | **Undo**, `store.js:169` | Restore the snapshot for everything **except** challenges and the archives, which become `mergeChallengeState(current, snapshot)`, so attempts made after the snapshot survive. *Not covered in revision 3* |
+| P4 | **Undo**, `store.js:169` | Restore the snapshot for everything **except** challenges and the archives, which become `mergeChallengeState(current, snapshot)`, so attempts made after the snapshot survive. *Not covered in revision 3.* **Task 10:** the merge is `mergeForRestore`, which first lifts (adds to `undone`) every reset the current state holds and the snapshot lacks, so undoing a reset restores what it cleared |
 | P5 | Export, `store.js:198` | Reads only; exports challenges and the archives as stored |
-| P6 | Import, `applyBackup`, `store.js:265` | The backup wins except for challenges and archives: `mergeChallengeState(current, backup)` |
+| P6 | Import, `applyBackup`, `store.js:265` | The backup wins except for challenges and archives: `mergeChallengeState(current, backup)`. **Task 10:** `mergeForRestore`, as P4: importing a backup that predates a reset lifts that reset |
 | P7 | Sync **pull** and conflict **use GitHub's copy**, `sync.js:126-129` then `replaceFromSync`, `store.js:277` | `replaceFromSync` stores `{ ...remote, ...mergeChallengeState(local, remote) }`. If that differs from the remote, mark it changed, so the next sync pushes the merged state |
 | P8 | Sync **push** and conflict **keep this browser's**, `sync.js:132-134`, `writeGist` | Before writing, `local = { ...local, ...mergeChallengeState(local, remoteRaw) }` whenever the remote was read, which it always is before a push. Store it locally too |
 | P9 | Sync **none** | Already equal; no action |
-| P10 | **Clear all progress**, `resetProgress`, `store.js:284` | **The one intended deletion.** It keeps its existing confirmation and Undo; Undo restores challenges and archives in full (the P4 rule applies) |
+| P10 | **Clear all progress**, `resetProgress`, `store.js:284` | **The one intended deletion.** It keeps its existing confirmation and Undo; Undo restores challenges and archives in full (the P4 rule applies). **Task 10:** it records a reset tombstone (`challengeReset.resets` gains an instant later than any earlier reset and any attempt held here); every merge (P2, P4, P6, P7, P8) unions the tombstones and drops attempts and archive entries that started at or before the latest reset not undone |
 
 **Test PATH-1 is repository-wide.** It scans **every file under `src/`** (and `scripts/` for anything that writes progress fixtures at runtime) and fails on any occurrence that isn't registered in `scripts/progress-write-registry.json`. The registry maps each allowed `{file, pattern, line-context}` to its path number above, or marks it `non-progress`. The patterns it scans for:
 
@@ -597,7 +597,9 @@ durability = {
 
 ### Task 10: Mini-project detail
 
-- **Activation gate (normative):** a reset tombstone must exist before `"live": true`, because today "Clear all progress" followed by a sync brings the cleared challenge attempts back from GitHub's copy. `scripts/roadmap-reset-tombstone.test.mjs` must cover (1) a reset followed by a sync push and (2) a reset followed by a sync pull: cleared attempts must not come back, and an attempt made on another device after the reset must survive. Test RS-6 fails while `practice.json` is live and that file is missing.
+- **Activation:** Task 10 delivers the gate and the mini-project screens but **does not set `"live": true`**. The switch goes on only once the challenge screens (Task 11) and their materials (Task 12) exist too, in the release step (Task 14). The tombstone design is recorded in `docs/decisions.md`.
+- **Hard activation requirement:** switching practice off must not silently destroy progress. Today `sanitize` drops project entries that are not in the learner curriculum, so a stored M3 (including its `evidenceRun`) would be lost on the next save if `"live"` went back to false. Before `"live": true`, `sanitize` must keep unknown-but-well-formed project entries aside (as it does for archived competencies) and restore them when the project returns, with a test.
+- **Activation gate (normative, delivered in Task 10):** a reset tombstone must exist before `"live": true`, because today "Clear all progress" followed by a sync brings the cleared challenge attempts back from GitHub's copy. `scripts/roadmap-reset-tombstone.test.mjs` must cover (1) a reset followed by a sync push and (2) a reset followed by a sync pull: cleared attempts must not come back, and an attempt made on another device after the reset must survive. Test RS-6 fails while `practice.json` is live and that file is missing.
 
 - **The pill and links:** a "Mini-project" pill. M3 shows its evidence label verbatim and, while `kitUrl` is empty, the "not ready" state from Task 4.
 - **The simulator report:** once the kit is ready, the learner can paste the report's **header block** (Plan B, Task 8):
@@ -677,6 +679,7 @@ report_sha256: <64 hex>
 
 ### Task 14: Release verification
 
+- **Hard activation requirement:** switching practice off must not silently destroy progress. Today `sanitize` drops project entries that are not in the learner curriculum, so a stored M3 (including its `evidenceRun`) would be lost on the next save if `"live"` went back to false. Before `"live": true`, `sanitize` must keep unknown-but-well-formed project entries aside (as it does for archived competencies) and restore them when the project returns, with a test.
 - **Build:** `npm run build` passes everything, including the guard and the CH-V4 check. The roadmap check shows 89 competencies and 7 projects, and warns only about `rawMetaHours`.
 - **Browser sweep** at both widths, both themes.
 - **Migration rehearsal** on a copy of his schema-2 export (never the live tab): a JSON diff shows every P1–P5 entry unchanged; export again and diff.

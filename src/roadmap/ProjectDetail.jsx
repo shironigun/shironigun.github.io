@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { effectivelyDemonstrated, isHeld, minutesOn, missingPrereqs, nextProject, projectAfterEdit, projectLockReason, projectState, projectStatusOf, satisfied, stateOf, textKey } from './logic';
+import { effectivelyDemonstrated, isHeld, minutesOn, missingPrereqs, nextProject, projectAfterEdit, projectLockReason, projectState, projectStatusOf, projectViews, reportBoxOffered, satisfied, stateOf, textKey } from './logic';
+import { parseReportHeader, reportStatement } from './simulatorReport';
 import { showToast, update } from './store';
 import { pillarName, STATE_NAME } from './ui';
 import { Checkbox } from './controls';
@@ -46,18 +47,24 @@ export default function ProjectDetail({ ctx, id, back, expanded = false }) {
   const hasLink = Boolean(entry.link?.trim());
   const steps = [missing.length === 0, delivered > 0, allDelivered, hasLink, ['delivered', 'validated'].includes(status)];
   // Deliverables, delivery and review are closed while the project is locked; planning and the link stay open.
-  const lockMsg = projectLockReason(idx, progress, id);
+  // A mini-project says whether it can be started (a simulation without its kit cannot): the same view model the
+  // Projects views use. Its reason closes the deliverables exactly as a prerequisite lock does.
+  const isMini = p.kind === 'mini';
+  const view = isMini ? projectViews(idx, progress).find((x) => x.id === id) : null;
+  const notReady = view?.startable === false;
+  const lockMsg = notReady ? view.startableReason : projectLockReason(idx, progress, id);
   const locked = Boolean(lockMsg);
   const held = isHeld(idx, progress, id);
   const state = projectState(idx, progress, id);
   const isNext = nextProject(idx, progress)?.id === id;
-  const stateText = state === 'counts' ? (status === 'validated' ? 'Counts · validated' : 'Counts · delivered') : STATE_TEXT[state];
+  const stateText = notReady ? 'Not ready' : state === 'counts' ? (status === 'validated' ? 'Counts · validated' : 'Counts · delivered') : STATE_TEXT[state];
   const logged = minutesOn(progress, id);
   const reqMet = p.prereqs.filter((x) => satisfied(idx, progress, x)).length;
   const prepDone = p.recommended.filter((x) => satisfied(idx, progress, x)).length;
   const shown = p.competencies.filter((x) => idx.byId.has(x) && effectivelyDemonstrated(idx, progress, x)).length;
   const phase = idx.phases.find((ph) => ph.id === p.phase);
   const unlocks = idx.projects.filter((x) => x.prereqs.includes(id));
+  const hasBrief = Boolean(p.outcomes?.length || p.scope); // a mini-project has no outcomes or scope: its summary sits in Details
   const stepNames = ['Prerequisites', 'Started', 'Deliverables', 'Link', 'Delivered'];
   const current = steps.findIndex((x) => !x); // the first step not done yet
   const linkHost = (() => { try { return new URL(entry.link.trim()).host; } catch { return entry.link?.trim(); } })();
@@ -83,7 +90,7 @@ export default function ProjectDetail({ ctx, id, back, expanded = false }) {
   // and proves, and the time logged. In full screen each tab's sections flow into columns.
   const tabs = [
     { id: 'work', label: 'Details', count: `${delivered}/${p.deliverables.length}` },
-    { id: 'brief', label: 'Brief' },
+    ...(hasBrief ? [{ id: 'brief', label: 'Brief' }] : []),
     { id: 'judging', label: 'Judging' },
     { id: 'reqs', label: 'Prerequisites', count: `${reqMet}/${p.prereqs.length}` },
     { id: 'sessions', label: 'Sessions', count: logged ? (logged >= 60 ? `${Math.round(logged / 60)} h` : `${logged} min`) : '' },
@@ -91,7 +98,9 @@ export default function ProjectDetail({ ctx, id, back, expanded = false }) {
   const defaultTab = 'work';
   const [closed, setClosed] = useState({}); // requirement groups folded away
   const [tab, setTab] = useState(defaultTab);
-  useEffect(() => { setTab(defaultTab); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [paste, setPaste] = useState(''); // the simulator report header being pasted
+  const [pasteError, setPasteError] = useState('');
+  useEffect(() => { setTab(defaultTab); setPaste(''); setPasteError(''); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
   const onTabKey = (e, i) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     e.preventDefault();
@@ -105,14 +114,15 @@ export default function ProjectDetail({ ctx, id, back, expanded = false }) {
 
   // Where the project stands, and the one thing to do about it.
   const statusCard = (
-    <section className={`${d.status} ${d[`s_${state}`]}`} aria-label="Status">
-      <Glyph state={PROJECT_GLYPH[state]} size={18} />
+    <section className={`${d.status} ${d[`s_${notReady ? 'locked' : state}`]}`} aria-label="Status">
+      <Glyph state={notReady ? 'locked' : PROJECT_GLYPH[state]} size={18} />
       <div className={d.statusBody}>
-        {state === 'held' && <><p className={d.statusTitle}>Delivered, but it doesn't count yet</p><p>It counts once {missing.length === 1 ? 'this is' : 'these are'} done:</p>{reqList(missing)}</>}
-        {state === 'locked' && <><p className={d.statusTitle}>Locked until {missing.length === 1 ? 'this is' : 'these are'} done</p>{reqList(missing)}</>}
-        {state === 'ready' && <p className={d.statusTitle}>Ready to start</p>}
-        {state === 'active' && <><p className={d.statusTitle}>In progress · {delivered} of {p.deliverables.length} deliverables done</p><p>{allDelivered ? (hasLink ? 'Everything is ticked: mark it delivered.' : 'Everything is ticked: add a link to your work, then mark it delivered.') : `${p.deliverables.length - delivered} to go${hasLink ? '' : ', and a link to your work'}.`}</p></>}
-        {state === 'counts' && <p className={d.statusTitle}>{status === 'validated' ? 'Delivered and independently validated' : 'Delivered, and it counts'}</p>}
+        {notReady && <><p className={d.statusTitle}>Not ready</p><p>{view.startableReason}</p></>}
+        {!notReady && state === 'held' && <><p className={d.statusTitle}>Delivered, but it doesn't count yet</p><p>It counts once {missing.length === 1 ? 'this is' : 'these are'} done:</p>{reqList(missing)}</>}
+        {!notReady && state === 'locked' && <><p className={d.statusTitle}>Locked until {missing.length === 1 ? 'this is' : 'these are'} done</p>{reqList(missing)}</>}
+        {!notReady && state === 'ready' && <p className={d.statusTitle}>Ready to start</p>}
+        {!notReady && state === 'active' && <><p className={d.statusTitle}>In progress · {delivered} of {p.deliverables.length} deliverables done</p><p>{allDelivered ? (hasLink ? 'Everything is ticked: mark it delivered.' : 'Everything is ticked: add a link to your work, then mark it delivered.') : `${p.deliverables.length - delivered} to go${hasLink ? '' : ', and a link to your work'}.`}</p></>}
+        {!notReady && state === 'counts' && <p className={d.statusTitle}>{status === 'validated' ? 'Delivered and independently validated' : 'Delivered, and it counts'}</p>}
       </div>
     </section>
   );
@@ -157,6 +167,40 @@ export default function ProjectDetail({ ctx, id, back, expanded = false }) {
       </section>
   );
 
+  // A simulation mini-project (M3) says what its evidence is and is not, word for word as the content file has it.
+  const evidenceLabelSec = p.evidenceLabel ? (
+    <section className={d.section} aria-labelledby="pd-evlabel">
+      <h3 id="pd-evlabel" className={d.h}>What this evidence shows</h3>
+      <p>{p.evidenceLabel}</p>
+    </section>
+  ) : null;
+
+  // The simulator report header: offered only once the kit is ready. The site checks the shape of the pasted block and
+  // says only what the paste states (simulatorReport.js).
+  const run = entry.evidenceRun;
+  const saveReport = () => {
+    const r = parseReportHeader(paste);
+    if (!r.ok) { setPasteError(r.reason); return; }
+    setPasteError('');
+    setPaste('');
+    edit((x) => { x.evidenceRun = r.run; }, { toast: 'Saved the simulator report header.' });
+  };
+  const reportSec = reportBoxOffered(p) ? (
+    <section className={d.section} aria-labelledby="pd-report">
+      <h3 id="pd-report" className={d.h}>Simulator report</h3>
+      {run && <p className={d.reportLine} role="status">{reportStatement(run)}</p>}
+      <label className={d.field}>
+        <span>{run ? 'Replace it: paste the header block of another report' : "Paste the header block of the simulator's report"}</span>
+        <textarea rows={5} value={paste} spellCheck={false} onChange={(e) => { setPaste(e.target.value); setPasteError(''); }} placeholder={'opskit-report/1\nrun: …\nkit: …\nvariant: …\nreport_sha256: …'} aria-describedby={pasteError ? 'pd-report-err' : undefined} aria-invalid={pasteError ? true : undefined} />
+      </label>
+      {pasteError && <p id="pd-report-err" className={d.reportError} role="alert">{pasteError}</p>}
+      <div className={d.deliverRow}>
+        <button type="button" className={v.btnPrimary} disabled={!paste.trim()} onClick={saveReport}>Save report header</button>
+        {run && <button type="button" className={d.linkBtn} onClick={() => edit((x) => { delete x.evidenceRun; }, { toast: 'Removed the simulator report header.', undo: true })}>Remove it</button>}
+      </div>
+    </section>
+  ) : null;
+
   // Key fields, as at the top of a work item: where it stands at a glance.
   const fields = (
     <dl className={d.fields}>
@@ -195,20 +239,28 @@ export default function ProjectDetail({ ctx, id, back, expanded = false }) {
     </section>
   );
 
+  // Sections a project lacks are left out, not shown empty: a mini-project has a summary but no outcomes or scope.
+  const aboutSec = (
+    <section className={d.section} aria-labelledby="pd-about">
+      <h3 id="pd-about" className={d.h}>About this project</h3>
+      <p className={d.lead}>{p.summary}</p>
+    </section>
+  );
   const brief = (
     <>
-      <section className={d.section} aria-labelledby="pd-about">
-        <h3 id="pd-about" className={d.h}>About this project</h3>
-        <p className={d.lead}>{p.summary}</p>
-      </section>
-      <section className={d.section} aria-labelledby="pd-learn">
-        <h3 id="pd-learn" className={d.h}>What you will learn</h3>
-        <ul className={d.bullets}>{(p.outcomes || []).map((o) => <li key={o}>{o}</li>)}</ul>
-      </section>
-      <section className={d.section} aria-labelledby="pd-scope">
-        <h3 id="pd-scope" className={d.h}>Scope</h3>
-        <p>{p.scope}</p>
-      </section>
+      {aboutSec}
+      {p.outcomes?.length > 0 && (
+        <section className={d.section} aria-labelledby="pd-learn">
+          <h3 id="pd-learn" className={d.h}>What you will learn</h3>
+          <ul className={d.bullets}>{p.outcomes.map((o) => <li key={o}>{o}</li>)}</ul>
+        </section>
+      )}
+      {p.scope && (
+        <section className={d.section} aria-labelledby="pd-scope">
+          <h3 id="pd-scope" className={d.h}>Scope</h3>
+          <p>{p.scope}</p>
+        </section>
+      )}
     </>
   );
 
@@ -218,14 +270,18 @@ export default function ProjectDetail({ ctx, id, back, expanded = false }) {
         <h3 id="pd-judge" className={d.h}>How it is judged</h3>
         <ul className={d.criteria}>{p.criteria.map((o) => <li key={o}>{o}</li>)}</ul>
       </section>
-      <section className={d.section} aria-labelledby="pd-ai">
-        <h3 id="pd-ai" className={d.h}>How to use AI here</h3>
-        <p>{p.independence}</p>
-      </section>
-      <section className={d.section} aria-labelledby="pd-port">
-        <h3 id="pd-port" className={d.h}>Portfolio artefacts</h3>
-        <ul className={d.bullets}>{(p.portfolio || []).map((o) => <li key={o}>{o}</li>)}</ul>
-      </section>
+      {p.independence && (
+        <section className={d.section} aria-labelledby="pd-ai">
+          <h3 id="pd-ai" className={d.h}>How to use AI here</h3>
+          <p>{p.independence}</p>
+        </section>
+      )}
+      {p.portfolio?.length > 0 && (
+        <section className={d.section} aria-labelledby="pd-port">
+          <h3 id="pd-port" className={d.h}>Portfolio artefacts</h3>
+          <ul className={d.bullets}>{p.portfolio.map((o) => <li key={o}>{o}</li>)}</ul>
+        </section>
+      )}
     </>
   );
 
@@ -283,9 +339,10 @@ export default function ProjectDetail({ ctx, id, back, expanded = false }) {
         <div className={d.titleRow}>
           <span className={`${d.badge} ${d[`b_${state}`]} ${isNext ? d.badgeNext : ''}`} aria-hidden="true">{p.id}</span>
           <div className={d.titleText}>
-            <p className={d.crumb}>Project · Phase {p.phase} · {phase?.name}</p>
+            <p className={d.crumb}>{isMini ? 'Mini-project' : 'Project'} · Phase {p.phase} · {phase?.name}</p>
             <h2 id="detail-title" className={d.title}>{p.name}</h2>
           </div>
+          {isMini && <span className={d.kindPill}>Mini-project</span>}
         </div>
         <div className={d.metaRow}>
           <div className={d.metaLeft}>
@@ -310,11 +367,11 @@ export default function ProjectDetail({ ctx, id, back, expanded = false }) {
         {tab === 'work' && (expanded ? (
           <div className={d.detailsGrid}>
             <div className={d.gridFull}>{graph}</div>
-            <div className={d.gridCol}>{statusCard}{deliverablesSec}</div>
-            <div className={d.gridCol}>{evidenceSec}<section className={d.section} aria-labelledby="pd-about2"><h3 id="pd-about2" className={d.h}>About this project</h3><p className={d.lead}>{p.summary}</p><button type="button" className={d.linkBtn} onClick={() => setTab('brief')}>Read the full brief</button></section></div>
+            <div className={d.gridCol}>{statusCard}{evidenceLabelSec}{deliverablesSec}</div>
+            <div className={d.gridCol}>{evidenceSec}{reportSec}<section className={d.section} aria-labelledby="pd-about2"><h3 id="pd-about2" className={d.h}>About this project</h3><p className={d.lead}>{p.summary}</p>{hasBrief && <button type="button" className={d.linkBtn} onClick={() => setTab('brief')}>Read the full brief</button>}</section></div>
             <div className={d.gridCol}>{related}</div>
           </div>
-        ) : <>{fields}{graph}{statusCard}{deliverablesSec}{evidenceSec}{related}</>)}
+        ) : <>{fields}{graph}{statusCard}{evidenceLabelSec}{!hasBrief && aboutSec}{deliverablesSec}{evidenceSec}{reportSec}{related}</>)}
         {tab === 'brief' && brief}
         {tab === 'judging' && <>{judging}{table(demoGroups, 'Demonstrates', d.span)}</>}
         {tab === 'reqs' && reqs}

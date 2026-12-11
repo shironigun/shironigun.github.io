@@ -64,6 +64,7 @@ const withoutApproved = (p) => {
   assert.ok(q.schema === 2 || q.schema === 3, `schema is ${q.schema}`);
   q.schema = 2;
   for (const k of NEW_PROGRESS_KEYS) { if (k in q) assert.deepEqual(q[k], {}, `${k} must be empty for a fixture without challenges`); delete q[k]; }
+  if ('challengeReset' in q) { assert.deepEqual(q.challengeReset, { resets: [], undone: [] }, 'challengeReset (Task 10) must be empty for a fixture without a reset'); delete q.challengeReset; }
   for (const k of NEW_ARCHIVE_KEYS) { if (k in q.archived) assert.deepEqual(q.archived[k], [], `archived.${k} must be empty`); delete q.archived[k]; }
   return q;
 };
