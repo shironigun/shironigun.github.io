@@ -2,6 +2,7 @@
 // everything here is easy to test and to reason about.
 
 import { MAX_ATTEMPTS, canonical, entryKey, mutOf, reviewPart } from './challengeMerge';
+import { isSafeKey } from './safeKey';
 
 export const STATUS_ORDER = ['not-started', 'in-progress', 'resources-done', 'exercise-done', 'demonstrated', 'validated'];
 export const rank = (status) => Math.max(0, STATUS_ORDER.indexOf(status));
@@ -137,7 +138,10 @@ export const projectWriteReason = (idx, progress, id) => (kitReady(idx.projById.
 export function guardProjectWrite(idx, progress, id, before, next) {
   // A mini-project whose simulator kit is not published cannot be started: no new tick, no rise in status.
   if (!kitReady(idx.projById.get(id) || {})) {
-    for (const k of Object.keys(next.deliverables || {})) if (!before.deliverables?.[k]) delete next.deliverables[k];
+    for (const k of Object.keys(next.deliverables || {})) {
+      if (!isSafeKey(k)) { delete next.deliverables[k]; continue; }
+      if (!before.deliverables?.[k]) delete next.deliverables[k];
+    }
     if (PROJECT_STATUSES.indexOf(next.status) > PROJECT_STATUSES.indexOf(before.status)) next.status = before.status;
   }
   // The pasted simulator-report header (evidenceRun) is kept only for a simulation mini-project whose kit is ready;
@@ -147,7 +151,10 @@ export function guardProjectWrite(idx, progress, id, before, next) {
     if (before.evidenceRun === undefined) delete next.evidenceRun; else next.evidenceRun = before.evidenceRun;
   }
   if (!isLocked(idx, progress, id)) return next;
-  for (const k of Object.keys(next.deliverables || {})) if (!before.deliverables?.[k]) delete next.deliverables[k];
+  for (const k of Object.keys(next.deliverables || {})) {
+    if (!isSafeKey(k)) { delete next.deliverables[k]; continue; }
+    if (!before.deliverables?.[k]) delete next.deliverables[k];
+  }
   const order = (s) => PROJECT_STATUSES.indexOf(s);
   if (order(next.status) > order(before.status) && order(next.status) >= 2) next.status = before.status;
   return next;
@@ -540,6 +547,7 @@ export const challengesAfter = (idx, id) => (idx.challenges || []).filter((c) =>
 const iso = (now) => new Date(now ?? Date.now()).toISOString();
 const byStart = (a, b) => (Date.parse(a.startedAt) - Date.parse(b.startedAt)) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 const put = (progress, cid, attempt) => {
+  if (!isSafeKey(cid)) return;
   progress.challenges ||= {};
   const list = (progress.challenges[cid] ||= { attempts: [] }).attempts;
   list.push(attempt);
@@ -767,6 +775,7 @@ export function nextChallenge(idx, progress) {
 // Attempts cannot be removed by a write. Corrections are made in place; the challenge ids touched are reported.
 function guardChallenges(before, next, refused) {
   for (const [cid, bc] of Object.entries(before.challenges || {})) {
+    if (!isSafeKey(cid)) continue;
     next.challenges ||= {};
     const nl = (next.challenges[cid] ||= { attempts: [] });
     if (!Array.isArray(nl.attempts)) nl.attempts = [];

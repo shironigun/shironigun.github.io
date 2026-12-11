@@ -23,13 +23,16 @@ const PATTERNS = [
 const STATE_ASSIGN = /(^|[^.\w$])state\s*=(?!=)/g; // store.js only
 const STORE_EXPORT_WORDS = /restore|import|replace|reset|apply/i;
 
+// Every regex metacharacter, backslash included, so the text matches only itself.
+export const escapeRegExp = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 // The literal a key expression stands for: a string literal, or an identifier declared as `const NAME = '...'` in the file.
 export function resolveKey(expr, text) {
   const e = expr.trim();
   const lit = e.match(/^(['"`])((?:(?!\1).)*)\1$/);
   if (lit) return lit[2];
   if (/^[A-Za-z_$][\w$]*$/.test(e)) {
-    const d = text.match(new RegExp(`\\bconst\\s+${e.replace(/\$/g, '\\$')}\\s*=\\s*(['"\`])((?:(?!\\1).)*)\\1`));
+    const d = text.match(new RegExp(`\\bconst\\s+${escapeRegExp(e)}\\s*=\\s*(['"\`])((?:(?!\\1).)*)\\1`));
     if (d) return d[2];
   }
   return null; // computed or unknown: cannot be checked, so it is not allowed

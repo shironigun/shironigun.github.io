@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { STATUS_ORDER, PROJECT_STATUSES, enforceWrite, indexCurriculum, isHeld, pillarProgress, satisfied } from './logic';
 import { cleanEvidenceRun } from './simulatorReport';
+import { safeEntries } from './safeKey';
 import { attemptCount, countUnusableAttempts, emptyReset, latestStart, mergeChallengeState, mergeForRestore, mergeReset, resetCutoff, sameChallengeState, sanitizeChallenges, withChallengeMerge } from './challengeMerge';
 
 export { mergeChallengeState };
@@ -70,11 +71,11 @@ export function sanitize(raw, cur) {
     raw.comps[to] = into;
     delete raw.comps[from];
   }
-  for (const [id, e] of Object.entries(raw.comps || {})) {
+  for (const [id, e] of safeEntries(raw.comps)) {
     if (!e || typeof e !== 'object') continue;
     const entry = {
       status: STATUS_ORDER.includes(e.status) ? e.status : 'not-started',
-      criteria: Object.fromEntries(Object.entries(e.criteria || {}).filter(([, v]) => v === true)),
+      criteria: Object.fromEntries(safeEntries(e.criteria).filter(([, v]) => v === true)),
       exercise: e.exercise === true,
       learned: e.learned === true,
       evidence: str(e.evidence),
@@ -85,7 +86,7 @@ export function sanitize(raw, cur) {
     // Competencies removed from a later curriculum are kept aside, never deleted.
     if (compIds.has(id)) out.comps[id] = entry; else out.archived[id] = entry;
   }
-  for (const [id, e] of Object.entries(raw.archived || {})) if (!RESERVED_ARCHIVES.includes(id) && !out.comps[id] && !compIds.has(id)) out.archived[id] = e;
+  for (const [id, e] of safeEntries(raw.archived)) if (!RESERVED_ARCHIVES.includes(id) && !out.comps[id] && !compIds.has(id)) out.archived[id] = e;
   // Challenge attempts are kept for any well-formed challenge id, even one this build does not list (the practice
   // content is behind a release switch), so no switch can ever cost recorded work.
   const kept = sanitizeChallenges(raw.challenges, raw.archived?.challengeConflicts, raw.archived?.challengeOverflow, raw.challengeReset);
@@ -93,15 +94,15 @@ export function sanitize(raw, cur) {
   out.challenges = kept.challenges;
   out.archived.challengeConflicts = kept.archived.challengeConflicts;
   out.archived.challengeOverflow = kept.archived.challengeOverflow;
-  for (const [id, v] of Object.entries(raw.resources || {})) if (resIds.has(id) && v === true) out.resources[id] = true;
+  for (const [id, v] of safeEntries(raw.resources)) if (resIds.has(id) && v === true) out.resources[id] = true;
   const topicIds = new Set();
   const walk = (list) => { for (const n of list || []) { if (n.id) topicIds.add(n.id); walk(n.kids); } };
   cur.competencies.forEach((c) => walk(c.tree));
-  for (const [id, v] of Object.entries(raw.topics || {})) if ((v === true || v === 'learning' || v === 'skip') && topicIds.has(id)) out.topics[id] = v;
+  for (const [id, v] of safeEntries(raw.topics)) if ((v === true || v === 'learning' || v === 'skip') && topicIds.has(id)) out.topics[id] = v;
   const cleanProject = (e, simulation) => {
     const p = {
       status: PROJECT_STATUSES.includes(e.status) ? e.status : 'not-started',
-      deliverables: Object.fromEntries(Object.entries(e.deliverables || {}).filter(([, v]) => v === true)),
+      deliverables: Object.fromEntries(safeEntries(e.deliverables).filter(([, v]) => v === true)),
       link: str(e.link),
       validatedBy: str(e.validatedBy, 200),
     };
@@ -112,13 +113,13 @@ export function sanitize(raw, cur) {
   };
   const aside = isPlain(raw.archived?.projects) ? raw.archived.projects : {};
   const asideOut = {};
-  for (const [id, e] of Object.entries(raw.projects || {})) {
+  for (const [id, e] of safeEntries(raw.projects)) {
     if (!e || typeof e !== 'object') continue;
     if (projIds.has(id)) out.projects[id] = cleanProject(e, cur.projects.find((p) => p.id === id)?.simulation === true);
     else if (PROJECT_ID.test(id)) asideOut[id] = cleanProject(e, true); // not in this curriculum: kept aside, never dropped
   }
   // Entries kept aside earlier: restored when the project is back, unless a live entry already exists.
-  for (const [id, e] of Object.entries(aside)) {
+  for (const [id, e] of safeEntries(aside)) {
     if (!e || typeof e !== 'object' || !PROJECT_ID.test(id)) continue;
     if (projIds.has(id)) { if (!out.projects[id]) out.projects[id] = cleanProject(e, cur.projects.find((p) => p.id === id)?.simulation === true); } else if (!asideOut[id]) asideOut[id] = cleanProject(e, true);
   }
@@ -156,16 +157,16 @@ export function sanitize(raw, cur) {
   out.prefs.rungView = raw.prefs?.rungView === 'list' ? 'list' : 'map';
   out.prefs.zoomDock = raw.prefs?.zoomDock === true; // the zoom bar in the side panel, on every map
   out.prefs.path = ['all', 'PM', 'AI', 'EV', 'GV'].includes(raw.prefs?.path) ? raw.prefs.path : 'all';
-  for (const [k, v] of Object.entries(raw.prefs?.detail || {})) if (['all', 'PM', 'AI', 'EV', 'GV'].includes(k) && [0, 1, 3].includes(v)) out.prefs.detail[k] = v;
+  for (const [k, v] of safeEntries(raw.prefs?.detail)) if (['all', 'PM', 'AI', 'EV', 'GV'].includes(k) && [0, 1, 3].includes(v)) out.prefs.detail[k] = v;
   out.meta.onboarded = raw.meta?.onboarded === true;
   out.meta.weeklyHours = Number.isFinite(raw.meta?.weeklyHours) ? Math.min(40, Math.max(2, Math.round(raw.meta.weeklyHours))) : 15;
   out.meta.lastExported = iso(raw.meta?.lastExported);
   // Career ladder: the rung he is aiming for, and the show items he has ticked per rung.
   const rungIds = new Set((cur.rungIds || []));
   out.ladder.target = rungIds.has(raw.ladder?.target) ? raw.ladder.target : null;
-  for (const [id, checks] of Object.entries(raw.ladder?.show || {})) {
+  for (const [id, checks] of safeEntries(raw.ladder?.show)) {
     if (!rungIds.has(id) || !checks || typeof checks !== 'object') continue;
-    const kept = Object.fromEntries(Object.entries(checks).filter(([k, v]) => v === true && /^[a-z0-9]{1,16}$/.test(k)));
+    const kept = Object.fromEntries(safeEntries(checks).filter(([k, v]) => v === true && /^[a-z0-9]{1,16}$/.test(k)));
     if (Object.keys(kept).length) out.ladder.show[id] = kept;
   }
   out.curriculum = cur.meta.version;
