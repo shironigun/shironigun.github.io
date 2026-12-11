@@ -162,9 +162,30 @@ test('PS-2b enforceWrite with dangerous keys everywhere does not pollute', () =>
   next.challenges = { ...evilObj({ attempts: [] }), ...JSON.parse(JSON.stringify(before.challenges)) };
   const beforeWithBad = { ...before, challenges: { ...evilObj({ attempts: [] }), ...before.challenges } };
   assert.ok(hasBad(beforeWithBad.challenges));
+  assert.ok(hasBad(next.challenges) && hasBad(next.comps) && hasBad(next.projects) && hasBad(next.resources) && hasBad(next.archived), 'precondition: hostile keys are own keys in next');
   const out = L.enforceWrite(idx, beforeWithBad, next);
   clean();
-  assert.ok(out);
+  assert.ok(Array.isArray(out));
+  for (const name of ['challenges', 'comps', 'projects', 'resources', 'topics', 'archived']) assert.ok(!hasBad(next[name]), `next.${name} holds none of the dangerous keys`);
+  assert.ok(!hasBad(next.prefs.detail) && !hasBad(next.ladder.show));
+  // legitimate entries are preserved
+  assert.deepEqual(next.challenges.CH1.attempts.map((a) => a.id), ['a1']);
+  assert.ok(next.comps[compId] && next.projects[projId]);
+  assert.equal(next.projects[projId].deliverables.d1, true);
+});
+
+test('PS-2b2 enforceWrite removes dangerous challenge ids that exist only in next, keeps real ones', () => {
+  const attempt = { id: 'a1', startedAt: '2026-12-10T10:00:00.000Z', editedAt: '2026-12-10T10:30:00.000Z', answer: 'x', afterReveal: false };
+  const before = { comps: {}, projects: {}, challenges: { CH1: { attempts: [attempt] } } };
+  const next = JSON.parse(JSON.stringify({ comps: {}, projects: {}, challenges: { CH1: { attempts: [attempt] }, CH2: { attempts: [] } } }));
+  for (const k of BAD) Object.defineProperty(next.challenges, k, { value: { attempts: [attempt] }, enumerable: true, configurable: true, writable: true });
+  assert.ok(BAD.every((k) => Object.hasOwn(next.challenges, k)), 'precondition: own dangerous keys only in next');
+  assert.ok(!hasBad(before.challenges));
+  L.enforceWrite(idx, before, next);
+  clean();
+  for (const k of BAD) assert.equal(Object.hasOwn(next.challenges, k), false, `${k} removed`);
+  assert.deepEqual(Object.keys(next.challenges).sort(), ['CH1', 'CH2']);
+  assert.deepEqual(next.challenges.CH1.attempts.map((a) => a.id), ['a1']);
 });
 
 test('PS-2c the shared key helper', () => {

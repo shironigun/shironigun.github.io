@@ -258,8 +258,15 @@ export function projectSummary(views) {
 // lowered here. Rises whose prerequisites are complete, in this write or before, go through.
 // `before` is the progress before the write; `next` is the written copy, corrected in place.
 // Returns the ids that were held back.
+const stripUnsafeKeys = (o) => {
+  if (o && typeof o === 'object') for (const k of Object.keys(o)) if (!isSafeKey(k)) delete o[k];
+};
 export function enforceWrite(idx, before, next) {
   const refused = new Set();
+  // Dangerous keys never stay in a map keyed by data, including entries this function would otherwise pass through untouched.
+  for (const map of ['comps', 'projects', 'resources', 'topics', 'archived', 'challenges']) stripUnsafeKeys(next[map]);
+  stripUnsafeKeys(next.prefs?.detail);
+  stripUnsafeKeys(next.ladder?.show);
   for (let pass = 0; pass < 200; pass += 1) {
     const view = { ...next }; // a fresh object each pass: satisfied() caches per progress object
     let changed = false;
