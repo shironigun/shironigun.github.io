@@ -344,3 +344,81 @@ test('Boundary: imports and other tabs keep history as held; the next write neit
   assert.equal(stored().comps['GV-08'].status, 'validated', 'synced record kept');
   assert.ok(L.rank(stored().comps['AI-07'].status) <= L.rank('resources-done'), 'a new rise in this tab is still held back');
 });
+
+// ---------------- Mini-projects (Plan A, Task 7): the same write rules as the major projects ----------------
+const withChain = (id) => {
+  const d = chainDone(chain(id));
+  for (const x of chain(id)) if (idx.projById.has(x)) d.projects[x] = { status: 'delivered', deliverables: allDeliverables(x), link: 'https://x', validatedBy: '' };
+  return d;
+};
+const miniDelivered = (d, id) => { d.projects[id] = { status: 'delivered', deliverables: allDeliverables(id), link: 'https://x', validatedBy: '' }; return d; };
+const tickOne = (id) => (x) => { x.deliverables[L.textKey(idx.projById.get(id).deliverables[0])] = true; x.status = 'in-progress'; };
+
+test('E-1 with EV-07 not done, ticking an M1 deliverable is refused (edit path and write boundary)', () => {
+  const p = S.sanitize(null, cur);
+  assert.ok(L.isLocked(idx, p, 'M1'));
+  const { d } = projectEdit(p, 'M1', tickOne('M1'));
+  assert.deepEqual(d.projects.M1.deliverables, {}, 'the edit handler drops the tick');
+  assert.ok(['not-started', 'in-progress'].includes(d.projects.M1.status), 'a locked project can be marked in progress, never delivered');
+  setStored(p);
+  S.update((x) => { x.projects.M1 = { status: 'in-progress', deliverables: { [L.textKey(idx.projById.get('M1').deliverables[0])]: true }, link: '', validatedBy: '' }; });
+  assert.deepEqual(stored().projects.M1.deliverables, {}, 'the store refuses it too');
+  // and once EV-07's chain is done the same tick goes through
+  const ready = chainDone(chain('M1'));
+  assert.deepEqual(L.missingPrereqs(idx, ready, 'M1'), []);
+  assert.equal(Object.keys(projectEdit(ready, 'M1', tickOne('M1')).d.projects.M1.deliverables).length, 1);
+});
+
+test('E-2 M1 delivered, then EV-07 unticked, makes M1 held', () => {
+  const p = miniDelivered(chainDone(chain('M1')), 'M1');
+  assert.equal(L.projectState(idx, p, 'M1'), 'counts');
+  const un = structuredClone(p);
+  un.comps['EV-07'].status = 'not-started';
+  un.comps['EV-07'].exercise = false;
+  assert.equal(L.projectState(idx, un, 'M1'), 'held');
+  assert.equal(L.isHeld(idx, un, 'M1'), true);
+  assert.equal(un.projects.M1.status, 'delivered', 'the record is kept, not lowered');
+});
+
+test('E-3 the state of P5 is identical whatever M1 and M3 are', () => {
+  const states = [];
+  for (const mk of [
+    (d) => d,
+    (d) => miniDelivered(d, 'M1'),
+    (d) => miniDelivered(miniDelivered(d, 'M1'), 'M3'),
+    (d) => { d.projects.M3 = { status: 'in-progress', deliverables: allDeliverables('M3'), link: '', validatedBy: '' }; return d; },
+  ]) {
+    const base2 = chainDone(chain('P5'));
+    for (const x of chain('P5')) if (idx.projById.has(x)) base2.projects[x] = { status: 'delivered', deliverables: {}, link: '', validatedBy: '' };
+    const d = mk(base2);
+    states.push(JSON.stringify([L.projectState(idx, d, 'P5'), L.satisfied(idx, d, 'P5'), L.isLocked(idx, d, 'P5'), L.missingPrereqs(idx, d, 'P5'), L.nextProject(idx, d)]));
+  }
+  assert.equal(new Set(states).size, 1, states.join('\n'));
+  assert.ok(!chain('P5').some((x) => x === 'M1' || x === 'M3'), 'no mini-project is in P5\'s chain');
+});
+
+test('E-4 while kitUrl is empty an M3 deliverable tick is refused with the kit-not-ready reason, even when every prerequisite is done', () => {
+  const p = withChain('M3');
+  assert.deepEqual(L.missingPrereqs(idx, p, 'M3'), [], 'only the kit is missing');
+  assert.equal(idx.projById.get('M3').kitUrl, '');
+  assert.equal(L.projectWriteReason(idx, p, 'M3'), L.KIT_NOT_READY);
+  const view = L.projectViews(idx, p).find((v) => v.id === 'M3');
+  assert.equal(view.startable, false);
+  assert.equal(view.startableReason, "The simulator kit is not ready yet. This mini-project can't be started.");
+  const { d } = projectEdit(p, 'M3', tickOne('M3'));
+  assert.deepEqual(d.projects.M3.deliverables, {});
+  assert.equal(d.projects.M3.status, 'not-started');
+  const direct = structuredClone(p);
+  direct.projects.M3 = { status: 'delivered', deliverables: allDeliverables('M3'), link: 'https://x', validatedBy: '' };
+  assert.deepEqual(L.enforceWrite(idx, p, direct), ['M3']);
+  assert.deepEqual(direct.projects.M3.deliverables, {});
+  assert.equal(direct.projects.M3.status, 'not-started');
+  setStored(p);
+  S.update((x) => { x.projects.M3 = { status: 'in-progress', deliverables: { [L.textKey(idx.projById.get('M3').deliverables[0])]: true }, link: '', validatedBy: '' }; });
+  assert.deepEqual(stored().projects.M3.deliverables, {});
+  assert.notEqual(L.projectState(idx, stored(), 'M3'), 'counts');
+  // the link and notes stay editable; M1, which has no simulator, is not affected
+  S.update((x) => { x.projects.M3 = { ...x.projects.M3, link: 'https://notes' }; });
+  assert.equal(stored().projects.M3.link, 'https://notes');
+  assert.equal(L.projectWriteReason(idx, withChain('M1'), 'M1'), null);
+});

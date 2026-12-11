@@ -1,12 +1,17 @@
 import { useSyncExternalStore } from 'react';
 import { STATUS_ORDER, PROJECT_STATUSES, enforceWrite, indexCurriculum, isHeld, pillarProgress, satisfied } from './logic';
+import { attemptCount, countUnusableAttempts, mergeChallengeState, sameChallengeState, sanitizeChallenges, withChallengeMerge } from './challengeMerge';
+
+export { mergeChallengeState };
 
 // The learner's progress lives in this browser (his decision, 9 Dec 2026): it never enters the repository or
 // the site bundle. Export and import move it between devices, and since 12 Dec 2026 he can also sync it to a
 // secret gist on his own GitHub account (sync.js); the token for that never enters this progress.
 
 const KEY = 'roadmap-progress';
-const SCHEMA = 2;
+// Schema 3 (v1.4) adds practice-challenge attempts and their conflict archives. A schema-2 file loads unchanged.
+let SCHEMA = 3;
+export const __setSchemaForTest = (n) => { SCHEMA = n; }; // tests only: act as an older app
 const PILLARS = ['SF', 'PM', 'AI', 'EV', 'GV'];
 
 const empty = () => ({
@@ -21,11 +26,13 @@ const empty = () => ({
   pillarBaseline: {},
   prefs: { dls: 'selective', layout: 'canvas', deps: true, topicMode: 'branches', helpSeen: false, path: 'all', detail: {}, resView: 'map', projView: 'line', rungView: 'map', zoomDock: false },
   meta: { onboarded: false, weeklyHours: 15, lastExported: null },
-  archived: {},
+  archived: { challengeConflicts: [], challengeOverflow: [] },
+  challenges: {},
   ladder: { target: null, show: {} },
   updated: null,
 });
 
+const CHALLENGE_ARCHIVES = ['challengeConflicts', 'challengeOverflow'];
 const str = (v, max = 2000) => (typeof v === 'string' ? v.slice(0, max) : '');
 const iso = (v) => (typeof v === 'string' && !Number.isNaN(Date.parse(v)) ? v.slice(0, 40) : null);
 const day = (v) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
@@ -65,7 +72,13 @@ export function sanitize(raw, cur) {
     // Competencies removed from a later curriculum are kept aside, never deleted.
     if (compIds.has(id)) out.comps[id] = entry; else out.archived[id] = entry;
   }
-  for (const [id, e] of Object.entries(raw.archived || {})) if (!out.comps[id] && !compIds.has(id)) out.archived[id] = e;
+  for (const [id, e] of Object.entries(raw.archived || {})) if (!CHALLENGE_ARCHIVES.includes(id) && !out.comps[id] && !compIds.has(id)) out.archived[id] = e;
+  // Challenge attempts are kept for any well-formed challenge id, even one this build does not list (the practice
+  // content is behind a release switch), so no switch can ever cost recorded work.
+  const kept = sanitizeChallenges(raw.challenges, raw.archived?.challengeConflicts, raw.archived?.challengeOverflow);
+  out.challenges = kept.challenges;
+  out.archived.challengeConflicts = kept.archived.challengeConflicts;
+  out.archived.challengeOverflow = kept.archived.challengeOverflow;
   for (const [id, v] of Object.entries(raw.resources || {})) if (resIds.has(id) && v === true) out.resources[id] = true;
   const topicIds = new Set();
   const walk = (list) => { for (const n of list || []) { if (n.id) topicIds.add(n.id); walk(n.kids); } };
@@ -131,9 +144,60 @@ export const getProgress = () => state;
 function load() {
   try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; }
 }
-function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch { return false; }
+// ── Durability: is the latest change saved anywhere? (Plan A, U7) ──
+// Counts as saved only when a local save succeeds, a sync write succeeds, or a backup export completes. Keeping the
+// session working in memory never counts. changeSeq numbers the changes; durableSeq is the last one made durable.
+let changeSeq = 0;
+let durableSeq = 0;
+let durability = { local: 'saved', remote: 'off', lastDurableAt: null, unsaved: false };
+const durListeners = new Set();
+let unloadGuard = false;
+const onBeforeUnload = (e) => { e.preventDefault(); e.returnValue = ''; return ''; };
+function setDurability(patch) {
+  durability = { ...durability, ...patch, unsaved: changeSeq > durableSeq };
+  const want = durability.unsaved && durability.local === 'failed';
+  if (want !== unloadGuard && typeof window !== 'undefined') { // ask before leaving a page whose changes live only in memory
+    unloadGuard = want;
+    window[want ? 'addEventListener' : 'removeEventListener']?.('beforeunload', onBeforeUnload);
+  }
+  durListeners.forEach((l) => l());
 }
+const markChanged = () => { changeSeq += 1; };
+export const getChangeSeq = () => changeSeq;
+export const getDurability = () => durability;
+export const useDurability = () => useSyncExternalStore((l) => { durListeners.add(l); return () => durListeners.delete(l); }, () => durability);
+// What to tell him, from the durability state (null: nothing to say).
+export function durabilityBanner(d) {
+  if (d.local !== 'failed') return null;
+  if (d.unsaved) return 'Your latest changes are not saved anywhere yet. Export a backup now.';
+  if (d.remote === 'synced') return 'Saved to GitHub, but not in this browser (storage is full).';
+  return null;
+}
+// Sync tells the store how the remote copy stands. A synced copy covers every change up to seq.
+export function noteRemote(remote, seq = changeSeq) {
+  if (remote === 'synced') { durableSeq = Math.max(durableSeq, seq); setDurability({ remote, lastDurableAt: new Date().toISOString() }); } else setDurability({ remote });
+}
+function noteExported() {
+  durableSeq = changeSeq;
+  setDurability({ lastDurableAt: new Date().toISOString() });
+}
+
+function save() {
+  let ok = true;
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { ok = false; }
+  if (ok) { durableSeq = changeSeq; setDurability({ local: 'saved', lastDurableAt: new Date().toISOString() }); } else setDurability({ local: 'failed' });
+  return ok;
+}
+// "Try saving again": the same save, on request. Saving is also tried on every later change.
+export function retrySave() {
+  const ok = save();
+  if (ok) showToast('Saved in this browser.');
+  emit();
+  return ok;
+}
+// Approximate size of what is stored here, in bytes, and the point at which he is warned (browsers allow about 5 MB).
+export const storedSize = () => new TextEncoder().encode(JSON.stringify(state)).length;
+export const SIZE_WARN_BYTES = 4 * 1024 * 1024;
 
 export function initStore(curriculum) {
   if (cur) return;
@@ -142,7 +206,12 @@ export function initStore(curriculum) {
   state = sanitize(load(), cur);
   window.addEventListener('storage', (e) => {
     if (e.key !== KEY) return;
-    state = sanitize(load(), cur);
+    // Another tab saved. Take its copy, but keep any challenge attempts this tab holds that it lacks, and save the
+    // merged state back so both tabs converge (Plan A, path P2).
+    const incoming = sanitize(load(), cur);
+    const merged = withChallengeMerge(incoming, mergeChallengeState(state, incoming));
+    state = merged;
+    if (!sameChallengeState(merged, incoming)) save();
     emit();
   });
 }
@@ -156,6 +225,7 @@ export function update(fn, opts = {}) {
   if (idx) enforceWrite(idx, before, next);
   next.updated = new Date().toISOString();
   state = next;
+  markChanged();
   save();
   saved();
   if (opts.undo) undoStack = [before, ...undoStack].slice(0, 20);
@@ -166,7 +236,10 @@ export function update(fn, opts = {}) {
 export function undo() {
   const prev = undoStack.shift();
   if (!prev) return;
-  state = { ...prev, updated: new Date().toISOString() };
+  // Everything goes back except challenge attempts and their archives, which are merged, so attempts made after the
+  // snapshot survive (Plan A, path P4).
+  state = { ...withChallengeMerge(prev, mergeChallengeState(state, prev)), updated: new Date().toISOString() };
+  markChanged();
   save();
   saved();
   emit();
@@ -203,6 +276,8 @@ export function exportProgress() {
   a.download = `roadmap-backup-${when.slice(0, 10)}.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  noteExported();
+  showToast('Backup exported.');
   emit();
 }
 
@@ -213,8 +288,12 @@ const isObj = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
 export function inspectBackup(raw, curriculum) {
   if (!isObj(raw) || !isObj(raw.comps)) throw new Error('That file is not a roadmap backup: it has no competency progress.');
   if (Number.isFinite(raw.schema) && raw.schema > SCHEMA) throw new Error('That backup was made by a newer version of the roadmap. Reload the page and try again.');
-  for (const k of ['projects', 'resources', 'topics', 'archived', 'ladder', 'prefs', 'meta']) {
+  for (const k of ['projects', 'resources', 'topics', 'archived', 'ladder', 'prefs', 'meta', 'challenges']) {
     if (raw[k] !== undefined && raw[k] !== null && !isObj(raw[k])) throw new Error(`That backup is damaged: "${k}" is not in the expected shape.`);
+  }
+  for (const k of ['archived.challengeConflicts', 'archived.challengeOverflow']) {
+    const v = raw.archived?.[k.split('.')[1]];
+    if (v !== undefined && v !== null && !Array.isArray(v)) throw new Error(`That backup is damaged: "${k}" is not a list.`);
   }
   for (const k of ['sessions', 'focus']) {
     if (raw[k] !== undefined && raw[k] !== null && !Array.isArray(raw[k])) throw new Error(`That backup is damaged: "${k}" is not a list.`);
@@ -241,7 +320,8 @@ export function inspectBackup(raw, curriculum) {
   const rawProjects = Object.entries(raw.projects || {}).filter(([, e]) => isObj(e));
   const notes = [];
   const add = (count, one, many) => { if (count > 0) notes.push(`${count} ${count === 1 ? one : many}`); };
-  add(Object.keys(next.archived).length - n(raw.archived), 'competency no longer in the roadmap was kept aside, not shown', 'competencies no longer in the roadmap were kept aside, not shown');
+  const archivedComps = (o) => Object.keys(isObj(o) ? o : {}).filter((id) => !CHALLENGE_ARCHIVES.includes(id)).length;
+  add(archivedComps(next.archived) - archivedComps(raw.archived), 'competency no longer in the roadmap was kept aside, not shown', 'competencies no longer in the roadmap were kept aside, not shown');
   add(n(raw.comps) - rawComps.length, 'damaged competency entry was skipped', 'damaged competency entries were skipped');
   add(rawComps.filter(([id, e]) => next.comps[id] && e.status !== undefined && e.status !== next.comps[id].status).length
     + rawProjects.filter(([id, e]) => next.projects[id] && e.status !== undefined && e.status !== next.projects[id].status).length, 'unknown status was reset to Not started', 'unknown statuses were reset to Not started');
@@ -250,7 +330,18 @@ export function inspectBackup(raw, curriculum) {
   add((raw.sessions || []).length - next.sessions.length, 'session that was incomplete or points to something not in the roadmap was ignored', 'sessions that were incomplete or point to something not in the roadmap were ignored');
   add(rawComps.filter(([, e]) => (typeof e.evidence === 'string' && e.evidence.length > 2000) || (typeof e.notes === 'string' && e.notes.length > 8000)).length, 'competency with very long evidence or notes was shortened', 'competencies with very long evidence or notes were shortened');
 
-  return { next, summary: { exported: iso(raw.exported) || iso(raw.updated), ...counts, sessions: next.sessions.length, items: comps.length, notes } };
+  add(countUnusableAttempts(raw), 'challenge attempt without a valid start time was skipped', 'challenge attempts without a valid start time were skipped');
+
+  // Challenge attempts here are never replaced by a backup: they are merged with it (Plan A, path P6). Say what is kept.
+  const merge = mergeChallengeState(state, next);
+  const kept = attemptCount(state);
+  const challengeNotes = [];
+  if (kept > 0) challengeNotes.push(`kept your ${kept} challenge ${kept === 1 ? 'attempt' : 'attempts'}`);
+  const archivedNow = new Set([...(state.archived?.challengeConflicts || []), ...(state.archived?.challengeOverflow || []), ...next.archived.challengeConflicts, ...next.archived.challengeOverflow].map((e) => e.key));
+  const newlyArchived = [...merge.archived.challengeConflicts, ...merge.archived.challengeOverflow].filter((e) => !archivedNow.has(e.key)).length;
+  if (newlyArchived > 0) challengeNotes.push(`${newlyArchived} conflicting challenge ${newlyArchived === 1 ? 'version was' : 'versions were'} kept in the archive`);
+
+  return { next, summary: { exported: iso(raw.exported) || iso(raw.updated), ...counts, sessions: next.sessions.length, items: comps.length, notes, challengeNotes, challengeAttempts: attemptCount(merge) } };
 }
 
 // Read a backup without applying it, so the learner can see what it holds first.
@@ -262,7 +353,9 @@ export async function readBackup(file) {
 }
 export function applyBackup(next) {
   undoStack = [state, ...undoStack].slice(0, 20);
-  state = { ...next, updated: new Date().toISOString() };
+  // The backup wins for everything except challenge attempts and their archives, which are merged (path P6).
+  state = { ...withChallengeMerge(next, mergeChallengeState(state, next)), updated: new Date().toISOString() };
+  markChanged();
   save();
   saved();
   emit();
@@ -272,19 +365,45 @@ export function applyBackup(next) {
 export const inspectSynced = (raw) => inspectBackup(raw, cur);
 // Sync: take the gist's copy. It keeps its own updated stamp, so both sides agree they are in step, and it
 // does not count as a change to save back. Undo can still bring back what was here.
+// Challenge attempts here that GitHub lacks are kept (path P7). When that makes the result differ from GitHub's copy, it
+// is marked changed so the next sync pushes it. Returns whether it differs.
 export function replaceFromSync(next) {
   undoStack = [state, ...undoStack].slice(0, 20);
-  state = next;
+  const merged = withChallengeMerge(next, mergeChallengeState(state, next));
+  const differs = !sameChallengeState(merged, next);
+  state = differs ? { ...merged, updated: new Date().toISOString() } : merged;
+  if (differs) markChanged();
+  save();
+  if (differs) saved();
+  emit();
+  return differs;
+}
+
+// Before pushing, fold what GitHub holds into this browser's challenge state, so a push never drops an attempt that
+// only the remote copy has (path P8). Takes the raw remote file; throws if a newer version of the app wrote it.
+// Returns whether this browser's state changed.
+export function mergeRemoteChallenges(raw) {
+  if (Number.isFinite(raw?.schema) && raw.schema > SCHEMA) throw new Error('The copy on GitHub was saved by a newer version of the roadmap. Reload the page to update it. Nothing was changed.');
+  const remote = sanitizeChallenges(raw?.challenges, raw?.archived?.challengeConflicts, raw?.archived?.challengeOverflow);
+  const merged = withChallengeMerge(state, mergeChallengeState(state, remote));
+  if (sameChallengeState(merged, state)) return false;
+  state = { ...merged, updated: new Date().toISOString() };
+  markChanged();
   save();
   emit();
+  return true;
 }
 
 export function resetProgress() {
   undoStack = [state, ...undoStack].slice(0, 20);
   state = { ...empty(), curriculum: cur.meta.version, meta: { ...empty().meta, onboarded: true } };
+  markChanged();
   save();
   saved();
   emit();
 }
 
 export const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+
+// The toast on screen now, if any (the screens use useToast; this is for tests and non-React callers).
+export const getToast = () => toastState;

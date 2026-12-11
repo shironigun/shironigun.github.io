@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { getProgress, inspectSynced, onSaved, replaceFromSync, showToast } from './store';
+import { getChangeSeq, getDurability, getProgress, inspectSynced, mergeRemoteChallenges, noteRemote, onSaved, replaceFromSync, showToast } from './store';
 
 // Sync with a secret gist on his own GitHub account (his decision, 12 Dec 2026: "just me, go with gist sync").
 // A fine-grained token with only the Gists permission is pasted once per browser and kept in this browser alone,
@@ -36,6 +36,7 @@ function writeCfg(next) {
 
 // ── Status, for the top bar and the dialog ──
 // state: off | idle | saving | synced | offline | error | conflict
+noteRemote(cfg ? 'pending' : 'off');
 let status = { state: cfg ? 'idle' : 'off', at: cfg?.lastSyncAt || null, message: '', login: cfg?.login || null, url: cfg?.gistUrl || null };
 const listeners = new Set();
 function setStatus(patch) {
@@ -123,13 +124,21 @@ export async function syncNow({ quiet = true } = {}) {
       choice = resolver ? await resolver({ local, remote: remoteChecked.next, remoteSummary: remoteChecked.summary }) : null;
       if (!choice) { busy = false; return; } // decide later: nothing is overwritten
     }
+    const wasFailed = getDurability().local === 'failed';
+    let covered = true; // does GitHub now hold everything this browser holds?
+    let seq = getChangeSeq();
     if (choice === 'pull' || choice === 'remote') {
       const { next } = inspectSynced(remoteRaw);
       next.updated = remoteRaw.updated || next.updated;
-      replaceFromSync(next);
+      const differs = replaceFromSync(next); // keeps this browser's challenge attempts that GitHub lacks (P7)
+      covered = !differs;
+      seq = getChangeSeq();
       writeCfg({ ...cfg, synced: next.updated || null });
       if (!quiet || choice === 'remote') showToast('Loaded your progress from GitHub. You can undo straight after.', true);
     } else if (choice === 'push' || choice === 'local') {
+      // Never write over a newer app's data, and fold GitHub's challenge attempts in before writing (P8).
+      if (remoteRaw !== undefined) mergeRemoteChallenges(remoteRaw);
+      seq = getChangeSeq();
       const snapshot = getProgress();
       await writeGist(snapshot);
       writeCfg({ ...cfg, synced: snapshot.updated || null });
@@ -139,9 +148,12 @@ export async function syncNow({ quiet = true } = {}) {
     const at = new Date().toISOString();
     writeCfg({ ...cfg, lastSyncAt: at });
     setStatus({ state: 'synced', at, message: '' });
+    noteRemote(covered ? 'synced' : 'pending', seq);
+    if (wasFailed && covered) showToast('Saved to GitHub.');
     if (!quiet && choice === 'none') showToast('Already in step with GitHub.');
   } catch (err) {
     setStatus({ state: err.kind === 'offline' ? 'offline' : 'error', message: err.message || 'Sync failed.' });
+    noteRemote('failed');
     if (!quiet) showToast(err.message || 'Sync failed.');
   } finally {
     busy = false;
@@ -153,6 +165,7 @@ let timer = null;
 function schedule(ms = 2500) {
   if (!cfg) return;
   clearTimeout(timer);
+  noteRemote('pending');
   setStatus({ state: 'saving' });
   timer = setTimeout(() => syncNow(), ms);
 }
@@ -183,6 +196,7 @@ export async function connect(token) {
 export function disconnect() {
   clearTimeout(timer);
   writeCfg(null);
+  noteRemote('off');
   setStatus({ state: 'off', at: null, message: '' });
 }
 

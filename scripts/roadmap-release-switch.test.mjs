@@ -94,3 +94,9 @@ test('RS-5 only live false hides practice: turning it on is the one switch', () 
   assert.notEqual(learnerCurriculum(on.full, { live: false }), on.full);
   assert.notEqual(learnerCurriculum(on.full, {}), on.full, 'a missing live behaves as off');
 });
+
+test('RS-6 activation gate: practice cannot go live until the reset-tombstone tests exist', () => {
+  const live = content('practice.json').live === true;
+  const gate = fs.existsSync(new URL('./roadmap-reset-tombstone.test.mjs', import.meta.url));
+  assert.ok(!live || gate, 'practice.json has "live": true but scripts/roadmap-reset-tombstone.test.mjs does not exist (Plan A, Task 10 gate)');
+});

@@ -414,7 +414,7 @@ Rubrics come from final-decision §4.
 - **Mutable part:** `{ scores, review, scoredAt }`.
 - `imm(x) = sha256(canonical(immutable part))`; `mut(x) = sha256(canonical(mutable part))`; `all(x) = sha256(canonical(x))`.
 
-**`mergeChallengeState(a, b) → { challenges, archived: { challengeConflicts, challengeOverflow } }`** (normative). It's a pure function of its inputs, and **deterministic, commutative and associative**:
+**`mergeChallengeState(a, b) → { challenges, archived: { challengeConflicts, challengeOverflow } }`** (normative). It's a pure function of its inputs, and **deterministic, commutative and idempotent**. Attempts are fully order-independent; in one documented edge case (a losing version identical in content to the final winner) the archive can hold one redundant entry depending on merge order, with no data lost:
 
 1. **Archives:** both archives are unioned by `key`. A merge never removes an entry.
 2. **Attempts are unioned by `id`.** When both sides hold an attempt with the same `id`, the outcome follows the first matching row, with each tie broken by the smaller hash, so the result doesn't depend on argument order:
@@ -596,6 +596,8 @@ durability = {
 **Step:** screenshot, then **STOP until he approves**.
 
 ### Task 10: Mini-project detail
+
+- **Activation gate (normative):** a reset tombstone must exist before `"live": true`, because today "Clear all progress" followed by a sync brings the cleared challenge attempts back from GitHub's copy. `scripts/roadmap-reset-tombstone.test.mjs` must cover (1) a reset followed by a sync push and (2) a reset followed by a sync pull: cleared attempts must not come back, and an attempt made on another device after the reset must survive. Test RS-6 fails while `practice.json` is live and that file is missing.
 
 - **The pill and links:** a "Mini-project" pill. M3 shows its evidence label verbatim and, while `kitUrl` is empty, the "not ready" state from Task 4.
 - **The simulator report:** once the kit is ready, the learner can paste the report's **header block** (Plan B, Task 8):

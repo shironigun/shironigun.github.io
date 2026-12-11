@@ -90,7 +90,7 @@ export default function MapView({ ctx, selected }) {
           {columns.map((p) => <span key={p} className={`${s.colHead} ${s[`p_${p}`]}`}>{PILLAR_SHORT[p]}</span>)}
         </div>
         {idx.phases.map((ph) => {
-          const projects = idx.projects.filter((p) => p.phase === ph.id);
+          const projects = idx.majors.filter((p) => p.phase === ph.id);
           const any = idx.competencies.some((c) => c.phase === ph.id && visible.has(c.id));
           if (filtering && !any) return null;
           return (

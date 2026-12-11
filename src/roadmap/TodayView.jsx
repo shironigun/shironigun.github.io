@@ -1,4 +1,4 @@
-import { textKey, backupState, currentPhase, demonstratedHistory, missingPrereqs, nextAction, nextProject as findNextProject, pillarProgress, recommendations, stateOf, stepFunnel, stepsOf, totalMinutes, weekSummary, weeklyHistory } from './logic';
+import { textKey, backupState, challengeCard, currentPhase, demonstratedHistory, missingPrereqs, nextAction, nextProject as findNextProject, pillarProgress, recommendations, stateOf, stepFunnel, stepsOf, totalMinutes, weekSummary, weeklyHistory } from './logic';
 import { exportProgress, update } from './store';
 import { useSync } from './sync';
 import { PILLAR_ORDER, pillarName, PRIORITY_NAME } from './ui';
@@ -61,6 +61,7 @@ export default function TodayView({ ctx }) {
   const recs = recommendations(idx, progress, 6).filter((c) => !progress.focus.includes(c.id)).slice(0, 5);
   const next = findNextProject(idx, progress);
   const nextProject = next ? idx.projById.get(next.id) : null;
+  const practice = challengeCard(idx, progress); // null (nothing is drawn) while the practice content is switched off
   const backup = backupState(progress);
   const syncState = useSync().state;
   const syncOk = syncState !== 'off' && syncState !== 'error'; // the gist is the backup
@@ -276,6 +277,16 @@ export default function TodayView({ ctx }) {
             </ul>
           )}
         </section>
+
+        {/* Practice challenge: the next one to try. Honour system; no reference content is ever shown here. */}
+        {practice && (
+          <section className={`${o.card} ${o.c12}`} aria-labelledby="ov-practice">
+            <div className={o.cardHead}><h2 id="ov-practice" className={o.cardTitle}>Practice challenge</h2><span className={o.cardMeta}>{practice.state === 'draft' ? 'In progress' : practice.ready ? 'Ready' : 'Later'}</span></div>
+            <p className={o.tileName} title={practice.title}>{practice.id} · {practice.title}</p>
+            <p className={o.tileSub}>{practice.type === 'defence' ? 'Defence' : 'Diagnostic'} · {practice.minutes} min · best after {practice.bestAfter.map((b) => b.title).join(', ')}</p>
+            <p className={o.cardFoot}>{practice.label}</p>
+          </section>
+        )}
 
         {/* Coverage: pillar by phase as a heatmap. */}
         <section className={`${o.card} ${o.c12}`} aria-labelledby="t-matrix">
