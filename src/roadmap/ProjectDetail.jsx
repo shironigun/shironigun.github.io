@@ -75,6 +75,7 @@ export default function ProjectDetail({ ctx, id, back, expanded = false }) {
   const edit = (fn, opts = {}) => {
     const o = { ...opts };
     update((dd) => {
+      if (id === '__proto__' || id === 'constructor' || id === 'prototype') return;
       dd.projects[id] = { status: 'not-started', deliverables: {}, link: '', validatedBy: '', ...dd.projects[id] };
       const x = dd.projects[id];
       const before = { status: x.status, deliverables: { ...x.deliverables } };
@@ -161,7 +162,7 @@ export default function ProjectDetail({ ctx, id, back, expanded = false }) {
         {['delivered', 'validated'].includes(status) && (
           <label className={d.field}>
             <span>Reviewed by (for independently validated)</span>
-            <input type="text" value={entry.validatedBy || ''} disabled={locked} title={locked ? lockMsg : undefined} onChange={(e) => !locked && update((dd) => { dd.projects[id].validatedBy = e.target.value; dd.projects[id].status = e.target.value.trim() ? 'validated' : 'delivered'; })} />
+            <input type="text" value={entry.validatedBy || ''} disabled={locked} title={locked ? lockMsg : undefined} onChange={(e) => !locked && update((dd) => { if (id === '__proto__' || id === 'constructor' || id === 'prototype') return; dd.projects[id].validatedBy = e.target.value; dd.projects[id].status = e.target.value.trim() ? 'validated' : 'delivered'; })} />
           </label>
         )}
       </section>

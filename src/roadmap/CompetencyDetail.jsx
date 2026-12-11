@@ -82,6 +82,7 @@ export default function CompetencyDetail({ ctx, id, back }) {
     const before = progress.comps[id]?.status || 'not-started';
     const o = { ...opts };
     update((d) => {
+      if (id === '__proto__' || id === 'constructor' || id === 'prototype') return;
       const was = structuredClone(d);
       d.comps[id] = { status: 'not-started', criteria: {}, evidence: '', notes: '', validatedBy: '', exercise: false, learned: false, ...d.comps[id] };
       fn(d.comps[id], d);
@@ -97,7 +98,7 @@ export default function CompetencyDetail({ ctx, id, back }) {
     const why = blockReason(idx, { ...progress, comps: { ...progress.comps, [id]: { ...entry, exercise: steps.done[1] } } }, id, 'demonstrated');
     if (why) { showToast(why); return; }
     const unlocks = (idx.dependents.get(id) || []).map((x) => idx.byId.get(x).title).slice(0, 3);
-    update((d) => { d.comps[id] = { ...d.comps[id], status: 'demonstrated', updated: now() }; d.focus = d.focus.filter((x) => x !== id); },
+    update((d) => { if (id === '__proto__' || id === 'constructor' || id === 'prototype') return; d.comps[id] = { ...d.comps[id], status: 'demonstrated', updated: now() }; d.focus = d.focus.filter((x) => x !== id); },
       { toast: `Demonstrated: ${c.title}.${unlocks.length ? ` Unlocks ${unlocks.join(', ')}.` : ''}`, undo: true });
   };
 
@@ -274,14 +275,14 @@ export default function CompetencyDetail({ ctx, id, back }) {
             {steps.done[4] && (
               <label className={v.field}>
                 <span>Reviewed by (for Independently validated)</span>
-                <input type="text" value={entry.validatedBy || ''} disabled={locked} title={locked ? lockMsg : undefined} onChange={(e) => !locked && update((d) => { d.comps[id].validatedBy = e.target.value; if (e.target.value.trim()) d.comps[id].status = 'validated'; else if (d.comps[id].status === 'validated') d.comps[id].status = 'demonstrated'; })} placeholder="Who reviewed it, and when" />
+                <input type="text" value={entry.validatedBy || ''} disabled={locked} title={locked ? lockMsg : undefined} onChange={(e) => !locked && update((d) => { if (id === '__proto__' || id === 'constructor' || id === 'prototype') return; d.comps[id].validatedBy = e.target.value; if (e.target.value.trim()) d.comps[id].status = 'validated'; else if (d.comps[id].status === 'validated') d.comps[id].status = 'demonstrated'; })} placeholder="Who reviewed it, and when" />
               </label>
             )}
             <h3 className={v.h3}>Sessions</h3>
             <SessionLog progress={progress} refId={id} />
             <label className={v.field}>
               <span>Notes</span>
-              <textarea rows={3} value={entry.notes || ''} onChange={(e) => update((d) => { d.comps[id] = { ...(d.comps[id] || { status: 'not-started', criteria: {} }), notes: e.target.value }; })} />
+              <textarea rows={3} value={entry.notes || ''} onChange={(e) => update((d) => { if (id === '__proto__' || id === 'constructor' || id === 'prototype') return; d.comps[id] = { ...(d.comps[id] || { status: 'not-started', criteria: {} }), notes: e.target.value }; })} />
             </label>
           </>
         )}
