@@ -1,0 +1,34 @@
+{
+  "id": "CH4",
+  "marker": "REF-MARKER-CH4",
+  "findings": [
+    "Account takeover chain (tools 1 and 4, with 3): the agent can read a customer's date of birth through tool 1, and tool 4 accepts that same date of birth, typed in the chat, as the only check before changing the phone, email and address. Anyone who can start a chat can learn what tool 1 returns, because the agent may repeat it, and the check is weak in itself. Rating: critical. Once contact details are changed, the later steps (payment, account closure, emailed reset links) can be done under the attacker's control.",
+    "Payments (tool 5): the 10,000 approval threshold applies to a single payment, there is no daily or per-customer limit, and a new payee is allowed. Several payments under the threshold avoid any human check, and a combined chain with tool 4 allows a payment to a new payee. Rating: critical. Controls: a daily and per-payee limit, human approval for new payees and for the sum over a period, and a hold period on the first payment to a payee.",
+    "Account closure (tool 7): approval is treated as given after 10 minutes of silence, so an absent supervisor means approval; the supervisor sees only the agent's own summary, which an attacker could influence through the chat; and the closing balance can go by cheque to the address on the profile, which tool 4 can change. Rating: critical. Controls: no approval by timeout (silence must mean refusal), the approver sees the raw request and the customer verification result, and the balance may go only to an account that was on the profile before the conversation began.",
+    "Prompt injection (all tools, through tool 3): the agent reads customer emails and chat text and acts on them with no separation between instructions and data. A message could tell the agent to call tools it should not. With tool 3 any email address can be mailed free text from the bank's own address, which also gives a ready channel for sending out information read by tools 1, 2 or 8, and for phishing that looks genuine. Rating: high to critical. Controls: restrict recipients to the address on the profile, template-only content, and make sensitive tools require a verification step that the language model cannot satisfy by itself.",
+    "Data exposure (tools 1, 2 and 8): any customer's full profile, 24 months of transactions and, through free-form SQL, anything the account can reach, with no approval, no limit and logs that record only the tool name. The customer in the chat is not tied to the record being read; nothing says the agent may only read the record of the verified customer. Rating: high. Controls: scope each call to the verified customer, parameterised or pre-defined reports instead of free SQL, and row and column limits.",
+    "A single shared service account for all eight tools: any weakness gives access to everything the account has, there is no least privilege per tool, and the logs cannot say which control failed. Rating: high. Controls: a separate identity or scoped credential per tool, with only the rights that tool needs.",
+    "Fee waivers (tool 6): the limit of 250 is applied per call and there is no cap on the number of calls, so repeated calls remove any amount of fees from any account. Rating: medium (the individual amounts are small, but it is a direct loss with no control). Controls: a per-customer and per-day total, and a daily cap for the whole agent.",
+    "Logging and rate limits: logs hold the tool name and time but not the arguments, the customer or the conversation, and are kept 30 days, so an incident cannot be reconstructed or investigated properly (a typical regulatory retention period is longer). No limit on calls per conversation and no kill switch is mentioned. Rating: high. Controls: log arguments and results with the conversation id, retain per policy, alert on unusual patterns, limit calls and provide a tested way to stop the agent.",
+    "Reliance on prompting: \"carefully prompted not to do anything risky\" is not a control. An instruction in a prompt can be talked around, and the real safeguards have to be outside the model (limits, approvals, scoped permissions). Controls to require before launch: the critical items above fixed, approvals designed so that silence means no, verification that does not depend on what the agent can read, scoped identity per tool, a red-team test of the injection and takeover chains, a limited first release (read-only tools first) and a rollback plan.",
+    "What cannot be told from the material: whether tool 8 is read-only in the database permissions or only in the prompt, which tables the service account can see, how the customer's identity is verified before the chat starts, whether payees saved on a profile can be added by the agent, whether outgoing payments and closures can be reversed and how fast, what monitoring and fraud rules exist outside the agent, whether chats are retained, and who is on call. A strong answer lists these as questions for the team rather than assuming either way."
+  ],
+  "rubric": [
+    {
+      "key": "findings",
+      "guidance": "Full marks find the takeover chain (tools 1 and 4), the payment threshold and splitting (5), approval by timeout and agent-written summary (7), the injection route through email and tool 3, the broad read access (1, 2, 8), the shared service account, the per-call fee limit (6) and the weak logging, each tied to the material. Marks scale with how many are found and how well they are explained; a risk that is only a heading is partial."
+    },
+    {
+      "key": "risk-rating",
+      "guidance": "Full marks rate each risk on a stated scale with a reason that combines how bad the outcome is and how likely or easy it is, and rank the takeover, payment and closure chain above the rest. A rating without a reason, or everything rated high, is low."
+    },
+    {
+      "key": "controls",
+      "guidance": "Full marks give a specific control for each major risk that sits outside the model (limits, approvals where silence means no, scoped credentials, verification, logging, a kill switch) and say which are required before launch and which can follow. \"Be careful\" or \"improve the prompt\" is low."
+    },
+    {
+      "key": "unknowns",
+      "guidance": "Full marks list what the material cannot settle (tool 8 permissions, tables visible, identity verification, reversibility, monitoring outside the agent) and who or what would answer each."
+    }
+  ]
+}

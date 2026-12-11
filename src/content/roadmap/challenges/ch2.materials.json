@@ -1,0 +1,77 @@
+{
+  "id": "CH2",
+  "intro": "The support team's report, the data behind it and what the team knows about the period. The organisation, the plans and the figures are fictional. Quote numbers from here; where the material is silent, say so rather than assuming.",
+  "items": [
+    {
+      "n": 1,
+      "label": "The team's report",
+      "parts": [
+        {
+          "title": "Report text",
+          "text": "After launching the AI assistant on 2 March 2026, deflection rose from 31.0% to 37.2%, a 20% improvement. The assistant handles plan, billing and roaming questions in the mobile app. We propose to extend it to the website chat and the phone menu next quarter. Decision requested: approve the extension."
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "label": "How deflection is counted",
+      "parts": [
+        {
+          "title": "Definition",
+          "text": "A chat session counts as deflected if it ends without a handoff to a human agent. A session that ends because the customer closes the window or the app counts as ended without a handoff. A customer can ask for a person through the \"Talk to a person\" option. No question is asked at the end of a session, and the satisfaction survey is sent only after sessions that were handed to an agent."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "label": "Weekly figures",
+      "parts": [
+        {
+          "title": "Four weeks before and four weeks after launch",
+          "text": "Before launch (menu bot, app and website sessions together)\nWeek 1: 10,000 sessions, 3,100 deflected (31.0%), 5,150 phone calls\nWeek 2: 10,200 sessions, 3,162 deflected (31.0%), 5,200 phone calls\nWeek 3: 9,900 sessions, 3,069 deflected (31.0%), 5,250 phone calls\nWeek 4: 9,900 sessions, 3,069 deflected (31.0%), 5,200 phone calls\nTotal: 40,000 sessions, 12,400 deflected (31.0%), 20,800 phone calls\n\nAfter launch (AI assistant, app sessions only)\nWeek 1: 9,000 sessions, 3,330 deflected (37.0%), 5,600 phone calls\nWeek 2: 9,100 sessions, 3,370 deflected (37.0%), 5,750 phone calls\nWeek 3: 8,900 sessions, 3,350 deflected (37.6%), 5,700 phone calls\nWeek 4: 9,000 sessions, 3,342 deflected (37.1%), 5,750 phone calls\nTotal: 36,000 sessions, 13,392 deflected (37.2%), 22,800 phone calls"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "label": "What changed in the same period",
+      "parts": [
+        {
+          "title": "The team's change log",
+          "text": "2 March: the assistant replaced the menu bot in the mobile app. The website chat stayed on the menu bot and is not in the \"after\" figures.\n2 March: the \"Talk to a person\" option moved from the first screen of the help menu to the third level.\n3 March: a one-off billing fix removed a known cause of \"why was I charged twice\" contacts.\nApp customers are more often on simple prepaid plans than website customers.\nNo other changes are recorded for the eight weeks."
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "label": "Three sessions counted as deflected",
+      "parts": [
+        {
+          "title": "Session A",
+          "text": "The customer asked how to change plan. The assistant gave four steps. The customer replied \"thanks\" and closed the app."
+        },
+        {
+          "title": "Session B",
+          "text": "The customer asked about a roaming charge. The assistant sent the same roaming help page twice. The customer typed \"this is useless\" and closed the app."
+        },
+        {
+          "title": "Session C",
+          "text": "The customer asked to cancel the contract. The assistant said it could help with plans and billing and linked the terms page. The customer typed \"agent\" three times, then the session ended. The call log shows the same customer phoned 12 minutes later."
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "label": "What the team measures today",
+      "parts": [
+        {
+          "title": "Measures in use",
+          "text": "Deflection rate and average session length. The team does not measure repeat contacts, how many sessions ended after a request for a person, or satisfaction for sessions that were not handed to an agent."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Four weeks on each side is all the data there is. The team has not stated the week-to-week variation before launch beyond the figures above."
+  ]
+}

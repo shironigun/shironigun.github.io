@@ -1,0 +1,35 @@
+{
+  "id": "CH2",
+  "marker": "REF-MARKER-CH2",
+  "findings": [
+    "The \"20% improvement\" is a relative change. The absolute change is 6.2 percentage points (31.0% to 37.2%). Both are true, but the relative figure is the larger-sounding one, and neither says anything about whether customers were helped. A strong answer states both and does not let the headline stand in for outcomes.",
+    "The definition of deflection counts abandonment as success. A session where the customer gives up and closes the app is counted exactly like a solved one. Sessions B and C in the material are counted as deflected and are failures; session C is followed by a phone call 12 minutes later. The metric measures \"no agent was reached\", not \"the problem was solved\".",
+    "The populations are not the same. The \"before\" figure covers app and website sessions; the \"after\" figure covers app sessions only, and app customers skew to simple prepaid plans. A change in who is counted can move the rate with no change in the assistant. A fair comparison needs the same population on both sides (app sessions before launch, or an assistant versus a menu-bot split run in parallel).",
+    "The route to a person got harder in the same week. \"Talk to a person\" moved from the first screen to the third level, so fewer customers reach an agent whatever the assistant does, and the deflection rate rises mechanically. This alone could explain the rise.",
+    "Other explanations that need no improvement: the one-off billing fix removed a known cause of contacts, the mix of questions changed with the population, and four weeks on each side is a short window with no stated normal variation. A strong answer names at least two of these and says how to test each.",
+    "Phone calls rose from 20,800 to 22,800 over the four weeks (about 9.6%) while chat sessions fell about 10% (40,000 to 36,000, partly because the website is excluded). Contacts that left chat appear to have moved to the phone, which is the direct cost of making deflection look good; the figure the team should watch is total contacts per customer, not chat deflection alone.",
+    "The three sampled sessions show that \"deflected\" mixes real resolution (session A) with abandonment (B) and a failed cancellation request that became a call (C). Three sessions are a sample to prompt questions, not an estimate of how common each is, and a strong answer says so.",
+    "Measures to put beside deflection: repeat contact within 24 hours and 7 days (any channel) for the same customer and topic; the share of sessions in which the customer asked for a person or typed it repeatedly; a short satisfaction question after every session, not only handed-off ones; resolution confirmed by the customer or by the absence of a follow-up; total contacts per customer; and complaints. A guardrail is a measure with a limit that stops the rollout if it is breached, for example repeat contact rising above the old level.",
+    "The first question to ask the team: how many of the deflected sessions were followed by a call, an agent chat or a second session from the same customer within a day, and how does that compare with the same figure for the menu bot before launch? It tests the central claim directly and the team can probably answer it from data it already holds.",
+    "A defensible decision: do not approve the extension on this figure. Either hold the extension and ask for a like-for-like comparison with the repeat-contact measure, or approve a small, time-limited step (for example a split test on the app) with stated guardrails and a rollback. Approving it as asked, or rejecting the assistant outright, is weaker, because the evidence supports neither conclusion.",
+    "What cannot be told from the material: whether customers are better off, how large the repeat-contact effect is, how much week-to-week variation there is normally, what share of the rise comes from the harder route to a person versus the assistant, and how the website population would behave. A strong answer lists these and says which data would settle each."
+  ],
+  "rubric": [
+    {
+      "key": "findings",
+      "guidance": "Full marks cover at least the definition counting abandonment, the changed population, the harder route to a person and the rise in phone calls, with the numbers from the material. Marks for naming the relative versus absolute point, and for using the sessions as evidence. Reading the figure as simply good or simply bad is low."
+    },
+    {
+      "key": "decision",
+      "guidance": "Full marks give a clear decision (hold, or a small bounded step) that follows from the evidence and says what would make the team proceed. A decision that ignores the evidence, or that is only \"it depends\", is low."
+    },
+    {
+      "key": "guardrail",
+      "guidance": "Full marks name measures that would sit beside deflection and could catch the failure (repeat contact, requests for a person, satisfaction on all sessions, total contacts), each with a reason, and state a limit that would stop the rollout. A list of measures with no link to the failure is low."
+    },
+    {
+      "key": "unknowns",
+      "guidance": "Full marks list what the material cannot settle and the data that would settle it, including how long the window is, how much the rate normally varies and what the repeat-contact figure is."
+    }
+  ]
+}

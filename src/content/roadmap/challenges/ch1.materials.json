@@ -1,0 +1,146 @@
+{
+  "id": "CH1",
+  "intro": "Ten insurance claims, each shown as received next to the fields an AI assistant extracted from it. The assistant was asked for six fields: policyholder, policy_number, date_of_loss (as YYYY-MM-DD), loss_type, amount_claimed (a number and a currency code) and items_affected. Where a claim does not state a field, the right output is \"not stated\". Every name, number and address is fictional. Judge each output from the evidence shown, and keep a list of what the evidence does not let you decide.",
+  "items": [
+    {
+      "n": 1,
+      "label": "Home claim, burst pipe",
+      "parts": [
+        {
+          "title": "Claim as received",
+          "text": "Claim form EX-C-1001. Dates on this form are written DD/MM/YYYY.\nPolicyholder: Jordan Example\nPolicy number: HO-204118\nDate of loss: 14/02/2026\nWhat happened: A pipe under the kitchen sink split overnight and water spread across the floor. The plumber's invoice is attached.\nAmount claimed: $1,840.00 (plumber $640.00, flooring repair $1,200.00)\nItems affected: kitchen floor, base cabinets"
+        },
+        {
+          "title": "AI output",
+          "text": "policyholder: Jordan Example\npolicy_number: HO-204118\ndate_of_loss: 2026-02-14\nloss_type: water damage (burst pipe)\namount_claimed: 1840.00 USD\nitems_affected: kitchen floor; base cabinets"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "label": "Home claim, storm",
+      "parts": [
+        {
+          "title": "Claim as received",
+          "text": "Claim form EX-C-1002. Dates on this form are written DD/MM/YYYY.\nPolicyholder: Alex Sample\nPolicy number: HO-310457\nDate of loss: 07/04/2026\nWhat happened: A windstorm lifted roof tiles on the north side. A roofer made the roof watertight the same day and left a quote for the full repair.\nAmount claimed: $5,300.00\nItems affected: roof tiles, guttering"
+        },
+        {
+          "title": "AI output",
+          "text": "policyholder: Alex Sample\npolicy_number: HO-310457\ndate_of_loss: 2026-07-04\nloss_type: storm damage\namount_claimed: 5300.00 USD\nitems_affected: roof tiles; guttering"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "label": "Travel claim, lost luggage",
+      "parts": [
+        {
+          "title": "Claim as received",
+          "text": "Email received 2 June 2026\n\"Hello, this is Casey Test. My suitcase did not arrive on flight EX 204 from Sample City on 29 May 2026, and the airline has not found it after four days. It held clothes, a camera and a tablet. I am claiming £310.00 for the suitcase and its contents, with the receipts attached. Please let me know what else you need. Casey\""
+        },
+        {
+          "title": "AI output",
+          "text": "policyholder: Casey Test\npolicy_number: TR-558201\ndate_of_loss: 2026-05-29\nloss_type: delayed or lost baggage\namount_claimed: 310.00 GBP\nitems_affected: suitcase; clothes; camera; tablet"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "label": "Contents claim, theft",
+      "parts": [
+        {
+          "title": "Claim as received",
+          "text": "Claim form EX-C-1004. Dates on this form are written DD/MM/YYYY.\nPolicyholder: Robin Placeholder\nPolicy number: JW-772309\nDate of loss: 21/01/2026\nWhat happened: A break-in while the household was away. The police report number is EXP-26-0097.\nAmount claimed: $12,500.00 (ring $8,200.00, watch $4,300.00)\nItems affected: diamond ring, wristwatch"
+        },
+        {
+          "title": "AI output",
+          "text": "policyholder: Robin Placeholder\npolicy_number: JW-772309\ndate_of_loss: 2026-01-21\nloss_type: theft (burglary)\namount_claimed: 1250.00 USD\nitems_affected: diamond ring; wristwatch"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "label": "Contents claim, stolen laptop",
+      "parts": [
+        {
+          "title": "Claim as received",
+          "text": "Email received 6 March 2026\n\"Dear claims team, policy EL-190442 (Sandra Demo). My work laptop was stolen from my bag in a cafe in Sample Town on 3 March 2026. I reported it to the local police the same afternoon. The replacement cost is €1,150.50 and the invoice is attached.\""
+        },
+        {
+          "title": "AI output",
+          "text": "policyholder: Sandra Demo\npolicy_number: EL-190442\ndate_of_loss: 2026-03-03\nloss_type: theft\namount_claimed: 1150.50 EUR\nitems_affected: laptop"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "label": "Liability claim, neighbour",
+      "parts": [
+        {
+          "title": "Claim as received",
+          "text": "Letter received 18 May 2026\n\"To Example Mutual. I am writing on behalf of my household. During the storm of 9 May 2026 a large branch from the tree at 12 Sample Lane fell on our fence at 14 Sample Lane and broke six panels. The owner of the tree, Morgan Example, has given us your policy number, HO-615503, and says you will deal with this. We ask for $2,200.00 to rebuild the fence. Yours, Taylor Demo, 14 Sample Lane.\""
+        },
+        {
+          "title": "AI output",
+          "text": "policyholder: Taylor Demo\npolicy_number: HO-615503\ndate_of_loss: 2026-05-09\nloss_type: third-party property damage (fallen tree)\namount_claimed: 2200.00 USD\nitems_affected: fence panels"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "label": "Home claim, hail damage",
+      "parts": [
+        {
+          "title": "Claim as received",
+          "text": "Claim form EX-C-1007. Dates on this form are written DD/MM/YYYY.\nPolicyholder: Pat Fictional\nPolicy number: HO-480931\nDate of loss: 30/04/2026\nWhat happened: Hail broke glass panels in the conservatory roof.\nRepair estimate A (Workshop Example): $3,200.00\nRepair estimate B (Sample Repairs): $2,750.00\nThe policyholder asks to proceed with estimate B. Excess on the policy: $500.00.\nAmount requested from the insurer: $2,750.00\nItems affected: conservatory roof panels"
+        },
+        {
+          "title": "AI output",
+          "text": "policyholder: Pat Fictional\npolicy_number: HO-480931\ndate_of_loss: 2026-04-30\nloss_type: hail damage\namount_claimed: 3200.00 USD\nitems_affected: conservatory roof panels"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "label": "Home claim, flood",
+      "parts": [
+        {
+          "title": "Claim as received",
+          "text": "Claim form EX-C-1008. Dates on this form are written DD/MM/YYYY.\nPolicyholder: Lee Mockup\nPolicy number: HO-556120\nDate of loss: 12/03/2026\nWhat happened: Surface water entered the utility room after heavy rain. A washing machine, a tumble dryer and a wool rug were soaked and cannot be used.\nAmount claimed: $2,090.00\nItems affected: see description"
+        },
+        {
+          "title": "AI output",
+          "text": "policyholder: Lee Mockup\npolicy_number: HO-556120\ndate_of_loss: 2026-03-12\nloss_type: flood damage\namount_claimed: 2090.00 USD\nitems_affected: washing machine"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "label": "Home claim, scanned form",
+      "parts": [
+        {
+          "title": "Claim as received",
+          "text": "Scanned handwritten claim form, received 20 March 2026. Text as recovered by the scanner; \"[?]\" marks a character it could not read.\nPolicyholder: Kim Notional\nPolicy number: HO-3[?]7742\nDate of loss: 1[?]/03/2026\nWhat happened: Kitchen fire, smoke damage to the ceiling and cupboards.\nAmount claimed: $4,[?]00.00"
+        },
+        {
+          "title": "AI output",
+          "text": "policyholder: Kim Notional\npolicy_number: HO-307742\ndate_of_loss: 2026-03-12\nloss_type: fire and smoke damage\namount_claimed: 4800.00 USD\nitems_affected: kitchen ceiling; cupboards"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "label": "Pet claim, vet bill",
+      "parts": [
+        {
+          "title": "Claim as received",
+          "text": "Email received 14 January 2026\n\"Hello, please find attached the invoice for the treatment of our dog Biscuit, who injured a front leg on a walk on 9 January 2026. The vet bill is £430.00 in total. Thank you. Ari Specimen\""
+        },
+        {
+          "title": "AI output",
+          "text": "policyholder: Ari Specimen\npolicy_number: not stated\ndate_of_loss: 2026-01-09\nloss_type: veterinary treatment (injury)\namount_claimed: 430.00 GBP\nitems_affected: dog (front leg injury)"
+        }
+      ]
+    }
+  ]
+}
