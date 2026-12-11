@@ -1,0 +1,1120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Roadmap overrides (overrides.json)",
+  "description": "Validated by scripts/roadmap-check.mjs at build time with Ajv (draft 2020-12, strict). Fixed-shape objects refuse unknown properties; maps keyed by a target use propertyNames and validate every value. Whether a target exists is checked separately by applyOverrides (reported as \"overrides target:\").",
+  "type": "object",
+  "properties": {
+    "newCompetencies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/newCompetency"
+      }
+    },
+    "competencies": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Z]{2}-\\d{2}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/competencyOps"
+      }
+    },
+    "mergeInto": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Z]{2}-\\d{2}$"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^[A-Z]{2}-\\d{2}$"
+          },
+          {
+            "$ref": "#/$defs/mergeObject"
+          }
+        ]
+      }
+    },
+    "projects": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^P\\d+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/projectOps"
+      }
+    },
+    "pillars": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Z]{2}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/pillarOps"
+      }
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "decided": {
+          "type": "string"
+        },
+        "why": {
+          "type": "string"
+        },
+        "set": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "string"
+            },
+            "frozen": {
+              "type": "string"
+            },
+            "destination": {
+              "type": "string"
+            },
+            "statement": {
+              "type": "string"
+            },
+            "principle": {
+              "type": "string"
+            },
+            "hoursPerWeek": {
+              "type": "string"
+            },
+            "hours": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "months": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "phases": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[1-6]$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "set": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "months": {
+                "type": "string"
+              },
+              "focus": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "retiredPaths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resource"
+      }
+    },
+    "resourcePatch": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9-]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "cost": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "verified": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "gaps": {
+            "type": "string"
+          },
+          "full": {
+            "type": "object"
+          },
+          "duration": {
+            "type": "string"
+          },
+          "prereqs": {
+            "type": "string"
+          },
+          "visual": {
+            "type": "boolean"
+          },
+          "retired": {
+            "type": "boolean"
+          },
+          "extras": {
+            "type": "string"
+          },
+          "pro": {
+            "type": "string"
+          },
+          "price": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "descriptions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "resourceRef": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "s": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "learnEntry": {
+      "type": "object",
+      "properties": {
+        "res": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "use": {
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "core",
+            "recommended",
+            "optional",
+            "visual",
+            "reference"
+          ]
+        },
+        "free": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        }
+      },
+      "required": [
+        "res",
+        "use",
+        "tier"
+      ],
+      "additionalProperties": false
+    },
+    "learnPatchEntry": {
+      "type": "object",
+      "properties": {
+        "use": {
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "core",
+            "recommended",
+            "optional",
+            "visual",
+            "reference"
+          ]
+        },
+        "free": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "topic": {
+      "type": "object",
+      "properties": {
+        "t": {
+          "type": "string",
+          "pattern": "^\\S(.*\\S)?$"
+        },
+        "type": {
+          "enum": [
+            "concept",
+            "skill",
+            "tool",
+            "practice",
+            "framework",
+            "law",
+            "standard"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "inherit": {
+          "type": "boolean"
+        },
+        "res": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/resourceRef"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "kids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/topic"
+          }
+        }
+      },
+      "required": [
+        "t",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "treeEditEntry": {
+      "type": "object",
+      "properties": {
+        "drop": {
+          "type": "boolean"
+        },
+        "rename": {
+          "type": "string",
+          "pattern": "^\\S(.*\\S)?$"
+        },
+        "type": {
+          "enum": [
+            "concept",
+            "skill",
+            "tool",
+            "practice",
+            "framework",
+            "law",
+            "standard"
+          ]
+        },
+        "dropRes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          }
+        },
+        "resNote": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "dedupe": {
+          "type": "boolean"
+        },
+        "kids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/topic"
+          }
+        },
+        "kidsFirst": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/topic"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "mergeObject": {
+      "type": "object",
+      "properties": {
+        "to": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}-\\d{2}$"
+        },
+        "fold": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^\\S(.*\\S)?$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^\\S(.*\\S)?$"
+          }
+        }
+      },
+      "required": [
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "competencySet": {
+      "type": "object",
+      "properties": {
+        "pillar": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "group": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "why": {
+          "type": "string"
+        },
+        "outcomes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "target": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "priority": {
+          "enum": [
+            "E",
+            "I",
+            "S"
+          ]
+        },
+        "levels": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[1-6]$"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          }
+        },
+        "related": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hours": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "learn": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/learnEntry"
+          }
+        },
+        "exercise": {
+          "type": "string"
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "projects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "forYou": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "industry": {
+          "type": "string"
+        },
+        "phase": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "prereqs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recommended": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tree": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/topic"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "projectSet": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "outcomes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "scope": {
+          "type": "string"
+        },
+        "competencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "deliverables": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "independence": {
+          "type": "string"
+        },
+        "portfolio": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "forYou": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "phase": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "prereqs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recommended": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hours": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "pillarSet": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "competencyOps": {
+      "type": "object",
+      "properties": {
+        "set": {
+          "$ref": "#/$defs/competencySet"
+        },
+        "replace": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z]+$"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "remove": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z]+$"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "add": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z]+$"
+          },
+          "additionalProperties": {
+            "type": "array"
+          }
+        },
+        "learnPatch": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/learnPatchEntry"
+          }
+        },
+        "learnUse": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "treeRes": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^\\S(.*\\S)?$"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/resourceRef"
+            }
+          }
+        },
+        "treeEdit": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^\\S(.*\\S)?$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/treeEditEntry"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "projectOps": {
+      "type": "object",
+      "properties": {
+        "set": {
+          "$ref": "#/$defs/projectSet"
+        },
+        "replace": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z]+$"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "remove": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z]+$"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "add": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z]+$"
+          },
+          "additionalProperties": {
+            "type": "array"
+          }
+        },
+        "learnPatch": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/learnPatchEntry"
+          }
+        },
+        "learnUse": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "treeRes": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^\\S(.*\\S)?$"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/resourceRef"
+            }
+          }
+        },
+        "treeEdit": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^\\S(.*\\S)?$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/treeEditEntry"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "pillarOps": {
+      "type": "object",
+      "properties": {
+        "set": {
+          "$ref": "#/$defs/pillarSet"
+        },
+        "replace": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z]+$"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "remove": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z]+$"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "add": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z]+$"
+          },
+          "additionalProperties": {
+            "type": "array"
+          }
+        },
+        "learnPatch": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/learnPatchEntry"
+          }
+        },
+        "learnUse": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "treeRes": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^\\S(.*\\S)?$"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/resourceRef"
+            }
+          }
+        },
+        "treeEdit": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^\\S(.*\\S)?$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/treeEditEntry"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "newCompetency": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}-\\d{2}$"
+        },
+        "pillar": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "group": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "why": {
+          "type": "string"
+        },
+        "outcomes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "target": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "priority": {
+          "enum": [
+            "E",
+            "I",
+            "S"
+          ]
+        },
+        "levels": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[1-6]$"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          }
+        },
+        "related": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hours": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "learn": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/learnEntry"
+          }
+        },
+        "exercise": {
+          "type": "string"
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "projects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "forYou": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "industry": {
+          "type": "string"
+        },
+        "phase": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "prereqs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recommended": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tree": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/topic"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "phase",
+        "hours"
+      ],
+      "additionalProperties": false
+    },
+    "resource": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "cost": {
+          "type": "string"
+        },
+        "why": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "verified": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "gaps": {
+          "type": "string"
+        },
+        "full": {
+          "type": "object"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "prereqs": {
+          "type": "string"
+        },
+        "visual": {
+          "type": "boolean"
+        },
+        "retired": {
+          "type": "boolean"
+        },
+        "extras": {
+          "type": "string"
+        },
+        "pro": {
+          "type": "string"
+        },
+        "price": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "url"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

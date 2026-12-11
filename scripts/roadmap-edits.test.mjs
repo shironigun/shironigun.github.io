@@ -16,7 +16,7 @@ const L = await import('../src/roadmap/logic.js');
 const S = await import('../src/roadmap/store.js');
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL(`../src/content/roadmap/${f}`, import.meta.url), 'utf8'));
-const cur = mergeLadder(read('curriculum.json'), read('ladder.json'), read('overrides.json')).curriculum;
+const cur = mergeLadder(read('curriculum.json'), read('ladder.json'), read('overrides.json'), read('practice.json')).curriculum;
 const idx = L.indexCurriculum(cur);
 const fixture = JSON.parse(fs.readFileSync(new URL('./fixtures/inconsistent-progress.json', import.meta.url), 'utf8'));
 const KEY = 'roadmap-progress';

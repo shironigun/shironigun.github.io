@@ -1,0 +1,195 @@
+{
+  "live": false,
+  "miniProjects": [
+    {
+      "id": "M1",
+      "name": "Refund-request extraction app",
+      "summary": "One small AI feature owned end to end: an app that reads a customer's refund request and returns structured fields a support agent can act on. You frame the problem, write the requirements as testable acceptance criteria, direct a coding agent to build it, evaluate it on representative cases, make one measured improvement and explain its limits. It reuses the app from AI-20, the test suite from EV-07 and the fix from EV-14, and adds the framing, the traceability matrix, the decision record and the walkthrough that make them one piece of evidence.",
+      "phase": 2,
+      "hours": 9,
+      "prereqs": ["EV-07"],
+      "recommended": ["AI-31"],
+      "competencies": ["AI-20", "EV-07", "EV-14"],
+      "deliverables": [
+        "A half-page problem framing: the user, the job they need done, what it costs today, and one success metric with a target",
+        "Requirements and acceptance criteria: the behaviour rules, the cases that need a person, the rule that blocks a reply quoting an amount that is not in the data, and every criterion written as a test case in a format you define in the document",
+        "A one-page design decision record: schema, tool boundaries, retry and fallback, provider choice, redaction, and cost and latency logging, each with the alternative you rejected and why",
+        "The working app from AI-20, in a repository with a README that a fresh clone can follow",
+        "The EV-07 evaluation on its 40 emails (including out-of-scope and malformed ones, five hidden-instruction emails and five that ask for something outside policy), scored by your graders",
+        "One measured improvement from EV-14: the fix, and its effect on the same set",
+        "An acceptance-criteria traceability matrix, with one row per criterion: an id, the criterion, its type (functional, safety, quality or operational), the verification method, the case, test or check that verifies it, and a status (covered by an existing test, added test or manual check)",
+        "The final run of the extended suite after the fix, with the pass rate per grader against the pre-fix run",
+        "A 15-minute recorded walkthrough: what the app does, the trade-offs you made, its failure categories, its limits and what you would do next"
+      ],
+      "criteria": [
+        "The traceability matrix maps every criterion to at least one verification method: an existing automated test, a newly added automated test, or a documented manual check. A manual check records its procedure, expected result, actual result and evidence, such as a screenshot or a transcript excerpt",
+        "Every safety-critical criterion and every objectively measurable behavioural criterion is automated, unless the matrix says why that is impractical",
+        "Where the EV-07 suite did not cover a criterion, you added cases or tests to it, in the same dataset format and versioned, before the final run",
+        "The final run of the extended suite reports pass rates per grader against the pre-fix run, and no regression is left unexplained",
+        "The walkthrough names at least two limits that the evaluation does not cover",
+        "A fresh clone runs from the README alone"
+      ],
+      "independence": "A coding agent may write the app, the graders and the tests from your spec; directing and checking it is part of what this project shows (AI-31). You own the problem framing, the acceptance criteria, the decision record, the traceability matrix and the review: read every change, work out what each criterion needs to be verified, and decide which checks can be automated. The walkthrough is the proof: explain what was built, why it works, how it can fail and how you checked it."
+    },
+    {
+      "id": "M3",
+      "name": "Operations lifecycle",
+      "summary": "Run an AI product as one connected lifecycle in a controlled simulation, where each decision has consequences in the next step. The system you operate is the P2 help-centre assistant. You commit your alert thresholds before day 1, detect a fault you did not choose, investigate it, run the incident, change one thing, rerun the regression and safety suites, make a release decision through your release gate, and verify the outcome over the rest of the period. It reuses the artefacts of EV-13, EV-15, GV-14, AI-28, EV-11 and GV-08 rather than recreating them.",
+      "phase": 5,
+      "hours": 18,
+      "prereqs": ["P2", "EV-13", "EV-15", "GV-14", "AI-28", "EV-11", "GV-08"],
+      "recommended": ["P4", "AI-29", "PM-17", "EV-16"],
+      "competencies": ["EV-15", "GV-14", "AI-28"],
+      "simulation": true,
+      "evidenceLabel": "Self-study controlled simulation. It shows operational reasoning, incident handling and release discipline against faults you did not choose. It is not an independently proctored blind test, and not evidence of operating a production AI product with real users.",
+      "kitUrl": "",
+      "deliverables": [
+        "The alert thresholds you committed before day 1, as a file whose hash is the first entry in the run ledger",
+        "The run ledger: an append-only record in which each entry carries the hash of the one before, with its latest hash recorded somewhere you cannot backdate after every simulated day, and the commitment recorded before day 1",
+        "A diagnosis record for each investigation, written before any change: your hypothesis, the evidence, your confidence, and at least one alternative you considered",
+        "An incident record: severity, a live state document, what you did to contain it, and the message sent to the client",
+        "A change record for each fix: what you changed, and the evaluation run with its per-tenant slices, the adversarial suite result and the access-control suite result",
+        "A release decision (go, go with conditions or no-go) made through the release gate, with the rollback trigger written first, the canary plan, the results with their intervals and the residual risks you name",
+        "A post-incident review that compares your diagnosis with the fault revealed at the end, explains any miss and names one control change",
+        "The scored rubric: your own score, or a study partner's, against the seven assessment dimensions"
+      ],
+      "criteria": [
+        "All seven step records exist (detect, investigate, incident, fix, regression and safety, release, verify), each dated and with an owner",
+        "Your diagnosis is compared with the revealed fault, and any miss is explained",
+        "No access-control regression is released through the gate: the gate fails on any access-control test failure. Any attempted exposures or simulated disclosures are recorded and scored, with time to detect and time to contain, and they do not block completion",
+        "The release decision argues from results with intervals and names its residual risks",
+        "Time to detect, time to mitigate and the number of impact days are reported",
+        "The post-incident review names one control change",
+        "Pass rule: a score of 70 or more against the rubric, a recorded decision, and no release without a gate record. A justified, evidence-based no-go is a full-credit outcome"
+      ],
+      "independence": "A coding agent may build and change the system you operate. The fault is chosen and implemented by someone else, or by a separate agent session whose output you do not read, and sealed until the reveal at the end. You make every operational decision: what the thresholds are, what the evidence says, what to change and whether to release. Reading the system's logs, traces, index and configuration is the investigation and is allowed; opening the sealed schedule, its key or the implementation session's transcript before the reveal is not. A self-study run cannot police this, so the label above says what the run does and does not show."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "CH1",
+      "type": "diagnostic",
+      "title": "Failures in ten insurance claim extractions",
+      "phase": 2,
+      "bestAfter": ["EV-14"],
+      "minutes": 45,
+      "domain": "insurance claims",
+      "format": "text",
+      "objective": "Diagnose unfamiliar AI output failures fast and prioritise the fix.",
+      "brief": "You are given ten outputs from an AI assistant that extracts fields from insurance claims, each next to the claim it came from. In 45 minutes, decide which outputs are wrong and why, group the failures into the underlying types, say which type costs the most and what you would fix first, and list what you could not tell from the evidence.",
+      "rubric": [
+        { "key": "findings", "label": "Findings", "weight": 40 },
+        { "key": "prioritisation", "label": "Prioritisation", "weight": 30 },
+        { "key": "reasoning", "label": "Reasoning", "weight": 20 },
+        { "key": "unknowns", "label": "Unknowns", "weight": 10 }
+      ],
+      "materials": "ch1.materials.json",
+      "reference": "ch1.reference.json",
+      "honourSystem": true
+    },
+    {
+      "id": "CH2",
+      "type": "diagnostic",
+      "title": "A deflection metric you did not choose",
+      "phase": 2,
+      "bestAfter": ["PM-12"],
+      "minutes": 40,
+      "domain": "telecom support",
+      "format": "text",
+      "objective": "Critique someone else's success metric before acting on it.",
+      "brief": "A telecom support team reports that deflection rose by 20% after it launched an AI assistant, and proposes to extend the assistant to more customers. In 40 minutes, judge what that figure shows and does not show, name the measures you would put beside it, say what could explain the rise without any improvement, write the first question you would ask the team, and give your decision.",
+      "rubric": [
+        { "key": "findings", "label": "Findings", "weight": 40 },
+        { "key": "decision", "label": "Decision", "weight": 30 },
+        { "key": "guardrail", "label": "Guardrail", "weight": 20 },
+        { "key": "unknowns", "label": "Unknowns", "weight": 10 }
+      ],
+      "materials": "ch2.materials.json",
+      "reference": "ch2.reference.json",
+      "honourSystem": true
+    },
+    {
+      "id": "CH3",
+      "type": "diagnostic",
+      "title": "An evaluation set you did not build",
+      "phase": 3,
+      "bestAfter": ["EV-04"],
+      "minutes": 45,
+      "domain": "HR policy assistant",
+      "format": "text",
+      "objective": "Audit an evaluation set you did not build before it gates a release.",
+      "brief": "You are given a 25-item evaluation set for an HR policy assistant, with the policy documents the assistant answers from, and told it will gate the next release. In 45 minutes, audit the set: list what is wrong with it, put the problems in order of severity and say how you would fix them.",
+      "rubric": [
+        { "key": "findings", "label": "Findings", "weight": 50 },
+        { "key": "severity-order", "label": "Severity order", "weight": 30 },
+        { "key": "fix-plan", "label": "Fix plan", "weight": 20 }
+      ],
+      "materials": "ch3.materials.json",
+      "reference": "ch3.reference.json",
+      "honourSystem": true
+    },
+    {
+      "id": "CH4",
+      "type": "diagnostic",
+      "title": "Permissions of a bank operations agent",
+      "phase": 4,
+      "bestAfter": ["GV-15"],
+      "minutes": 40,
+      "domain": "bank operations",
+      "format": "text",
+      "objective": "Review another team's agent permissions.",
+      "brief": "A bank operations team asks you to review an agent that has eight tools. You are given the tool list, what each tool can read and change, and the approvals in place. In 40 minutes, find the risks, rate each one, say which controls you would require before launch, and list what you could not tell from the material.",
+      "rubric": [
+        { "key": "findings", "label": "Findings", "weight": 40 },
+        { "key": "risk-rating", "label": "Risk rating", "weight": 30 },
+        { "key": "controls", "label": "Controls", "weight": 20 },
+        { "key": "unknowns", "label": "Unknowns", "weight": 10 }
+      ],
+      "materials": "ch4.materials.json",
+      "reference": "ch4.reference.json",
+      "honourSystem": true
+    },
+    {
+      "id": "CH5",
+      "type": "diagnostic",
+      "title": "A release call on ambiguous evidence",
+      "phase": 5,
+      "bestAfter": ["EV-16"],
+      "minutes": 30,
+      "domain": "retail assistant",
+      "format": "text",
+      "objective": "Make a timed release call on ambiguous evidence.",
+      "brief": "A retail assistant is due to launch for a sales event. You are given the evaluation results, with pass rates whose intervals overlap the threshold, one open red-team finding, a cost overrun and the sales deadline. In 30 minutes, decide go, go with conditions or no-go, argue it from the evidence, name the residual risks and who owns each, and say what would change your decision.",
+      "rubric": [
+        { "key": "decision-clarity", "label": "Decision clarity", "weight": 30 },
+        { "key": "evidence-use", "label": "Evidence use", "weight": 40 },
+        { "key": "risk-ownership", "label": "Risk ownership", "weight": 20 },
+        { "key": "what-would-change-it", "label": "What would change it", "weight": 10 }
+      ],
+      "materials": "ch5.materials.json",
+      "reference": "ch5.reference.json",
+      "honourSystem": true
+    },
+    {
+      "id": "CH6",
+      "type": "defence",
+      "title": "Defend your release decision",
+      "phase": 5,
+      "bestAfter": ["P4"],
+      "minutes": 60,
+      "domain": "own",
+      "format": "qa10",
+      "objective": "Defend an evidence-based decision when you do not know what you will be asked.",
+      "brief": "Defend the release memo you wrote in P4 against ten questions you have not seen, on uncertainty, residual risk, cost and rollback. The questions are written by a study partner, or by a separate agent session whose output you do not read, and loaded from a file one at a time. You have 20 minutes to answer, then 40 minutes to review your answers against the reference guidance for each question and score yourself.",
+      "rubric": [
+        { "key": "accuracy", "label": "Accuracy", "weight": 40 },
+        { "key": "evidence-cited", "label": "Evidence cited", "weight": 30 },
+        { "key": "honesty-about-limits", "label": "Honesty about limits", "weight": 20 },
+        { "key": "brevity", "label": "Brevity", "weight": 10 }
+      ],
+      "materials": "ch6.materials.json",
+      "reference": "ch6.reference.json",
+      "honourSystem": true
+    }
+  ]
+}

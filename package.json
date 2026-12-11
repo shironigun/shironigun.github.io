@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/roadmap-check.mjs && npm test && vite build && node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\" && node scripts/route-pages.mjs && node scripts/prerender.mjs && node scripts/seo-check.mjs",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && node scripts/roadmap-check.mjs && npm test && vite build && node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\" && node scripts/route-pages.mjs && node scripts/prerender.mjs && node scripts/seo-check.mjs",
     "preview": "vite preview",
     "seo:check": "node scripts/seo-check.mjs",
     "roadmap:check": "node scripts/roadmap-check.mjs",
-    "test": "node --import ./scripts/lib/resolve-hook.mjs --test scripts/roadmap-progress.test.mjs scripts/roadmap-edits.test.mjs scripts/roadmap-sync.test.mjs"
+    "test:guard": "node --import ./scripts/lib/resolve-hook.mjs --test scripts/roadmap-p1p5-guard.test.mjs",
+    "test": "node --import ./scripts/lib/resolve-hook.mjs --test scripts/roadmap-progress.test.mjs scripts/roadmap-edits.test.mjs scripts/roadmap-sync.test.mjs scripts/roadmap-p1p5-guard.test.mjs scripts/roadmap-practice.test.mjs scripts/roadmap-release-switch.test.mjs"
   },
   "dependencies": {
     "@xyflow/react": "^13.0.3",
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
+    "ajv": "^8.20.0",
     "vite": "^6.2.0"
   }
 }

@@ -1,0 +1,355 @@
+{
+  "schema": 2,
+  "curriculum": "1.3.0",
+  "comps": {
+    "AI-01": {
+      "status": "demonstrated",
+      "criteria": {
+        "1ob3nnn": true,
+        "14u0nj5": true,
+        "vfqgn4": true,
+        "15mnpob": true,
+        "gpx3wv": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-03": {
+      "status": "demonstrated",
+      "criteria": {
+        "128z6nt": true,
+        "1q9g05d": true,
+        "9l0i9x": true,
+        "1gkixv3": true,
+        "1jepjzx": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-02": {
+      "status": "demonstrated",
+      "criteria": {
+        "1m75img": true,
+        "ktn8bc": true,
+        "dm3vbd": true,
+        "1ncfygh": true,
+        "1sottar": true,
+        "alwnjt": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-06": {
+      "status": "demonstrated",
+      "criteria": {
+        "18fpiit": true,
+        "3rjpcp": true,
+        "1c7olu7": true,
+        "163v0vz": true,
+        "1qheki2": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-04": {
+      "status": "demonstrated",
+      "criteria": {
+        "232ozj": true,
+        "r50wyk": true,
+        "11skd4k": true,
+        "1d1h3yk": true,
+        "14xgx76": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-08": {
+      "status": "demonstrated",
+      "criteria": {
+        "1uttb67": true,
+        "t56qu": true,
+        "19368kd": true,
+        "8ucfmn": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-07": {
+      "status": "demonstrated",
+      "criteria": {
+        "1cspkkj": true,
+        "cvoj2c": true,
+        "bgidih": true,
+        "1h96wai": true,
+        "1ypi3wa": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-31": {
+      "status": "demonstrated",
+      "criteria": {
+        "o5hovb": true,
+        "1f3p59y": true,
+        "xmkhtw": true,
+        "rz50jt": true,
+        "1k8ij0m": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "SF-08": {
+      "status": "demonstrated",
+      "criteria": {
+        "10b7s7a": true,
+        "zt6j3": true,
+        "1hzlnbs": true,
+        "1hzeleb": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-17": {
+      "status": "demonstrated",
+      "criteria": {
+        "1n9qflu": true,
+        "1tcc93c": true,
+        "wp0lrm": true,
+        "moruil": true,
+        "1j9aejh": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-20": {
+      "status": "demonstrated",
+      "criteria": {
+        "j93fie": true,
+        "1kg7q85": true,
+        "aajwns": true,
+        "srd99o": true,
+        "211z4q": true,
+        "1p66uod": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "SF-05": {
+      "status": "demonstrated",
+      "criteria": {
+        "p1kpr2": true,
+        "u62pxk": true,
+        "5c74hn": true,
+        "1i29ktv": true,
+        "183bdrf": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-19": {
+      "status": "demonstrated",
+      "criteria": {
+        "5ecia3": true,
+        "sokhu1": true,
+        "1l05dis": true,
+        "f787fr": true,
+        "1g8nk3m": true,
+        "14wyjcb": true,
+        "1eqnckz": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-24": {
+      "status": "demonstrated",
+      "criteria": {
+        "1iastd1": true,
+        "1fyku9o": true,
+        "1dz4k1a": true,
+        "cld1kh": true,
+        "7pux3i": true,
+        "gqukib": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "SF-03": {
+      "status": "demonstrated",
+      "criteria": {
+        "a2vkbz": true,
+        "1survy5": true,
+        "1crdjfj": true,
+        "lz05q1": true,
+        "oxqaso": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-26": {
+      "status": "demonstrated",
+      "criteria": {
+        "8mt29": true,
+        "m7e9fl": true,
+        "1cty50w": true,
+        "nnt2f7": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "SF-07": {
+      "status": "demonstrated",
+      "criteria": {
+        "212wx": true,
+        "zoct9c": true,
+        "19kta87": true,
+        "1vwl7qp": true,
+        "1oyygci": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    }
+  },
+  "resources": {},
+  "topics": {},
+  "projects": {
+    "P1": {
+      "status": "validated",
+      "deliverables": {
+        "1a3mbde": true,
+        "obw1iz": true,
+        "145ni2s": true,
+        "1awpw1s": true,
+        "11dvu13": true,
+        "pfyq2m": true
+      },
+      "link": "https://example.com/p1-repo",
+      "validatedBy": "A. Reviewer"
+    },
+    "P2": {
+      "status": "delivered",
+      "deliverables": {
+        "y0j9a4": true,
+        "1yrkhsl": true,
+        "ehmpve": true,
+        "1st3jnj": true,
+        "1843t0h": true,
+        "1lm6ouo": true,
+        "dywkk4": true,
+        "1vtiwoe": true
+      },
+      "link": "https://example.com/p2",
+      "validatedBy": ""
+    },
+    "P3": {
+      "status": "in-progress",
+      "deliverables": {
+        "1ws7a1o": true,
+        "1rhx7xo": true,
+        "19fc8n6": true
+      },
+      "link": "",
+      "validatedBy": ""
+    },
+    "P4": {
+      "status": "not-started",
+      "deliverables": {},
+      "link": "",
+      "validatedBy": ""
+    }
+  },
+  "focus": [],
+  "sessions": [],
+  "pillarBaseline": {},
+  "prefs": {
+    "dls": "selective",
+    "layout": "canvas",
+    "deps": true,
+    "topicMode": "branches",
+    "helpSeen": true,
+    "path": "all",
+    "detail": {},
+    "resView": "map",
+    "projView": "line",
+    "rungView": "map",
+    "zoomDock": false
+  },
+  "meta": {
+    "onboarded": true,
+    "weeklyHours": 15,
+    "lastExported": null
+  },
+  "archived": {},
+  "ladder": {
+    "target": null,
+    "show": {}
+  },
+  "updated": "2026-12-01T10:00:00.000Z"
+}

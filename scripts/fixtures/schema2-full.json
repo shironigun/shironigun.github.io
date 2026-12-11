@@ -1,0 +1,1042 @@
+{
+  "schema": 2,
+  "curriculum": "1.3.0",
+  "comps": {
+    "SF-02": {
+      "status": "in-progress",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "SF-03": {
+      "status": "resources-done",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "SF-05": {
+      "status": "demonstrated",
+      "criteria": {
+        "p1kpr2": true,
+        "u62pxk": true,
+        "5c74hn": true,
+        "1i29ktv": true,
+        "183bdrf": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/sf-05",
+      "notes": "Notes for SF-05: what I learnt and what to revisit.",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "SF-07": {
+      "status": "validated",
+      "criteria": {
+        "212wx": true,
+        "zoct9c": true,
+        "19kta87": true,
+        "1vwl7qp": true,
+        "1oyygci": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/sf-07",
+      "notes": "",
+      "validatedBy": "A. Reviewer",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "PM-02": {
+      "status": "in-progress",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "PM-04": {
+      "status": "resources-done",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "Notes for PM-04: what I learnt and what to revisit.",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "PM-06": {
+      "status": "demonstrated",
+      "criteria": {
+        "12lmyjx": true,
+        "6h0er8": true,
+        "jr47qs": true,
+        "5k5iyk": true,
+        "1tzqcl2": true,
+        "13c54s3": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/pm-06",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "PM-07": {
+      "status": "validated",
+      "criteria": {
+        "7222yu": true,
+        "diz16e": true,
+        "jv9vuu": true,
+        "7zuxvx": true,
+        "uivoyp": true,
+        "1o0rwgt": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/pm-07",
+      "notes": "",
+      "validatedBy": "A. Reviewer",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "PM-09": {
+      "status": "in-progress",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "PM-10": {
+      "status": "resources-done",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "PM-12": {
+      "status": "demonstrated",
+      "criteria": {
+        "4875fb": true,
+        "7n06dy": true,
+        "18v1a56": true,
+        "1ib8zwl": true,
+        "1j9dc5z": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/pm-12",
+      "notes": "Notes for PM-12: what I learnt and what to revisit.",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "PM-13": {
+      "status": "validated",
+      "criteria": {
+        "g69ev3": true,
+        "1npxgi5": true,
+        "1tfr4k8": true,
+        "nqhbtv": true,
+        "1n4c0r0": true,
+        "qbvkv4": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/pm-13",
+      "notes": "",
+      "validatedBy": "A. Reviewer",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "PM-16": {
+      "status": "in-progress",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "PM-17": {
+      "status": "resources-done",
+      "criteria": {
+        "1jce9zk": true
+      },
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "Notes for PM-17: what I learnt and what to revisit.",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "PM-19": {
+      "status": "demonstrated",
+      "criteria": {
+        "1d6na83": true,
+        "zb8efj": true,
+        "lkbbwo": true,
+        "1e4f4ty": true,
+        "dcs2mk": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/pm-19",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "PM-20": {
+      "status": "validated",
+      "criteria": {
+        "1y4zmp9": true,
+        "1r2lg4b": true,
+        "1ak6cqj": true,
+        "gqo1oj": true,
+        "1bus5n4": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/pm-20",
+      "notes": "",
+      "validatedBy": "A. Reviewer",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-01": {
+      "status": "in-progress",
+      "criteria": {
+        "1ob3nnn": true
+      },
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-02": {
+      "status": "resources-done",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-04": {
+      "status": "demonstrated",
+      "criteria": {
+        "232ozj": true,
+        "r50wyk": true,
+        "11skd4k": true,
+        "1d1h3yk": true,
+        "14xgx76": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/ai-04",
+      "notes": "Notes for AI-04: what I learnt and what to revisit.",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-06": {
+      "status": "validated",
+      "criteria": {
+        "18fpiit": true,
+        "3rjpcp": true,
+        "1c7olu7": true,
+        "163v0vz": true,
+        "1qheki2": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/ai-06",
+      "notes": "",
+      "validatedBy": "A. Reviewer",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-08": {
+      "status": "in-progress",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-09": {
+      "status": "resources-done",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "Notes for AI-09: what I learnt and what to revisit.",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-11": {
+      "status": "demonstrated",
+      "criteria": {
+        "9ri4sn": true,
+        "b60wt6": true,
+        "1p8rrqn": true,
+        "5qke1b": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/ai-11",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-12": {
+      "status": "validated",
+      "criteria": {
+        "1dpcb03": true,
+        "ti41vb": true,
+        "1or02l2": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/ai-12",
+      "notes": "",
+      "validatedBy": "A. Reviewer",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-14": {
+      "status": "in-progress",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-16": {
+      "status": "resources-done",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-18": {
+      "status": "demonstrated",
+      "criteria": {
+        "lont0q": true,
+        "1jra9vq": true,
+        "uaqsb": true,
+        "1khj5v1": true,
+        "618t94": true,
+        "1t1okt8": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/ai-18",
+      "notes": "Notes for AI-18: what I learnt and what to revisit.",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-19": {
+      "status": "validated",
+      "criteria": {
+        "5ecia3": true,
+        "sokhu1": true,
+        "1l05dis": true,
+        "f787fr": true,
+        "1g8nk3m": true,
+        "14wyjcb": true,
+        "1eqnckz": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/ai-19",
+      "notes": "",
+      "validatedBy": "A. Reviewer",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-21": {
+      "status": "in-progress",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-22": {
+      "status": "resources-done",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "Notes for AI-22: what I learnt and what to revisit.",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-24": {
+      "status": "demonstrated",
+      "criteria": {
+        "1iastd1": true,
+        "1fyku9o": true,
+        "1dz4k1a": true,
+        "cld1kh": true,
+        "7pux3i": true,
+        "gqukib": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/ai-24",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-25": {
+      "status": "validated",
+      "criteria": {
+        "1khvj8h": true,
+        "2qxdju": true,
+        "1bixmvl": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/ai-25",
+      "notes": "",
+      "validatedBy": "A. Reviewer",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-27": {
+      "status": "in-progress",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-28": {
+      "status": "resources-done",
+      "criteria": {
+        "7cq76a": true
+      },
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-30": {
+      "status": "demonstrated",
+      "criteria": {
+        "k3xp2b": true,
+        "1ysetuw": true,
+        "1h3nq13": true,
+        "k0i8bv": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/ai-30",
+      "notes": "Notes for AI-30: what I learnt and what to revisit.",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "AI-31": {
+      "status": "validated",
+      "criteria": {
+        "o5hovb": true,
+        "1f3p59y": true,
+        "xmkhtw": true,
+        "rz50jt": true,
+        "1k8ij0m": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/ai-31",
+      "notes": "",
+      "validatedBy": "A. Reviewer",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "EV-02": {
+      "status": "in-progress",
+      "criteria": {
+        "1npohk7": true
+      },
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "EV-03": {
+      "status": "resources-done",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "Notes for EV-03: what I learnt and what to revisit.",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "EV-05": {
+      "status": "demonstrated",
+      "criteria": {
+        "1dr2qgl": true,
+        "3fqjm8": true,
+        "4t5ecn": true,
+        "1os7ykn": true,
+        "1fe9dvz": true,
+        "1ah0zqz": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/ev-05",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "EV-07": {
+      "status": "validated",
+      "criteria": {
+        "1atemhw": true,
+        "176fi7z": true,
+        "akaawg": true,
+        "1vxwqts": true,
+        "1xawpu6": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/ev-07",
+      "notes": "",
+      "validatedBy": "A. Reviewer",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "EV-09": {
+      "status": "in-progress",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "EV-10": {
+      "status": "resources-done",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "EV-12": {
+      "status": "demonstrated",
+      "criteria": {
+        "adskom": true,
+        "11as80i": true,
+        "1wftl1w": true,
+        "1dpu9st": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/ev-12",
+      "notes": "Notes for EV-12: what I learnt and what to revisit.",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "EV-13": {
+      "status": "validated",
+      "criteria": {
+        "1rd34q0": true,
+        "11haeax": true,
+        "16s1623": true,
+        "6sqdes": true,
+        "12weq5o": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/ev-13",
+      "notes": "",
+      "validatedBy": "A. Reviewer",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "EV-15": {
+      "status": "in-progress",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "EV-16": {
+      "status": "resources-done",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "Notes for EV-16: what I learnt and what to revisit.",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "GV-01": {
+      "status": "demonstrated",
+      "criteria": {
+        "6qaoqj": true,
+        "1sleasm": true,
+        "mi4b3c": true,
+        "m6w3qb": true,
+        "ymjwky": true,
+        "5kxs6q": true,
+        "1cxd6m9": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/gv-01",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "GV-02": {
+      "status": "validated",
+      "criteria": {
+        "1xl6eu7": true,
+        "bwsga9": true,
+        "1dm2j1x": true,
+        "ft7pf2": true,
+        "glnaxc": true,
+        "1p7yavn": true,
+        "1id8cz2": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/gv-02",
+      "notes": "",
+      "validatedBy": "A. Reviewer",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "GV-05": {
+      "status": "in-progress",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "GV-06": {
+      "status": "resources-done",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "GV-08": {
+      "status": "demonstrated",
+      "criteria": {
+        "pygjz0": true,
+        "wy832w": true,
+        "9icl52": true,
+        "isvx36": true,
+        "1g4ndld": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/gv-08",
+      "notes": "Notes for GV-08: what I learnt and what to revisit.",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "GV-09": {
+      "status": "validated",
+      "criteria": {
+        "1468ws9": true,
+        "1sac387": true,
+        "1lwu4sx": true,
+        "w4aro6": true,
+        "n1lqkq": true,
+        "hwqo7i": true,
+        "9yhd8l": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/gv-09",
+      "notes": "",
+      "validatedBy": "A. Reviewer",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "GV-11": {
+      "status": "in-progress",
+      "criteria": {},
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "GV-12": {
+      "status": "resources-done",
+      "criteria": {
+        "10yhtfv": true
+      },
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "Notes for GV-12: what I learnt and what to revisit.",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "GV-14": {
+      "status": "demonstrated",
+      "criteria": {
+        "1idmonz": true,
+        "1ajks1y": true,
+        "1fdhe17": true,
+        "ebqq12": true,
+        "1g2yk8c": true,
+        "qvbnfn": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/gv-14",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "GV-15": {
+      "status": "validated",
+      "criteria": {
+        "1tb2rhm": true,
+        "111bxlw": true,
+        "1popgle": true,
+        "dc954i": true,
+        "1uitrs9": true,
+        "avmq4a": true,
+        "18e4wot": true
+      },
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/evidence/gv-15",
+      "notes": "",
+      "validatedBy": "A. Reviewer",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "SF-08": {
+      "status": "in-progress",
+      "criteria": {
+        "10b7s7a": true
+      },
+      "exercise": false,
+      "learned": true,
+      "evidence": "",
+      "notes": "",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    },
+    "EV-06": {
+      "status": "exercise-done",
+      "criteria": {},
+      "exercise": true,
+      "learned": true,
+      "evidence": "https://example.com/ev06",
+      "notes": "Quality dimensions notes from before the merge.",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    }
+  },
+  "resources": {
+    "3b1b-calculus": true,
+    "3b1b-probability-lessons": true,
+    "ai-incident-database": true,
+    "ant-choose-model": true,
+    "ant-tools-for-agents": true,
+    "anthropic-academy-claude-api": true,
+    "anthropic-academy-mcp-intro": true,
+    "anthropic-demystifying-agent-evals": true,
+    "anthropic-prompt-caching": true,
+    "anthropic-system-cards": true,
+    "artificial-analysis": true,
+    "aws-caching": true,
+    "azure-mt-tenant-lifecycle": true,
+    "book-mom-test": true,
+    "claude-code-best-practices": true,
+    "confluent-batch-stream": true,
+    "cs50-sql": true,
+    "csa-ai-controls-matrix": true,
+    "dlai-ai-for-everyone": true,
+    "dlai-deep-learning-specialization": true,
+    "dlai-generative-ai-with-llms": true,
+    "dlai-mcp-anthropic": true,
+    "dlai-pydantic-for-llm-workflows": true,
+    "dlai-transformers-in-practice": true,
+    "edpb-opinion-28-2024": true,
+    "eu-ai-act": true,
+    "eugeneyan-llm-evaluators": true,
+    "fairlearn-docs": true,
+    "ftc-can-spam-guide": true,
+    "gh-ratelimits": true
+  },
+  "topics": {
+    "SF-01/types-of-data-and-studies": true,
+    "SF-01/types-of-data-and-studies/sampling-principles/random-sampling": true,
+    "SF-01/types-of-data-and-studies/observational-studies": true,
+    "SF-01/types-of-data-and-studies/observational-studies/confounding-variables": "learning",
+    "SF-01/types-of-data-and-studies/experiments": true,
+    "SF-01/types-of-data-and-studies/experiments/randomisation": "skip",
+    "SF-01/describing-data": true,
+    "SF-01/describing-data/measures-of-centre/median": true,
+    "SF-01/describing-data/measures-of-spread/variance-and-standard-deviation": true,
+    "SF-01/describing-data/shape-of-a-distribution/skew": true,
+    "SF-01/describing-data/shape-of-a-distribution/outliers": "skip",
+    "SF-01/describing-data/charts-for-data/histogram": true,
+    "SF-01/probability": true,
+    "SF-01/probability/probability-rules": "learning",
+    "SF-01/probability/conditional-probability/independence": true,
+    "SF-01/probability/base-rates": true,
+    "SF-01/probability/expected-value/expected-value-of-a-decision": true,
+    "SF-01/sampling-and-estimation/sampling-distribution": true,
+    "SF-01/sampling-and-estimation/bootstrap-and-simulation": true,
+    "SF-01/confidence-intervals/interval-for-a-proportion": "skip",
+    "SF-01/confidence-intervals/interval-for-a-mean": true,
+    "SF-01/confidence-intervals/interpreting-an-interval": true,
+    "SF-01/hypothesis-tests": "learning",
+    "SF-01/hypothesis-tests/p-values": true,
+    "SF-01/hypothesis-tests/choosing-a-test": true,
+    "SF-01/hypothesis-tests/choosing-a-test/z-test-for-proportions": "skip",
+    "SF-01/hypothesis-tests/choosing-a-test/t-test": true,
+    "SF-01/practical-significance": true,
+    "SF-01/practical-significance/statistical-vs-practical-significance": true,
+    "SF-01/study-design-flaws/confounding": true,
+    "SF-01/study-design-flaws/too-small-a-sample": true,
+    "SF-02/data-types-and-formats": "learning",
+    "SF-02/data-types-and-formats/structured-vs-unstructured/semi-structured-data": true,
+    "SF-02/data-types-and-formats/operational-vs-analytical/transactional-databases": true,
+    "SF-02/data-types-and-formats/common-formats": "skip",
+    "SF-02/data-types-and-formats/common-formats/csv": true,
+    "SF-02/data-quality-dimensions": true,
+    "SF-02/data-quality-dimensions/consistency": true,
+    "SF-02/data-quality-dimensions/uniqueness": true,
+    "SF-02/fitness-for-an-ai-use": "skip",
+    "SF-02/fitness-for-an-ai-use/freshness": true,
+    "SF-02/fitness-for-an-ai-use/label-quality": "learning",
+    "SF-02/provenance-and-lineage": true,
+    "SF-02/provenance-and-lineage/lineage-records": true,
+    "SF-02/ownership-and-stewardship/data-steward": true,
+    "SF-02/gdpr-article-5-principles": true,
+    "SF-02/gdpr-article-5-principles/data-minimisation": true,
+    "SF-02/gdpr-article-5-principles/integrity-and-confidentiality": true,
+    "SF-02/access-and-classification": "skip",
+    "SF-02/access-and-classification/data-classification-levels": true,
+    "SF-02/access-and-classification/access-rules-per-role": "learning",
+    "SF-02/access-and-classification/personal-and-special-category-data/gdpr-article-9": true,
+    "SF-02/retention-and-deletion/deletion-and-wipeout": true,
+    "SF-02/tenant-isolation/tenancy-models": true,
+    "SF-02/tenant-isolation/tenancy-models/silo": "skip",
+    "SF-02/tenant-isolation/tenancy-models/bridge": true,
+    "SF-02/tenant-isolation/leak-paths/shared-caches": true,
+    "SF-02/data-documentation/datasheets-for-datasets": true,
+    "SF-03/cia-triad/confidentiality": true,
+    "SF-03/cia-triad/integrity": "learning",
+    "SF-03/authentication": true,
+    "SF-03/authentication/passkeys": true,
+    "SF-03/authentication/single-sign-on/openid-connect": true,
+    "SF-03/authorisation": "skip",
+    "SF-03/authorisation/authentication-vs-authorisation": true,
+    "SF-03/authorisation/broken-access-control": true,
+    "SF-03/access-control-models/abac": true,
+    "SF-03/least-privilege": true,
+    "SF-03/least-privilege/service-accounts-and-scopes": "learning",
+    "SF-03/secrets-management": true,
+    "SF-03/secrets-management/rotation-and-revocation": true,
+    "SF-03/encryption/encryption-in-transit": true,
+    "SF-03/threat-modelling": true,
+    "SF-03/threat-modelling/data-flow-diagrams/trust-boundaries": true,
+    "SF-03/threat-modelling/stride": true,
+    "SF-03/threat-modelling/stride/repudiation": true,
+    "SF-03/threat-modelling/stride/information-disclosure": "learning",
+    "SF-03/threat-modelling/stride/denial-of-service": "skip",
+    "SF-03/threat-modelling/stride/elevation-of-privilege": true,
+    "SF-03/threat-modelling/threat-responses/eliminate": true,
+    "SF-03/threat-modelling/cloud-and-multi-tenant-threats": true,
+    "SF-03/attack-surface/injection-attacks": true,
+    "SF-03/attack-surface/software-vulnerabilities": "skip",
+    "SF-03/attack-surface/zero-trust": true,
+    "SF-03/owasp-top-10/a05-injection": true,
+    "SF-03/ai-security-maps/saif-risk-map": true,
+    "SF-03/ai-security-maps/owasp-llm-top-10": "learning",
+    "SF-04/lifecycle-stages": true
+  },
+  "projects": {
+    "P1": {
+      "status": "validated",
+      "deliverables": {
+        "1a3mbde": true,
+        "obw1iz": true,
+        "145ni2s": true,
+        "1awpw1s": true,
+        "11dvu13": true,
+        "pfyq2m": true
+      },
+      "link": "https://example.com/p1",
+      "validatedBy": "A. Reviewer"
+    },
+    "P2": {
+      "status": "in-progress",
+      "deliverables": {
+        "y0j9a4": true,
+        "1yrkhsl": true
+      },
+      "link": "",
+      "validatedBy": ""
+    },
+    "P3": {
+      "status": "delivered",
+      "deliverables": {
+        "1ws7a1o": true,
+        "1rhx7xo": true,
+        "19fc8n6": true,
+        "qbaew2": true,
+        "mj57cl": true,
+        "1se40qu": true,
+        "u9g66w": true,
+        "8l6m2a": true,
+        "j0e8tm": true,
+        "f1yyvd": true,
+        "1wlaf0t": true
+      },
+      "link": "https://example.com/p3",
+      "validatedBy": ""
+    },
+    "P4": {
+      "status": "not-started",
+      "deliverables": {},
+      "link": "",
+      "validatedBy": ""
+    }
+  },
+  "focus": [
+    "AI-20",
+    "EV-07",
+    "PM-12"
+  ],
+  "sessions": [
+    {
+      "id": "sess-0001",
+      "date": "2026-11-02",
+      "minutes": 90,
+      "note": "Evaluation graders",
+      "ref": "EV-07"
+    },
+    {
+      "id": "sess-0002",
+      "date": "2026-11-03",
+      "minutes": 45,
+      "note": "",
+      "ref": "AI-20"
+    },
+    {
+      "id": "sess-0003",
+      "date": "2026-11-09",
+      "minutes": 120,
+      "note": "Project work",
+      "ref": "P1"
+    },
+    {
+      "id": "sess-0004",
+      "date": "2026-11-17",
+      "minutes": 60,
+      "note": "Metrics reading",
+      "ref": "PM-12"
+    },
+    {
+      "id": "sess-0005",
+      "date": "2026-12-01",
+      "minutes": 30,
+      "note": "Review",
+      "ref": "EV-14"
+    }
+  ],
+  "pillarBaseline": {
+    "SF": 1,
+    "PM": 2,
+    "AI": 1,
+    "EV": 0,
+    "GV": 1
+  },
+  "prefs": {
+    "dls": "full",
+    "layout": "grid",
+    "deps": false,
+    "topicMode": "inline",
+    "helpSeen": true,
+    "path": "AI",
+    "detail": {
+      "all": 1,
+      "AI": 3
+    },
+    "resView": "table",
+    "projView": "board",
+    "rungView": "list",
+    "zoomDock": true
+  },
+  "meta": {
+    "onboarded": true,
+    "weeklyHours": 18,
+    "lastExported": "2026-11-28T08:00:00.000Z"
+  },
+  "archived": {
+    "XX-99": {
+      "status": "demonstrated",
+      "criteria": {},
+      "exercise": true,
+      "learned": true,
+      "evidence": "",
+      "notes": "A competency removed from an earlier roadmap.",
+      "validatedBy": "",
+      "updated": "2026-11-20T09:00:00.000Z"
+    }
+  },
+  "ladder": {
+    "target": "group",
+    "show": {
+      "pm": {
+        "a1": true,
+        "b2": true
+      },
+      "senior": {
+        "c3": true
+      }
+    }
+  },
+  "updated": "2026-12-03T18:30:00.000Z",
+  "exported": "2026-12-03T18:31:00.000Z"
+}

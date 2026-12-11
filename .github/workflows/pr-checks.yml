@@ -1,0 +1,42 @@
+name: PR checks
+
+# Runs the full build (roadmap-check, every test, vite build, prerender and the SEO check) on
+# every pull request into main. It never deploys: deploys happen only from deploy.yml, on a push
+# to main. `pull_request` (not `pull_request_target`) runs untrusted branch code without secrets
+# and with a read-only token.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Full history without file contents: the sitemap's lastmod dates come from git log.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 20
+          cache: npm
+
+      # The committed lockfile, exactly (same peer-deps setting as deploy.yml).
+      - run: npm ci --legacy-peer-deps
+
+      # The same build the deploy runs, including prerendering in the runner's Chrome.
+      - run: npm run build
+        env:
+          PRERENDER_REQUIRED: '1'
+          CHROME_PATH: /usr/bin/google-chrome
