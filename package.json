@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "seo:check": "node scripts/seo-check.mjs",
     "roadmap:check": "node scripts/roadmap-check.mjs",
-    "test": "node --import ./scripts/lib/resolve-hook.mjs --test scripts/roadmap-progress.test.mjs scripts/roadmap-edits.test.mjs"
+    "test": "node --import ./scripts/lib/resolve-hook.mjs --test scripts/roadmap-progress.test.mjs scripts/roadmap-edits.test.mjs scripts/roadmap-sync.test.mjs"
   },
   "dependencies": {
     "@xyflow/react": "^13.0.3",

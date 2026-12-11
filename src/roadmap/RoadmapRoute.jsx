@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { curriculum, ladder } from './data';
 import { currentPhase, indexCurriculum } from './logic';
 import { initStore, useProgress } from './store';
+import { startSync } from './sync';
 import Toolbar from './Toolbar';
 import MapView from './MapView';
 import CanvasView from './canvas/CanvasView';
@@ -21,6 +22,7 @@ import v from './Views.module.css';
 
 const idx = indexCurriculum(curriculum);
 initStore(curriculum);
+startSync(); // GitHub gist sync, when this browser is connected (sync.js)
 
 const VIEWS = [
   { id: 'today', name: 'Overview' },

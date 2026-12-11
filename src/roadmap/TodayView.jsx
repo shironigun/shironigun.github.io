@@ -1,5 +1,6 @@
 import { textKey, backupState, currentPhase, demonstratedHistory, missingPrereqs, nextAction, nextProject as findNextProject, pillarProgress, recommendations, stateOf, stepFunnel, stepsOf, totalMinutes, weekSummary, weeklyHistory } from './logic';
 import { exportProgress, update } from './store';
+import { useSync } from './sync';
 import { PILLAR_ORDER, pillarName, PRIORITY_NAME } from './ui';
 import { Glyph } from './canvas/nodes';
 import { StepTracker } from './CompetencyDetail';
@@ -61,6 +62,8 @@ export default function TodayView({ ctx }) {
   const next = findNextProject(idx, progress);
   const nextProject = next ? idx.projById.get(next.id) : null;
   const backup = backupState(progress);
+  const syncState = useSync().state;
+  const syncOk = syncState !== 'off' && syncState !== 'error'; // the gist is the backup
   const hist = weeklyHistory(progress, 12);
   const demoHist = demonstratedHistory(progress, 12);
   const maxWeek = Math.max(target, ...hist.map((h) => h.minutes), 1);
@@ -107,7 +110,7 @@ export default function TodayView({ ctx }) {
         </div>
       </header>
 
-      {backup.level === 'warn' && (
+      {backup.level === 'warn' && !syncOk && (
         <div className={v.banner} role="status">
           <p><strong>{backup.days === null ? 'Your progress has never been backed up.' : `Last backup ${backup.days} days ago, with changes since.`}</strong> It lives only in this browser.</p>
           <button type="button" className={v.btnPrimary} onClick={() => exportProgress()}>Export backup</button>

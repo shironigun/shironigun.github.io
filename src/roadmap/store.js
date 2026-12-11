@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from 'react';
 import { STATUS_ORDER, PROJECT_STATUSES, enforceWrite, indexCurriculum, isHeld, pillarProgress, satisfied } from './logic';
 
-// The learner's progress lives only in this browser (his decision, 9 Dec 2026): it never
-// enters the repository or the site bundle. Export and import move it between devices.
+// The learner's progress lives in this browser (his decision, 9 Dec 2026): it never enters the repository or
+// the site bundle. Export and import move it between devices, and since 12 Dec 2026 he can also sync it to a
+// secret gist on his own GitHub account (sync.js); the token for that never enters this progress.
 
 const KEY = 'roadmap-progress';
 const SCHEMA = 2;
@@ -121,6 +122,11 @@ const listeners = new Set();
 const toastListeners = new Set();
 let toastState = null;
 const emit = () => listeners.forEach((l) => l());
+// Told after every change the learner makes (not after a sync pull), so sync can save it.
+const saveListeners = new Set();
+const saved = () => saveListeners.forEach((l) => l());
+export const onSaved = (fn) => { saveListeners.add(fn); return () => saveListeners.delete(fn); };
+export const getProgress = () => state;
 
 function load() {
   try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; }
@@ -151,6 +157,7 @@ export function update(fn, opts = {}) {
   next.updated = new Date().toISOString();
   state = next;
   save();
+  saved();
   if (opts.undo) undoStack = [before, ...undoStack].slice(0, 20);
   if (opts.toast) showToast(opts.toast, opts.undo);
   emit();
@@ -161,6 +168,7 @@ export function undo() {
   if (!prev) return;
   state = { ...prev, updated: new Date().toISOString() };
   save();
+  saved();
   emit();
   showToast('Undone.');
 }
@@ -256,6 +264,18 @@ export function applyBackup(next) {
   undoStack = [state, ...undoStack].slice(0, 20);
   state = { ...next, updated: new Date().toISOString() };
   save();
+  saved();
+  emit();
+}
+
+// Sync: check a copy read from the gist exactly as a backup is checked.
+export const inspectSynced = (raw) => inspectBackup(raw, cur);
+// Sync: take the gist's copy. It keeps its own updated stamp, so both sides agree they are in step, and it
+// does not count as a change to save back. Undo can still bring back what was here.
+export function replaceFromSync(next) {
+  undoStack = [state, ...undoStack].slice(0, 20);
+  state = next;
+  save();
   emit();
 }
 
@@ -263,6 +283,7 @@ export function resetProgress() {
   undoStack = [state, ...undoStack].slice(0, 20);
   state = { ...empty(), curriculum: cur.meta.version, meta: { ...empty().meta, onboarded: true } };
   save();
+  saved();
   emit();
 }
 

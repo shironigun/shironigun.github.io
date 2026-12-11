@@ -151,6 +151,7 @@ export function Segmented({ label, value, options, onChange, vertical = false })
 }
 
 // Confirm dialog: const confirm = useConfirm(); if (await confirm({ title, body, action, danger })) ...
+// Optional: cancel (its label) and secondary (a third button that resolves 'secondary'). Escape always resolves false.
 const ConfirmContext = createContext(null);
 export function ConfirmProvider({ children }) {
   const [req, setReq] = useState(null);
@@ -189,7 +190,8 @@ export function ConfirmProvider({ children }) {
             <h2 id="cf-t" className={c.modalTitle}>{req.title}</h2>
             <p id="cf-b" className={c.modalBody}>{req.body}</p>
             <div className={c.modalActions}>
-              <button type="button" ref={cancelRef} className={c.btnGhost} onClick={() => done(false)}>Cancel</button>
+              <button type="button" ref={cancelRef} className={c.btnGhost} onClick={() => done(false)}>{req.cancel || 'Cancel'}</button>
+              {req.secondary && <button type="button" className={c.btnGhost} onClick={() => done('secondary')}>{req.secondary}</button>}
               <button type="button" className={req.danger ? c.btnDanger : c.btnPrimary} onClick={() => done(true)}>{req.action || 'Confirm'}</button>
             </div>
           </div>

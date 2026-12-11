@@ -4,7 +4,10 @@ import { SunIcon, MoonIcon } from '../components/Icons';
 import { backupState, pillarProgress } from './logic';
 import { applyBackup, exportProgress, readBackup, resetProgress, showToast } from './store';
 import { useConfirm } from './controls';
+import { setConflictResolver, useSync } from './sync';
+import SyncDialog, { SYNC_TEXT } from './SyncDialog';
 import v from './Views.module.css';
+import y from './Sync.module.css';
 
 const ICONS = {
   today: <path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z" />,
@@ -27,7 +30,26 @@ export default function Toolbar({ ctx, views, view, onView, onSearch, onHelp }) 
   const btnRef = useRef(null);
   const confirm = useConfirm();
   const all = pillarProgress(idx, progress);
-  const backup = backupState(progress);
+  const sync = useSync();
+  const syncOn = sync.state !== 'off';
+  const [syncOpen, setSyncOpen] = useState(false);
+  // With sync working, the gist is the backup: no export nag.
+  const backup0 = backupState(progress);
+  const backup = syncOn && sync.state !== 'error' ? { ...backup0, level: 'ok' } : backup0;
+
+  // When this browser and the gist both changed, ask which copy to keep. Escape decides later and overwrites nothing.
+  useEffect(() => {
+    setConflictResolver(async ({ local, remote }) => {
+      const when = (x) => (x ? new Date(x).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'unknown');
+      const a = pillarProgress(idx, local).demonstrated;
+      const b = pillarProgress(idx, remote).demonstrated;
+      const n = (x) => (x.sessions || []).length;
+      const body = (<>This browser and GitHub both changed since they last synced.<br />This browser: {a} demonstrated, {n(local)} sessions, last change {when(local.updated)}.<br />GitHub: {b} demonstrated, {n(remote)} sessions, last change {when(remote.updated)}.<br />Using GitHub's copy can be undone straight after. Keeping this browser's replaces the copy on GitHub.</>);
+      const ans = await confirm({ title: 'Which copy do you want to keep?', body, action: 'Use GitHub\'s copy', secondary: 'Keep this browser\'s', cancel: 'Decide later' });
+      return ans === true ? 'remote' : ans === 'secondary' ? 'local' : null;
+    });
+    return () => setConflictResolver(null);
+  }, [idx, confirm]);
 
   useEffect(() => {
     if (!menu) return undefined;
@@ -100,6 +122,12 @@ export default function Toolbar({ ctx, views, view, onView, onSearch, onHelp }) 
           <span className={v.miniRing} style={{ '--pct': `${(all.demonstrated / all.total) * 360}deg` }} aria-hidden="true" />
           <span>{all.demonstrated}/{all.total}</span>
         </span>
+        <button type="button" className={`${v.iconBtn} ${y.cloud} ${['error', 'conflict', 'offline'].includes(sync.state) ? v.iconWarn : ''}`} onClick={() => setSyncOpen(true)}
+          aria-label={syncOn ? `Sync: ${SYNC_TEXT[sync.state]}` : 'Sync with GitHub'} title={syncOn ? SYNC_TEXT[sync.state] : 'Sync with GitHub'}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M7 18h10.5a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.4 9.1 4.5 4.5 0 0 0 7 18z" /></svg>
+          {syncOn && <span className={`${y.cloudBadge} ${y[`b_${sync.state}`]}`} aria-hidden="true" />}
+        </button>
+        {syncOpen && <SyncDialog onClose={() => setSyncOpen(false)} />}
         <div className={v.menuWrap}>
           <button ref={btnRef} type="button" className={`${v.iconBtn} ${backup.level === 'warn' ? v.iconWarn : ''}`} aria-haspopup="menu" aria-expanded={menu} aria-controls="backup-menu"
             aria-label={`Backup. ${backupText}`} title={`Backup: ${backupText}`} onClick={() => setMenu(!menu)}>
@@ -107,7 +135,8 @@ export default function Toolbar({ ctx, views, view, onView, onSearch, onHelp }) 
           </button>
           {menu && (
             <div className={v.menu} role="menu" id="backup-menu" aria-label="Backup" ref={menuRef} onKeyDown={onMenuKey}>
-              <p className={v.menuNote}>Progress is saved only in this browser. {backup.changed ? 'You have changes since your last backup.' : ''}</p>
+              <p className={v.menuNote}>{syncOn ? 'Synced to a secret gist on GitHub. A file backup is still yours to keep.' : `Progress is saved only in this browser. ${backup.changed ? 'You have changes since your last backup.' : ''}`}</p>
+              <button type="button" role="menuitem" tabIndex={-1} onClick={() => { closeMenu(); setSyncOpen(true); }}>{syncOn ? 'Sync settings…' : 'Sync with GitHub…'}</button>
               <button type="button" role="menuitem" tabIndex={-1} onClick={() => { exportProgress(); closeMenu(); showToast('Backup exported.'); }}>Export backup</button>
               <button type="button" role="menuitem" tabIndex={-1} onClick={() => { closeMenu(); fileRef.current?.click(); }}>Restore from backup…</button>
               <button type="button" role="menuitem" tabIndex={-1} className={v.danger} onClick={async () => { closeMenu(); if (await confirm({ title: 'Clear all progress?', body: 'Everything saved in this browser will be removed. You can undo straight after, but export a backup first if you might need it later.', action: 'Clear progress', danger: true })) { resetProgress(); showToast('Progress cleared.', true); } }}>Clear all progress</button>
