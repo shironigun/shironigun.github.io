@@ -7,8 +7,8 @@ A record of how each CodeQL alert on this repository was assessed, and why it wa
 - **Tool:** CodeQL, run by GitHub's default setup. It scans pull requests into `main` and the default branch.
 - **Triage date:** 12 December 2026.
 - **Baseline reviewed:** `main` at `1a3f7fc` and `dev` at `b02014d`. Line numbers are as the alerts reported them on those commits.
-- **Reviewer:** an external reviewer (ChatGPT) agreed the dispositions.
-- **Approver:** Mahmood approved the dismissals on 12 December 2026.
+- **Review support:** ChatGPT provided an advisory code-path assessment; this was not an independent security audit.
+- **Approver:** Mahmood approved the dispositions (12 Dec 2026).
 - **Result:** 20 alerts, none exploitable. 14 are false positives and 6 are won't fix.
 
 ## Alerts
