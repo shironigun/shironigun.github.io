@@ -226,6 +226,42 @@ test('PS-2c enforceWrite strips dangerous keys from the known nested maps and le
   gone(next.archived.challengeOverflow[0].attempt.scores, ['clarity']);
 });
 
+test('PS-2e guardProjectWrite with an Object.prototype id returns without writing anything', () => {
+  for (const id of BAD) {
+    const before = { status: 'not-started', deliverables: {}, evidenceRun: undefined };
+    const next = { status: 'delivered', deliverables: { d1: true }, evidenceRun: { runId: 'r' } };
+    const snapshot = JSON.stringify(next);
+    const progress = { comps: {}, projects: {}, challenges: {} };
+    const out = L.guardProjectWrite(idx, progress, id, before, next);
+    clean();
+    assert.equal(out, next, `${id}: returns the entry it was given`);
+    assert.equal(JSON.stringify(next), snapshot, `${id}: nothing was written`);
+  }
+  // enforceWrite with these ids as project and competency keys also leaves Object.prototype alone
+  const next = { comps: evilObj({ status: 'validated' }), projects: evilObj({ status: 'delivered', deliverables: { d1: true } }), challenges: {} };
+  L.enforceWrite(idx, { comps: {}, projects: {}, challenges: {} }, next);
+  clean();
+});
+
+test('PS-2f projectAfterEdit with an Object.prototype id returns { downgraded: false } and writes nothing', () => {
+  for (const id of BAD) {
+    const before = { status: 'delivered', deliverables: { d1: true, d2: true } };
+    const next = { status: 'delivered', deliverables: { d1: true } }; // an untick would normally downgrade
+    const snapshot = JSON.stringify(next);
+    const out = L.projectAfterEdit(idx, { comps: {}, projects: {}, challenges: {} }, id, before, next);
+    clean();
+    assert.deepEqual(out, { downgraded: false }, id);
+    assert.equal(JSON.stringify(next), snapshot, `${id}: next is byte-identical`);
+  }
+  // restoreConflict with an archive entry whose challenge id is dangerous refuses and leaves everything alone
+  for (const id of BAD) {
+    const progress = { challenges: {}, archived: { challengeConflicts: [{ key: HASH, challengeId: id, kind: 'draft', attempt: { id: 'a1' } }], challengeOverflow: [] } };
+    assert.deepEqual(L.restoreConflict(progress, HASH, '2026-12-10T10:00:00.000Z'), { refused: 'not-found' });
+    clean();
+    assert.deepEqual(progress.challenges, {});
+  }
+});
+
 test('PS-2d the shared key helper', () => {
   for (const k of BAD) assert.equal(isSafeKey(k), false);
   for (const k of ['P1', 'CH1', 'a', 'proto', 'constructors']) assert.equal(isSafeKey(k), true);

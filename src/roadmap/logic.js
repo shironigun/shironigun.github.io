@@ -136,6 +136,8 @@ export const projectWriteReason = (idx, progress, id) => (kitReady(idx.projById.
 // a deliverable tick or raise the status to delivered or validated. What was already stored stays as it was.
 // `before` is the entry before the edit, `next` the edited entry (mutated in place).
 export function guardProjectWrite(idx, progress, id, before, next) {
+  // An id that names an Object.prototype slot is never a project: nothing is written through it.
+  if (id === '__proto__' || id === 'constructor' || id === 'prototype') return next;
   // Whatever the lock state, a dangerous key never stays in the deliverables map.
   for (const k of Object.keys(next.deliverables || {})) if (!isSafeKey(k)) delete next.deliverables[k];
   // A mini-project whose simulator kit is not published cannot be started: no new tick, no rise in status.
@@ -288,6 +290,7 @@ export function enforceWrite(idx, before, next) {
     const view = { ...next }; // a fresh object each pass: satisfied() caches per progress object
     let changed = false;
     for (const [id, e] of Object.entries(next.comps || {})) {
+      if (id === '__proto__' || id === 'constructor' || id === 'prototype') continue;
       if (!idx.byId.has(id) || !e) continue;
       const was = before.comps?.[id]?.status || 'not-started';
       if (rank(e.status) > rank(was) && rank(e.status) > rank('resources-done') && isLocked(idx, view, id)) {
@@ -297,6 +300,7 @@ export function enforceWrite(idx, before, next) {
       }
     }
     for (const [id, x] of Object.entries(next.projects || {})) {
+      if (id === '__proto__' || id === 'constructor' || id === 'prototype') continue;
       if (!idx.projById.has(id) || !x) continue;
       const b = before.projects?.[id] || { status: 'not-started', deliverables: {} };
       const key = `${x.status}|${Object.keys(x.deliverables || {}).length}|${JSON.stringify(x.evidenceRun)}`;
@@ -318,6 +322,7 @@ export function enforceWrite(idx, before, next) {
 // Projects. `before` is the stored entry before the edit, `next` the edited copy (mutated in place).
 // Returns { downgraded } so the caller can explain the change and offer Undo.
 export function projectAfterEdit(idx, progress, id, before, next) {
+  if (id === '__proto__' || id === 'constructor' || id === 'prototype') return { downgraded: false };
   guardProjectWrite(idx, progress, id, before, next);
   const removed = Object.keys(before.deliverables || {}).some((k) => before.deliverables[k] && !next.deliverables?.[k]);
   let downgraded = false;
@@ -573,7 +578,7 @@ export const challengesAfter = (idx, id) => (idx.challenges || []).filter((c) =>
 const iso = (now) => new Date(now ?? Date.now()).toISOString();
 const byStart = (a, b) => (Date.parse(a.startedAt) - Date.parse(b.startedAt)) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 const put = (progress, cid, attempt) => {
-  if (!isSafeKey(cid)) return;
+  if (cid === '__proto__' || cid === 'constructor' || cid === 'prototype') return;
   progress.challenges ||= {};
   const list = (progress.challenges[cid] ||= { attempts: [] }).attempts;
   list.push(attempt);
@@ -694,6 +699,7 @@ export function restoreConflict(progress, key, now) {
   const e = entry || over;
   if (!e) return { refused: 'not-found' };
   const cid = e.challengeId;
+  if (cid === '__proto__' || cid === 'constructor' || cid === 'prototype') return { refused: 'not-found' };
   const at = iso(now);
   const list = attemptsOf(progress, cid);
   if (over) { // overflow: back with its original id, if there is room
@@ -801,7 +807,7 @@ export function nextChallenge(idx, progress) {
 // Attempts cannot be removed by a write. Corrections are made in place; the challenge ids touched are reported.
 function guardChallenges(before, next, refused) {
   for (const [cid, bc] of Object.entries(before.challenges || {})) {
-    if (!isSafeKey(cid)) continue;
+    if (cid === '__proto__' || cid === 'constructor' || cid === 'prototype') continue;
     next.challenges ||= {};
     const nl = (next.challenges[cid] ||= { attempts: [] });
     if (!Array.isArray(nl.attempts)) nl.attempts = [];
