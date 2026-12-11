@@ -7,3 +7,6 @@ dist
 # Personal notes and private lists, never pushed (the repo is public)
 docs/private/
 .cache/
+
+# Claude Code worktrees are local working copies, never part of the repository.
+.claude/worktrees/

@@ -9,7 +9,7 @@ import * as L from '../src/roadmap/logic.js';
 import { sanitize } from '../src/roadmap/store.js';
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL(`../src/content/roadmap/${f}`, import.meta.url), 'utf8'));
-const cur = mergeLadder(read('curriculum.json'), read('ladder.json'), read('overrides.json')).curriculum;
+const cur = mergeLadder(read('curriculum.json'), read('ladder.json'), read('overrides.json'), read('practice.json')).curriculum;
 const idx = L.indexCurriculum(cur);
 const fixture = JSON.parse(fs.readFileSync(new URL('./fixtures/inconsistent-progress.json', import.meta.url), 'utf8'));
 
@@ -208,7 +208,11 @@ test('P2 project states: ready, active, locked, held and counts', () => {
 // ---------------- Projects views share one model (11 Dec 2026) ----------------
 test('P4 both Projects views read one model: same states, one next project, sequence and phases unchanged', () => {
   for (const p of [clean(), sanitize(fixture, cur), withStatus(clean(), chain('P2').filter((x) => idx.byId.has(x)))]) {
-    const views = L.projectViews(idx, p);
+    // The five major projects keep their sequence; mini-projects (practice.json) follow them, and the Projects views
+    // draw only the majors as stations (Plan A, D6), so this test looks at the majors.
+    const all = L.projectViews(idx, p);
+    const views = all.filter((v) => v.kind === 'major');
+    assert.deepEqual(all.map((v) => v.id), ['P1', 'P2', 'P3', 'P4', 'P5', ...all.filter((v) => v.kind === 'mini').map((v) => v.id)], 'mini-projects come after the majors');
     assert.deepEqual(views.map((v) => v.id), ['P1', 'P2', 'P3', 'P4', 'P5'], 'sequence');
     assert.deepEqual(views.map((v) => v.phase), [2, 3, 4, 4, 6], 'phases');
     for (const v of views) assert.equal(v.state, L.projectState(idx, p, v.id), `${v.id} state comes from the shared logic`);
@@ -232,7 +236,9 @@ test('P5 held projects sit under Delivered but never count; stored delivery is k
 });
 
 test('P6 the views draw only the real project dependencies', () => {
-  assert.deepEqual(L.projectDependencies(idx).map((e) => `${e.from}>${e.to}`).sort(), ['P2>P4', 'P2>P5', 'P3>P5', 'P4>P5']);
+  // Between the five major projects (a mini-project's own prerequisites are not drawn on the line; Plan A, D6).
+  const major = new Set(idx.projects.filter((p) => p.kind === 'major').map((p) => p.id));
+  assert.deepEqual(L.projectDependencies(idx).filter((e) => major.has(e.from) && major.has(e.to)).map((e) => `${e.from}>${e.to}`).sort(), ['P2>P4', 'P2>P5', 'P3>P5', 'P4>P5']);
   assert.ok(!idx.projById.get('P2').prereqs.includes('P1'), 'P2 does not depend on P1, so the line must not draw it');
   assert.ok(!idx.projById.get('P3').prereqs.includes('P2'), 'nor P3 on P2');
 });

@@ -143,24 +143,83 @@ function monthsFor(hours, perWeek) {
   return `${Math.floor(hours / (hi * 52 / 12))}-${Math.round(hours / (lo * 52 / 12))}`;
 }
 
-export function mergeLadder(cur, lad, ov) {
+// Mini-projects and challenges (practice.json, hand-edited) join the merged curriculum after the overrides have run,
+// so an override can never target one. Mini-projects become projects of kind 'mini' and are appended after the
+// major ones (P1-P5 keep their place); each is listed in the `projects` of exactly the competencies it credits.
+// M2 is a reserved id (a rejected candidate) and is never merged.
+const RESERVED_PRACTICE_IDS = { M2: 'M2 is reserved (rejected candidate)' };
+function mergePractice(practice, majors, competencies) {
+  const errors = [];
+  const minis = [];
+  for (const m of practice?.miniProjects || []) {
+    if (RESERVED_PRACTICE_IDS[m?.id]) { errors.push(`practice: ${RESERVED_PRACTICE_IDS[m.id]}`); continue; }
+    minis.push({ ...m, kind: 'mini' });
+  }
+  const credited = (c) => minis.filter((m) => Array.isArray(m.competencies) && m.competencies.includes(c.id)).map((m) => m.id);
+  return {
+    projects: [...majors.map((p) => ({ ...p, kind: 'major' })), ...minis],
+    competencies: competencies.map((c) => {
+      const add = credited(c).filter((id) => !(c.projects || []).includes(id));
+      return add.length ? { ...c, projects: [...(c.projects || []), ...add] } : c;
+    }),
+    challenges: practice?.challenges || [],
+    errors,
+  };
+}
+
+// The release switch (practice.json "live"). mergeLadder always merges the full practice content, so the build
+// check and the tests validate all of it. Every learner-facing screen reads the curriculum through this one
+// function (src/roadmap/data.js): while practice is not live it removes the mini-projects, the challenges, their
+// ids in the competencies' project lists, every dependency on them, and their hours (headline and phases).
+// Setting "live": true in practice.json is the only switch; the full merge is then returned unchanged.
+export function learnerCurriculum(full, practice) {
+  if (practice?.live === true) return full;
+  const hidden = new Set(full.projects.filter((p) => p.kind === 'mini').map((p) => p.id));
+  const dropHours = (pred) => full.projects.filter((p) => p.kind === 'mini' && pred(p)).reduce((a, p) => a + (p.hours || 0), 0);
+  const without = (ids) => (Array.isArray(ids) ? ids.filter((id) => !hidden.has(id)) : ids);
+  const clean = (x) => {
+    const n = { ...x };
+    for (const k of ['prereqs', 'recommended', 'related', 'projects']) if (k in n) n[k] = without(n[k]);
+    return n;
+  };
+  const perWeek = full.meta.hoursPerWeek;
+  const hours = full.meta.hours - dropHours(() => true);
+  return {
+    ...full,
+    meta: { ...full.meta, hours, months: monthsFor(hours, perWeek) || full.meta.months },
+    phases: full.phases.map((ph) => {
+      const h = ph.hours - dropHours((p) => p.phase === ph.id);
+      return h === ph.hours ? ph : { ...ph, hours: h, months: monthsFor(h, perWeek) || ph.months };
+    }),
+    projects: full.projects.filter((p) => !hidden.has(p.id)).map(clean),
+    challenges: [],
+    competencies: full.competencies.map(clean),
+  };
+}
+
+export function mergeLadder(cur, lad, ov, practice = {}) {
   const comps = lad.competencies.map((c) => ({ ...c, leadership: true }));
   const patched = applyOverrides(cur, ov);
   // Topic chips always mirror the tree's top level, so a removed, renamed or merged topic can never linger as a chip.
-  const all = remapMerged([...patched.competencies, ...comps], patched.merged, ['prereqs', 'recommended', 'related'])
+  const merged = remapMerged([...patched.competencies, ...comps], patched.merged, ['prereqs', 'recommended', 'related'])
     .map((c) => (c.tree?.length ? { ...c, topics: c.tree.map((t) => t.t) } : c));
-  const hours = cur.meta.hours + all.reduce((a, c) => a + c.hours, 0) - cur.competencies.reduce((a, c) => a + c.hours, 0)
-    + patched.projects.reduce((a, p) => a + (p.hours || 0), 0) - (cur.projects || []).reduce((a, p) => a + (p.hours || 0), 0);
+  const { projects, competencies: all, challenges, errors: practiceMergeErrors } = mergePractice(practice, patched.projects, merged);
+  // The headline is derived from the merged items, never from the generated file's typed meta.hours (which is
+  // diagnostic only, see hourTerms): the application total is the sum of every competency and project, and the
+  // six phases add up to it.
+  const hours = all.reduce((a, c) => a + c.hours, 0) + projects.reduce((a, p) => a + (p.hours || 0), 0);
   const curriculum = {
     ...cur,
     meta: { ...patched.meta, hours, months: monthsFor(hours, patched.meta.hoursPerWeek) || patched.meta.months },
     pillars: patched.pillars,
     phases: (cur.phases || []).map((ph) => {
-      const h = all.filter((c) => c.phase === ph.id).reduce((a, c) => a + c.hours, 0) + patched.projects.filter((x) => x.phase === ph.id).reduce((a, x) => a + (x.hours || 0), 0);
+      const h = all.filter((c) => c.phase === ph.id).reduce((a, c) => a + c.hours, 0) + projects.filter((x) => x.phase === ph.id).reduce((a, x) => a + (x.hours || 0), 0);
       return { ...ph, ...(ov?.phases?.[ph.id]?.set || {}), hours: h, months: monthsFor(h, patched.meta.hoursPerWeek) || ph.months };
     }),
     paths: (cur.paths || []).filter((x) => !(ov?.retiredPaths || []).includes(x.id)), // retiredPaths: course choosers no longer offered
-    projects: patched.projects,
+    projects,
+    challenges,
+    practiceMergeErrors,
     competencies: all,
     resources: [...cur.resources, ...lad.resources, ...(ov?.resources || [])].map((r) => (ov?.resourcePatch?.[r.id] ? { ...r, ...ov.resourcePatch[r.id] } : r)).filter((r) => !r.retired), // retired: dropped from a generated layer
     rungIds: lad.rungs.map((r) => r.id),
@@ -168,6 +227,225 @@ export function mergeLadder(cur, lad, ov) {
     merged: { ...(cur.merged || {}), ...patched.merged }, // cur.merged: redirects already folded into the curriculum
   };
   return { curriculum, ladder: withMatrix(lad) };
+}
+
+// ─── The practice content contract (Plan A, Task 3) ───────────────────────────────────────────────────────────
+// Checked by scripts/roadmap-check.mjs on the merged curriculum. Every rule yields one error per offending item
+// (per field, id or rule), and a rule that cannot be judged because a field is malformed stays quiet, so one
+// bad value gives exactly one error.
+export const SIMULATION_EVIDENCE_LABEL = 'Self-study controlled simulation. It shows operational reasoning, incident handling and release discipline against faults you did not choose. It is not an independently proctored blind test, and not evidence of operating a production AI product with real users.';
+export const CHALLENGE_LABEL = "Self-study, honour system. The reference answers are in this site's public source. The app shows them only after you submit, but it does not protect them.";
+
+const MINI_FIELDS = {
+  id: 'text', name: 'text', summary: 'text', phase: 'phase', hours: 'hours', prereqs: 'ids', recommended: 'ids', competencies: 'ids+', deliverables: 'texts+', criteria: 'texts+', independence: 'text',
+  simulation: 'bool?', evidenceLabel: 'string?', kitUrl: 'url?',
+};
+const MINI_OPTIONAL = new Set(['simulation', 'evidenceLabel', 'kitUrl']);
+const CHALLENGE_FIELDS = {
+  id: 'text', type: 'text', title: 'text', phase: 'phase', bestAfter: 'ids+', minutes: 'minutes', domain: 'text', format: 'format', objective: 'text', brief: 'text', rubric: 'rubric', materials: 'file', reference: 'file', honourSystem: 'bool',
+};
+const FILE_NAME = /^[a-z0-9][a-z0-9.-]*\.json$/;
+// What each mini-project's prerequisite closure must look like (Plan A, PV-2).
+const CLOSURE_RULES = { M1: { noProjects: true }, M3: { require: ['P2'], forbid: ['P3', 'P4'] } };
+
+function fieldProblem(kind, v) {
+  const isStr = (x) => typeof x === 'string' && x.trim() !== '';
+  switch (kind) {
+    case 'text': return isStr(v) ? null : 'must be a non-empty string';
+    case 'string?': return typeof v === 'string' ? null : 'must be a string';
+    case 'bool?': return typeof v === 'boolean' ? null : 'must be true or false';
+    case 'bool': return typeof v === 'boolean' ? null : 'must be true or false';
+    case 'url?': return typeof v === 'string' && (v === '' || /^https:\/\//.test(v)) ? null : 'must be empty or start with https://';
+    case 'phase': return Number.isInteger(v) && v >= 1 && v <= 6 ? null : 'must be an integer from 1 to 6';
+    case 'hours': return Number.isInteger(v) && v >= 1 && v <= 60 ? null : 'must be an integer from 1 to 60';
+    case 'minutes': return Number.isInteger(v) && v >= 20 && v <= 60 ? null : 'must be an integer from 20 to 60';
+    case 'format': return v === 'text' || v === 'qa10' ? null : 'must be "text" or "qa10"';
+    case 'file': return typeof v === 'string' && FILE_NAME.test(v) ? null : 'must be a file name ending in .json';
+    case 'ids': return Array.isArray(v) && v.every(isStr) ? null : 'must be a list of strings';
+    case 'ids+': case 'texts+': return Array.isArray(v) && v.length > 0 && v.every(isStr) ? null : 'must be a list of at least one string';
+    case 'rubric': {
+      if (!Array.isArray(v) || !v.length) return 'must be a list of at least one { key, label, weight }';
+      if (!v.every((r) => r && typeof r === 'object' && !Array.isArray(r) && isStr(r.key) && isStr(r.label) && Number.isInteger(r.weight) && r.weight > 0 && Object.keys(r).length === 3)) return 'must hold only { key, label, weight } entries with a positive integer weight';
+      if (new Set(v.map((r) => r.key)).size !== v.length) return 'must have unique keys';
+      return null;
+    }
+    default: return null;
+  }
+}
+
+export function practiceErrors(cur, base) {
+  const errors = [];
+  const minis = (cur.projects || []).filter((p) => p.kind === 'mini');
+  const challenges = cur.challenges || [];
+  const comp = new Map(cur.competencies.map((c) => [c.id, c]));
+  const proj = new Map((cur.projects || []).map((p) => [p.id, p]));
+  const node = (id) => comp.get(id) || proj.get(id);
+  const phaseIds = new Set((cur.phases || []).map((p) => String(p.id)));
+  const resIds = new Set((cur.resources || []).map((r) => r.id));
+  const practiceIds = new Set([...minis, ...challenges].map((x) => x.id));
+
+  // Fields and their types (PV-13, PV-14, PV-12 for the type enum).
+  const checkFields = (x, spec, label) => {
+    const ok = {};
+    for (const [k, kind] of Object.entries(spec)) {
+      const optional = MINI_OPTIONAL.has(k) && label === 'mini';
+      if (x[k] === undefined) { if (!optional) { errors.push(`practice ${x.id}: missing ${k}`); ok[k] = false; } continue; }
+      const problem = fieldProblem(kind, x[k]);
+      if (problem) { errors.push(`practice ${x.id}: ${k} ${problem}`); ok[k] = false; } else ok[k] = true;
+    }
+    for (const k of Object.keys(x)) if (!(k in spec) && !(label === 'mini' && k === 'kind')) errors.push(`practice ${x.id}: unknown field ${k}`);
+    return ok;
+  };
+
+  // Ids (PV-1, PV-15): unique within practice and against competencies, majors, phases and resources.
+  const seen = new Set();
+  const duplicated = new Set(); // ids already reported as duplicates are not reported again as prerequisites
+  for (const x of [...minis, ...challenges]) {
+    const mini = x.kind === 'mini';
+    const dup = seen.has(x.id) ? 'duplicate id within practice'
+      : comp.has(x.id) ? 'duplicates a competency id'
+        : (cur.projects || []).some((p) => p.id === x.id && p.kind !== 'mini') ? 'duplicates a project id'
+          : phaseIds.has(String(x.id)) ? 'duplicates a phase id'
+            : resIds.has(x.id) ? 'duplicates a resource id' : null;
+    if (dup) { errors.push(`practice ${x.id}: ${dup}`); duplicated.add(x.id); }
+    else if (mini && x.id === 'M2') errors.push(`practice M2: ${RESERVED_PRACTICE_IDS.M2}`);
+    else if (mini && !/^M(1|3)$/.test(x.id)) errors.push(`practice ${x.id}: mini-project ids must be M1 or M3`);
+    else if (!mini && !/^CH[1-9]\d*$/.test(String(x.id))) errors.push(`practice ${x.id}: challenge ids must look like CH1`);
+    seen.add(x.id);
+  }
+
+  // Mini-projects.
+  for (const m of minis) {
+    const ok = checkFields(m, MINI_FIELDS, 'mini');
+    for (const k of ['prereqs', 'recommended']) if (ok[k]) for (const id of m[k]) if (!node(id) && !practiceIds.has(id)) errors.push(`practice ${m.id}: ${k} ${id} does not exist`);
+    if (ok.competencies) for (const id of m.competencies) if (!comp.has(id)) errors.push(`practice ${m.id}: competencies ${id} does not exist`);
+    if (m.simulation === true && ok.evidenceLabel !== false && m.evidenceLabel !== SIMULATION_EVIDENCE_LABEL) errors.push(`practice ${m.id}: a simulation needs the verbatim evidence label`);
+    // Closure (PV-2): the mini-project's prerequisites, and theirs, recursively.
+    if (ok.prereqs && ok.phase) {
+      const closure = new Set();
+      const walk = (id) => { if (closure.has(id)) return; closure.add(id); for (const p of node(id)?.prereqs || []) walk(p); };
+      m.prereqs.forEach((id) => { if (node(id)) walk(id); });
+      const late = [...closure].filter((id) => (node(id)?.phase ?? 0) > m.phase);
+      if (late.length) errors.push(`practice ${m.id}: prerequisite closure reaches past phase ${m.phase}: ${late.join(', ')}`);
+      const rule = CLOSURE_RULES[m.id];
+      if (rule?.noProjects) { const ps = [...closure].filter((id) => proj.has(id)); if (ps.length) errors.push(`practice ${m.id}: prerequisite closure contains a project: ${ps.join(', ')}`); }
+      for (const id of rule?.require || []) if (!closure.has(id)) errors.push(`practice ${m.id}: prerequisite closure must contain ${id}`);
+      const bad = (rule?.forbid || []).filter((id) => closure.has(id));
+      if (bad.length) errors.push(`practice ${m.id}: prerequisite closure must not contain ${bad.join(', ')}`);
+    }
+  }
+
+  // Challenges.
+  for (const c of challenges) {
+    const ok = checkFields(c, CHALLENGE_FIELDS, 'challenge');
+    if (ok.type && !['diagnostic', 'defence'].includes(c.type)) errors.push(`practice ${c.id}: type must be "diagnostic" or "defence"`);
+    if (c.type === 'defence' && ok.domain && c.domain !== 'own') errors.push(`practice ${c.id}: a defence challenge must have domain "own"`);
+    if (c.type === 'defence' && ok.format && c.format !== 'qa10') errors.push(`practice ${c.id}: a defence challenge must have format "qa10"`);
+    if (ok.honourSystem && c.honourSystem !== true) errors.push(`practice ${c.id}: honourSystem must be true`);
+    if (ok.rubric && c.rubric.reduce((a, r) => a + r.weight, 0) !== 100) errors.push(`practice ${c.id}: rubric weights must add up to 100, they add up to ${c.rubric.reduce((a, r) => a + r.weight, 0)}`);
+    if (ok.bestAfter) for (const id of c.bestAfter) if (!node(id)) errors.push(`practice ${c.id}: bestAfter ${id} does not exist`);
+  }
+
+  // No practice id is a prerequisite of anything (PV-5).
+  for (const x of [...cur.competencies, ...(cur.projects || [])]) {
+    for (const p of x.prereqs || []) if (practiceIds.has(p) && !duplicated.has(p)) errors.push(`practice ${p} is a prerequisite of ${x.id}; practice items are never prerequisites`);
+  }
+
+  // The practice merge only appends (PV-17), checked against the merge without practice.
+  if (base) {
+    const baseComp = new Map(base.competencies.map((c) => [c.id, c]));
+    if (baseComp.size !== cur.competencies.length) errors.push('practice merge: the competencies differ from the merge without practice');
+    for (const c of cur.competencies) {
+      const b = baseComp.get(c.id);
+      if (!b) { errors.push(`practice merge: ${c.id} is not in the merge without practice`); continue; }
+      const { projects, ...rest } = c;
+      const { projects: baseProjects, ...baseRest } = b;
+      if (JSON.stringify(rest) !== JSON.stringify(baseRest)) { errors.push(`practice merge: ${c.id} changed beyond its project list`); continue; }
+      const was = baseProjects || [];
+      const expected = [...was, ...minis.filter((m) => Array.isArray(m.competencies) && m.competencies.includes(c.id) && !was.includes(m.id)).map((m) => m.id)];
+      if (JSON.stringify(projects || []) !== JSON.stringify(expected)) errors.push(`practice merge: ${c.id} projects ${JSON.stringify(projects || [])} are not its previous list plus the mini-projects that credit it`);
+    }
+    const majors = (cur.projects || []).filter((p) => p.kind !== 'mini');
+    if (JSON.stringify(majors) !== JSON.stringify(base.projects)) errors.push('practice merge: the major projects differ from the merge without practice');
+  }
+  return errors;
+}
+
+// The shape of practice.json itself: kind is set by the merge, never written in the file.
+export function practiceFileErrors(practice) {
+  const errors = [];
+  if (!practice || typeof practice !== 'object' || Array.isArray(practice)) return ['practice.json must be an object'];
+  for (const k of Object.keys(practice)) if (!['live', 'miniProjects', 'challenges'].includes(k)) errors.push(`practice.json: unknown key ${k}`);
+  if (typeof practice.live !== 'boolean') errors.push('practice.json: live is required and must be true or false');
+  for (const k of ['miniProjects', 'challenges']) if (!Array.isArray(practice[k])) errors.push(`practice.json: ${k} must be a list`);
+  for (const m of Array.isArray(practice.miniProjects) ? practice.miniProjects : []) if (m && 'kind' in m) errors.push(`practice ${m.id}: kind is set by the merge, remove it from practice.json`);
+  return errors;
+}
+
+// The hour accounting, in one place (Plan A, "Hour accounting"). The application total is computed directly from
+// the merged items (mergedAppHours); the terms below are a reconciliation that must agree with it, phase by phase:
+//   mergedAppHours = rawContentHours + ladderCompetencyHours + practiceProjectHours
+//                  + overrideAddedHours - overrideRemovedHours + overrideDeltaHours
+// rawMetaHours (the generated file's typed meta.hours) is diagnostic only: it is never part of the total.
+// `rawCur`, `lad`, `ov`, `practice` are the four inputs of mergeLadder and `merged` is its curriculum.
+export function hourTerms(rawCur, lad, ov, practice, merged) {
+  const PHASES = [1, 2, 3, 4, 5, 6];
+  const zero = () => Object.fromEntries(PHASES.map((p) => [p, 0]));
+  const sum = (xs, f) => xs.reduce((a, x) => a + f(x), 0);
+  const rawComp = new Map(rawCur.competencies.map((c) => [c.id, c]));
+  const rawProj = new Map((rawCur.projects || []).map((p) => [p.id, p]));
+  const added = ov?.newCompetencies || [];
+  const mergedAway = Object.keys(ov?.mergeInto || {});
+  const compSet = (id) => ov?.competencies?.[id]?.set || {};
+  const projSet = (id) => ov?.projects?.[id]?.set || {};
+  const at = { raw: zero(), ladder: zero(), practice: zero(), added: zero(), removed: zero(), delta: zero(), movedIn: zero(), movedOut: zero() };
+  const bump = (bucket, phase, h) => { if (bucket[phase] !== undefined) bucket[phase] += h; };
+
+  for (const c of rawCur.competencies) bump(at.raw, c.phase, c.hours);
+  for (const p of rawCur.projects || []) bump(at.raw, p.phase, p.hours || 0);
+  for (const c of lad.competencies) bump(at.ladder, c.phase, c.hours);
+  const minis = (practice?.miniProjects || []).filter((m) => !RESERVED_PRACTICE_IDS[m?.id]);
+  for (const m of minis) bump(at.practice, m.phase, m.hours || 0);
+  for (const c of added) {
+    const s = compSet(c.id);
+    bump(at.added, s.phase ?? c.phase, s.hours ?? c.hours);
+  }
+  for (const id of mergedAway) {
+    const c = rawComp.get(id);
+    if (c) { bump(at.removed, c.phase, c.hours); continue; }
+    const n = added.find((x) => x.id === id);
+    if (n) bump(at.removed, compSet(id).phase ?? n.phase, compSet(id).hours ?? n.hours);
+  }
+  // A changed item's delta lands in its own phase; a phase move carries its final hours from the old phase to the new one.
+  const change = (item, set) => {
+    const finalHours = set.hours ?? item.hours;
+    if (set.hours !== undefined) bump(at.delta, item.phase, set.hours - item.hours);
+    if (set.phase !== undefined && set.phase !== item.phase) { bump(at.movedOut, item.phase, finalHours); bump(at.movedIn, set.phase, finalHours); }
+  };
+  for (const c of rawCur.competencies) if (!mergedAway.includes(c.id)) change(c, compSet(c.id));
+  for (const p of rawCur.projects || []) change({ ...p, hours: p.hours || 0 }, projSet(p.id));
+
+  const total = (bucket) => sum(PHASES, (p) => bucket[p]);
+  const t = {
+    rawCompetencyHours: sum(rawCur.competencies, (c) => c.hours),
+    rawProjectHours: sum(rawCur.projects || [], (p) => p.hours || 0),
+    ladderCompetencyHours: total(at.ladder),
+    practiceProjectHours: total(at.practice),
+    overrideAddedHours: total(at.added),
+    overrideRemovedHours: total(at.removed),
+    overrideDeltaHours: total(at.delta),
+    rawMetaHours: { ...rawCur.meta, ...(ov?.meta?.set || {}) }.hours,
+  };
+  t.rawContentHours = t.rawCompetencyHours + t.rawProjectHours;
+  t.mergedAppHours = sum(merged.competencies, (c) => c.hours) + sum(merged.projects, (p) => p.hours || 0);
+  t.reconciledHours = t.rawContentHours + t.ladderCompetencyHours + t.practiceProjectHours + t.overrideAddedHours - t.overrideRemovedHours + t.overrideDeltaHours;
+  t.perPhase = Object.fromEntries(PHASES.map((p) => {
+    const row = Object.fromEntries(Object.keys(at).map((k) => [k, at[k][p]]));
+    row.canonical = sum(merged.competencies.filter((c) => c.phase === p), (c) => c.hours) + sum(merged.projects.filter((x) => x.phase === p), (x) => x.hours || 0);
+    row.reconciled = row.raw + row.ladder + row.practice + row.added - row.removed + row.delta + row.movedIn - row.movedOut;
+    return [p, row];
+  }));
+  return t;
 }
 
 // Required level (0 = not needed) of competency c at a rung, from the hand-set matrix in ladder.json

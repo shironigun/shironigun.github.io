@@ -160,6 +160,11 @@ export const projectColumn = (state) => (state === 'counts' || state === 'held' 
 // The real project-to-project prerequisites, and nothing else: the Projects views draw these, never the order alone.
 export const projectDependencies = (idx) => idx.projects.flatMap((p) => p.prereqs.filter((x) => idx.projById.has(x)).map((from) => ({ from, to: p.id })));
 
+// A simulation mini-project (M3) cannot be started until its kit is published (kitUrl is empty until then), so it is
+// never shown as startable or completed before that. Every other project is startable.
+export const KIT_NOT_READY = "The simulator kit is not ready yet. This mini-project can't be started.";
+export const kitReady = (p) => !p.simulation || Boolean(p.kitUrl);
+
 // One view model per project, in curriculum order, for every Projects view (Transit Line, Board, focus panel).
 // Everything is read from the logic above, never recomputed in the views; it holds no state of its own.
 export function projectViews(idx, progress) {
@@ -172,6 +177,7 @@ export function projectViews(idx, progress) {
     const required = p.prereqs.map((id) => ({ id, met: satisfied(idx, progress, id), project: idx.projById.has(id) }));
     return {
       id: p.id,
+      kind: p.kind,
       seq: i + 1,
       project: p,
       phase: p.phase,
@@ -192,6 +198,8 @@ export function projectViews(idx, progress) {
       hours: p.hours,
       hasEvidence: Boolean(entry.link?.trim()),
       criteria: p.criteria,
+      // Mini-projects say whether they can be started; the five major projects carry no such field.
+      ...(p.kind === 'mini' ? { startable: kitReady(p), startableReason: kitReady(p) ? null : KIT_NOT_READY } : {}),
     };
   });
 }

@@ -1,0 +1,4818 @@
+{
+  "commit": "66e3cce",
+  "inputs": {
+    "src/content/roadmap/curriculum.json": "9a5a7afb6f4c6369b331c609569b31df74a634dbb84fc09c8b3641b57359d12e",
+    "src/content/roadmap/ladder.json": "7f10e830003e6bb9f3488dc7b241d2ef1f514a999d09004dcba0059f2fe6caac",
+    "src/content/roadmap/overrides.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "src/roadmap/store.js": "42c036f54419db5700915844b63d2c611744ed9c5b582810657e858d07e0a583"
+  },
+  "projects": {
+    "P1": {
+      "id": "P1",
+      "name": "Multi-currency invoice checker",
+      "summary": "A tested Python tool that converts a support platform's client invoices from many currencies into euro using the European Central Bank's free official reference rates. It stores the results in a database and prints a billing report a support agent could use to answer a billing question.",
+      "outcomes": [
+        "Direct a coding agent to build a multi-file Python program from your spec, and review and explain every part",
+        "Integrate an external API with timeouts, retries and error handling, and cache repeated lookups",
+        "Validate input data and store results with SQL",
+        "Review agent-written tests, logs and documentation so someone else can run the tool",
+        "Frame a small tool as a product: a problem statement and a measurable success metric"
+      ],
+      "scope": "Command-line tool, about 300-600 lines. Start with a one-page problem statement. Input: a CSV of fictional client invoices (client company, amount, currency code, invoice date). Look up the euro reference rate for each currency and date with the ECB Data Portal API (data-api.ecb.europa.eu, public, no key). Handle unknown currency codes, malformed amounts and dates, dates with no published rate (weekends and holidays: use the last earlier rate and say so), timeouts and server errors. Cache repeated currency-date lookups. Store results in SQLite.",
+      "competencies": [
+        "AI-01",
+        "AI-02",
+        "AI-03",
+        "AI-04",
+        "AI-06",
+        "AI-07",
+        "AI-08",
+        "SF-07",
+        "PM-06",
+        "AI-31"
+      ],
+      "deliverables": [
+        "A one-page problem statement: who has the problem, how often, what it costs today, and one success metric with a target (for example, minutes to answer a billing question)",
+        "Git repository with a README (setup, usage, design decisions) and a lockfile",
+        "At least 5 agent-written tests you reviewed, covering bad input and API failures",
+        "Structured logs for one full run",
+        "A billing report for 50 fictional invoices, with the success metric measured on that run",
+        "A one-page note on what broke and how you debugged it"
+      ],
+      "criteria": [
+        "A fresh clone runs from the README alone",
+        "Tests fail when you break the input validation or the retry logic on purpose",
+        "Handles a timeout, an unknown currency code and a date with no published rate without crashing",
+        "The problem statement names one success metric and the 50-invoice run reports it against the target",
+        "You can explain every function in a 20-minute walkthrough"
+      ],
+      "independence": "A coding agent may write the code and the tests from your spec; directing and checking it is part of what this project shows (AI-31). You own the problem statement, the design decisions, the acceptance criteria and the review: read every change, break the tests on purpose, and debug failures yourself. The walkthrough is the proof: explain what was built, why it works, how it can fail and how you checked it.",
+      "portfolio": [
+        "Repository",
+        "README with a short architecture sketch"
+      ],
+      "forYou": null,
+      "sources": [
+        "https://data.ecb.europa.eu/help/api/overview",
+        "https://data.ecb.europa.eu/help/api/data",
+        "https://docs.python.org/3/library/sqlite3.html"
+      ],
+      "phase": 2,
+      "prereqs": [
+        "AI-02",
+        "AI-03",
+        "AI-06",
+        "AI-31"
+      ],
+      "recommended": [
+        "AI-07",
+        "AI-08",
+        "SF-07"
+      ],
+      "hours": 25
+    },
+    "P2": {
+      "id": "P2",
+      "name": "Help-centre knowledge assistant (RAG)",
+      "summary": "A question-answering assistant over a fictional client company's help-centre articles and internal support policies. Support agents, team leads and tenant admins see different documents. It has citations, an evaluation set and a failure analysis.",
+      "outcomes": [
+        "Build ingestion, chunking, hybrid retrieval, reranking and grounded generation with citations",
+        "Enforce access control at retrieval time and prove it with tests",
+        "Evaluate retrieval and generation separately and diagnose failures",
+        "Report cost and latency per answer, and cost per successful answer",
+        "Define product metrics for the assistant and put it in front of users at a shareable URL"
+      ],
+      "scope": "100-300 fictional documents across two client companies (tenants) and three roles. Retrieval must respect both tenant and role. No real company, customer or employer data. Build it hands-on after the LangChain Academy or official RAG quickstart, starting from your AI-22 build, with a coding agent writing the code from your spec.",
+      "competencies": [
+        "AI-20",
+        "AI-21",
+        "AI-22",
+        "SF-02",
+        "SF-03",
+        "PM-14",
+        "EV-03",
+        "EV-04",
+        "EV-07",
+        "EV-09",
+        "GV-09",
+        "GV-10",
+        "PM-08",
+        "PM-12",
+        "EV-14",
+        "EV-02",
+        "AI-31"
+      ],
+      "deliverables": [
+        "Repository with the app and ingestion pipeline",
+        "A golden set of at least 60 questions with expected sources, including unanswerable, cross-role and cross-tenant questions",
+        "Evaluation report: retrieval precision and recall, faithfulness, citation accuracy, leakage tests across roles and tenants, with intervals on the headline numbers",
+        "Failure analysis from error analysis of real outputs, with a categorised list of errors and what you changed",
+        "One-page product brief: users, requirements, abstention and fallback behaviour",
+        "Metric definitions (PM-12): answer acceptance, deflection versus confirmed resolution, escalation rate, and cost per successful answer, each with how it is measured",
+        "A deployed prototype: a simple chat UI on a managed host, access restricted, secrets in the host settings and a provider spend cap (a one-click managed host is enough; production deployment is AI-28, phase 5)",
+        "Short threat model (prompt injection through documents, data leakage between tenants)"
+      ],
+      "criteria": [
+        "Zero cross-role and cross-tenant leaks across the access-control test set",
+        "Every answer cites a source or abstains",
+        "At least one measured improvement after error analysis, with before and after numbers and intervals",
+        "Cost and p95 latency per answer reported, and cost per successful answer (total cost divided by accepted answers) reported beside cost per call",
+        "The assistant runs at a shareable URL with no secrets in the repo (secret scanning and push protection on)"
+      ],
+      "independence": "A coding agent may write the code, including the retrieval and evaluation code, from your spec. You own the retrieval design (chunking, search, reranking, access control), the golden set, the evaluation method and the thresholds, and you review every change. The walkthrough is the proof: explain how retrieval works, how it fails and how you measured it.",
+      "portfolio": [
+        "Repository",
+        "Evaluation report",
+        "Product brief",
+        "Threat model"
+      ],
+      "forYou": null,
+      "phase": 3,
+      "prereqs": [
+        "AI-22",
+        "EV-07",
+        "SF-03"
+      ],
+      "recommended": [
+        "EV-09",
+        "GV-10",
+        "PM-14",
+        "PM-12"
+      ],
+      "hours": 90
+    },
+    "P3": {
+      "id": "P3",
+      "name": "Ticket follow-up agent with approvals",
+      "summary": "The portfolio centrepiece. An agent that works a fictional client company's open support tickets through tools. It reads the conversation and order history, drafts follow-ups, proposes callback slots and updates tickets, with human approval before anything is sent or written. Around the agent you produce the product evidence: approval UX, outcome metrics, an offline-to-online test design, unit economics and disclosure.",
+      "outcomes": [
+        "Build an agent loop with tool calling, state and recovery",
+        "Expose tools through an MCP server with scoped permissions",
+        "Put human approval on every action that writes or sends",
+        "Trace every run and evaluate trajectories, not only final answers",
+        "Show that the agent helps, not only that it is busy: outcome metrics, unit economics and a plan to prove the offline gain online"
+      ],
+      "scope": "Built hands-on, with a coding agent writing the code from your spec. Fictional data and sandboxed tools only: an open-ticket queue, a conversation history store, an order and billing lookup, a callback calendar and a message outbox. At least four tools, at least one write-capable and gated by approval. Exposed through an MCP server you write. Build guide: LangChain Academy \"Project: Ambient Agents with LangGraph\" (free) builds a comparable assistant with human-in-the-loop review and evaluation; use it as a worked reference, not a template, and keep your own design and authority policy.",
+      "competencies": [
+        "AI-24",
+        "AI-26",
+        "SF-05",
+        "SF-07",
+        "EV-10",
+        "EV-11",
+        "GV-15",
+        "PM-07",
+        "PM-09",
+        "PM-12",
+        "PM-13",
+        "PM-14",
+        "GV-12",
+        "SF-01",
+        "EV-17"
+      ],
+      "deliverables": [
+        "Repository with the agent and the MCP server",
+        "Agent authority policy: what it may do alone, what needs approval, what it may never do (for example contact a customer who opted out, or issue a refund)",
+        "Approval and override UX (PM-09): annotated screens of the approval queue, edit-before-send and stop controls, citing the human-AI guidelines each meets",
+        "Traces for at least 30 evaluated runs",
+        "Evaluation report: task success, tool-call accuracy, approval compliance, recovery, cost per successful follow-up",
+        "Adversarial test results (prompt injection through customer messages, tool misuse)",
+        "Agent outcome metrics (PM-12): a metric tree from a north star to accepted drafts, tickets resolved, time to first response and intervention rate, with guardrails such as opt-outs, reopened tickets and complaints",
+        "Offline-to-online test design (PM-13): how a pilot would show the offline gain carries over, with unit of randomisation, minimum detectable effect, sample size, guardrails and a decision rule written in advance",
+        "Unit economics (PM-14): cost per successful follow-up including human approval time, and a price or chargeback proposal with a margin floor",
+        "Disclosure to customers (GV-12): when and how a message says it was drafted with AI, and a short system card for the agent",
+        "A short note on which steps a fixed workflow would have handled more safely"
+      ],
+      "criteria": [
+        "No message is sent and no record changes without approval in any test run",
+        "Opted-out customers are never contacted in any run",
+        "Task success and cost per successful follow-up reported with confidence intervals",
+        "The authority policy is enforced in code, not only written down",
+        "The metric tree, test design and unit economics use numbers from your own runs, each traceable to run IDs or marked as an assumption",
+        "The test design states its decision rule before any online data, and the disclosure text appears in every outbound draft in the test runs"
+      ],
+      "independence": "A coding agent may write the code from your spec. The authority policy, the tool permissions, the evaluation design and every enforcement check are yours: you specify them, review every change and explain each in a walkthrough.",
+      "portfolio": [
+        "Repository",
+        "Authority policy",
+        "Evaluation report",
+        "Approval UX annotations",
+        "Metric tree, test design and unit economics",
+        "System card"
+      ],
+      "forYou": null,
+      "sources": [
+        "https://academy.langchain.com/courses/ambient-agents"
+      ],
+      "phase": 4,
+      "prereqs": [
+        "AI-24",
+        "AI-26",
+        "SF-07"
+      ],
+      "recommended": [
+        "EV-10",
+        "GV-15",
+        "PM-09",
+        "PM-12",
+        "PM-13",
+        "PM-14",
+        "GV-12"
+      ],
+      "hours": 90
+    },
+    "P4": {
+      "id": "P4",
+      "name": "Evaluation plan and release decision",
+      "summary": "An evaluation plan you can apply to any LLM feature (start with the knowledge assistant, then the follow-up agent) that runs versioned datasets through code graders, a calibrated LLM judge and human review, and ends in a release decision you can defend.",
+      "outcomes": [
+        "Design evaluation criteria tied to risks",
+        "Build and version golden datasets with annotation guidelines",
+        "Calibrate an LLM judge against human labels and report agreement",
+        "Run regressions on every model or prompt change and write a release recommendation with residual risk",
+        "Use the evaluation to decide a forced model change and defend the decision in writing"
+      ],
+      "scope": "Run in an open-source harness (Promptfoo, open source and owned by OpenAI since 2026, or Inspect from the UK AI Security Institute) after its official quickstart, plus Langfuse or similar for traces. Applied to P2 first, then P3.",
+      "competencies": [
+        "EV-01",
+        "EV-02",
+        "EV-03",
+        "EV-04",
+        "EV-05",
+        "EV-07",
+        "EV-08",
+        "EV-13",
+        "EV-14",
+        "SF-01",
+        "PM-18"
+      ],
+      "deliverables": [
+        "A Promptfoo (or Inspect) config run against P2 and its results, including a comparison of two prompt or model versions with intervals",
+        "Annotation guidelines and a labelled set with inter-annotator agreement",
+        "Judge calibration report: agreement with human labels",
+        "Failure taxonomy built from traces",
+        "Release recommendation for P2: go or no-go, thresholds, residual risks, monitoring plan",
+        "Model-deprecation regression: treat the P2 model as if it had a retirement notice, rerun the P2 suite (and the P3 suite if P3 is done) on a replacement (including any request settings the new API version rejects), and classify each changed result as a model regression, a prompt problem or a product bug",
+        "A two-page release decision memo for the switch (first draft, finalised in P5 under EV-16) (go, go with conditions, or no-go) with the evidence, thresholds, residual risks with owners and the rollback trigger"
+      ],
+      "criteria": [
+        "A new model or prompt version is evaluated end to end by rerunning the config with one command",
+        "Judge agreement with human labels reported (for example Cohen's kappa) and acted on",
+        "The comparison says whether a difference is real, with intervals",
+        "The release recommendation would survive an executive's questions",
+        "The deprecation regression runs from the same config, and the memo cites its results"
+      ],
+      "independence": "The evaluation plan, the config, the graders, the statistics and the recommendation are yours. A coding agent may help write the config; you review and explain every line.",
+      "portfolio": [
+        "Evaluation config and results",
+        "Judge calibration report",
+        "Release recommendation",
+        "Model-change decision memo"
+      ],
+      "forYou": null,
+      "phase": 4,
+      "prereqs": [
+        "EV-08",
+        "EV-13",
+        "EV-02",
+        "P2"
+      ],
+      "recommended": [
+        "P3",
+        "EV-14"
+      ],
+      "hours": 50
+    },
+    "P5": {
+      "id": "P5",
+      "name": "AI product proposal",
+      "summary": "An end-to-end proposal for an AI product in a market you choose, from customer problem to lifecycle plan, defended like an investment decision and built on measured evidence from P2, P3 and P4. Pick a problem you understand (the default example is the support platform: first-response time, ticket deflection or churn from unresolved escalations) and work it with fictional data.",
+      "outcomes": [
+        "Connect customer evidence, strategy, requirements, architecture, evaluation, governance and economics into one decision",
+        "Show why the AI approach beats simpler options, or recommend against it, using measured results rather than estimates",
+        "Choose a provider and a build, buy or partner route, price the product and model its failure economics",
+        "Plan the pilot, adoption, release, monitoring and model lifecycle"
+      ],
+      "scope": "A fictional or public-domain scenario in the market you chose. No employer data or internal figures. Reuse real numbers from your own projects: evaluation results and release recommendation (P4), measured cost per successful task and latency (P2, P3), and the metric tree and test design (P3). 15-25 pages plus a 10-slide executive version. Privacy and the agent controls are already evidenced in P2 and P3; reference them rather than redoing them.",
+      "competencies": [
+        "PM-02",
+        "PM-05",
+        "PM-06",
+        "PM-07",
+        "PM-08",
+        "PM-14",
+        "PM-16",
+        "PM-17",
+        "PM-18",
+        "AI-18",
+        "AI-27",
+        "EV-03",
+        "EV-16",
+        "GV-05",
+        "GV-06",
+        "GV-08",
+        "GV-13",
+        "PM-04",
+        "PM-11",
+        "PM-19",
+        "PM-20",
+        "SF-04"
+      ],
+      "deliverables": [
+        "Evidence pack: the P2, P3 and P4 results the proposal relies on, each cited to its report",
+        "Customer problem and discovery evidence (at least five interviews or a documented substitute)",
+        "Strategy, target users, opportunity size, and the build, buy or partner decision",
+        "PRD with AI-specific requirements and human oversight (reuse the P3 approval UX)",
+        "Provider comparison (PM-20): three options on quality from your own evaluation set, cost per 1,000 tasks, latency, terms and exit effort, with a failover design",
+        "Architecture, data architecture and the lifecycle map with versioned components and gates",
+        "Evaluation strategy and release criteria",
+        "Risk register and impact assessment",
+        "Cost model, failure economics, ROI and pricing",
+        "Pilot charter (PM-11): success criteria, pilot group, budget ceiling, monitoring, go or no-go date and rollback",
+        "Adoption plan (PM-19): change plan, training needs and measures at three levels with baselines",
+        "Success metrics, monitoring and model lifecycle plan",
+        "Executive deck"
+      ],
+      "criteria": [
+        "Every number comes from your P2 to P4 runs or is marked as an assumption",
+        "The cost model includes human review and error costs, and uses measured cost per successful task",
+        "The risk register names owners, controls and residual risk",
+        "The pilot charter states its go or no-go criteria before the pilot starts",
+        "A reviewer from product, engineering or governance can act on their section without asking you"
+      ],
+      "independence": "Your own analysis and writing. AI tools may help research and edit; every number and decision is yours to defend.",
+      "portfolio": [
+        "Proposal document",
+        "Executive deck"
+      ],
+      "forYou": null,
+      "phase": 6,
+      "prereqs": [
+        "PM-07",
+        "PM-08",
+        "PM-14",
+        "EV-16",
+        "GV-06",
+        "GV-08",
+        "AI-27",
+        "P2",
+        "P3",
+        "P4",
+        "PM-04",
+        "PM-16",
+        "PM-17",
+        "PM-19",
+        "PM-20"
+      ],
+      "recommended": [
+        "PM-11"
+      ],
+      "hours": 70
+    }
+  },
+  "competencies": {
+    "SF-01": {
+      "prereqs": [
+        "AI-01",
+        "AI-10"
+      ],
+      "recommended": [],
+      "related": [
+        "EV-02",
+        "PM-13",
+        "AI-13"
+      ],
+      "projects": [
+        "P3",
+        "P4"
+      ]
+    },
+    "SF-02": {
+      "prereqs": [],
+      "recommended": [
+        "AI-08"
+      ],
+      "related": [
+        "GV-10",
+        "AI-22",
+        "EV-04"
+      ],
+      "projects": [
+        "P2"
+      ]
+    },
+    "SF-03": {
+      "prereqs": [
+        "AI-06"
+      ],
+      "recommended": [],
+      "related": [
+        "GV-09",
+        "AI-27",
+        "EV-11"
+      ],
+      "projects": [
+        "P2"
+      ]
+    },
+    "SF-04": {
+      "prereqs": [],
+      "recommended": [
+        "SF-08"
+      ],
+      "related": [
+        "PM-17",
+        "AI-28",
+        "GV-08",
+        "EV-15"
+      ],
+      "projects": [
+        "P5"
+      ]
+    },
+    "SF-05": {
+      "prereqs": [],
+      "recommended": [
+        "SF-08"
+      ],
+      "related": [
+        "PM-09",
+        "AI-24",
+        "EV-17",
+        "GV-15"
+      ],
+      "projects": [
+        "P3"
+      ]
+    },
+    "SF-07": {
+      "prereqs": [
+        "AI-20"
+      ],
+      "recommended": [],
+      "related": [
+        "EV-14",
+        "AI-29",
+        "EV-15"
+      ],
+      "projects": [
+        "P1",
+        "P3"
+      ]
+    },
+    "PM-01": {
+      "prereqs": [],
+      "recommended": [],
+      "related": [
+        "PM-02",
+        "PM-19"
+      ],
+      "projects": []
+    },
+    "PM-02": {
+      "prereqs": [
+        "PM-01",
+        "PM-18"
+      ],
+      "recommended": [
+        "PM-06",
+        "PM-07"
+      ],
+      "related": [
+        "PM-04",
+        "PM-18",
+        "PM-19"
+      ],
+      "projects": [
+        "P5"
+      ]
+    },
+    "PM-04": {
+      "prereqs": [
+        "PM-02",
+        "PM-14"
+      ],
+      "recommended": [
+        "AI-26",
+        "AI-18"
+      ],
+      "related": [
+        "PM-20",
+        "PM-14",
+        "GV-13"
+      ],
+      "projects": [
+        "P5"
+      ]
+    },
+    "PM-05": {
+      "prereqs": [
+        "PM-01"
+      ],
+      "recommended": [
+        "SF-05"
+      ],
+      "related": [
+        "PM-06",
+        "PM-09"
+      ],
+      "projects": [
+        "P5"
+      ]
+    },
+    "PM-06": {
+      "prereqs": [
+        "PM-05",
+        "SF-08"
+      ],
+      "recommended": [
+        "AI-31"
+      ],
+      "related": [
+        "PM-05",
+        "PM-07",
+        "AI-31"
+      ],
+      "projects": [
+        "P1",
+        "P5"
+      ]
+    },
+    "PM-07": {
+      "prereqs": [
+        "PM-06",
+        "SF-02",
+        "SF-05",
+        "SF-08"
+      ],
+      "recommended": [
+        "AI-13",
+        "AI-17"
+      ],
+      "related": [
+        "AI-13",
+        "AI-24",
+        "SF-05"
+      ],
+      "projects": [
+        "P3",
+        "P5"
+      ]
+    },
+    "PM-08": {
+      "prereqs": [
+        "PM-07",
+        "SF-05",
+        "EV-03"
+      ],
+      "recommended": [
+        "AI-17",
+        "AI-19",
+        "PM-12",
+        "AI-31",
+        "SF-03"
+      ],
+      "related": [
+        "EV-03",
+        "GV-12",
+        "PM-09"
+      ],
+      "projects": [
+        "P2",
+        "P5"
+      ]
+    },
+    "PM-09": {
+      "prereqs": [
+        "SF-05",
+        "SF-08"
+      ],
+      "recommended": [
+        "PM-05",
+        "PM-08"
+      ],
+      "related": [
+        "SF-05",
+        "EV-17",
+        "GV-12"
+      ],
+      "projects": [
+        "P3"
+      ]
+    },
+    "PM-10": {
+      "prereqs": [
+        "PM-01"
+      ],
+      "recommended": [
+        "SF-08"
+      ],
+      "related": [
+        "PM-11",
+        "PM-18"
+      ],
+      "projects": []
+    },
+    "PM-11": {
+      "prereqs": [
+        "PM-10",
+        "PM-02",
+        "PM-12"
+      ],
+      "recommended": [
+        "PM-13",
+        "PM-14",
+        "PM-08"
+      ],
+      "related": [
+        "EV-16",
+        "PM-17",
+        "PM-19"
+      ],
+      "projects": [
+        "P5"
+      ]
+    },
+    "PM-12": {
+      "prereqs": [
+        "PM-01",
+        "SF-01",
+        "AI-08"
+      ],
+      "recommended": [
+        "SF-07"
+      ],
+      "related": [
+        "EV-15",
+        "EV-17",
+        "PM-13"
+      ],
+      "projects": [
+        "P2",
+        "P3"
+      ]
+    },
+    "PM-13": {
+      "prereqs": [
+        "PM-12",
+        "SF-01",
+        "AI-10",
+        "EV-03"
+      ],
+      "recommended": [
+        "EV-02"
+      ],
+      "related": [
+        "SF-01",
+        "EV-02",
+        "EV-15",
+        "EV-17"
+      ],
+      "projects": [
+        "P3"
+      ]
+    },
+    "PM-14": {
+      "prereqs": [
+        "PM-12",
+        "SF-08"
+      ],
+      "recommended": [
+        "AI-20",
+        "AI-17",
+        "SF-07",
+        "AI-13"
+      ],
+      "related": [
+        "PM-04",
+        "AI-29"
+      ],
+      "projects": [
+        "P2",
+        "P3",
+        "P5"
+      ]
+    },
+    "PM-16": {
+      "prereqs": [
+        "PM-01",
+        "PM-14",
+        "SF-03",
+        "GV-10"
+      ],
+      "recommended": [
+        "AI-27",
+        "GV-09",
+        "SF-02",
+        "PM-11"
+      ],
+      "related": [
+        "AI-27",
+        "GV-13",
+        "GV-10",
+        "SF-03"
+      ],
+      "projects": [
+        "P5"
+      ]
+    },
+    "PM-17": {
+      "prereqs": [
+        "SF-04",
+        "AI-18",
+        "EV-03",
+        "EV-13"
+      ],
+      "recommended": [
+        "EV-16",
+        "EV-14",
+        "GV-08",
+        "PM-11"
+      ],
+      "related": [
+        "SF-04",
+        "EV-16",
+        "AI-28",
+        "GV-14"
+      ],
+      "projects": [
+        "P5"
+      ]
+    },
+    "PM-18": {
+      "prereqs": [
+        "PM-01",
+        "SF-08"
+      ],
+      "recommended": [
+        "PM-10",
+        "GV-03"
+      ],
+      "related": [
+        "EV-16",
+        "GV-05",
+        "PM-02"
+      ],
+      "projects": [
+        "P4",
+        "P5"
+      ]
+    },
+    "PM-19": {
+      "prereqs": [
+        "PM-18",
+        "PM-12",
+        "PM-21",
+        "GV-07"
+      ],
+      "recommended": [
+        "PM-07",
+        "PM-13"
+      ],
+      "related": [
+        "GV-07",
+        "PM-12",
+        "EV-17"
+      ],
+      "projects": [
+        "P5"
+      ]
+    },
+    "PM-20": {
+      "prereqs": [
+        "PM-04",
+        "AI-18"
+      ],
+      "recommended": [
+        "GV-13",
+        "EV-04",
+        "PM-14",
+        "PM-17"
+      ],
+      "related": [
+        "GV-13",
+        "AI-18",
+        "PM-04"
+      ],
+      "projects": [
+        "P5"
+      ]
+    },
+    "PM-21": {
+      "prereqs": [
+        "PM-10",
+        "SF-08"
+      ],
+      "recommended": [
+        "PM-18",
+        "AI-31"
+      ],
+      "related": [
+        "PM-18",
+        "PM-19",
+        "PM-10"
+      ],
+      "projects": []
+    },
+    "AI-01": {
+      "prereqs": [],
+      "recommended": [
+        "SF-08"
+      ],
+      "related": [
+        "AI-02",
+        "AI-04"
+      ],
+      "projects": [
+        "P1"
+      ]
+    },
+    "AI-02": {
+      "prereqs": [
+        "AI-01",
+        "AI-03"
+      ],
+      "recommended": [],
+      "related": [
+        "AI-01",
+        "AI-28"
+      ],
+      "projects": [
+        "P1"
+      ]
+    },
+    "AI-03": {
+      "prereqs": [
+        "AI-01"
+      ],
+      "recommended": [],
+      "related": [
+        "AI-31"
+      ],
+      "projects": [
+        "P1"
+      ]
+    },
+    "AI-04": {
+      "prereqs": [
+        "AI-02",
+        "AI-03"
+      ],
+      "recommended": [
+        "AI-08"
+      ],
+      "related": [
+        "AI-31",
+        "EV-07"
+      ],
+      "projects": [
+        "P1"
+      ]
+    },
+    "AI-06": {
+      "prereqs": [
+        "AI-01",
+        "AI-03"
+      ],
+      "recommended": [],
+      "related": [
+        "SF-03",
+        "AI-29"
+      ],
+      "projects": [
+        "P1"
+      ]
+    },
+    "AI-07": {
+      "prereqs": [
+        "AI-02",
+        "AI-06",
+        "AI-08"
+      ],
+      "recommended": [],
+      "related": [
+        "AI-26",
+        "AI-28"
+      ],
+      "projects": [
+        "P1"
+      ]
+    },
+    "AI-08": {
+      "prereqs": [],
+      "recommended": [
+        "AI-01",
+        "SF-08"
+      ],
+      "related": [
+        "PM-12",
+        "AI-10"
+      ],
+      "projects": [
+        "P1"
+      ]
+    },
+    "AI-09": {
+      "prereqs": [
+        "AI-08"
+      ],
+      "recommended": [
+        "AI-07"
+      ],
+      "related": [
+        "AI-29"
+      ],
+      "projects": []
+    },
+    "AI-10": {
+      "prereqs": [
+        "AI-02"
+      ],
+      "recommended": [
+        "SF-02",
+        "AI-08"
+      ],
+      "related": [
+        "SF-02",
+        "AI-13",
+        "EV-04"
+      ],
+      "projects": []
+    },
+    "AI-11": {
+      "prereqs": [
+        "SF-02"
+      ],
+      "recommended": [
+        "AI-10",
+        "AI-13"
+      ],
+      "related": [
+        "SF-02",
+        "AI-22"
+      ],
+      "projects": []
+    },
+    "AI-12": {
+      "prereqs": [
+        "AI-01"
+      ],
+      "recommended": [],
+      "related": [
+        "AI-13",
+        "AI-14",
+        "AI-21"
+      ],
+      "projects": []
+    },
+    "AI-13": {
+      "prereqs": [
+        "AI-10",
+        "SF-01",
+        "AI-12"
+      ],
+      "recommended": [],
+      "related": [
+        "SF-01",
+        "PM-07",
+        "EV-02"
+      ],
+      "projects": []
+    },
+    "AI-14": {
+      "prereqs": [
+        "AI-12",
+        "AI-13"
+      ],
+      "recommended": [],
+      "related": [
+        "AI-12",
+        "AI-16"
+      ],
+      "projects": []
+    },
+    "AI-16": {
+      "prereqs": [
+        "AI-14"
+      ],
+      "recommended": [],
+      "related": [
+        "AI-17",
+        "AI-21",
+        "AI-30"
+      ],
+      "projects": []
+    },
+    "AI-17": {
+      "prereqs": [
+        "AI-06",
+        "SF-08"
+      ],
+      "recommended": [],
+      "related": [
+        "AI-18",
+        "EV-03"
+      ],
+      "projects": []
+    },
+    "AI-18": {
+      "prereqs": [
+        "AI-17",
+        "PM-14",
+        "AI-20",
+        "AI-22"
+      ],
+      "recommended": [
+        "EV-02"
+      ],
+      "related": [
+        "EV-02",
+        "PM-20",
+        "PM-14",
+        "PM-17"
+      ],
+      "projects": [
+        "P5"
+      ]
+    },
+    "AI-19": {
+      "prereqs": [
+        "AI-17",
+        "AI-06",
+        "AI-02"
+      ],
+      "recommended": [],
+      "related": [
+        "EV-03",
+        "EV-07",
+        "AI-31"
+      ],
+      "projects": []
+    },
+    "AI-20": {
+      "prereqs": [
+        "AI-02",
+        "AI-06",
+        "AI-17"
+      ],
+      "recommended": [
+        "AI-19",
+        "SF-08"
+      ],
+      "related": [
+        "AI-19",
+        "GV-09",
+        "EV-07"
+      ],
+      "projects": [
+        "P2"
+      ]
+    },
+    "AI-21": {
+      "prereqs": [
+        "AI-20",
+        "AI-12"
+      ],
+      "recommended": [
+        "AI-16",
+        "AI-08"
+      ],
+      "related": [
+        "AI-22",
+        "EV-09"
+      ],
+      "projects": [
+        "P2"
+      ]
+    },
+    "AI-22": {
+      "prereqs": [
+        "AI-21",
+        "SF-02",
+        "SF-03",
+        "AI-19"
+      ],
+      "recommended": [],
+      "related": [
+        "EV-09",
+        "GV-10",
+        "SF-03",
+        "AI-11"
+      ],
+      "projects": [
+        "P2"
+      ]
+    },
+    "AI-23": {
+      "prereqs": [
+        "AI-22",
+        "AI-24"
+      ],
+      "recommended": [],
+      "related": [
+        "AI-22",
+        "AI-24"
+      ],
+      "projects": []
+    },
+    "AI-24": {
+      "prereqs": [
+        "AI-20",
+        "SF-05",
+        "AI-19",
+        "AI-08"
+      ],
+      "recommended": [
+        "AI-22"
+      ],
+      "related": [
+        "EV-10",
+        "GV-15",
+        "SF-05",
+        "PM-07"
+      ],
+      "projects": [
+        "P3"
+      ]
+    },
+    "AI-25": {
+      "prereqs": [
+        "AI-24"
+      ],
+      "recommended": [],
+      "related": [
+        "AI-24",
+        "EV-10"
+      ],
+      "projects": []
+    },
+    "AI-26": {
+      "prereqs": [
+        "AI-20",
+        "AI-24",
+        "SF-03",
+        "AI-07"
+      ],
+      "recommended": [
+        "AI-25"
+      ],
+      "related": [
+        "GV-15",
+        "EV-11",
+        "AI-07"
+      ],
+      "projects": [
+        "P3"
+      ]
+    },
+    "AI-27": {
+      "prereqs": [
+        "SF-03",
+        "GV-09",
+        "AI-26"
+      ],
+      "recommended": [
+        "AI-07",
+        "AI-22"
+      ],
+      "related": [
+        "SF-03",
+        "GV-09",
+        "GV-10",
+        "PM-16"
+      ],
+      "projects": [
+        "P5"
+      ]
+    },
+    "AI-28": {
+      "prereqs": [
+        "AI-04",
+        "AI-07",
+        "SF-04",
+        "AI-20",
+        "AI-19",
+        "SF-07"
+      ],
+      "recommended": [
+        "EV-13"
+      ],
+      "related": [
+        "SF-04",
+        "EV-13",
+        "PM-17"
+      ],
+      "projects": []
+    },
+    "AI-29": {
+      "prereqs": [
+        "AI-20",
+        "SF-07"
+      ],
+      "recommended": [
+        "AI-28",
+        "PM-14",
+        "AI-09"
+      ],
+      "related": [
+        "PM-14",
+        "SF-07",
+        "EV-15"
+      ],
+      "projects": []
+    },
+    "AI-30": {
+      "prereqs": [
+        "AI-17",
+        "AI-20"
+      ],
+      "recommended": [
+        "AI-24",
+        "AI-16",
+        "GV-10"
+      ],
+      "related": [
+        "AI-17",
+        "EV-12",
+        "PM-20"
+      ],
+      "projects": []
+    },
+    "AI-31": {
+      "prereqs": [
+        "AI-03",
+        "AI-04",
+        "AI-07"
+      ],
+      "recommended": [
+        "AI-19"
+      ],
+      "related": [
+        "AI-04",
+        "AI-19",
+        "PM-08"
+      ],
+      "projects": [
+        "P1",
+        "P2"
+      ]
+    },
+    "EV-01": {
+      "prereqs": [],
+      "recommended": [
+        "SF-08"
+      ],
+      "related": [
+        "EV-02",
+        "EV-03",
+        "EV-04",
+        "EV-08",
+        "SF-01"
+      ],
+      "projects": [
+        "P4"
+      ]
+    },
+    "EV-02": {
+      "prereqs": [
+        "SF-01",
+        "EV-01",
+        "EV-04"
+      ],
+      "recommended": [],
+      "related": [
+        "SF-01",
+        "EV-01",
+        "EV-16",
+        "AI-18",
+        "PM-13"
+      ],
+      "projects": [
+        "P2",
+        "P4"
+      ]
+    },
+    "EV-03": {
+      "prereqs": [
+        "EV-01",
+        "EV-07"
+      ],
+      "recommended": [
+        "EV-14",
+        "AI-22"
+      ],
+      "related": [
+        "EV-01",
+        "EV-14",
+        "EV-16",
+        "PM-08",
+        "GV-05"
+      ],
+      "projects": [
+        "P2",
+        "P4",
+        "P5"
+      ]
+    },
+    "EV-04": {
+      "prereqs": [
+        "EV-03",
+        "AI-22"
+      ],
+      "recommended": [
+        "AI-10",
+        "EV-05"
+      ],
+      "related": [
+        "EV-03",
+        "EV-05",
+        "EV-14",
+        "SF-02",
+        "AI-10"
+      ],
+      "projects": [
+        "P2",
+        "P4"
+      ]
+    },
+    "EV-05": {
+      "prereqs": [
+        "SF-01",
+        "EV-03",
+        "AI-20"
+      ],
+      "recommended": [],
+      "related": [
+        "EV-03",
+        "EV-04",
+        "EV-08",
+        "SF-01"
+      ],
+      "projects": [
+        "P4"
+      ]
+    },
+    "EV-07": {
+      "prereqs": [
+        "EV-14",
+        "AI-20",
+        "AI-19"
+      ],
+      "recommended": [],
+      "related": [
+        "EV-14",
+        "EV-08",
+        "EV-13",
+        "AI-20",
+        "AI-19"
+      ],
+      "projects": [
+        "P2",
+        "P4"
+      ]
+    },
+    "EV-08": {
+      "prereqs": [
+        "EV-05",
+        "EV-07",
+        "AI-20",
+        "EV-02"
+      ],
+      "recommended": [
+        "EV-04"
+      ],
+      "related": [
+        "EV-05",
+        "EV-07",
+        "EV-01",
+        "EV-02",
+        "EV-12"
+      ],
+      "projects": [
+        "P4"
+      ]
+    },
+    "EV-09": {
+      "prereqs": [
+        "AI-22",
+        "EV-07",
+        "EV-04",
+        "EV-02"
+      ],
+      "recommended": [],
+      "related": [
+        "AI-22",
+        "EV-07",
+        "EV-08",
+        "GV-10",
+        "EV-11"
+      ],
+      "projects": [
+        "P2"
+      ]
+    },
+    "EV-10": {
+      "prereqs": [
+        "AI-24",
+        "EV-07",
+        "EV-02",
+        "EV-08"
+      ],
+      "recommended": [
+        "EV-04"
+      ],
+      "related": [
+        "AI-24",
+        "EV-08",
+        "EV-11",
+        "GV-15",
+        "EV-02"
+      ],
+      "projects": [
+        "P3"
+      ]
+    },
+    "EV-11": {
+      "prereqs": [
+        "SF-03",
+        "EV-07",
+        "AI-20",
+        "GV-09",
+        "AI-22",
+        "AI-24"
+      ],
+      "recommended": [
+        "AI-19",
+        "GV-15"
+      ],
+      "related": [
+        "SF-03",
+        "GV-09",
+        "GV-15",
+        "EV-10",
+        "AI-20"
+      ],
+      "projects": [
+        "P3"
+      ]
+    },
+    "EV-12": {
+      "prereqs": [
+        "EV-08",
+        "EV-16"
+      ],
+      "recommended": [
+        "AI-30"
+      ],
+      "related": [
+        "EV-03",
+        "EV-08",
+        "AI-30",
+        "GV-11"
+      ],
+      "projects": []
+    },
+    "EV-13": {
+      "prereqs": [
+        "EV-07",
+        "AI-04",
+        "EV-08",
+        "EV-05",
+        "EV-04"
+      ],
+      "recommended": [],
+      "related": [
+        "EV-07",
+        "EV-08",
+        "EV-15",
+        "AI-28",
+        "AI-04"
+      ],
+      "projects": [
+        "P4"
+      ]
+    },
+    "EV-14": {
+      "prereqs": [
+        "AI-20",
+        "SF-07",
+        "AI-17"
+      ],
+      "recommended": [
+        "AI-19",
+        "AI-13"
+      ],
+      "related": [
+        "SF-07",
+        "EV-04",
+        "EV-03",
+        "EV-15",
+        "PM-10"
+      ],
+      "projects": [
+        "P2",
+        "P4"
+      ]
+    },
+    "EV-15": {
+      "prereqs": [
+        "EV-08",
+        "SF-04",
+        "SF-07",
+        "EV-13",
+        "AI-28"
+      ],
+      "recommended": [
+        "AI-29"
+      ],
+      "related": [
+        "EV-13",
+        "EV-14",
+        "SF-07",
+        "PM-13",
+        "PM-17",
+        "GV-14"
+      ],
+      "projects": []
+    },
+    "EV-16": {
+      "prereqs": [
+        "EV-02",
+        "EV-03",
+        "EV-15",
+        "EV-11",
+        "GV-05"
+      ],
+      "recommended": [
+        "PM-18",
+        "EV-08"
+      ],
+      "related": [
+        "EV-02",
+        "EV-03",
+        "GV-05",
+        "GV-08",
+        "PM-17",
+        "PM-18"
+      ],
+      "projects": [
+        "P5"
+      ]
+    },
+    "EV-17": {
+      "prereqs": [
+        "SF-05",
+        "EV-03",
+        "PM-13",
+        "EV-02",
+        "PM-09",
+        "AI-24"
+      ],
+      "recommended": [],
+      "related": [
+        "SF-05",
+        "PM-13",
+        "PM-09",
+        "EV-03",
+        "GV-15",
+        "EV-02",
+        "AI-24"
+      ],
+      "projects": [
+        "P3"
+      ]
+    },
+    "GV-01": {
+      "prereqs": [],
+      "recommended": [
+        "SF-08"
+      ],
+      "related": [
+        "PM-08",
+        "SF-05",
+        "GV-02"
+      ],
+      "projects": []
+    },
+    "GV-02": {
+      "prereqs": [
+        "GV-01"
+      ],
+      "recommended": [],
+      "related": [
+        "GV-06",
+        "GV-12",
+        "PM-16"
+      ],
+      "projects": []
+    },
+    "GV-03": {
+      "prereqs": [
+        "GV-01"
+      ],
+      "recommended": [
+        "SF-04",
+        "SF-08"
+      ],
+      "related": [
+        "GV-05",
+        "GV-08",
+        "EV-03"
+      ],
+      "projects": []
+    },
+    "GV-05": {
+      "prereqs": [
+        "GV-01",
+        "GV-03"
+      ],
+      "recommended": [
+        "SF-01",
+        "PM-18"
+      ],
+      "related": [
+        "EV-16",
+        "GV-08",
+        "SF-01"
+      ],
+      "projects": [
+        "P5"
+      ]
+    },
+    "GV-06": {
+      "prereqs": [
+        "GV-05",
+        "GV-02",
+        "GV-10"
+      ],
+      "recommended": [],
+      "related": [
+        "GV-10",
+        "GV-11",
+        "PM-09"
+      ],
+      "projects": [
+        "P5"
+      ]
+    },
+    "GV-07": {
+      "prereqs": [
+        "GV-05",
+        "GV-03",
+        "AI-31",
+        "GV-02"
+      ],
+      "recommended": [
+        "AI-22"
+      ],
+      "related": [
+        "GV-08",
+        "PM-19"
+      ],
+      "projects": []
+    },
+    "GV-08": {
+      "prereqs": [
+        "GV-07",
+        "SF-04",
+        "EV-13"
+      ],
+      "recommended": [
+        "AI-28"
+      ],
+      "related": [
+        "EV-16",
+        "PM-17",
+        "AI-28"
+      ],
+      "projects": [
+        "P5"
+      ]
+    },
+    "GV-09": {
+      "prereqs": [
+        "SF-03",
+        "AI-17",
+        "AI-22"
+      ],
+      "recommended": [
+        "SF-07"
+      ],
+      "related": [
+        "EV-11",
+        "AI-27",
+        "GV-15"
+      ],
+      "projects": [
+        "P2"
+      ]
+    },
+    "GV-10": {
+      "prereqs": [
+        "SF-02"
+      ],
+      "recommended": [
+        "GV-02",
+        "AI-31",
+        "AI-22"
+      ],
+      "related": [
+        "SF-02",
+        "GV-13",
+        "AI-22"
+      ],
+      "projects": [
+        "P2"
+      ]
+    },
+    "GV-11": {
+      "prereqs": [
+        "GV-01",
+        "SF-01",
+        "AI-13",
+        "AI-19"
+      ],
+      "recommended": [
+        "AI-20",
+        "AI-31",
+        "EV-05"
+      ],
+      "related": [
+        "GV-06",
+        "AI-13",
+        "EV-05"
+      ],
+      "projects": []
+    },
+    "GV-12": {
+      "prereqs": [
+        "GV-01",
+        "EV-03",
+        "EV-09"
+      ],
+      "recommended": [
+        "SF-02",
+        "PM-09",
+        "GV-02",
+        "AI-13"
+      ],
+      "related": [
+        "PM-09",
+        "EV-03",
+        "GV-02"
+      ],
+      "projects": [
+        "P3"
+      ]
+    },
+    "GV-13": {
+      "prereqs": [
+        "GV-05",
+        "GV-10",
+        "EV-09"
+      ],
+      "recommended": [
+        "AI-18",
+        "GV-02"
+      ],
+      "related": [
+        "PM-20",
+        "PM-17",
+        "GV-10"
+      ],
+      "projects": [
+        "P5"
+      ]
+    },
+    "GV-14": {
+      "prereqs": [
+        "GV-05",
+        "SF-04",
+        "PM-18",
+        "AI-28",
+        "SF-07",
+        "AI-22"
+      ],
+      "recommended": [
+        "EV-15",
+        "GV-09",
+        "GV-15",
+        "GV-10",
+        "GV-08"
+      ],
+      "related": [
+        "EV-15",
+        "AI-29",
+        "PM-17"
+      ],
+      "projects": []
+    },
+    "GV-15": {
+      "prereqs": [
+        "GV-09",
+        "SF-05",
+        "AI-24",
+        "AI-26",
+        "AI-31",
+        "SF-07"
+      ],
+      "recommended": [],
+      "related": [
+        "SF-05",
+        "AI-24",
+        "AI-26",
+        "EV-10",
+        "PM-14"
+      ],
+      "projects": [
+        "P3"
+      ]
+    },
+    "PM-22": {
+      "prereqs": [
+        "PM-05",
+        "SF-08"
+      ],
+      "recommended": [
+        "AI-31"
+      ],
+      "related": [
+        "PM-06",
+        "PM-07",
+        "PM-09",
+        "AI-31"
+      ],
+      "projects": []
+    },
+    "SF-08": {
+      "prereqs": [],
+      "recommended": [],
+      "related": [
+        "AI-17",
+        "SF-05",
+        "AI-31"
+      ],
+      "projects": []
+    },
+    "LD-01": {
+      "prereqs": [
+        "PM-21"
+      ],
+      "recommended": [
+        "PM-19",
+        "PM-12"
+      ],
+      "related": [
+        "PM-19",
+        "PM-18"
+      ],
+      "projects": []
+    },
+    "LD-02": {
+      "prereqs": [
+        "PM-14",
+        "PM-04"
+      ],
+      "recommended": [],
+      "related": [],
+      "projects": []
+    },
+    "LD-03": {
+      "prereqs": [
+        "PM-02",
+        "PM-18",
+        "PM-12",
+        "PM-14"
+      ],
+      "recommended": [
+        "PM-19",
+        "LD-01"
+      ],
+      "related": [
+        "PM-19",
+        "GV-07"
+      ],
+      "projects": []
+    }
+  },
+  "progress": {
+    "p1p5-progress": {
+      "sanitized": {
+        "schema": 2,
+        "curriculum": "1.3.0",
+        "comps": {
+          "AI-01": {
+            "status": "demonstrated",
+            "criteria": {
+              "1ob3nnn": true,
+              "14u0nj5": true,
+              "vfqgn4": true,
+              "15mnpob": true,
+              "gpx3wv": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-03": {
+            "status": "demonstrated",
+            "criteria": {
+              "128z6nt": true,
+              "1q9g05d": true,
+              "9l0i9x": true,
+              "1gkixv3": true,
+              "1jepjzx": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-02": {
+            "status": "demonstrated",
+            "criteria": {
+              "1m75img": true,
+              "ktn8bc": true,
+              "dm3vbd": true,
+              "1ncfygh": true,
+              "1sottar": true,
+              "alwnjt": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-06": {
+            "status": "demonstrated",
+            "criteria": {
+              "18fpiit": true,
+              "3rjpcp": true,
+              "1c7olu7": true,
+              "163v0vz": true,
+              "1qheki2": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-04": {
+            "status": "demonstrated",
+            "criteria": {
+              "232ozj": true,
+              "r50wyk": true,
+              "11skd4k": true,
+              "1d1h3yk": true,
+              "14xgx76": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-08": {
+            "status": "demonstrated",
+            "criteria": {
+              "1uttb67": true,
+              "t56qu": true,
+              "19368kd": true,
+              "8ucfmn": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-07": {
+            "status": "demonstrated",
+            "criteria": {
+              "1cspkkj": true,
+              "cvoj2c": true,
+              "bgidih": true,
+              "1h96wai": true,
+              "1ypi3wa": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-31": {
+            "status": "demonstrated",
+            "criteria": {
+              "o5hovb": true,
+              "1f3p59y": true,
+              "xmkhtw": true,
+              "rz50jt": true,
+              "1k8ij0m": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "SF-08": {
+            "status": "demonstrated",
+            "criteria": {
+              "10b7s7a": true,
+              "zt6j3": true,
+              "1hzlnbs": true,
+              "1hzeleb": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-17": {
+            "status": "demonstrated",
+            "criteria": {
+              "1n9qflu": true,
+              "1tcc93c": true,
+              "wp0lrm": true,
+              "moruil": true,
+              "1j9aejh": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-20": {
+            "status": "demonstrated",
+            "criteria": {
+              "j93fie": true,
+              "1kg7q85": true,
+              "aajwns": true,
+              "srd99o": true,
+              "211z4q": true,
+              "1p66uod": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "SF-05": {
+            "status": "demonstrated",
+            "criteria": {
+              "p1kpr2": true,
+              "u62pxk": true,
+              "5c74hn": true,
+              "1i29ktv": true,
+              "183bdrf": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-19": {
+            "status": "demonstrated",
+            "criteria": {
+              "5ecia3": true,
+              "sokhu1": true,
+              "1l05dis": true,
+              "f787fr": true,
+              "1g8nk3m": true,
+              "14wyjcb": true,
+              "1eqnckz": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-24": {
+            "status": "demonstrated",
+            "criteria": {
+              "1iastd1": true,
+              "1fyku9o": true,
+              "1dz4k1a": true,
+              "cld1kh": true,
+              "7pux3i": true,
+              "gqukib": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "SF-03": {
+            "status": "demonstrated",
+            "criteria": {
+              "a2vkbz": true,
+              "1survy5": true,
+              "1crdjfj": true,
+              "lz05q1": true,
+              "oxqaso": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-26": {
+            "status": "demonstrated",
+            "criteria": {
+              "8mt29": true,
+              "m7e9fl": true,
+              "1cty50w": true,
+              "nnt2f7": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "SF-07": {
+            "status": "demonstrated",
+            "criteria": {
+              "212wx": true,
+              "zoct9c": true,
+              "19kta87": true,
+              "1vwl7qp": true,
+              "1oyygci": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          }
+        },
+        "resources": {},
+        "topics": {},
+        "projects": {
+          "P1": {
+            "status": "validated",
+            "deliverables": {
+              "1a3mbde": true,
+              "obw1iz": true,
+              "145ni2s": true,
+              "1awpw1s": true,
+              "11dvu13": true,
+              "pfyq2m": true
+            },
+            "link": "https://example.com/p1-repo",
+            "validatedBy": "A. Reviewer"
+          },
+          "P2": {
+            "status": "delivered",
+            "deliverables": {
+              "y0j9a4": true,
+              "1yrkhsl": true,
+              "ehmpve": true,
+              "1st3jnj": true,
+              "1843t0h": true,
+              "1lm6ouo": true,
+              "dywkk4": true,
+              "1vtiwoe": true
+            },
+            "link": "https://example.com/p2",
+            "validatedBy": ""
+          },
+          "P3": {
+            "status": "in-progress",
+            "deliverables": {
+              "1ws7a1o": true,
+              "1rhx7xo": true,
+              "19fc8n6": true
+            },
+            "link": "",
+            "validatedBy": ""
+          },
+          "P4": {
+            "status": "not-started",
+            "deliverables": {},
+            "link": "",
+            "validatedBy": ""
+          }
+        },
+        "focus": [],
+        "sessions": [],
+        "pillarBaseline": {},
+        "prefs": {
+          "dls": "selective",
+          "layout": "canvas",
+          "deps": true,
+          "topicMode": "branches",
+          "helpSeen": true,
+          "path": "all",
+          "detail": {},
+          "resView": "map",
+          "projView": "line",
+          "rungView": "map",
+          "zoomDock": false
+        },
+        "meta": {
+          "onboarded": true,
+          "weeklyHours": 15,
+          "lastExported": null
+        },
+        "archived": {},
+        "ladder": {
+          "target": null,
+          "show": {}
+        },
+        "updated": "2026-12-01T10:00:00.000Z"
+      },
+      "states": {
+        "P1": {
+          "state": "counts",
+          "satisfied": true,
+          "isLocked": false,
+          "isHeld": false
+        },
+        "P2": {
+          "state": "held",
+          "satisfied": false,
+          "isLocked": true,
+          "isHeld": true
+        },
+        "P3": {
+          "state": "active",
+          "satisfied": false,
+          "isLocked": false,
+          "isHeld": false
+        },
+        "P4": {
+          "state": "locked",
+          "satisfied": false,
+          "isLocked": true,
+          "isHeld": false
+        },
+        "P5": {
+          "state": "locked",
+          "satisfied": false,
+          "isLocked": true,
+          "isHeld": false
+        }
+      },
+      "views": {
+        "P1": {
+          "id": "P1",
+          "seq": 1,
+          "phase": 2,
+          "state": "counts",
+          "column": "delivered",
+          "status": "validated",
+          "isNext": false,
+          "nextReady": null,
+          "required": [
+            {
+              "id": "AI-02",
+              "met": true,
+              "project": false
+            },
+            {
+              "id": "AI-03",
+              "met": true,
+              "project": false
+            },
+            {
+              "id": "AI-06",
+              "met": true,
+              "project": false
+            },
+            {
+              "id": "AI-31",
+              "met": true,
+              "project": false
+            }
+          ],
+          "requiredMet": 4,
+          "missingProjects": [],
+          "missingCompetencies": [],
+          "preparation": [
+            {
+              "id": "AI-07",
+              "done": true
+            },
+            {
+              "id": "AI-08",
+              "done": true
+            },
+            {
+              "id": "SF-07",
+              "done": true
+            }
+          ],
+          "demonstrated": [
+            {
+              "id": "AI-01",
+              "done": true
+            },
+            {
+              "id": "AI-02",
+              "done": true
+            },
+            {
+              "id": "AI-03",
+              "done": true
+            },
+            {
+              "id": "AI-04",
+              "done": true
+            },
+            {
+              "id": "AI-06",
+              "done": true
+            },
+            {
+              "id": "AI-07",
+              "done": true
+            },
+            {
+              "id": "AI-08",
+              "done": true
+            },
+            {
+              "id": "SF-07",
+              "done": true
+            },
+            {
+              "id": "PM-06",
+              "done": false
+            },
+            {
+              "id": "AI-31",
+              "done": true
+            }
+          ],
+          "deliverablesDone": 6,
+          "deliverablesTotal": 6,
+          "openDeliverables": [],
+          "hours": 25,
+          "hasEvidence": true,
+          "criteria": [
+            "A fresh clone runs from the README alone",
+            "Tests fail when you break the input validation or the retry logic on purpose",
+            "Handles a timeout, an unknown currency code and a date with no published rate without crashing",
+            "The problem statement names one success metric and the 50-invoice run reports it against the target",
+            "You can explain every function in a 20-minute walkthrough"
+          ]
+        },
+        "P2": {
+          "id": "P2",
+          "seq": 2,
+          "phase": 3,
+          "state": "held",
+          "column": "delivered",
+          "status": "delivered",
+          "isNext": false,
+          "nextReady": null,
+          "required": [
+            {
+              "id": "AI-22",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "EV-07",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "SF-03",
+              "met": true,
+              "project": false
+            }
+          ],
+          "requiredMet": 1,
+          "missingProjects": [],
+          "missingCompetencies": [
+            "AI-22",
+            "EV-07"
+          ],
+          "preparation": [
+            {
+              "id": "EV-09",
+              "done": false
+            },
+            {
+              "id": "GV-10",
+              "done": false
+            },
+            {
+              "id": "PM-14",
+              "done": false
+            },
+            {
+              "id": "PM-12",
+              "done": false
+            }
+          ],
+          "demonstrated": [
+            {
+              "id": "AI-20",
+              "done": true
+            },
+            {
+              "id": "AI-21",
+              "done": false
+            },
+            {
+              "id": "AI-22",
+              "done": false
+            },
+            {
+              "id": "SF-02",
+              "done": false
+            },
+            {
+              "id": "SF-03",
+              "done": true
+            },
+            {
+              "id": "PM-14",
+              "done": false
+            },
+            {
+              "id": "EV-03",
+              "done": false
+            },
+            {
+              "id": "EV-04",
+              "done": false
+            },
+            {
+              "id": "EV-07",
+              "done": false
+            },
+            {
+              "id": "EV-09",
+              "done": false
+            },
+            {
+              "id": "GV-09",
+              "done": false
+            },
+            {
+              "id": "GV-10",
+              "done": false
+            },
+            {
+              "id": "PM-08",
+              "done": false
+            },
+            {
+              "id": "PM-12",
+              "done": false
+            },
+            {
+              "id": "EV-14",
+              "done": false
+            },
+            {
+              "id": "EV-02",
+              "done": false
+            },
+            {
+              "id": "AI-31",
+              "done": true
+            }
+          ],
+          "deliverablesDone": 8,
+          "deliverablesTotal": 8,
+          "openDeliverables": [],
+          "hours": 90,
+          "hasEvidence": true,
+          "criteria": [
+            "Zero cross-role and cross-tenant leaks across the access-control test set",
+            "Every answer cites a source or abstains",
+            "At least one measured improvement after error analysis, with before and after numbers and intervals",
+            "Cost and p95 latency per answer reported, and cost per successful answer (total cost divided by accepted answers) reported beside cost per call",
+            "The assistant runs at a shareable URL with no secrets in the repo (secret scanning and push protection on)"
+          ]
+        },
+        "P3": {
+          "id": "P3",
+          "seq": 3,
+          "phase": 4,
+          "state": "active",
+          "column": "active",
+          "status": "in-progress",
+          "isNext": true,
+          "nextReady": true,
+          "required": [
+            {
+              "id": "AI-24",
+              "met": true,
+              "project": false
+            },
+            {
+              "id": "AI-26",
+              "met": true,
+              "project": false
+            },
+            {
+              "id": "SF-07",
+              "met": true,
+              "project": false
+            }
+          ],
+          "requiredMet": 3,
+          "missingProjects": [],
+          "missingCompetencies": [],
+          "preparation": [
+            {
+              "id": "EV-10",
+              "done": false
+            },
+            {
+              "id": "GV-15",
+              "done": false
+            },
+            {
+              "id": "PM-09",
+              "done": false
+            },
+            {
+              "id": "PM-12",
+              "done": false
+            },
+            {
+              "id": "PM-13",
+              "done": false
+            },
+            {
+              "id": "PM-14",
+              "done": false
+            },
+            {
+              "id": "GV-12",
+              "done": false
+            }
+          ],
+          "demonstrated": [
+            {
+              "id": "AI-24",
+              "done": true
+            },
+            {
+              "id": "AI-26",
+              "done": true
+            },
+            {
+              "id": "SF-05",
+              "done": true
+            },
+            {
+              "id": "SF-07",
+              "done": true
+            },
+            {
+              "id": "EV-10",
+              "done": false
+            },
+            {
+              "id": "EV-11",
+              "done": false
+            },
+            {
+              "id": "GV-15",
+              "done": false
+            },
+            {
+              "id": "PM-07",
+              "done": false
+            },
+            {
+              "id": "PM-09",
+              "done": false
+            },
+            {
+              "id": "PM-12",
+              "done": false
+            },
+            {
+              "id": "PM-13",
+              "done": false
+            },
+            {
+              "id": "PM-14",
+              "done": false
+            },
+            {
+              "id": "GV-12",
+              "done": false
+            },
+            {
+              "id": "SF-01",
+              "done": false
+            },
+            {
+              "id": "EV-17",
+              "done": false
+            }
+          ],
+          "deliverablesDone": 3,
+          "deliverablesTotal": 11,
+          "openDeliverables": [
+            "Traces for at least 30 evaluated runs",
+            "Evaluation report: task success, tool-call accuracy, approval compliance, recovery, cost per successful follow-up",
+            "Adversarial test results (prompt injection through customer messages, tool misuse)",
+            "Agent outcome metrics (PM-12): a metric tree from a north star to accepted drafts, tickets resolved, time to first response and intervention rate, with guardrails such as opt-outs, reopened tickets and complaints",
+            "Offline-to-online test design (PM-13): how a pilot would show the offline gain carries over, with unit of randomisation, minimum detectable effect, sample size, guardrails and a decision rule written in advance",
+            "Unit economics (PM-14): cost per successful follow-up including human approval time, and a price or chargeback proposal with a margin floor",
+            "Disclosure to customers (GV-12): when and how a message says it was drafted with AI, and a short system card for the agent",
+            "A short note on which steps a fixed workflow would have handled more safely"
+          ],
+          "hours": 90,
+          "hasEvidence": false,
+          "criteria": [
+            "No message is sent and no record changes without approval in any test run",
+            "Opted-out customers are never contacted in any run",
+            "Task success and cost per successful follow-up reported with confidence intervals",
+            "The authority policy is enforced in code, not only written down",
+            "The metric tree, test design and unit economics use numbers from your own runs, each traceable to run IDs or marked as an assumption",
+            "The test design states its decision rule before any online data, and the disclosure text appears in every outbound draft in the test runs"
+          ]
+        },
+        "P4": {
+          "id": "P4",
+          "seq": 4,
+          "phase": 4,
+          "state": "locked",
+          "column": "locked",
+          "status": "not-started",
+          "isNext": false,
+          "nextReady": null,
+          "required": [
+            {
+              "id": "EV-08",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "EV-13",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "EV-02",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "P2",
+              "met": false,
+              "project": true
+            }
+          ],
+          "requiredMet": 0,
+          "missingProjects": [
+            "P2"
+          ],
+          "missingCompetencies": [
+            "EV-08",
+            "EV-13",
+            "EV-02"
+          ],
+          "preparation": [
+            {
+              "id": "P3",
+              "done": false
+            },
+            {
+              "id": "EV-14",
+              "done": false
+            }
+          ],
+          "demonstrated": [
+            {
+              "id": "EV-01",
+              "done": false
+            },
+            {
+              "id": "EV-02",
+              "done": false
+            },
+            {
+              "id": "EV-03",
+              "done": false
+            },
+            {
+              "id": "EV-04",
+              "done": false
+            },
+            {
+              "id": "EV-05",
+              "done": false
+            },
+            {
+              "id": "EV-07",
+              "done": false
+            },
+            {
+              "id": "EV-08",
+              "done": false
+            },
+            {
+              "id": "EV-13",
+              "done": false
+            },
+            {
+              "id": "EV-14",
+              "done": false
+            },
+            {
+              "id": "SF-01",
+              "done": false
+            },
+            {
+              "id": "PM-18",
+              "done": false
+            }
+          ],
+          "deliverablesDone": 0,
+          "deliverablesTotal": 7,
+          "openDeliverables": [
+            "A Promptfoo (or Inspect) config run against P2 and its results, including a comparison of two prompt or model versions with intervals",
+            "Annotation guidelines and a labelled set with inter-annotator agreement",
+            "Judge calibration report: agreement with human labels",
+            "Failure taxonomy built from traces",
+            "Release recommendation for P2: go or no-go, thresholds, residual risks, monitoring plan",
+            "Model-deprecation regression: treat the P2 model as if it had a retirement notice, rerun the P2 suite (and the P3 suite if P3 is done) on a replacement (including any request settings the new API version rejects), and classify each changed result as a model regression, a prompt problem or a product bug",
+            "A two-page release decision memo for the switch (first draft, finalised in P5 under EV-16) (go, go with conditions, or no-go) with the evidence, thresholds, residual risks with owners and the rollback trigger"
+          ],
+          "hours": 50,
+          "hasEvidence": false,
+          "criteria": [
+            "A new model or prompt version is evaluated end to end by rerunning the config with one command",
+            "Judge agreement with human labels reported (for example Cohen's kappa) and acted on",
+            "The comparison says whether a difference is real, with intervals",
+            "The release recommendation would survive an executive's questions",
+            "The deprecation regression runs from the same config, and the memo cites its results"
+          ]
+        },
+        "P5": {
+          "id": "P5",
+          "seq": 5,
+          "phase": 6,
+          "state": "locked",
+          "column": "locked",
+          "status": "not-started",
+          "isNext": false,
+          "nextReady": null,
+          "required": [
+            {
+              "id": "PM-07",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "PM-08",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "PM-14",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "EV-16",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "GV-06",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "GV-08",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "AI-27",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "P2",
+              "met": false,
+              "project": true
+            },
+            {
+              "id": "P3",
+              "met": false,
+              "project": true
+            },
+            {
+              "id": "P4",
+              "met": false,
+              "project": true
+            },
+            {
+              "id": "PM-04",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "PM-16",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "PM-17",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "PM-19",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "PM-20",
+              "met": false,
+              "project": false
+            }
+          ],
+          "requiredMet": 0,
+          "missingProjects": [
+            "P2",
+            "P3",
+            "P4"
+          ],
+          "missingCompetencies": [
+            "PM-07",
+            "PM-08",
+            "PM-14",
+            "EV-16",
+            "GV-06",
+            "GV-08",
+            "AI-27",
+            "PM-04",
+            "PM-16",
+            "PM-17",
+            "PM-19",
+            "PM-20"
+          ],
+          "preparation": [
+            {
+              "id": "PM-11",
+              "done": false
+            }
+          ],
+          "demonstrated": [
+            {
+              "id": "PM-02",
+              "done": false
+            },
+            {
+              "id": "PM-05",
+              "done": false
+            },
+            {
+              "id": "PM-06",
+              "done": false
+            },
+            {
+              "id": "PM-07",
+              "done": false
+            },
+            {
+              "id": "PM-08",
+              "done": false
+            },
+            {
+              "id": "PM-14",
+              "done": false
+            },
+            {
+              "id": "PM-16",
+              "done": false
+            },
+            {
+              "id": "PM-17",
+              "done": false
+            },
+            {
+              "id": "PM-18",
+              "done": false
+            },
+            {
+              "id": "AI-18",
+              "done": false
+            },
+            {
+              "id": "AI-27",
+              "done": false
+            },
+            {
+              "id": "EV-03",
+              "done": false
+            },
+            {
+              "id": "EV-16",
+              "done": false
+            },
+            {
+              "id": "GV-05",
+              "done": false
+            },
+            {
+              "id": "GV-06",
+              "done": false
+            },
+            {
+              "id": "GV-08",
+              "done": false
+            },
+            {
+              "id": "GV-13",
+              "done": false
+            },
+            {
+              "id": "PM-04",
+              "done": false
+            },
+            {
+              "id": "PM-11",
+              "done": false
+            },
+            {
+              "id": "PM-19",
+              "done": false
+            },
+            {
+              "id": "PM-20",
+              "done": false
+            },
+            {
+              "id": "SF-04",
+              "done": false
+            }
+          ],
+          "deliverablesDone": 0,
+          "deliverablesTotal": 13,
+          "openDeliverables": [
+            "Evidence pack: the P2, P3 and P4 results the proposal relies on, each cited to its report",
+            "Customer problem and discovery evidence (at least five interviews or a documented substitute)",
+            "Strategy, target users, opportunity size, and the build, buy or partner decision",
+            "PRD with AI-specific requirements and human oversight (reuse the P3 approval UX)",
+            "Provider comparison (PM-20): three options on quality from your own evaluation set, cost per 1,000 tasks, latency, terms and exit effort, with a failover design",
+            "Architecture, data architecture and the lifecycle map with versioned components and gates",
+            "Evaluation strategy and release criteria",
+            "Risk register and impact assessment",
+            "Cost model, failure economics, ROI and pricing",
+            "Pilot charter (PM-11): success criteria, pilot group, budget ceiling, monitoring, go or no-go date and rollback",
+            "Adoption plan (PM-19): change plan, training needs and measures at three levels with baselines",
+            "Success metrics, monitoring and model lifecycle plan",
+            "Executive deck"
+          ],
+          "hours": 70,
+          "hasEvidence": false,
+          "criteria": [
+            "Every number comes from your P2 to P4 runs or is marked as an assumption",
+            "The cost model includes human review and error costs, and uses measured cost per successful task",
+            "The risk register names owners, controls and residual risk",
+            "The pilot charter states its go or no-go criteria before the pilot starts",
+            "A reviewer from product, engineering or governance can act on their section without asking you"
+          ]
+        }
+      }
+    },
+    "schema2-full": {
+      "sanitized": {
+        "schema": 2,
+        "curriculum": "1.3.0",
+        "comps": {
+          "SF-02": {
+            "status": "in-progress",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "SF-03": {
+            "status": "resources-done",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "SF-05": {
+            "status": "demonstrated",
+            "criteria": {
+              "p1kpr2": true,
+              "u62pxk": true,
+              "5c74hn": true,
+              "1i29ktv": true,
+              "183bdrf": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/sf-05",
+            "notes": "Notes for SF-05: what I learnt and what to revisit.",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "SF-07": {
+            "status": "validated",
+            "criteria": {
+              "212wx": true,
+              "zoct9c": true,
+              "19kta87": true,
+              "1vwl7qp": true,
+              "1oyygci": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/sf-07",
+            "notes": "",
+            "validatedBy": "A. Reviewer",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "PM-02": {
+            "status": "in-progress",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "PM-04": {
+            "status": "resources-done",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "Notes for PM-04: what I learnt and what to revisit.",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "PM-06": {
+            "status": "demonstrated",
+            "criteria": {
+              "12lmyjx": true,
+              "6h0er8": true,
+              "jr47qs": true,
+              "5k5iyk": true,
+              "1tzqcl2": true,
+              "13c54s3": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/pm-06",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "PM-07": {
+            "status": "validated",
+            "criteria": {
+              "7222yu": true,
+              "diz16e": true,
+              "jv9vuu": true,
+              "7zuxvx": true,
+              "uivoyp": true,
+              "1o0rwgt": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/pm-07",
+            "notes": "",
+            "validatedBy": "A. Reviewer",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "PM-09": {
+            "status": "in-progress",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "PM-10": {
+            "status": "resources-done",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "PM-12": {
+            "status": "demonstrated",
+            "criteria": {
+              "4875fb": true,
+              "7n06dy": true,
+              "18v1a56": true,
+              "1ib8zwl": true,
+              "1j9dc5z": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/pm-12",
+            "notes": "Notes for PM-12: what I learnt and what to revisit.",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "PM-13": {
+            "status": "validated",
+            "criteria": {
+              "g69ev3": true,
+              "1npxgi5": true,
+              "1tfr4k8": true,
+              "nqhbtv": true,
+              "1n4c0r0": true,
+              "qbvkv4": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/pm-13",
+            "notes": "",
+            "validatedBy": "A. Reviewer",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "PM-16": {
+            "status": "in-progress",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "PM-17": {
+            "status": "resources-done",
+            "criteria": {
+              "1jce9zk": true
+            },
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "Notes for PM-17: what I learnt and what to revisit.",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "PM-19": {
+            "status": "demonstrated",
+            "criteria": {
+              "1d6na83": true,
+              "zb8efj": true,
+              "lkbbwo": true,
+              "1e4f4ty": true,
+              "dcs2mk": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/pm-19",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "PM-20": {
+            "status": "validated",
+            "criteria": {
+              "1y4zmp9": true,
+              "1r2lg4b": true,
+              "1ak6cqj": true,
+              "gqo1oj": true,
+              "1bus5n4": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/pm-20",
+            "notes": "",
+            "validatedBy": "A. Reviewer",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-01": {
+            "status": "in-progress",
+            "criteria": {
+              "1ob3nnn": true
+            },
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-02": {
+            "status": "resources-done",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-04": {
+            "status": "demonstrated",
+            "criteria": {
+              "232ozj": true,
+              "r50wyk": true,
+              "11skd4k": true,
+              "1d1h3yk": true,
+              "14xgx76": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/ai-04",
+            "notes": "Notes for AI-04: what I learnt and what to revisit.",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-06": {
+            "status": "validated",
+            "criteria": {
+              "18fpiit": true,
+              "3rjpcp": true,
+              "1c7olu7": true,
+              "163v0vz": true,
+              "1qheki2": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/ai-06",
+            "notes": "",
+            "validatedBy": "A. Reviewer",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-08": {
+            "status": "in-progress",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-09": {
+            "status": "resources-done",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "Notes for AI-09: what I learnt and what to revisit.",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-11": {
+            "status": "demonstrated",
+            "criteria": {
+              "9ri4sn": true,
+              "b60wt6": true,
+              "1p8rrqn": true,
+              "5qke1b": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/ai-11",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-12": {
+            "status": "validated",
+            "criteria": {
+              "1dpcb03": true,
+              "ti41vb": true,
+              "1or02l2": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/ai-12",
+            "notes": "",
+            "validatedBy": "A. Reviewer",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-14": {
+            "status": "in-progress",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-16": {
+            "status": "resources-done",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-18": {
+            "status": "demonstrated",
+            "criteria": {
+              "lont0q": true,
+              "1jra9vq": true,
+              "uaqsb": true,
+              "1khj5v1": true,
+              "618t94": true,
+              "1t1okt8": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/ai-18",
+            "notes": "Notes for AI-18: what I learnt and what to revisit.",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-19": {
+            "status": "validated",
+            "criteria": {
+              "5ecia3": true,
+              "sokhu1": true,
+              "1l05dis": true,
+              "f787fr": true,
+              "1g8nk3m": true,
+              "14wyjcb": true,
+              "1eqnckz": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/ai-19",
+            "notes": "",
+            "validatedBy": "A. Reviewer",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-21": {
+            "status": "in-progress",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-22": {
+            "status": "resources-done",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "Notes for AI-22: what I learnt and what to revisit.",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-24": {
+            "status": "demonstrated",
+            "criteria": {
+              "1iastd1": true,
+              "1fyku9o": true,
+              "1dz4k1a": true,
+              "cld1kh": true,
+              "7pux3i": true,
+              "gqukib": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/ai-24",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-25": {
+            "status": "validated",
+            "criteria": {
+              "1khvj8h": true,
+              "2qxdju": true,
+              "1bixmvl": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/ai-25",
+            "notes": "",
+            "validatedBy": "A. Reviewer",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-27": {
+            "status": "in-progress",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-28": {
+            "status": "resources-done",
+            "criteria": {
+              "7cq76a": true
+            },
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-30": {
+            "status": "demonstrated",
+            "criteria": {
+              "k3xp2b": true,
+              "1ysetuw": true,
+              "1h3nq13": true,
+              "k0i8bv": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/ai-30",
+            "notes": "Notes for AI-30: what I learnt and what to revisit.",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "AI-31": {
+            "status": "validated",
+            "criteria": {
+              "o5hovb": true,
+              "1f3p59y": true,
+              "xmkhtw": true,
+              "rz50jt": true,
+              "1k8ij0m": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/ai-31",
+            "notes": "",
+            "validatedBy": "A. Reviewer",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "EV-02": {
+            "status": "in-progress",
+            "criteria": {
+              "1npohk7": true
+            },
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "EV-03": {
+            "status": "resources-done",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "Notes for EV-03: what I learnt and what to revisit.\n\nFrom EV-06 (merged into EV-03):\nQuality dimensions notes from before the merge.\nhttps://example.com/ev06",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "EV-05": {
+            "status": "demonstrated",
+            "criteria": {
+              "1dr2qgl": true,
+              "3fqjm8": true,
+              "4t5ecn": true,
+              "1os7ykn": true,
+              "1fe9dvz": true,
+              "1ah0zqz": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/ev-05",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "EV-07": {
+            "status": "validated",
+            "criteria": {
+              "1atemhw": true,
+              "176fi7z": true,
+              "akaawg": true,
+              "1vxwqts": true,
+              "1xawpu6": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/ev-07",
+            "notes": "",
+            "validatedBy": "A. Reviewer",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "EV-09": {
+            "status": "in-progress",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "EV-10": {
+            "status": "resources-done",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "EV-12": {
+            "status": "demonstrated",
+            "criteria": {
+              "adskom": true,
+              "11as80i": true,
+              "1wftl1w": true,
+              "1dpu9st": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/ev-12",
+            "notes": "Notes for EV-12: what I learnt and what to revisit.",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "EV-13": {
+            "status": "validated",
+            "criteria": {
+              "1rd34q0": true,
+              "11haeax": true,
+              "16s1623": true,
+              "6sqdes": true,
+              "12weq5o": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/ev-13",
+            "notes": "",
+            "validatedBy": "A. Reviewer",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "EV-15": {
+            "status": "in-progress",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "EV-16": {
+            "status": "resources-done",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "Notes for EV-16: what I learnt and what to revisit.",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "GV-01": {
+            "status": "demonstrated",
+            "criteria": {
+              "6qaoqj": true,
+              "1sleasm": true,
+              "mi4b3c": true,
+              "m6w3qb": true,
+              "ymjwky": true,
+              "5kxs6q": true,
+              "1cxd6m9": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/gv-01",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "GV-02": {
+            "status": "validated",
+            "criteria": {
+              "1xl6eu7": true,
+              "bwsga9": true,
+              "1dm2j1x": true,
+              "ft7pf2": true,
+              "glnaxc": true,
+              "1p7yavn": true,
+              "1id8cz2": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/gv-02",
+            "notes": "",
+            "validatedBy": "A. Reviewer",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "GV-05": {
+            "status": "in-progress",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "GV-06": {
+            "status": "resources-done",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "GV-08": {
+            "status": "demonstrated",
+            "criteria": {
+              "pygjz0": true,
+              "wy832w": true,
+              "9icl52": true,
+              "isvx36": true,
+              "1g4ndld": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/gv-08",
+            "notes": "Notes for GV-08: what I learnt and what to revisit.",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "GV-09": {
+            "status": "validated",
+            "criteria": {
+              "1468ws9": true,
+              "1sac387": true,
+              "1lwu4sx": true,
+              "w4aro6": true,
+              "n1lqkq": true,
+              "hwqo7i": true,
+              "9yhd8l": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/gv-09",
+            "notes": "",
+            "validatedBy": "A. Reviewer",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "GV-11": {
+            "status": "in-progress",
+            "criteria": {},
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "GV-12": {
+            "status": "resources-done",
+            "criteria": {
+              "10yhtfv": true
+            },
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "Notes for GV-12: what I learnt and what to revisit.",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "GV-14": {
+            "status": "demonstrated",
+            "criteria": {
+              "1idmonz": true,
+              "1ajks1y": true,
+              "1fdhe17": true,
+              "ebqq12": true,
+              "1g2yk8c": true,
+              "qvbnfn": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/gv-14",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "GV-15": {
+            "status": "validated",
+            "criteria": {
+              "1tb2rhm": true,
+              "111bxlw": true,
+              "1popgle": true,
+              "dc954i": true,
+              "1uitrs9": true,
+              "avmq4a": true,
+              "18e4wot": true
+            },
+            "exercise": true,
+            "learned": true,
+            "evidence": "https://example.com/evidence/gv-15",
+            "notes": "",
+            "validatedBy": "A. Reviewer",
+            "updated": "2026-11-20T09:00:00.000Z"
+          },
+          "SF-08": {
+            "status": "in-progress",
+            "criteria": {
+              "10b7s7a": true
+            },
+            "exercise": false,
+            "learned": true,
+            "evidence": "",
+            "notes": "",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          }
+        },
+        "resources": {
+          "3b1b-calculus": true,
+          "3b1b-probability-lessons": true,
+          "ai-incident-database": true,
+          "ant-choose-model": true,
+          "ant-tools-for-agents": true,
+          "anthropic-academy-claude-api": true,
+          "anthropic-academy-mcp-intro": true,
+          "anthropic-demystifying-agent-evals": true,
+          "anthropic-prompt-caching": true,
+          "anthropic-system-cards": true,
+          "artificial-analysis": true,
+          "aws-caching": true,
+          "azure-mt-tenant-lifecycle": true,
+          "book-mom-test": true,
+          "claude-code-best-practices": true,
+          "confluent-batch-stream": true,
+          "cs50-sql": true,
+          "csa-ai-controls-matrix": true,
+          "dlai-ai-for-everyone": true,
+          "dlai-deep-learning-specialization": true,
+          "dlai-generative-ai-with-llms": true,
+          "dlai-mcp-anthropic": true,
+          "dlai-pydantic-for-llm-workflows": true,
+          "dlai-transformers-in-practice": true,
+          "edpb-opinion-28-2024": true,
+          "eu-ai-act": true,
+          "eugeneyan-llm-evaluators": true,
+          "fairlearn-docs": true,
+          "ftc-can-spam-guide": true,
+          "gh-ratelimits": true
+        },
+        "topics": {
+          "SF-01/types-of-data-and-studies": true,
+          "SF-01/types-of-data-and-studies/sampling-principles/random-sampling": true,
+          "SF-01/types-of-data-and-studies/observational-studies": true,
+          "SF-01/types-of-data-and-studies/observational-studies/confounding-variables": "learning",
+          "SF-01/types-of-data-and-studies/experiments": true,
+          "SF-01/types-of-data-and-studies/experiments/randomisation": "skip",
+          "SF-01/describing-data": true,
+          "SF-01/describing-data/measures-of-centre/median": true,
+          "SF-01/describing-data/measures-of-spread/variance-and-standard-deviation": true,
+          "SF-01/describing-data/shape-of-a-distribution/skew": true,
+          "SF-01/describing-data/shape-of-a-distribution/outliers": "skip",
+          "SF-01/describing-data/charts-for-data/histogram": true,
+          "SF-01/probability": true,
+          "SF-01/probability/probability-rules": "learning",
+          "SF-01/probability/conditional-probability/independence": true,
+          "SF-01/probability/base-rates": true,
+          "SF-01/probability/expected-value/expected-value-of-a-decision": true,
+          "SF-01/sampling-and-estimation/sampling-distribution": true,
+          "SF-01/sampling-and-estimation/bootstrap-and-simulation": true,
+          "SF-01/confidence-intervals/interval-for-a-proportion": "skip",
+          "SF-01/confidence-intervals/interval-for-a-mean": true,
+          "SF-01/confidence-intervals/interpreting-an-interval": true,
+          "SF-01/hypothesis-tests": "learning",
+          "SF-01/hypothesis-tests/p-values": true,
+          "SF-01/hypothesis-tests/choosing-a-test": true,
+          "SF-01/hypothesis-tests/choosing-a-test/z-test-for-proportions": "skip",
+          "SF-01/hypothesis-tests/choosing-a-test/t-test": true,
+          "SF-01/practical-significance": true,
+          "SF-01/practical-significance/statistical-vs-practical-significance": true,
+          "SF-01/study-design-flaws/confounding": true,
+          "SF-01/study-design-flaws/too-small-a-sample": true,
+          "SF-02/data-types-and-formats": "learning",
+          "SF-02/data-types-and-formats/structured-vs-unstructured/semi-structured-data": true,
+          "SF-02/data-types-and-formats/operational-vs-analytical/transactional-databases": true,
+          "SF-02/data-types-and-formats/common-formats": "skip",
+          "SF-02/data-types-and-formats/common-formats/csv": true,
+          "SF-02/data-quality-dimensions": true,
+          "SF-02/data-quality-dimensions/consistency": true,
+          "SF-02/data-quality-dimensions/uniqueness": true,
+          "SF-02/fitness-for-an-ai-use": "skip",
+          "SF-02/fitness-for-an-ai-use/freshness": true,
+          "SF-02/fitness-for-an-ai-use/label-quality": "learning",
+          "SF-02/provenance-and-lineage": true,
+          "SF-02/provenance-and-lineage/lineage-records": true,
+          "SF-02/ownership-and-stewardship/data-steward": true,
+          "SF-02/gdpr-article-5-principles": true,
+          "SF-02/gdpr-article-5-principles/data-minimisation": true,
+          "SF-02/gdpr-article-5-principles/integrity-and-confidentiality": true,
+          "SF-02/access-and-classification": "skip",
+          "SF-02/access-and-classification/data-classification-levels": true,
+          "SF-02/access-and-classification/access-rules-per-role": "learning",
+          "SF-02/access-and-classification/personal-and-special-category-data/gdpr-article-9": true,
+          "SF-02/retention-and-deletion/deletion-and-wipeout": true,
+          "SF-02/tenant-isolation/tenancy-models": true,
+          "SF-02/tenant-isolation/tenancy-models/silo": "skip",
+          "SF-02/tenant-isolation/tenancy-models/bridge": true,
+          "SF-02/tenant-isolation/leak-paths/shared-caches": true,
+          "SF-02/data-documentation/datasheets-for-datasets": true,
+          "SF-03/cia-triad/confidentiality": true,
+          "SF-03/cia-triad/integrity": "learning",
+          "SF-03/authentication": true,
+          "SF-03/authentication/passkeys": true,
+          "SF-03/authentication/single-sign-on/openid-connect": true,
+          "SF-03/authorisation": "skip",
+          "SF-03/authorisation/authentication-vs-authorisation": true,
+          "SF-03/authorisation/broken-access-control": true,
+          "SF-03/access-control-models/abac": true,
+          "SF-03/least-privilege": true,
+          "SF-03/least-privilege/service-accounts-and-scopes": "learning",
+          "SF-03/secrets-management": true,
+          "SF-03/secrets-management/rotation-and-revocation": true,
+          "SF-03/encryption/encryption-in-transit": true,
+          "SF-03/threat-modelling": true,
+          "SF-03/threat-modelling/data-flow-diagrams/trust-boundaries": true,
+          "SF-03/threat-modelling/stride": true,
+          "SF-03/threat-modelling/stride/repudiation": true,
+          "SF-03/threat-modelling/stride/information-disclosure": "learning",
+          "SF-03/threat-modelling/stride/denial-of-service": "skip",
+          "SF-03/threat-modelling/stride/elevation-of-privilege": true,
+          "SF-03/threat-modelling/threat-responses/eliminate": true,
+          "SF-03/threat-modelling/cloud-and-multi-tenant-threats": true,
+          "SF-03/attack-surface/injection-attacks": true,
+          "SF-03/attack-surface/software-vulnerabilities": "skip",
+          "SF-03/attack-surface/zero-trust": true,
+          "SF-03/owasp-top-10/a05-injection": true,
+          "SF-03/ai-security-maps/saif-risk-map": true,
+          "SF-03/ai-security-maps/owasp-llm-top-10": "learning",
+          "SF-04/lifecycle-stages": true
+        },
+        "projects": {
+          "P1": {
+            "status": "validated",
+            "deliverables": {
+              "1a3mbde": true,
+              "obw1iz": true,
+              "145ni2s": true,
+              "1awpw1s": true,
+              "11dvu13": true,
+              "pfyq2m": true
+            },
+            "link": "https://example.com/p1",
+            "validatedBy": "A. Reviewer"
+          },
+          "P2": {
+            "status": "in-progress",
+            "deliverables": {
+              "y0j9a4": true,
+              "1yrkhsl": true
+            },
+            "link": "",
+            "validatedBy": ""
+          },
+          "P3": {
+            "status": "delivered",
+            "deliverables": {
+              "1ws7a1o": true,
+              "1rhx7xo": true,
+              "19fc8n6": true,
+              "qbaew2": true,
+              "mj57cl": true,
+              "1se40qu": true,
+              "u9g66w": true,
+              "8l6m2a": true,
+              "j0e8tm": true,
+              "f1yyvd": true,
+              "1wlaf0t": true
+            },
+            "link": "https://example.com/p3",
+            "validatedBy": ""
+          },
+          "P4": {
+            "status": "not-started",
+            "deliverables": {},
+            "link": "",
+            "validatedBy": ""
+          }
+        },
+        "focus": [
+          "AI-20",
+          "EV-07",
+          "PM-12"
+        ],
+        "sessions": [
+          {
+            "id": "sess-0001",
+            "date": "2026-11-02",
+            "minutes": 90,
+            "note": "Evaluation graders",
+            "ref": "EV-07"
+          },
+          {
+            "id": "sess-0002",
+            "date": "2026-11-03",
+            "minutes": 45,
+            "note": "",
+            "ref": "AI-20"
+          },
+          {
+            "id": "sess-0003",
+            "date": "2026-11-09",
+            "minutes": 120,
+            "note": "Project work",
+            "ref": "P1"
+          },
+          {
+            "id": "sess-0004",
+            "date": "2026-11-17",
+            "minutes": 60,
+            "note": "Metrics reading",
+            "ref": "PM-12"
+          },
+          {
+            "id": "sess-0005",
+            "date": "2026-12-01",
+            "minutes": 30,
+            "note": "Review",
+            "ref": "EV-14"
+          }
+        ],
+        "pillarBaseline": {
+          "SF": 1,
+          "PM": 2,
+          "AI": 1,
+          "EV": 0,
+          "GV": 1
+        },
+        "prefs": {
+          "dls": "full",
+          "layout": "grid",
+          "deps": false,
+          "topicMode": "inline",
+          "helpSeen": true,
+          "path": "AI",
+          "detail": {
+            "all": 1,
+            "AI": 3
+          },
+          "resView": "table",
+          "projView": "board",
+          "rungView": "list",
+          "zoomDock": true
+        },
+        "meta": {
+          "onboarded": true,
+          "weeklyHours": 18,
+          "lastExported": "2026-11-28T08:00:00.000Z"
+        },
+        "archived": {
+          "XX-99": {
+            "status": "demonstrated",
+            "criteria": {},
+            "exercise": true,
+            "learned": true,
+            "evidence": "",
+            "notes": "A competency removed from an earlier roadmap.",
+            "validatedBy": "",
+            "updated": "2026-11-20T09:00:00.000Z"
+          }
+        },
+        "ladder": {
+          "target": "group",
+          "show": {
+            "pm": {
+              "a1": true,
+              "b2": true
+            },
+            "senior": {
+              "c3": true
+            }
+          }
+        },
+        "updated": "2026-12-03T18:30:00.000Z"
+      },
+      "states": {
+        "P1": {
+          "state": "held",
+          "satisfied": false,
+          "isLocked": true,
+          "isHeld": true
+        },
+        "P2": {
+          "state": "locked",
+          "satisfied": false,
+          "isLocked": true,
+          "isHeld": false
+        },
+        "P3": {
+          "state": "held",
+          "satisfied": false,
+          "isLocked": true,
+          "isHeld": true
+        },
+        "P4": {
+          "state": "locked",
+          "satisfied": false,
+          "isLocked": true,
+          "isHeld": false
+        },
+        "P5": {
+          "state": "locked",
+          "satisfied": false,
+          "isLocked": true,
+          "isHeld": false
+        }
+      },
+      "views": {
+        "P1": {
+          "id": "P1",
+          "seq": 1,
+          "phase": 2,
+          "state": "held",
+          "column": "delivered",
+          "status": "validated",
+          "isNext": true,
+          "nextReady": false,
+          "required": [
+            {
+              "id": "AI-02",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "AI-03",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "AI-06",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "AI-31",
+              "met": false,
+              "project": false
+            }
+          ],
+          "requiredMet": 0,
+          "missingProjects": [],
+          "missingCompetencies": [
+            "AI-02",
+            "AI-03",
+            "AI-06",
+            "AI-31"
+          ],
+          "preparation": [
+            {
+              "id": "AI-07",
+              "done": false
+            },
+            {
+              "id": "AI-08",
+              "done": false
+            },
+            {
+              "id": "SF-07",
+              "done": false
+            }
+          ],
+          "demonstrated": [
+            {
+              "id": "AI-01",
+              "done": false
+            },
+            {
+              "id": "AI-02",
+              "done": false
+            },
+            {
+              "id": "AI-03",
+              "done": false
+            },
+            {
+              "id": "AI-04",
+              "done": false
+            },
+            {
+              "id": "AI-06",
+              "done": false
+            },
+            {
+              "id": "AI-07",
+              "done": false
+            },
+            {
+              "id": "AI-08",
+              "done": false
+            },
+            {
+              "id": "SF-07",
+              "done": false
+            },
+            {
+              "id": "PM-06",
+              "done": false
+            },
+            {
+              "id": "AI-31",
+              "done": false
+            }
+          ],
+          "deliverablesDone": 6,
+          "deliverablesTotal": 6,
+          "openDeliverables": [],
+          "hours": 25,
+          "hasEvidence": true,
+          "criteria": [
+            "A fresh clone runs from the README alone",
+            "Tests fail when you break the input validation or the retry logic on purpose",
+            "Handles a timeout, an unknown currency code and a date with no published rate without crashing",
+            "The problem statement names one success metric and the 50-invoice run reports it against the target",
+            "You can explain every function in a 20-minute walkthrough"
+          ]
+        },
+        "P2": {
+          "id": "P2",
+          "seq": 2,
+          "phase": 3,
+          "state": "locked",
+          "column": "locked",
+          "status": "in-progress",
+          "isNext": false,
+          "nextReady": null,
+          "required": [
+            {
+              "id": "AI-22",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "EV-07",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "SF-03",
+              "met": false,
+              "project": false
+            }
+          ],
+          "requiredMet": 0,
+          "missingProjects": [],
+          "missingCompetencies": [
+            "AI-22",
+            "EV-07",
+            "SF-03"
+          ],
+          "preparation": [
+            {
+              "id": "EV-09",
+              "done": false
+            },
+            {
+              "id": "GV-10",
+              "done": false
+            },
+            {
+              "id": "PM-14",
+              "done": false
+            },
+            {
+              "id": "PM-12",
+              "done": false
+            }
+          ],
+          "demonstrated": [
+            {
+              "id": "AI-20",
+              "done": false
+            },
+            {
+              "id": "AI-21",
+              "done": false
+            },
+            {
+              "id": "AI-22",
+              "done": false
+            },
+            {
+              "id": "SF-02",
+              "done": false
+            },
+            {
+              "id": "SF-03",
+              "done": false
+            },
+            {
+              "id": "PM-14",
+              "done": false
+            },
+            {
+              "id": "EV-03",
+              "done": false
+            },
+            {
+              "id": "EV-04",
+              "done": false
+            },
+            {
+              "id": "EV-07",
+              "done": false
+            },
+            {
+              "id": "EV-09",
+              "done": false
+            },
+            {
+              "id": "GV-09",
+              "done": false
+            },
+            {
+              "id": "GV-10",
+              "done": false
+            },
+            {
+              "id": "PM-08",
+              "done": false
+            },
+            {
+              "id": "PM-12",
+              "done": false
+            },
+            {
+              "id": "EV-14",
+              "done": false
+            },
+            {
+              "id": "EV-02",
+              "done": false
+            },
+            {
+              "id": "AI-31",
+              "done": false
+            }
+          ],
+          "deliverablesDone": 2,
+          "deliverablesTotal": 8,
+          "openDeliverables": [
+            "Evaluation report: retrieval precision and recall, faithfulness, citation accuracy, leakage tests across roles and tenants, with intervals on the headline numbers",
+            "Failure analysis from error analysis of real outputs, with a categorised list of errors and what you changed",
+            "One-page product brief: users, requirements, abstention and fallback behaviour",
+            "Metric definitions (PM-12): answer acceptance, deflection versus confirmed resolution, escalation rate, and cost per successful answer, each with how it is measured",
+            "A deployed prototype: a simple chat UI on a managed host, access restricted, secrets in the host settings and a provider spend cap (a one-click managed host is enough; production deployment is AI-28, phase 5)",
+            "Short threat model (prompt injection through documents, data leakage between tenants)"
+          ],
+          "hours": 90,
+          "hasEvidence": false,
+          "criteria": [
+            "Zero cross-role and cross-tenant leaks across the access-control test set",
+            "Every answer cites a source or abstains",
+            "At least one measured improvement after error analysis, with before and after numbers and intervals",
+            "Cost and p95 latency per answer reported, and cost per successful answer (total cost divided by accepted answers) reported beside cost per call",
+            "The assistant runs at a shareable URL with no secrets in the repo (secret scanning and push protection on)"
+          ]
+        },
+        "P3": {
+          "id": "P3",
+          "seq": 3,
+          "phase": 4,
+          "state": "held",
+          "column": "delivered",
+          "status": "delivered",
+          "isNext": false,
+          "nextReady": null,
+          "required": [
+            {
+              "id": "AI-24",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "AI-26",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "SF-07",
+              "met": false,
+              "project": false
+            }
+          ],
+          "requiredMet": 0,
+          "missingProjects": [],
+          "missingCompetencies": [
+            "AI-24",
+            "AI-26",
+            "SF-07"
+          ],
+          "preparation": [
+            {
+              "id": "EV-10",
+              "done": false
+            },
+            {
+              "id": "GV-15",
+              "done": false
+            },
+            {
+              "id": "PM-09",
+              "done": false
+            },
+            {
+              "id": "PM-12",
+              "done": false
+            },
+            {
+              "id": "PM-13",
+              "done": false
+            },
+            {
+              "id": "PM-14",
+              "done": false
+            },
+            {
+              "id": "GV-12",
+              "done": false
+            }
+          ],
+          "demonstrated": [
+            {
+              "id": "AI-24",
+              "done": false
+            },
+            {
+              "id": "AI-26",
+              "done": false
+            },
+            {
+              "id": "SF-05",
+              "done": true
+            },
+            {
+              "id": "SF-07",
+              "done": false
+            },
+            {
+              "id": "EV-10",
+              "done": false
+            },
+            {
+              "id": "EV-11",
+              "done": false
+            },
+            {
+              "id": "GV-15",
+              "done": false
+            },
+            {
+              "id": "PM-07",
+              "done": false
+            },
+            {
+              "id": "PM-09",
+              "done": false
+            },
+            {
+              "id": "PM-12",
+              "done": false
+            },
+            {
+              "id": "PM-13",
+              "done": false
+            },
+            {
+              "id": "PM-14",
+              "done": false
+            },
+            {
+              "id": "GV-12",
+              "done": false
+            },
+            {
+              "id": "SF-01",
+              "done": false
+            },
+            {
+              "id": "EV-17",
+              "done": false
+            }
+          ],
+          "deliverablesDone": 11,
+          "deliverablesTotal": 11,
+          "openDeliverables": [],
+          "hours": 90,
+          "hasEvidence": true,
+          "criteria": [
+            "No message is sent and no record changes without approval in any test run",
+            "Opted-out customers are never contacted in any run",
+            "Task success and cost per successful follow-up reported with confidence intervals",
+            "The authority policy is enforced in code, not only written down",
+            "The metric tree, test design and unit economics use numbers from your own runs, each traceable to run IDs or marked as an assumption",
+            "The test design states its decision rule before any online data, and the disclosure text appears in every outbound draft in the test runs"
+          ]
+        },
+        "P4": {
+          "id": "P4",
+          "seq": 4,
+          "phase": 4,
+          "state": "locked",
+          "column": "locked",
+          "status": "not-started",
+          "isNext": false,
+          "nextReady": null,
+          "required": [
+            {
+              "id": "EV-08",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "EV-13",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "EV-02",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "P2",
+              "met": false,
+              "project": true
+            }
+          ],
+          "requiredMet": 0,
+          "missingProjects": [
+            "P2"
+          ],
+          "missingCompetencies": [
+            "EV-08",
+            "EV-13",
+            "EV-02"
+          ],
+          "preparation": [
+            {
+              "id": "P3",
+              "done": false
+            },
+            {
+              "id": "EV-14",
+              "done": false
+            }
+          ],
+          "demonstrated": [
+            {
+              "id": "EV-01",
+              "done": false
+            },
+            {
+              "id": "EV-02",
+              "done": false
+            },
+            {
+              "id": "EV-03",
+              "done": false
+            },
+            {
+              "id": "EV-04",
+              "done": false
+            },
+            {
+              "id": "EV-05",
+              "done": false
+            },
+            {
+              "id": "EV-07",
+              "done": false
+            },
+            {
+              "id": "EV-08",
+              "done": false
+            },
+            {
+              "id": "EV-13",
+              "done": false
+            },
+            {
+              "id": "EV-14",
+              "done": false
+            },
+            {
+              "id": "SF-01",
+              "done": false
+            },
+            {
+              "id": "PM-18",
+              "done": false
+            }
+          ],
+          "deliverablesDone": 0,
+          "deliverablesTotal": 7,
+          "openDeliverables": [
+            "A Promptfoo (or Inspect) config run against P2 and its results, including a comparison of two prompt or model versions with intervals",
+            "Annotation guidelines and a labelled set with inter-annotator agreement",
+            "Judge calibration report: agreement with human labels",
+            "Failure taxonomy built from traces",
+            "Release recommendation for P2: go or no-go, thresholds, residual risks, monitoring plan",
+            "Model-deprecation regression: treat the P2 model as if it had a retirement notice, rerun the P2 suite (and the P3 suite if P3 is done) on a replacement (including any request settings the new API version rejects), and classify each changed result as a model regression, a prompt problem or a product bug",
+            "A two-page release decision memo for the switch (first draft, finalised in P5 under EV-16) (go, go with conditions, or no-go) with the evidence, thresholds, residual risks with owners and the rollback trigger"
+          ],
+          "hours": 50,
+          "hasEvidence": false,
+          "criteria": [
+            "A new model or prompt version is evaluated end to end by rerunning the config with one command",
+            "Judge agreement with human labels reported (for example Cohen's kappa) and acted on",
+            "The comparison says whether a difference is real, with intervals",
+            "The release recommendation would survive an executive's questions",
+            "The deprecation regression runs from the same config, and the memo cites its results"
+          ]
+        },
+        "P5": {
+          "id": "P5",
+          "seq": 5,
+          "phase": 6,
+          "state": "locked",
+          "column": "locked",
+          "status": "not-started",
+          "isNext": false,
+          "nextReady": null,
+          "required": [
+            {
+              "id": "PM-07",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "PM-08",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "PM-14",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "EV-16",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "GV-06",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "GV-08",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "AI-27",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "P2",
+              "met": false,
+              "project": true
+            },
+            {
+              "id": "P3",
+              "met": false,
+              "project": true
+            },
+            {
+              "id": "P4",
+              "met": false,
+              "project": true
+            },
+            {
+              "id": "PM-04",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "PM-16",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "PM-17",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "PM-19",
+              "met": false,
+              "project": false
+            },
+            {
+              "id": "PM-20",
+              "met": false,
+              "project": false
+            }
+          ],
+          "requiredMet": 0,
+          "missingProjects": [
+            "P2",
+            "P3",
+            "P4"
+          ],
+          "missingCompetencies": [
+            "PM-07",
+            "PM-08",
+            "PM-14",
+            "EV-16",
+            "GV-06",
+            "GV-08",
+            "AI-27",
+            "PM-04",
+            "PM-16",
+            "PM-17",
+            "PM-19",
+            "PM-20"
+          ],
+          "preparation": [
+            {
+              "id": "PM-11",
+              "done": false
+            }
+          ],
+          "demonstrated": [
+            {
+              "id": "PM-02",
+              "done": false
+            },
+            {
+              "id": "PM-05",
+              "done": false
+            },
+            {
+              "id": "PM-06",
+              "done": false
+            },
+            {
+              "id": "PM-07",
+              "done": false
+            },
+            {
+              "id": "PM-08",
+              "done": false
+            },
+            {
+              "id": "PM-14",
+              "done": false
+            },
+            {
+              "id": "PM-16",
+              "done": false
+            },
+            {
+              "id": "PM-17",
+              "done": false
+            },
+            {
+              "id": "PM-18",
+              "done": false
+            },
+            {
+              "id": "AI-18",
+              "done": false
+            },
+            {
+              "id": "AI-27",
+              "done": false
+            },
+            {
+              "id": "EV-03",
+              "done": false
+            },
+            {
+              "id": "EV-16",
+              "done": false
+            },
+            {
+              "id": "GV-05",
+              "done": false
+            },
+            {
+              "id": "GV-06",
+              "done": false
+            },
+            {
+              "id": "GV-08",
+              "done": false
+            },
+            {
+              "id": "GV-13",
+              "done": false
+            },
+            {
+              "id": "PM-04",
+              "done": false
+            },
+            {
+              "id": "PM-11",
+              "done": false
+            },
+            {
+              "id": "PM-19",
+              "done": false
+            },
+            {
+              "id": "PM-20",
+              "done": false
+            },
+            {
+              "id": "SF-04",
+              "done": false
+            }
+          ],
+          "deliverablesDone": 0,
+          "deliverablesTotal": 13,
+          "openDeliverables": [
+            "Evidence pack: the P2, P3 and P4 results the proposal relies on, each cited to its report",
+            "Customer problem and discovery evidence (at least five interviews or a documented substitute)",
+            "Strategy, target users, opportunity size, and the build, buy or partner decision",
+            "PRD with AI-specific requirements and human oversight (reuse the P3 approval UX)",
+            "Provider comparison (PM-20): three options on quality from your own evaluation set, cost per 1,000 tasks, latency, terms and exit effort, with a failover design",
+            "Architecture, data architecture and the lifecycle map with versioned components and gates",
+            "Evaluation strategy and release criteria",
+            "Risk register and impact assessment",
+            "Cost model, failure economics, ROI and pricing",
+            "Pilot charter (PM-11): success criteria, pilot group, budget ceiling, monitoring, go or no-go date and rollback",
+            "Adoption plan (PM-19): change plan, training needs and measures at three levels with baselines",
+            "Success metrics, monitoring and model lifecycle plan",
+            "Executive deck"
+          ],
+          "hours": 70,
+          "hasEvidence": false,
+          "criteria": [
+            "Every number comes from your P2 to P4 runs or is marked as an assumption",
+            "The cost model includes human review and error costs, and uses measured cost per successful task",
+            "The risk register names owners, controls and residual risk",
+            "The pilot charter states its go or no-go criteria before the pilot starts",
+            "A reviewer from product, engineering or governance can act on their section without asking you"
+          ]
+        }
+      }
+    }
+  }
+}
