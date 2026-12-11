@@ -216,7 +216,7 @@
     "The problem statement names one success metric and the 50-invoice run reports it against the target",
     "You can explain every function in a 20-minute walkthrough"
    ],
-   "independence": "Written by you. If you use an AI assistant, use it only to explain errors, and keep a short log of what you asked. The walkthrough is the proof.",
+   "independence": "A coding agent may write the code and the tests from your spec; directing and checking it is part of what this project shows (AI-31). You own the problem statement, the design decisions, the acceptance criteria and the review: read every change, break the tests on purpose, and debug failures yourself. The walkthrough is the proof: explain what was built, why it works, how it can fail and how you checked it.",
    "portfolio": [
     "Repository",
     "README with a short architecture sketch"
@@ -289,7 +289,7 @@
     "Cost and p95 latency per answer reported, and cost per successful answer (total cost divided by accepted answers) reported beside cost per call",
     "The assistant runs at a shareable URL with no secrets in the repo (secret scanning and push protection on)"
    ],
-   "independence": "Core retrieval and evaluation code written by you. You may use a coding agent for UI or boilerplate, and you review and explain every change it makes.",
+   "independence": "A coding agent may write the code, including the retrieval and evaluation code, from your spec. You own the retrieval design (chunking, search, reranking, access control), the golden set, the evaluation method and the thresholds, and you review every change. The walkthrough is the proof: explain how retrieval works, how it fails and how you measured it.",
    "portfolio": [
     "Repository",
     "Evaluation report",
@@ -306,7 +306,8 @@
    "recommended": [
     "EV-09",
     "GV-10",
-    "PM-14"
+    "PM-14",
+    "PM-12"
    ],
    "hours": 90
   },
@@ -381,7 +382,12 @@
    ],
    "recommended": [
     "EV-10",
-    "GV-15"
+    "GV-15",
+    "PM-09",
+    "PM-12",
+    "PM-13",
+    "PM-14",
+    "GV-12"
    ],
    "hours": 90
   },
@@ -529,7 +535,7 @@
     "PM-20"
    ],
    "recommended": [
-    "PM-17"
+    "PM-11"
    ],
    "hours": 70
   }
@@ -9924,6 +9930,7 @@
    ],
    "evidence": "Economics model, fix comparison, cost-governance policy, pricing recommendation and the model-review log (kept private)",
    "projects": [
+    "P2",
     "P3",
     "P5"
    ],
@@ -29337,9 +29344,7 @@
     "The runbook names detection, mitigation, rollback and who is told"
    ],
    "evidence": "SLOs, the measurement table and the runbook.",
-   "projects": [
-    "P3"
-   ],
+   "projects": [],
    "levels": {
     "5": 1
    },
@@ -30452,6 +30457,7 @@
    ],
    "evidence": "Both specs, the context file before and after, the review log and the pull requests.",
    "projects": [
+    "P1",
     "P2"
    ],
    "phase": 2,
@@ -35951,7 +35957,6 @@
    ],
    "evidence": "Adversarial test suite and risk report, filed with the P3 adversarial results; the GV-09 threat model is cited as the input, not repeated.",
    "projects": [
-    "P2",
     "P3"
    ],
    "phase": 4,
@@ -36651,26 +36656,32 @@
     {
      "id": "EV-12/high-stakes-additions",
      "t": "High-stakes additions",
+     "type": "concept",
      "kids": [
       {
        "id": "EV-12/high-stakes-additions/subgroup-analysis",
-       "t": "Subgroup analysis"
+       "t": "Subgroup analysis",
+       "type": "concept"
       },
       {
        "id": "EV-12/high-stakes-additions/larger-samples",
-       "t": "Larger samples"
+       "t": "Larger samples",
+       "type": "concept"
       },
       {
        "id": "EV-12/high-stakes-additions/independent-validation",
-       "t": "Independent validation"
+       "t": "Independent validation",
+       "type": "concept"
       },
       {
        "id": "EV-12/high-stakes-additions/human-review",
-       "t": "Human review"
+       "t": "Human review",
+       "type": "practice"
       },
       {
        "id": "EV-12/high-stakes-additions/cost-of-an-error",
-       "t": "Cost of an error"
+       "t": "Cost of an error",
+       "type": "concept"
       }
      ]
     }
@@ -38472,7 +38483,6 @@
    ],
    "evidence": "Release recommendation and evidence pack for P2, reused in the P5 proposal; anonymised record of the real go or no-go discussion. Lead evidence is kept private and anonymised (no customer data, no employer or product names); only a public-safe summary is published.",
    "projects": [
-    "P4",
     "P5"
    ],
    "phase": 5,

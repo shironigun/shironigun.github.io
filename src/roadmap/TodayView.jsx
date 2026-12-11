@@ -1,4 +1,4 @@
-import { backupState, currentPhase, missingPrereqs, nextAction, pillarProgress, projectStatusOf, recommendations, stateOf, stepsOf, totalMinutes, weekSummary, weeklyHistory } from './logic';
+import { backupState, currentPhase, missingPrereqs, nextAction, pillarProgress, recommendations, satisfied, stateOf, stepsOf, totalMinutes, weekSummary, weeklyHistory } from './logic';
 import { exportProgress, update } from './store';
 import { PILLAR_ORDER, pillarName, PRIORITY_NAME } from './ui';
 import { Glyph } from './canvas/nodes';
@@ -21,7 +21,8 @@ export default function TodayView({ ctx }) {
   const week = weekSummary(progress);
   const target = progress.meta.weeklyHours * 60;
   const recs = recommendations(idx, progress, 6).filter((c) => !progress.focus.includes(c.id)).slice(0, 5);
-  const nextProject = idx.projects.find((p) => ['not-started', 'in-progress'].includes(projectStatusOf(progress, p.id)));
+  // The first project that does not count yet: a held project (delivered before its prerequisites) is still next.
+  const nextProject = idx.projects.find((p) => !satisfied(idx, progress, p.id));
   const backup = backupState(progress);
   const hist = weeklyHistory(progress, 12);
   const maxWeek = Math.max(target, ...hist.map((h) => h.minutes), 1);
@@ -59,7 +60,7 @@ export default function TodayView({ ctx }) {
         <div className={v.kpi}><p className={v.kpiLabel}>This week</p><p className={v.kpiValue}>{(week.minutes / 60).toFixed(1)}<span> / {progress.meta.weeklyHours} h</span></p><div className={v.kpiMeter}><span style={{ width: `${Math.min(100, (week.minutes / target) * 100)}%` }} /></div></div>
         <div className={v.kpi}><p className={v.kpiLabel}>Current phase</p><p className={v.kpiValue}>{phase}<span>/{idx.phases.length}</span></p><p className={v.kpiSub}>{phaseEssentialsLeft} essential{phaseEssentialsLeft === 1 ? '' : 's'} left in {ph.name}</p></div>
         <div className={v.kpi}><p className={v.kpiLabel}>Next checkpoint</p><p className={v.kpiValueSm}>{nextProject ? nextProject.name : 'All delivered'}</p>
-          {nextProject && <button type="button" className={v.linkBtn} onClick={() => openItem('p', nextProject.id)}>{missingPrereqs(idx, progress, nextProject.id).length ? `${missingPrereqs(idx, progress, nextProject.id).length} prerequisites to go` : 'Ready to start'}</button>}</div>
+          {nextProject && <button type="button" className={v.linkBtn} onClick={() => openItem('p', nextProject.id)}>{missingPrereqs(idx, progress, nextProject.id).length ? `${missingPrereqs(idx, progress, nextProject.id).length} prerequisite${missingPrereqs(idx, progress, nextProject.id).length === 1 ? '' : 's'} to go` : 'Ready to start'}</button>}</div>
       </section>
 
       <p className={v.ladderLine}>

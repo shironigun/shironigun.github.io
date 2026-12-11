@@ -14,6 +14,7 @@ export default function ProjectsView({ ctx }) {
         <div>
           <h1 className={v.pageTitle}>Projects</h1>
           <p className={v.pageSub}>Five checkpoints that join the four pillars. Each opens once its prerequisites are done, with their own prerequisites, and each leaves portfolio evidence.</p>
+        <p className={v.pageSub}>Coding agents may write the code and the tests. You own the problem, the design, the acceptance criteria, the evaluation and the review, and you can explain what was built, why it works, how it can fail and how you checked it.</p>
         </div>
       </header>
       <ol className={v.timeline}>

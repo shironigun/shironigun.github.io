@@ -28,7 +28,7 @@ export default function SearchPalette({ ctx, onClose, onPick }) {
       if (hit(`${c.id} ${c.title} ${c.group}`)) out.push({ kind: 'c', id: c.id, group: 'Competencies', title: c.title, sub: `${c.id} · ${pillarName(idx, c.pillar)} · Phase ${c.phase}` });
     }
     for (const t of idx.topicById.values()) {
-      if (hit(t.t)) out.push({ kind: 't', id: t.id, group: 'Topics, skills and tools', title: t.t, sub: `${t.type === 'concept' ? 'Topic' : t.type[0].toUpperCase() + t.type.slice(1)} in ${idx.byId.get(t.comp).title}` });
+      if (hit(t.t)) out.push({ kind: 't', id: t.id, group: 'Topics, skills and tools', title: t.t, sub: `${!t.type || t.type === 'concept' ? 'Topic' : t.type[0].toUpperCase() + t.type.slice(1)} in ${idx.byId.get(t.comp).title}` });
     }
     for (const p of idx.projects) if (hit(`${p.id} ${p.name} ${p.summary}`)) out.push({ kind: 'p', id: p.id, group: 'Projects', title: p.name, sub: `Project ${p.id.slice(1)} · Phase ${p.phase}` });
     for (const r of idx.resources) if (hit(`${r.title} ${r.provider}`)) out.push({ kind: 'r', id: r.id, group: 'Resources', title: r.title, sub: `${r.provider} · ${costLabel(r)}` });

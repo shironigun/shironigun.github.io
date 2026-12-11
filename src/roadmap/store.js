@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { STATUS_ORDER, PROJECT_STATUSES, indexCurriculum, isHeld, pillarProgress, satisfied } from './logic';
+import { STATUS_ORDER, PROJECT_STATUSES, enforceWrite, indexCurriculum, isHeld, pillarProgress, satisfied } from './logic';
 
 // The learner's progress lives only in this browser (his decision, 9 Dec 2026): it never
 // enters the repository or the site bundle. Export and import move it between devices.
@@ -111,6 +111,7 @@ export function sanitize(raw, cur) {
 }
 
 let cur = null;
+let idx = null; // indexed curriculum, for the write rule
 let state = empty();
 let undoStack = [];
 const listeners = new Set();
@@ -128,6 +129,7 @@ function save() {
 export function initStore(curriculum) {
   if (cur) return;
   cur = curriculum;
+  idx = indexCurriculum(cur);
   state = sanitize(load(), cur);
   window.addEventListener('storage', (e) => {
     if (e.key !== KEY) return;
@@ -141,6 +143,8 @@ export function update(fn, opts = {}) {
   const before = state;
   const next = structuredClone(state);
   fn(next);
+  // Every write passes the prerequisite rule here, not only in the screens (logic.js enforceWrite).
+  if (idx) enforceWrite(idx, before, next);
   next.updated = new Date().toISOString();
   state = next;
   save();

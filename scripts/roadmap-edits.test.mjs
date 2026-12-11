@@ -235,3 +235,112 @@ test('Held recovery and upstream untick still work through the edit rule', () =>
   assert.equal(un.comps['AI-31'].status, p.comps['AI-31'].status);
   assert.ok(L.satisfied(idx, compEdit(un, 'AI-08', (e) => { e.exercise = true; }), 'AI-31'));
 });
+
+// ---------------- Write boundary (store.update applies enforceWrite to every write) ----------------
+const setStored = (p) => { S.initStore(cur); storage.set(KEY, JSON.stringify(p)); listeners.forEach((fn) => fn({ key: KEY })); };
+const stored = () => JSON.parse(storage.get(KEY));
+const fresh = () => S.sanitize(null, cur);
+
+test('Boundary: a direct status rise on a locked competency is held back, whatever the write', () => {
+  setStored(fresh());
+  S.update((d) => { d.comps['AI-31'] = { status: 'validated', criteria: {}, exercise: true, evidence: 'x', notes: '', validatedBy: 'x', learned: false, updated: '' }; });
+  assert.equal(stored().comps['AI-31'].status, 'resources-done');
+  for (const s of ['exercise-done', 'demonstrated', 'validated']) {
+    setStored(fresh());
+    S.update((d) => { d.comps['AI-07'] = { ...(d.comps['AI-07'] || { criteria: {} }), status: s }; });
+    assert.ok(L.rank(stored().comps['AI-07'].status) <= L.rank('resources-done'), `AI-07 to ${s}`);
+  }
+});
+
+test('Boundary: every locked competency, raised in one write, is held back', () => {
+  setStored(fresh());
+  const locked = idx.competencies.filter((c) => L.isLocked(idx, fresh(), c.id)).map((c) => c.id);
+  S.update((d) => { for (const id of locked) d.comps[id] = { status: 'validated', criteria: {}, exercise: true, evidence: 'x', notes: '', validatedBy: '', learned: false, updated: '' }; });
+  const after = stored();
+  assert.equal(locked.filter((id) => L.rank(after.comps[id].status) > L.rank('resources-done')).length, 0, `${locked.length} locked`);
+});
+
+test('Boundary: rises that lean on another refused rise in the same write are held back too', () => {
+  setStored(fresh());
+  S.update((d) => { for (const id of ['AI-07', 'AI-31']) d.comps[id] = { status: 'exercise-done', criteria: {}, exercise: true, evidence: '', notes: '', validatedBy: '', learned: false, updated: '' }; });
+  assert.equal(stored().comps['AI-07'].status, 'resources-done');
+  assert.equal(stored().comps['AI-31'].status, 'resources-done');
+});
+
+test('Boundary: a locked project cannot be delivered or validated, or gain ticks, through a direct write', () => {
+  for (const s of ['delivered', 'validated']) {
+    setStored(fresh());
+    S.update((d) => { d.projects.P2 = { status: s, deliverables: allDeliverables('P2'), link: 'x', validatedBy: 'x' }; });
+    assert.notEqual(stored().projects.P2.status, s);
+    assert.deepEqual(stored().projects.P2.deliverables, {});
+  }
+});
+
+test('Boundary: status rises through the edit handlers are held back', () => {
+  setStored(fresh());
+  // CompetencyDetail.edit with a handler that writes the status itself
+  S.update((d) => { const was = structuredClone(d); d.comps['AI-31'] = { status: 'not-started', criteria: {}, evidence: '', notes: '', validatedBy: '', exercise: false, learned: false }; d.comps['AI-31'].status = 'demonstrated'; d.comps['AI-31'].status = L.statusAfterEdit(idx, was, d, 'AI-31'); });
+  assert.ok(L.rank(stored().comps['AI-31'].status) <= L.rank('resources-done'));
+  // markDemonstrated and "Reviewed by" style writes
+  S.update((d) => { d.comps['AI-31'] = { ...d.comps['AI-31'], status: 'demonstrated' }; });
+  S.update((d) => { d.comps['AI-31'].validatedBy = 'x'; d.comps['AI-31'].status = 'validated'; });
+  assert.ok(L.rank(stored().comps['AI-31'].status) <= L.rank('resources-done'));
+  // ProjectDetail.edit: Mark as Delivered and "Reviewed by"
+  S.update((d) => { d.projects.P1 = { status: 'delivered', deliverables: {}, link: 'x', validatedBy: '' }; });
+  S.update((d) => { d.projects.P1.validatedBy = 'x'; d.projects.P1.status = 'validated'; });
+  assert.equal(stored().projects.P1.status, 'not-started');
+});
+
+test('Boundary: held work keeps its stored status; notes, evidence and links still save', () => {
+  setStored(base());
+  S.update((d) => { d.comps['AI-20'].notes = 'more'; d.comps['AI-20'].evidence = 'more'; d.projects.P1.link = 'https://new'; });
+  assert.equal(stored().comps['AI-20'].status, 'demonstrated');
+  assert.equal(stored().comps['AI-20'].notes, 'more');
+  assert.equal(stored().projects.P1.status, 'delivered');
+  assert.equal(stored().projects.P1.link, 'https://new');
+  S.update((d) => { d.comps['AI-20'].status = 'validated'; d.comps['AI-31'].status = 'demonstrated'; });
+  assert.equal(stored().comps['AI-20'].status, 'demonstrated', 'held AI-20 cannot rise further while locked');
+  assert.equal(stored().comps['AI-31'].status, 'exercise-done', 'held AI-31 keeps exercise-done, no rise');
+});
+
+test('Boundary: legitimate rises go through once prerequisites are done, including within one write', () => {
+  setStored(chainDone(chain('P1')));
+  S.update((d) => { d.comps['AI-31'] = { status: 'exercise-done', criteria: {}, exercise: true, evidence: '', notes: '', validatedBy: '', learned: false, updated: '' }; });
+  assert.equal(stored().comps['AI-31'].status, 'exercise-done');
+  S.update((d) => { d.projects.P1 = { status: 'delivered', deliverables: allDeliverables('P1'), link: 'x', validatedBy: '' }; });
+  assert.equal(stored().projects.P1.status, 'delivered');
+  S.update((d) => { d.projects.P1.validatedBy = 'x'; d.projects.P1.status = 'validated'; });
+  assert.equal(stored().projects.P1.status, 'validated');
+  setStored(fresh()); // the whole chain in one write: each step's prerequisites are done by the end
+  S.update((d) => { for (const id of [...chain('AI-31').filter((x) => idx.byId.has(x)), 'AI-31']) d.comps[id] = { status: 'exercise-done', criteria: {}, exercise: true, evidence: '', notes: '', validatedBy: '', learned: false, updated: '' }; });
+  assert.ok(L.satisfied(idx, stored(), 'AI-31'));
+});
+
+test('Boundary: held work recovers by itself once prerequisites are written', () => {
+  setStored(base());
+  const ai31 = JSON.stringify(stored().comps['AI-31']);
+  for (const id of chain('AI-31').filter((x) => idx.byId.has(x))) S.update((d) => { d.comps[id] = { status: 'exercise-done', criteria: {}, exercise: true, evidence: '', notes: '', validatedBy: '', learned: false, updated: '', ...(d.comps[id] && L.rank(d.comps[id].status) >= L.rank('exercise-done') ? d.comps[id] : {}) }; });
+  assert.ok(L.satisfied(idx, stored(), 'AI-31'));
+  assert.equal(JSON.stringify(stored().comps['AI-31']), ai31, 'AI-31 untouched');
+  assert.deepEqual(L.missingPrereqs(idx, stored(), 'P1'), []);
+});
+
+test('Boundary: imports and other tabs keep history as held; the next write neither promotes nor lowers it', () => {
+  const forced = S.sanitize(fixture, cur);
+  forced.comps['GV-08'] = { status: 'validated', criteria: {}, exercise: true, evidence: 'x', notes: '', validatedBy: 'x', learned: false, updated: '' };
+  forced.projects.P3 = { status: 'validated', deliverables: {}, link: 'x', validatedBy: 'x' };
+  // import
+  setStored(fresh());
+  S.applyBackup(S.inspectBackup(forced, cur).next);
+  assert.equal(stored().comps['GV-08'].status, 'validated', 'import keeps the record');
+  assert.ok(L.isHeld(idx, stored(), 'GV-08') && L.isHeld(idx, stored(), 'P3'));
+  S.update((d) => { d.meta.weeklyHours = 10; });
+  assert.equal(stored().comps['GV-08'].status, 'validated');
+  assert.equal(stored().projects.P3.status, 'validated');
+  assert.equal(L.pillarProgress(idx, stored()).demonstrated, 1);
+  // other tab
+  setStored(forced);
+  S.update((d) => { d.comps['GV-08'].notes = 'n'; d.comps['AI-07'] = { status: 'demonstrated', criteria: {}, exercise: true, evidence: '', notes: '', validatedBy: '', learned: false, updated: '' }; });
+  assert.equal(stored().comps['GV-08'].status, 'validated', 'synced record kept');
+  assert.ok(L.rank(stored().comps['AI-07'].status) <= L.rank('resources-done'), 'a new rise in this tab is still held back');
+});

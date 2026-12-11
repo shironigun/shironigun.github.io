@@ -104,6 +104,11 @@ export default function ProjectDetail({ ctx, id, back }) {
         <SessionLog progress={progress} refId={id} />
         <h3 className={v.h3}>Required first</h3>
         <div className={v.chips}>{p.prereqs.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div>
+        {p.recommended.length > 0 && (<>
+          <h3 className={v.h3}>Helps to prepare first</h3>
+          <p className={v.muted}>Not required to start; the deliverables use them.</p>
+          <div className={v.chips}>{p.recommended.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div>
+        </>)}
         <h3 className={v.h3}>Competencies it applies</h3>
         <div className={v.chips}>{p.competencies.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div>
       </div>

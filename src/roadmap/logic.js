@@ -134,6 +134,40 @@ export function guardProjectWrite(idx, progress, id, before, next) {
   return next;
 }
 
+// The authoritative write rule. The store applies it to every write (store.update), whatever the screen
+// did: a competency that is locked once the write is done cannot rise above resources-done (it keeps its
+// earlier status if that was higher, so held work stays held), and a locked project cannot gain a
+// deliverable tick or rise to delivered or validated. Only rises are checked, so stored progress is never
+// lowered here. Rises whose prerequisites are complete, in this write or before, go through.
+// `before` is the progress before the write; `next` is the written copy, corrected in place.
+// Returns the ids that were held back.
+export function enforceWrite(idx, before, next) {
+  const refused = new Set();
+  for (let pass = 0; pass < 200; pass += 1) {
+    const view = { ...next }; // a fresh object each pass: satisfied() caches per progress object
+    let changed = false;
+    for (const [id, e] of Object.entries(next.comps || {})) {
+      if (!idx.byId.has(id) || !e) continue;
+      const was = before.comps?.[id]?.status || 'not-started';
+      if (rank(e.status) > rank(was) && rank(e.status) > rank('resources-done') && isLocked(idx, view, id)) {
+        e.status = STATUS_ORDER[Math.max(rank(was), rank('resources-done'))];
+        refused.add(id);
+        changed = true;
+      }
+    }
+    for (const [id, x] of Object.entries(next.projects || {})) {
+      if (!idx.projById.has(id) || !x) continue;
+      const b = before.projects?.[id] || { status: 'not-started', deliverables: {} };
+      const key = `${x.status}|${Object.keys(x.deliverables || {}).length}`;
+      x.deliverables ||= {};
+      guardProjectWrite(idx, view, id, b, x);
+      if (key !== `${x.status}|${Object.keys(x.deliverables).length}`) { refused.add(id); changed = true; }
+    }
+    if (!changed) break; // repeat so a rise refused here also holds back anything that relied on it
+  }
+  return [...refused];
+}
+
 // Edits never lower a stored status by accident. An edit may move a status back only when that same edit
 // removed something the status rests on: unticking a deliverable (projects), or unticking the exercise or a
 // criterion, unticking Learn, or clearing the evidence (competencies). Editing a link, evidence text or notes

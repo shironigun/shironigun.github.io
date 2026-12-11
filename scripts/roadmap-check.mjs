@@ -40,16 +40,33 @@ for (const r of cur.resources) {
   if (/coursera/i.test(r.url)) errors.push(`${r.id}: Coursera is excluded`);
 }
 for (const p of cur.projects) for (const id of [...p.prereqs, ...p.recommended, ...p.competencies]) if (!node(id)) errors.push(`${p.id}: ${id} does not exist`);
+// Project links (his rule, 11 Dec 2026): required first (prereqs), helps to prepare (recommended) and
+// demonstrated by the project (competencies) are kept apart, and "demonstrated" reads the same from both sides.
+for (const p of cur.projects) {
+  for (const id of p.recommended) {
+    if (p.prereqs.includes(id)) errors.push(`${p.id}: ${id} is both required and recommended`);
+    if ((node(id)?.phase ?? 0) > p.phase) errors.push(`${p.id}: recommends ${id}, which comes later`);
+  }
+  for (const id of p.competencies) {
+    if ((comp.get(id)?.phase ?? 0) > p.phase) errors.push(`${p.id}: claims to demonstrate ${id}, which comes later`);
+    if (comp.has(id) && !(comp.get(id).projects || []).includes(p.id)) errors.push(`${id}: does not list ${p.id}, which demonstrates it`);
+  }
+}
+for (const c of cur.competencies) for (const pid of c.projects || []) if (proj.has(pid) && !proj.get(pid).competencies.includes(c.id)) errors.push(`${c.id}: lists ${pid}, which does not claim it`);
 for (const path of cur.paths) if (!res.has(path.resource)) errors.push(`path ${path.id}: resource missing`);
 
 // Content rules that earlier audits kept catching by eye.
 const ID = /\b(SF|PM|AI|EV|GV|LD)-\d\d\b/g;
 const HOLDOUTS = new Set(['AI-03', 'AI-04', 'AI-08']); // the three skills he deliberately practises without an agent
 const used = new Set(cur.paths.map((p) => p.resource));
+const TOPIC_TYPES = new Set(['concept', 'skill', 'tool', 'practice', 'framework', 'law', 'standard']);
 const walk = (c, nodes) => {
   const titles = new Set();
   for (const n of nodes || []) {
     if (titles.has(n.t)) errors.push(`${c.id}: topic "${n.t}" appears twice at the same level`);
+    // Every topic needs an id, a title and a known type: search and the map label topics by type.
+    if (!n.id || !n.t) errors.push(`${c.id}: a topic has no ${n.id ? 'title' : 'id'} (${n.id || n.t})`);
+    if (!TOPIC_TYPES.has(n.type)) errors.push(`${c.id}: topic "${n.t}" has ${n.type ? `an unknown type "${n.type}"` : 'no type'}`);
     titles.add(n.t);
     const ids = (n.res || []).map((x) => (typeof x === 'string' ? x : x.id));
     for (const id of ids) { used.add(id); if (!res.has(id)) errors.push(`${c.id}: topic "${n.t}" links missing resource ${id}`); }
