@@ -31,13 +31,14 @@ function Card({ v, openItem }) {
       {v.isNext && <span className={s.nextRibbon}>Next</span>}
       <p className={s.cardTop}>
         <span className={s.cardState} title={stateLabel(v)}><Glyph state={ui.glyph} size={13} /> {v.state === 'held' ? "Doesn't count yet — waiting on prerequisites" : stateLabel(v)}</span>
-        <span className={s.cardPhase}>Phase {v.phase}</span>
+        <span className={s.cardPhase}>{v.kind === 'mini' && <span className={s.miniChip}>Mini-project</span>} Phase {v.phase}</span>
       </p>
       <h3 className={s.cardTitle}>
         <button type="button" className={s.cardOpen} onClick={() => openItem('p', v.id)}>
           <span className={s.cardId}>{v.id}</span> {v.project.name}
         </button>
       </h3>
+      {v.startable === false && <p className={s.heldNote}>Not ready: {v.startableReason}</p>}
       {v.state === 'held' && <p className={s.heldNote}>Delivered on record. Your work is kept; it counts once its prerequisites are done.</p>}
       <p className={s.cardPurpose}>{v.project.summary}</p>
       <p className={s.cardMeta}><span>{v.hours} h</span><span>Required {v.requiredMet}/{v.required.length}</span><span>Deliverables {v.deliverablesDone}/{v.deliverablesTotal}</span></p>
@@ -52,7 +53,8 @@ export default function ProjectsBoard({ ctx, views }) {
   return (
     <div className={s.board}>
       {PROJECT_COLUMNS.map((col) => {
-        const list = views.filter((v) => v.column === col);
+        // Majors keep their P1 to P5 order; mini-projects follow them in each column.
+        const list = [...views.filter((v) => v.column === col && v.kind !== 'mini'), ...views.filter((v) => v.column === col && v.kind === 'mini')];
         return (
           <section key={col} className={s.column} aria-labelledby={`col-${col}`}>
             <h2 id={`col-${col}`} className={s.colHead}>{COLUMN[col].title}<span className={s.colCount}>{list.length}</span></h2>

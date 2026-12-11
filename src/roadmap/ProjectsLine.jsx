@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { dailyHistory, projectDependencies } from './logic';
 import { Chip } from './ui';
+import { layout, haltCaptionBoxes, Y, ST, HALT } from './projectsLayout';
 import s from './Projects.module.css';
 
 // One label and glyph per computed state, shared by the line, the board and the focus panel.
@@ -14,7 +15,7 @@ export const STATE_UI = {
 export const stateLabel = (v) => (v.state === 'counts' && v.status === 'validated' ? 'Validated' : STATE_UI[v.state].label);
 
 // Short station labels (the full name is in the preview and the panel).
-const SHORT = { P1: 'Invoice checker', P2: 'RAG assistant', P3: 'Ticket agent', P4: 'Eval plan', P5: 'Proposal' };
+const SHORT = { P1: 'Invoice checker', P2: 'RAG assistant', P3: 'Ticket agent', P4: 'Eval plan', P5: 'Proposal', M1: 'Refund app', M3: 'Ops lifecycle' };
 const shortName = (v) => SHORT[v.id] || v.project.name.split(' ').slice(0, 2).join(' ');
 const stationNote = (v) => {
   const blockers = [...v.missingProjects, ...v.missingCompetencies];
@@ -25,39 +26,6 @@ const stationNote = (v) => {
   return v.status === 'validated' ? 'validated' : 'counts';
 };
 
-// The track is laid out from the data: each phase is a stop, each project a station after its phase's stop.
-// A second project in the same phase goes on a branch under the first; the branch leaves after the project it
-// needs and rejoins before the first project that needs it (P2 to P4 to P5).
-const Y = 110;           // the main track
-const BY = 220;          // the branch track
-const ST = { w: 64, h: 46 };
-function layout(views, phases, deps) {
-  let x = 70;
-  const stops = [];
-  const at = {};
-  for (const ph of phases) {
-    stops.push({ phase: ph, x });
-    const here = views.filter((v) => v.phase === ph.id);
-    if (!here.length) { x += 170; continue; }
-    x += 110;
-    const [main, ...rest] = here;
-    at[main.id] = { x, y: Y, branch: false };
-    for (const b of rest) at[b.id] = { x, y: BY, branch: true };
-    x += 150;
-  }
-  const width = x - 40;
-  // Branch route for each branch station: from the project it needs on the main line to the first one that needs it.
-  const branches = views.filter((v) => at[v.id].branch).map((v) => {
-    const from = deps.filter((d) => d.to === v.id && !at[d.from].branch).map((d) => d.from).pop();
-    const to = deps.filter((d) => d.from === v.id).map((d) => d.to)[0];
-    const sx = at[from].x + ST.w / 2;
-    const jx = at[to].x - 70;
-    const bx = at[v.id].x;
-    return { id: v.id, sx, d: `M${sx} ${Y} C${sx + 45} ${Y}, ${sx + 45} ${BY}, ${sx + 95} ${BY} L${jx - 95} ${BY} C${jx - 45} ${BY}, ${jx - 45} ${Y}, ${jx} ${Y}`, bx };
-  });
-  return { stops, at, branches, width, height: BY + 112 };
-}
-
 function Preview({ v, pos }) {
   const needs = [...v.missingProjects, ...v.missingCompetencies];
   // Main-line stations sit near the top of the card, so their preview opens below the label; the branch's opens above.
@@ -65,9 +33,30 @@ function Preview({ v, pos }) {
     <div className={`${s.preview} ${pos.branch ? s.previewUp : ''}`} style={{ left: pos.x, top: pos.branch ? pos.y - ST.h / 2 - 10 : pos.y + ST.h / 2 + 58 }} role="tooltip">
       <p className={s.pvTitle}>{v.id} · {v.project.name}</p>
       <p className={s.pvLine}>{stateLabel(v)}{v.isNext ? ' · you are here' : ''}</p>
+      {v.startable === false && <p className={s.pvLine}>Not ready: {v.startableReason}</p>}
       <p className={s.pvLine}>Required {v.requiredMet}/{v.required.length} · Deliverables {v.deliverablesDone}/{v.deliverablesTotal}</p>
       {needs.length > 0 && <p className={s.pvLine}>{v.state === 'held' ? 'Counts once' : 'Needs'} {needs.slice(0, 4).join(', ')}{needs.length > 4 ? ` +${needs.length - 4}` : ''}</p>}
       <p className={s.pvHint}>Click for details</p>
+    </div>
+  );
+}
+
+const HALT_NOTE = { counts: 'counts', held: 'held', locked: 'locked', active: 'in progress', ready: 'ready' };
+// A mini-project halt: a small rounded square on the main line, with the same states, preview and click as a station.
+function Halt({ v, p, selected, openItem, onKey, setHover }) {
+  const note = v.startable === false ? 'Not ready' : HALT_NOTE[v.state];
+  const cap = haltCaptionBoxes(p);
+  return (
+    <div>
+      <button type="button" data-station={v.id} className={`${s.station} ${s.halt} ${s[`st_${v.state}`]} ${selected ? s.isSelected : ''}`}
+        style={{ left: p.x - HALT / 2, top: p.y - HALT / 2, width: HALT, height: HALT }}
+        onClick={() => openItem('p', v.id)} onKeyDown={(e) => onKey(e, v.id)} onMouseEnter={() => setHover(v.id)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(v.id)} onBlur={() => setHover(null)}
+        aria-current={selected ? 'true' : undefined}
+        aria-label={`${v.id} ${v.project.name}, mini-project, phase ${v.phase}. ${v.startable === false ? 'Not ready. ' : ''}${stateLabel(v)}. Open details.`}>
+        {v.id}
+      </button>
+      <span className={`${s.haltName} ${s.haltLbl}`} style={{ left: (cap.name.x0 + cap.name.x1) / 2, width: p.capW, top: cap.name.y0, height: cap.name.y1 - cap.name.y0 }} onClick={() => openItem('p', v.id)} onMouseEnter={() => setHover(v.id)} onMouseLeave={() => setHover(null)}>{shortName(v)}</span>
+      <span className={`${s.haltNote} ${s.haltLbl}`} style={{ left: (cap.note.x0 + cap.note.x1) / 2, width: p.capW, top: cap.note.y0, height: cap.note.y1 - cap.note.y0 }} onClick={() => openItem('p', v.id)} onMouseEnter={() => setHover(v.id)} onMouseLeave={() => setHover(null)}>{note}</span>
     </div>
   );
 }
@@ -100,7 +89,7 @@ function Track({ ctx, views, selectedProject }) {
   }, [reached]);
   const scrollBy = (dir) => scroller.current?.scrollBy({ left: dir * Math.max(240, scroller.current.clientWidth * 0.6), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   // Arrow keys move between stations in order.
-  const order = views.map((v) => v.id);
+  const order = views.map((v) => v.id).sort((a, b) => (L.at[a] || L.halts[a]).x - (L.at[b] || L.halts[b]).x); // left to right (the sort is stable)
   const onKey = (e, id) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     e.preventDefault();
@@ -108,6 +97,7 @@ function Track({ ctx, views, selectedProject }) {
     if (i >= 0 && i < order.length) scroller.current?.querySelector(`[data-station="${order[i]}"]`)?.focus();
   };
   const hv = hover && views.find((v) => v.id === hover);
+  const posOf = (id) => L.at[id] || L.halts[id];
   return (
     <div className={`${s.trackWrap} ${edges.left ? s.fadeL : ''} ${edges.right ? s.fadeR : ''}`}>
     {edges.left && <button type="button" className={`${s.scrollBtn} ${s.scrollL}`} onClick={() => scrollBy(-1)} aria-label="Scroll the line left">‹</button>}
@@ -127,6 +117,7 @@ function Track({ ctx, views, selectedProject }) {
           </div>
         ))}
         {views.map((v) => {
+          if (v.kind === 'mini') return <Halt key={v.id} v={v} p={L.halts[v.id]} selected={selectedProject === v.id} openItem={openItem} onKey={onKey} setHover={setHover} />;
           const p = L.at[v.id];
           return (
             <div key={v.id}>
@@ -145,7 +136,7 @@ function Track({ ctx, views, selectedProject }) {
             </div>
           );
         })}
-        {hv && <Preview v={hv} pos={L.at[hv.id]} />}
+        {hv && <Preview v={hv} pos={posOf(hv.id)} />}
       </div>
     </div>
     </div>
@@ -153,11 +144,12 @@ function Track({ ctx, views, selectedProject }) {
 }
 
 // The key: what every element of the line means, drawn with the line's own shapes.
-function Key() {
+function Key({ halts }) {
   const items = [
     [s.kTrackDone, 'Track behind you: the suggested order, coloured up to where you are'],
     [s.kTrack, 'Track ahead'],
     [s.kStop, 'Phase stop (a phase with no project says so)'],
+    ...(halts ? [[s.kHalt, 'Mini-project halt: a short practice project on the main line, not a station']] : []),
     [s.kBranch, 'Branch: a project that needs an earlier one and feeds a later one (P4 needs P2, and P5 needs P4)'],
     [s.kNext, 'You are here: your next project'],
     [s.kReady, 'Ready or in progress'],
@@ -260,7 +252,7 @@ function Activity({ progress }) {
 export default function ProjectsLine({ ctx, views, stateOf, selectedProject }) {
   return (
     <>
-      <div className={s.lineCard}><Track ctx={ctx} views={views} selectedProject={selectedProject} /><Key /></div>
+      <div className={s.lineCard}><Track ctx={ctx} views={views} selectedProject={selectedProject} /><Key halts={views.some((v) => v.kind === 'mini')} /></div>
       <div className={s.panels}>
         <Activity progress={ctx.progress} />
         <Focus ctx={ctx} views={views} stateOf={stateOf} />

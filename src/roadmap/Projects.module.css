@@ -38,6 +38,12 @@
 .st_held { border-style: dashed; border-color: var(--c-quality); background: color-mix(in srgb, var(--c-quality) 18%, var(--surface)); }
 .st_counts { border-color: var(--ok); background: var(--ok); color: #fff; }
 .station.isNext:not(.st_held) { border-color: var(--cobalt); background: var(--cobalt); color: #fff; }
+/* A mini-project halt: a small rounded square on the main line; states come from the station classes. */
+.station.halt { border-radius: 7px; border-width: 2px; font-size: 11px; font-weight: 700; letter-spacing: -0.02em; }
+.haltLbl { position: absolute; z-index: 2; transform: translateX(-50%); box-sizing: border-box; text-align: center; white-space: nowrap; cursor: pointer; }
+.haltName { font-size: 12px; font-weight: 600; line-height: 15px; color: var(--ink); }
+.haltNote { font-size: 11px; line-height: 14px; color: var(--graphite); }
+.haltLbl:hover { color: var(--cobalt-text); }
 .here { position: absolute; z-index: 3; isolation: isolate; transform: translateX(-50%); white-space: nowrap; font-size: 13px; font-weight: 600; line-height: 1; padding: 6px 12px; border-radius: 999px; background: var(--cobalt-wash); color: var(--cobalt-text); }
 .hereHeld { background: color-mix(in srgb, var(--c-quality) 18%, var(--surface)); color: var(--warn); }
 .here::after { content: ''; position: absolute; left: 50%; bottom: -5px; width: 8px; height: 8px; transform: translateX(-50%) rotate(45deg); background: inherit; }
@@ -67,6 +73,7 @@
 .kSw { flex: none; box-sizing: border-box; }
 .kTrackDone, .kTrack { width: 30px; height: 8px; border-radius: 4px; background: var(--cobalt); }
 .kTrack { background: color-mix(in srgb, var(--graphite) 55%, var(--surface)); }
+.kHalt { width: 26px; height: 26px; border-radius: 7px; border: 2px solid var(--cobalt); background: var(--surface); margin: 0 2px; }
 .kStop { width: 18px; height: 18px; border-radius: 50%; border: 4px solid var(--cobalt); background: var(--surface); margin: 0 6px; }
 .kBranch { width: 30px; height: 16px; border: 6px solid color-mix(in srgb, var(--graphite) 55%, var(--surface)); border-top: 0; border-right: 0; border-radius: 0 0 0 12px; }
 .kNext, .kReady, .kLocked, .kHeld, .kCounts { width: 26px; height: 20px; border-radius: 6px; border: 3px solid color-mix(in srgb, var(--graphite) 55%, var(--surface)); background: var(--surface); margin: 0 2px; }
@@ -139,6 +146,7 @@
 .cd_held .cardBar > span { background: var(--c-quality); }
 .blockers { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; }
 .blockLabel { font-weight: 600; color: var(--graphite); margin-right: 2px; }
+.miniChip { padding: 0 6px; border-radius: 999px; background: var(--cobalt-wash); color: var(--cobalt-text); font-size: 11px; font-weight: 700; line-height: 18px; white-space: nowrap; }
 .tag { padding: 0 6px; border: 1px solid var(--hairline-strong); border-radius: 5px; background: var(--surface); font-size: 11.5px; line-height: 18px; color: var(--ink); }
 .tagMore { font-size: 11.5px; color: var(--quiet); }
 .colEmpty { font-size: 13px; line-height: 1.5; color: var(--quiet); border: 1px dashed var(--hairline-strong); border-radius: 10px; padding: 14px; }

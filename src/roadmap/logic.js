@@ -218,6 +218,22 @@ export function projectViews(idx, progress) {
   });
 }
 
+// The Projects page's one-line summary. Mini-projects are optional practice: every count is of the five major
+// projects, and mini-projects are only mentioned (and only when there are any).
+export function projectSummary(views) {
+  const majors = views.filter((v) => v.kind !== 'mini');
+  const minis = views.length - majors.length;
+  const count = (k) => majors.filter((v) => v.state === k).length;
+  return [
+    `${count('counts')} of ${majors.length} count`,
+    count('ready') && `${count('ready')} ready`,
+    count('active') && `${count('active')} in progress`,
+    count('held') && `${count('held')} waiting on prerequisites`,
+    count('locked') && `${count('locked')} locked`,
+    minis > 0 && `${minis} mini-project${minis === 1 ? '' : 's'}`,
+  ].filter(Boolean).join(' · ');
+}
+
 // The authoritative write rule. The store applies it to every write (store.update), whatever the screen
 // did: a competency that is locked once the write is done cannot rise above resources-done (it keeps its
 // earlier status if that was higher, so held work stays held), and a locked project cannot gain a

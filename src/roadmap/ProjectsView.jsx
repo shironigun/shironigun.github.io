@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { projectViews, stateOf } from './logic';
+import { projectSummary, projectViews, stateOf } from './logic';
 import { update } from './store';
 import { Segmented } from './controls';
 import ProjectsLine, { stateLabel } from './ProjectsLine';
@@ -17,14 +17,7 @@ export default function ProjectsView({ ctx, selectedProject }) {
   const setMode = (m) => update((d) => { d.prefs.projView = m; });
   const st = (id) => (idx.byId.has(id) ? stateOf(idx, progress, id) : null);
   const next = views.find((v) => v.isNext);
-  const count = (k) => views.filter((v) => v.state === k).length;
-  const summary = [
-    `${count('counts')} of ${views.length} count`,
-    count('ready') && `${count('ready')} ready`,
-    count('active') && `${count('active')} in progress`,
-    count('held') && `${count('held')} waiting on prerequisites`,
-    count('locked') && `${count('locked')} locked`,
-  ].filter(Boolean).join(' · ');
+  const summary = projectSummary(views);
   return (
     <div className={s.page}>
       <header className={s.head}>

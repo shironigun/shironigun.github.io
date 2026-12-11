@@ -203,7 +203,7 @@ export default function ProjectDetail({ ctx, id, back, expanded = false }) {
       </section>
       <section className={d.section} aria-labelledby="pd-learn">
         <h3 id="pd-learn" className={d.h}>What you will learn</h3>
-        <ul className={d.bullets}>{p.outcomes.map((o) => <li key={o}>{o}</li>)}</ul>
+        <ul className={d.bullets}>{(p.outcomes || []).map((o) => <li key={o}>{o}</li>)}</ul>
       </section>
       <section className={d.section} aria-labelledby="pd-scope">
         <h3 id="pd-scope" className={d.h}>Scope</h3>
@@ -224,7 +224,7 @@ export default function ProjectDetail({ ctx, id, back, expanded = false }) {
       </section>
       <section className={d.section} aria-labelledby="pd-port">
         <h3 id="pd-port" className={d.h}>Portfolio artefacts</h3>
-        <ul className={d.bullets}>{p.portfolio.map((o) => <li key={o}>{o}</li>)}</ul>
+        <ul className={d.bullets}>{(p.portfolio || []).map((o) => <li key={o}>{o}</li>)}</ul>
       </section>
     </>
   );
