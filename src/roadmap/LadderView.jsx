@@ -497,7 +497,6 @@ function RungMapPage({ ctx, rung, x, states, currentPhase, selected }) {
             </div>
             <Segmented label="View" value="map" onChange={x.setMode} options={viewOptions} />
             {x.prev && <Segmented label="Competencies" value={scope} onChange={setScope} options={[{ value: 'new', label: `New here (${x.gap.length})` }, { value: 'all', label: `Everything (${all.length})` }]} />}
-            <p className={cs.sideNote}>Each card shows the level this rung needs. Blue means new at this rung or higher than on the rung below{x.prev ? ` (${x.prev.title})` : ''}.</p>
             <div className={l.sideBlock}>
               <h2 className={l.sideH}>Show at work <span className={v.count}>{x.r.shown}/{rung.show.length}</span></h2>
               <ShowList rung={rung} x={x} />

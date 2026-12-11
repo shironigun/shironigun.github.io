@@ -295,3 +295,16 @@ test('P10 demonstrated history is cumulative and only counts demonstrated or val
   assert.equal(h.at(-2).count, 1, 'last week: only the November one');
   assert.ok(h.every((w, i) => i === 0 || w.count >= h[i - 1].count), 'never goes down');
 });
+
+test('P11 view preferences survive a reload: the docked zoom bar and the rung view', () => {
+  const p = clean();
+  assert.equal(p.prefs.zoomDock, false);
+  assert.equal(p.prefs.rungView, 'map');
+  const saved = { ...p, prefs: { ...p.prefs, zoomDock: true, rungView: 'list' } };
+  const back = sanitize(JSON.parse(JSON.stringify(saved)), cur);
+  assert.equal(back.prefs.zoomDock, true);
+  assert.equal(back.prefs.rungView, 'list');
+  const junk = sanitize({ ...saved, prefs: { zoomDock: 'yes', rungView: 'grid' } }, cur);
+  assert.equal(junk.prefs.zoomDock, false, 'only a real true docks it');
+  assert.equal(junk.prefs.rungView, 'map');
+});

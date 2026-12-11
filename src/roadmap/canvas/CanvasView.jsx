@@ -7,6 +7,7 @@ import { nodeTypes, CanvasContext } from './nodes';
 import Sidebar from './Sidebar';
 import MiniMapNav from './MiniMapNav';
 import ZoomBar from './ZoomBar';
+import { HelpControls, HelpRow, HelpSection, SampleCard, SampleChip, SampleLine, StateGrid } from './HelpKit';
 import { isFiltering } from '../Filters';
 import { recommendations } from '../logic';
 import { update } from '../store';
@@ -18,21 +19,19 @@ const EMPTY = { q: '', pillars: [], priority: '', target: '', state: '', phase: 
 function MapHelp() {
   return (
     <>
-      <h3>Reading the map</h3>
-      <ul className={s.legend}>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg> Ready to start</li>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor" /></svg> In progress</li>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#15803D" /><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" strokeWidth="1.8" /></svg> Demonstrated</li>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg> Locked: a prerequisite and its own chain need their exercises done</li>
-      <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="var(--c-quality)" /><path d="M8 4.6V8l2.4 1.6" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" /></svg> Done — waiting on prerequisites: counts again once they are done</li>
-        <li><span className={s.lineKey} /> Essential branch</li>
-        <li><span className={`${s.lineKey} ${s.lineDashed}`} /> Important or specialised</li>
-        <li><span className={`${s.lineKey} ${s.lineNeeds}`} /> On hover: required first, dark line with arrow</li>
-        <li><span className={`${s.lineKey} ${s.lineHelps}`} /> On hover: helps first, dashed</li>
-        <li><span className={`${s.lineKey} ${s.lineUnlocks}`} /> On hover: what it unlocks, blue line with arrow</li>
-      </ul>
-      <h3>Moving around</h3>
-      <p className={s.sideNote}>Scroll to move, Ctrl or ⌘ and scroll (or pinch) to zoom, drag to pan. Press / or Ctrl K to search. Tab moves between cards and the map follows.</p>
+      <HelpSection title="On the map">
+        <HelpRow sample={<SampleCard bar />} name="Competency">Click to open it. The bar shows its five steps.</HelpRow>
+        <HelpRow sample={<SampleChip>Topic</SampleChip>} name="Topic">What the competency covers.</HelpRow>
+        <HelpRow sample={<SampleLine />} name="Essential branch" />
+        <HelpRow sample={<SampleLine className={s.lineDashed} />} name="Important or specialised" />
+      </HelpSection>
+      <HelpSection title="On hover">
+        <HelpRow sample={<SampleLine className={s.lineNeeds} />} name="Required first" />
+        <HelpRow sample={<SampleLine className={s.lineHelps} />} name="Helps first" />
+        <HelpRow sample={<SampleLine className={s.lineUnlocks} />} name="Unlocks" />
+      </HelpSection>
+      <HelpSection title="States"><StateGrid /></HelpSection>
+      <HelpSection title="Controls"><HelpControls rows={[[['/'], 'Search'], [['Tab'], 'Next card']]} /></HelpSection>
     </>
   );
 }

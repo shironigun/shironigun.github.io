@@ -6,11 +6,26 @@ import { useFontsReady } from './measure';
 import { nodeTypes, CanvasContext } from './nodes';
 import MiniMapNav from './MiniMapNav';
 import ZoomBar from './ZoomBar';
+import { HelpControls, HelpRow, HelpSection, SampleCard, StateGrid } from './HelpKit';
 import { recommendations } from '../logic';
 import s from './Canvas.module.css';
 
 // One rung as a map: the main map's drawing (phases on the spine, pillars branching into competencies
 // and their topics), limited to the competencies this rung asks for, each showing the level it needs.
+function RungHelp() {
+  return (
+    <>
+      <HelpSection title="On the map">
+        <HelpRow sample={<SampleCard bar />} name="Competency">Asked by this rung. The bar shows its five steps.</HelpRow>
+        <HelpRow sample={<span className={`${s.compOpt} ${s.compNew}`}>L2→L3</span>} name="New or higher">This rung needs more than the rung below.</HelpRow>
+        <HelpRow sample={<span className={s.compOpt}>L3</span>} name="Same level">As the rung below.</HelpRow>
+      </HelpSection>
+      <HelpSection title="States"><StateGrid /></HelpSection>
+      <HelpSection title="Controls"><HelpControls rows={[[['Start'], 'Top of the rung'], [['Whole rung'], 'Every card']]} /></HelpSection>
+    </>
+  );
+}
+
 function RungCanvas({ ctx, ids, need, end, states, currentPhase, selected, dockSlot }) {
   const { idx, progress, openItem } = ctx;
   const rf = useReactFlow();
@@ -108,6 +123,7 @@ function RungCanvas({ ctx, ids, need, end, states, currentPhase, selected, dockS
             slot={dockSlot}
             docked={progress.prefs.zoomDock === true}
             label="Rung map view"
+            help={<RungHelp />}
             items={[
               { key: 'start', label: 'Start', icon: 'start', onClick: () => toTop(400) },
               { key: 'all', label: 'Whole rung', icon: 'fit', onClick: () => rf.fitView({ padding: 0.04, duration: 500 }) },

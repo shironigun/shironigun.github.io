@@ -13,6 +13,7 @@ const TIER_RANK = { core: 0, recommended: 1, optional: 2, visual: 3, reference: 
 export default function ResourcesView({ ctx, states }) {
   const { idx, progress, openItem } = ctx;
   const [q, setQ] = useState('');
+  const [dockSlot, setDockSlot] = useState(null); // the side panel's footer, where the zoom bar can dock
   const [scope, setScope] = useState(progress.focus.length ? 'focus' : 'phase');
   const [cost, setCost] = useState('');
   const [tier, setTier] = useState('');
@@ -100,11 +101,11 @@ export default function ResourcesView({ ctx, states }) {
               </div>
               {viewSwitch}
               <div className={v.sideFilters} role="search">{filters(false)}</div>
-              <p className={cs.sideNote}>Each resource fans out into the topics, skills and tools it teaches; open a topic to see every resource that covers it.</p>
             </div>
           )}
+          <div ref={setDockSlot} className={cs.dockSlot} />
         </aside>
-        <ResourceMap ctx={ctx} ids={mapIds} scope={scope} searching={finding} states={states} />
+        <ResourceMap ctx={ctx} ids={mapIds} scope={scope} searching={finding} states={states} dockSlot={dockSlot} />
       </div>
     );
   }

@@ -1,28 +1,31 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ReactFlow, ReactFlowProvider, Background, BackgroundVariant, Panel, useReactFlow, useViewport } from '@xyflow/react';
+import { ReactFlow, ReactFlowProvider, Background, BackgroundVariant, Panel, useReactFlow } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { buildResourceLayout } from './layout';
 import { useFontsReady } from './measure';
 import { nodeTypes, CanvasContext } from './nodes';
+import ZoomBar from './ZoomBar';
+import { HelpControls, HelpRow, HelpSection, SampleCard, SampleChip } from './HelpKit';
 import s from './Canvas.module.css';
 
-function Zoom() {
-  const { zoomIn, zoomOut, fitView } = useReactFlow();
-  const { zoom } = useViewport();
+function ResourceHelp() {
   return (
-    <div className={s.zoomBar} role="toolbar" aria-label="Map view">
-      <button type="button" className={s.zoomIcon} onClick={() => zoomOut({ duration: 200 })} aria-label="Zoom out">−</button>
-      <span className={s.zoomValue} aria-hidden="true">{Math.round(zoom * 100)}%</span>
-      <button type="button" className={s.zoomIcon} onClick={() => zoomIn({ duration: 200 })} aria-label="Zoom in">+</button>
-      <span className={s.zoomSep} />
-      <button type="button" onClick={() => fitView({ padding: 0.05, duration: 400 })}>Fit all</button>
-    </div>
+    <>
+      <HelpSection title="On the map">
+        <HelpRow sample={<SampleCard />} name="Resource">Type, cost, publisher and how many topics it teaches.</HelpRow>
+        <HelpRow sample={<SampleChip className={s.sChipComp}>AI-06</SampleChip>} name="Competency">What the resource teaches, in its pillar's colour.</HelpRow>
+        <HelpRow sample={<SampleChip>Topic</SampleChip>} name="Topic">Click to see every resource that covers it.</HelpRow>
+        <HelpRow sample={<span className={`${s.tTag} ${s.tag_skill}`}>Skill</span>} name="Topic type">Skill, Tool, Framework, Standard, Law or Practice.</HelpRow>
+        <HelpRow sample={<span className={s.keyCheck}>✓</span>} name="Done">Topic learnt or resource completed.</HelpRow>
+      </HelpSection>
+      <HelpSection title="Controls"><HelpControls rows={[[['Start'], 'First resource'], [['Fit all'], 'Whole list']]} /></HelpSection>
+    </>
   );
 }
 
 // Resources as a map: each resource on the spine, fanning out into the topics, skills and tools
 // it teaches (grouped by competency). Clicking a topic opens it, with every resource that covers it.
-function Map({ ctx, ids, scope, searching, states }) {
+function Map({ ctx, ids, scope, searching, states, dockSlot }) {
   const { idx, progress, openItem } = ctx;
   const fontsV = useFontsReady();
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -74,7 +77,18 @@ function Map({ ctx, ids, scope, searching, states }) {
         aria-label="Resources map. Each resource fans out into the topics it teaches."
       >
         <Background variant={BackgroundVariant.Dots} gap={24} size={1} className={s.bg} />
-        <Panel position="top-center"><Zoom /></Panel>
+        <Panel position="top-center">
+          <ZoomBar
+            slot={dockSlot}
+            docked={progress.prefs.zoomDock === true}
+            label="Resources map view"
+            help={<ResourceHelp />}
+            items={[
+              { key: 'start', label: 'Start', icon: 'start', onClick: toFirst },
+              { key: 'all', label: 'Fit all', icon: 'fit', onClick: () => rf.fitView({ padding: 0.05, duration: 400 }) },
+            ]}
+          />
+        </Panel>
       </ReactFlow>
     </CanvasContext.Provider>
   );
