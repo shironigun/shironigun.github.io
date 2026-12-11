@@ -566,6 +566,14 @@ export function parseQuestionsFile(raw) {
   return q.map((x) => x.trim());
 }
 
+// What the screen keeps after loading a questions file, in the shape startAttempt takes as opts: { questions: <the file> }.
+// parseQuestionsFile returns the bare list of ten, which startAttempt would reject, so the list is wrapped back into the
+// file's shape here, in one tested place. Null when the file is not a valid questions file.
+export function questionsStartOpts(raw) {
+  const questions = parseQuestionsFile(raw);
+  return questions ? { questions: { questions } } : null;
+}
+
 const newAttemptId = (at) => `a${Date.parse(at).toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
 // Start, or resume the open draft (one draft per challenge). 10 attempts per challenge, drafts included.
@@ -682,6 +690,62 @@ export function restoreConflict(progress, key, now) {
     put(progress, cid, { ...structuredClone(e.attempt), id });
   }
   return { attemptId: id };
+}
+
+// ─── The challenge drawer's helpers (Plan A, Task 11). Pure, so the screen only draws what these decide. ───
+export const LIMIT_MESSAGE = "You've made 10 attempts at this challenge. Earlier ones are kept; no new attempt can start.";
+
+// The rubric comes from the challenge itself (practice.json), so scoring never waits for a reference file. A score is a
+// whole number from 0 up to the criterion's weight; the total is out of the weights' sum.
+export const clampScore = (weight, n) => Math.max(0, Math.min(weight, Math.round(Number(n))));
+export function attemptScore(ch, attempt) {
+  let total = 0;
+  for (const r of ch.rubric) { const s = attempt.scores?.[r.key]; if (Number.isFinite(s)) total += clampScore(r.weight, s); }
+  return { total, max: ch.rubric.reduce((n, r) => n + r.weight, 0), scored: Boolean(attempt.scoredAt) };
+}
+
+// This challenge's archived entries: sync or import conflicts, and attempts pushed past the ten-attempt limit.
+export function challengeArchive(progress, id) {
+  const a = progress.archived || {};
+  return {
+    conflicts: (a.challengeConflicts || []).filter((e) => e.challengeId === id),
+    overflow: (a.challengeOverflow || []).filter((e) => e.challengeId === id),
+  };
+}
+
+// What each restore does, in the learner's words (Plan A Task 11's table). The entry itself is always kept.
+export const RESTORE_LABEL = {
+  submission: 'Restore as a separate attempt',
+  draft: 'Continue this draft',
+  review: 'Use these scores and notes',
+  overflow: 'Bring back',
+};
+const REFUSAL_TEXT = {
+  limit: LIMIT_MESSAGE,
+  'draft-open': 'This challenge already has a draft open. Submit it first.',
+  'attempt-missing': 'The attempt these scores belong to is not here.',
+  'not-found': 'That archived entry is no longer here.',
+};
+export const restoreRefusal = (reason) => REFUSAL_TEXT[reason] || 'That could not be restored.';
+
+// For one archived entry (isOverflow: it came from challengeOverflow): the button's label, whether it is already
+// restored (a second press would do nothing) and why it is blocked right now, if it is. Mirrors restoreConflict.
+export function restoreOption(progress, entry, isOverflow = false) {
+  const kind = isOverflow ? 'overflow' : entry.kind;
+  const list = attemptsOf(progress, entry.challengeId);
+  const derived = `r-${entry.key.slice(0, 12)}`;
+  let done = false;
+  let blocked = null;
+  if (kind === 'review') {
+    const target = list.find((a) => a.id === entry.attempt.id);
+    if (!target || !target.submittedAt) blocked = 'attempt-missing';
+    else done = canonical([target.scores, target.review]) === canonical([entry.attempt.scores, entry.attempt.review]);
+  } else {
+    done = list.some((a) => a.id === (kind === 'overflow' ? entry.attempt.id : derived));
+    if (!done && list.length >= MAX_ATTEMPTS) blocked = 'limit';
+    else if (!done && kind === 'draft' && list.some((a) => !a.submittedAt)) blocked = 'draft-open';
+  }
+  return { kind, label: RESTORE_LABEL[kind], done, blocked, message: blocked ? restoreRefusal(blocked) : null };
 }
 
 // The challenge to offer next on the Overview: a draft in progress first, then the first one (in curriculum order) that

@@ -653,12 +653,31 @@ report_sha256: <64 hex>
 
 **Honest limit,** in the label and in `docs/decisions.md`: the files are public. These checks prevent accidental exposure through the app; they are not access control.
 
+**As built (Task 11):**
+- **Route and surfaces:** `?h=<id>` opens drawer kind `'h'`; the Overview card has an "Open the challenge" button; search lists challenges (group "Practice challenges"; the searched text is id, title, domain and type only); a competency's Connections tab lists a "Practise" chip for each challenge whose `bestAfter` holds it (challenges have no other "related competencies" field). All read `idx.challenges`, which is empty while `"live": false`, so each surface is simply absent.
+- **Scoring:** the rubric (keys, labels, weights) always comes from the challenge in `practice.json`, so scoring never waits for a reference file. Each criterion takes a whole number from 0 to its weight; the total is out of the weights' sum. The reference's own `rubric` entries are optional guidance shown after submission.
+- **qa10:** the clock runs for the challenge's `minutes`. The answer being typed is not stored until Next (the attempt has no field for it); earlier locked answers and later questions are never shown while the attempt is open.
+- **Restore** is `restoreConflict` plus `restoreOption` (logic.js), which tells the screen the button's label, whether it is already restored, and why it is blocked. A restore is not undoable through Undo: Undo merges attempts back in by design (P4), so the toast does not offer it.
+
 ### Task 12: Challenge materials (public honour-system material)
 
 - **Who writes them:**
   - **CH1–CH5:** a separate agent session the learner doesn't read writes the materials and references.
   - **CH6:** reference guidance only (no questions).
 - **No backend.**
+- **Reference file contract (fixed in Task 11; `src/roadmap/ChallengeReference.jsx` loads it):**
+  - **Path:** `src/content/roadmap/challenges/<reference>`, where `<reference>` is the challenge's `reference` field in `practice.json` (for example `ch1.reference.json` for CH1). One file per challenge, lower-case file names. The folder holds nothing else the app loads.
+  - **Shape:**
+
+```json
+{ "id": "CH1", "marker": "REF-MARKER-CH1", "findings": ["…", "…"], "rubric": [{ "key": "findings", "guidance": "…" }] }
+```
+
+  - `id` equals the challenge id; `marker` is exactly `REF-MARKER-<id>` (PV-11); `findings` is a non-empty list of strings (PV-8). For CH6 (`qa10`) `findings[i]` is the guidance for question `i + 1`.
+  - `rubric` is optional: guidance per criterion, by `key` from the challenge's own rubric in `practice.json`. The scoring keys and weights are not repeated here.
+  - A file that does not match (wrong `id`, no findings) is treated as missing: the drawer says "The reference for this challenge isn't available yet."
+  - Nothing outside `ChallengeReference.jsx` may import these files (PV-10), and the build (`scripts/check-reference-chunks.mjs`) fails if a `REF-MARKER-` string appears anywhere in `dist/` outside a lazy `*.reference-<hash>.js` chunk.
+  - **Materials:** where `materials` files are placed and how the drawer shows them is still to be decided in Task 12; the Task 11 drawer shows the brief only.
 - **Validation tests:**
   - **PV-7:** each file exists.
   - **PV-8:** `findings` is not empty.

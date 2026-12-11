@@ -347,3 +347,144 @@ test('T8-3 the map and the Next project tile show majors only', () => {
   assert.deepEqual(idx.majors.map((p) => p.id), ['P1', 'P2', 'P3', 'P4', 'P5']);
   assert.ok(L.nextProject(idx, empty()).id.startsWith('P'));
 });
+
+// ───────────── Task 11: the challenge drawer's helpers (the screen draws what these decide) ─────────────
+const LIMIT = "You've made 10 attempts at this challenge. Earlier ones are kept; no new attempt can start.";
+const ten = (extra = {}) => Array.from({ length: 10 }, (_, i) => sub({ id: `t${String(i).padStart(2, '0')}`, startedAt: new Date(min(i)).toISOString(), submittedAt: new Date(min(i + 1)).toISOString(), ...extra }));
+
+test('T11-1 the limit message is verbatim, and every refusal the drawer can show has words', () => {
+  assert.equal(L.LIMIT_MESSAGE, LIMIT);
+  assert.equal(L.restoreRefusal('limit'), LIMIT);
+  for (const r of ['limit', 'draft-open', 'attempt-missing', 'not-found']) assert.ok(L.restoreRefusal(r).length > 10, r);
+  assert.deepEqual(L.RESTORE_LABEL, { submission: 'Restore as a separate attempt', draft: 'Continue this draft', review: 'Use these scores and notes', overflow: 'Bring back' });
+});
+
+test('T11-2 restoreOption agrees with restoreConflict for each kind: label, blocked, done', () => {
+  // submission: offered; once restored it is done; blocked at ten attempts
+  const m = M.mergeChallengeState(st([sub({ answer: 'A' })]), st([sub({ answer: 'B' })]));
+  const p = state(m);
+  const e = p.archived.challengeConflicts[0];
+  let o = L.restoreOption(p, e);
+  assert.deepEqual([o.kind, o.label, o.done, o.blocked], ['submission', 'Restore as a separate attempt', false, null]);
+  L.restoreConflict(p, e.key, min(60));
+  assert.equal(L.restoreOption(p, e).done, true);
+  const full = state(m);
+  full.challenges.CH1.attempts = ten();
+  o = L.restoreOption(full, e);
+  assert.deepEqual([o.blocked, o.message], ['limit', LIMIT]);
+  assert.deepEqual(L.restoreConflict(full, e.key, min(60)), { refused: 'limit' });
+  assert.equal(full.archived.challengeConflicts.length, 1, 'refusing keeps the entry');
+  // draft: blocked while a draft is open, offered otherwise, done after
+  const md = M.mergeChallengeState(st([{ ...sub(), submittedAt: null, answer: 'later', editedAt: new Date(min(50)).toISOString() }]), st([sub({ answer: 'submitted' })]));
+  const pd = state(md);
+  const ed = pd.archived.challengeConflicts[0];
+  assert.deepEqual([L.restoreOption(pd, ed).kind, L.restoreOption(pd, ed).label, L.restoreOption(pd, ed).blocked], ['draft', 'Continue this draft', null]);
+  const open = state(md);
+  L.startAttempt(open, ch('CH1'), min(70));
+  assert.equal(L.restoreOption(open, ed).blocked, 'draft-open');
+  assert.deepEqual(L.restoreConflict(open, ed.key, min(71)), { refused: 'draft-open' });
+  L.restoreConflict(pd, ed.key, min(60));
+  assert.equal(L.restoreOption(pd, ed).done, true);
+  // review: offered; done once the values are in place; blocked when its attempt is gone
+  const mr = M.mergeChallengeState(st([sub({ scores: { findings: 10 }, scoredAt: new Date(min(40)).toISOString() })]), st([sub({ scores: { findings: 20 }, scoredAt: new Date(min(41)).toISOString() })]));
+  const pr = state(mr);
+  const er = pr.archived.challengeConflicts[0];
+  assert.deepEqual([L.restoreOption(pr, er).kind, L.restoreOption(pr, er).label, L.restoreOption(pr, er).done], ['review', 'Use these scores and notes', false]);
+  L.restoreConflict(pr, er.key, min(60));
+  assert.equal(L.restoreOption(pr, er).done, true);
+  const gone = state(mr);
+  gone.challenges.CH1.attempts = [];
+  assert.equal(L.restoreOption(gone, er).blocked, 'attempt-missing');
+  assert.deepEqual(L.restoreConflict(gone, er.key, min(60)), { refused: 'attempt-missing' });
+  // overflow: "Bring back", blocked at ten, available at nine, done once back under its original id
+  const po = state(M.mergeChallengeState(st(Array.from({ length: 11 }, (_, i) => sub({ id: `o${String(i).padStart(2, '0')}`, startedAt: new Date(min(i)).toISOString(), submittedAt: new Date(min(i + 1)).toISOString() }))), null));
+  const eo = po.archived.challengeOverflow[0];
+  assert.deepEqual([L.restoreOption(po, eo, true).kind, L.restoreOption(po, eo, true).label, L.restoreOption(po, eo, true).blocked], ['overflow', 'Bring back', 'limit']);
+  po.challenges.CH1.attempts.pop();
+  assert.equal(L.restoreOption(po, eo, true).blocked, null);
+  L.restoreConflict(po, eo.key, min(60));
+  assert.equal(L.restoreOption(po, eo, true).done, true);
+  assert.equal(po.archived.challengeOverflow.length, 1, 'the overflow entry is kept');
+});
+
+test('T11-3 challengeArchive lists only this challenge, conflicts and overflow apart', () => {
+  const p = empty();
+  p.archived.challengeConflicts = [{ key: 'k1', challengeId: 'CH1', kind: 'draft', archivedAt: '2026-12-10T10:00:00.000Z', attempt: sub() }, { key: 'k2', challengeId: 'CH2', kind: 'draft', archivedAt: '2026-12-10T10:00:00.000Z', attempt: sub() }];
+  p.archived.challengeOverflow = [{ key: 'k3', challengeId: 'CH1', archivedAt: '2026-12-10T10:00:00.000Z', attempt: sub() }];
+  const a = L.challengeArchive(p, 'CH1');
+  assert.deepEqual([a.conflicts.map((e) => e.key), a.overflow.map((e) => e.key)], [['k1'], ['k3']]);
+  assert.deepEqual(L.challengeArchive(empty(), 'CH1'), { conflicts: [], overflow: [] });
+});
+
+test('T11-4 attemptScore totals the rubric from the challenge itself, clamping each score to its weight', () => {
+  const c = ch('CH1'); // findings 40, prioritisation 30, reasoning 20, unknowns 10
+  assert.deepEqual(L.attemptScore(c, sub()), { total: 0, max: 100, scored: false });
+  assert.deepEqual(L.attemptScore(c, sub({ scores: { findings: 30, reasoning: 20 }, scoredAt: 'x' })), { total: 50, max: 100, scored: true });
+  assert.equal(L.attemptScore(c, sub({ scores: { findings: 99, unknowns: -4, other: 5 } })).total, 40, 'over the weight is clamped, below zero is zero, unknown keys are ignored');
+  assert.equal(L.clampScore(40, '12.6'), 13);
+  assert.equal(L.clampScore(10, 11), 10);
+  // scoring needs no reference: setScores works on a submitted attempt of a challenge with no reference file
+  const p = empty();
+  const a = run(p, c, T0);
+  assert.deepEqual(L.setScores(p, c, a, { scores: { findings: 25 } }, min(5)), { ok: true });
+  assert.equal(L.attemptScore(c, L.attemptsOf(p, 'CH1')[0]).total, 25);
+});
+
+test('T11-5 the drawer is wired in: the h param, search, the Overview card, the Practise chips, and the restore words', () => {
+  const src = (f) => fs.readFileSync(new URL(`../src/roadmap/${f}`, import.meta.url), 'utf8');
+  assert.match(src('RoadmapRoute.jsx'), /q\.get\('h'\) \? \{ kind: 'h'/);
+  assert.match(src('RoadmapRoute.jsx'), /open\.kind === 'h' && idx\.chById\.has\(open\.id\)/);
+  assert.match(src('Drawer.jsx'), /open\.kind === 'h' && <ChallengeDetail/);
+  assert.match(src('SearchPalette.jsx'), /searchResults\(/);
+  assert.doesNotMatch(src('SearchPalette.jsx'), /idx\.competencies/, 'the index moved out of the palette');
+  assert.match(src('TodayView.jsx'), /openItem\('h', practice\.id\)/);
+  assert.match(src('CompetencyDetail.jsx'), /challengesAfter\(idx, id\)/);
+  assert.match(src('CompetencyDetail.jsx'), /practise\.length > 0 && .*Practise/);
+  const detail = src('ChallengeDetail.jsx');
+  assert.match(detail, /Kept from a sync or import conflict/);
+  assert.match(detail, /after seeing the reference/i);
+  assert.match(detail, /CHALLENGE_LABEL/);
+  assert.match(detail, /LIMIT_MESSAGE/);
+  assert.match(detail, /they are not access control/);
+});
+
+// ───────────── Task 11 fix: the qa10 start, answer and submit glue, exactly as ChallengeDetail calls it ─────────────
+test('T11-6 loading a questions file then starting works with the value the screen passes (regression: "Load a questions file first")', () => {
+  const c6 = ch('CH6');
+  const fileText = JSON.stringify({ questions: QUESTIONS });
+  const loaded = L.questionsStartOpts(fileText); // what StartPanel keeps after the file input
+  assert.deepEqual(loaded, { questions: { questions: QUESTIONS } });
+  // the bare parse result is NOT startAttempt's input; this was the bug
+  assert.deepEqual(L.startAttempt(empty(), c6, T0, { questions: L.parseQuestionsFile(fileText) }), { refused: 'questions-missing' });
+  const p = empty();
+  const r = L.startAttempt(p, c6, T0, loaded);
+  assert.ok(r.attemptId, 'the attempt starts');
+  assert.deepEqual(L.attemptsOf(p, 'CH6')[0].questions, QUESTIONS);
+  // invalid files give no start options, and the button's "not loaded" path stays refused
+  for (const bad of ['not json', '{}', JSON.stringify({ questions: QUESTIONS.slice(0, 9) }), JSON.stringify({ questions: [...QUESTIONS.slice(0, 9), 4] })]) assert.equal(L.questionsStartOpts(bad), null);
+  assert.deepEqual(L.startAttempt(empty(), c6, T0, {}), { refused: 'questions-missing' });
+});
+
+test('T11-7 the qa10 Next and submit glue: the current question, locking on Next, the incomplete check, a complete submit', () => {
+  const c6 = ch('CH6');
+  const p = empty();
+  const id = L.startAttempt(p, c6, T0, L.questionsStartOpts(JSON.stringify({ questions: QUESTIONS }))).attemptId;
+  assert.deepEqual(L.currentQuestion(p, c6, id), { index: 0, text: QUESTIONS[0], total: 10 });
+  assert.deepEqual(L.answerNext(p, c6, id, 'first', min(1)), { index: 0 });
+  assert.deepEqual(L.currentQuestion(p, c6, id), { index: 1, text: QUESTIONS[1], total: 10 });
+  assert.equal(L.attemptsOf(p, 'CH6')[0].qa.length, 1, 'the screen counts answered from qa.length');
+  assert.equal(L.isIncomplete(L.attemptsOf(p, 'CH6')[0]), true, 'fewer than 10: the screen asks first');
+  for (let i = 1; i < 10; i += 1) L.answerNext(p, c6, id, `a${i}`, min(i + 1));
+  assert.equal(L.currentQuestion(p, c6, id), null, 'all answered: the screen shows Submit');
+  assert.deepEqual(L.answerNext(p, c6, id, 'extra', min(20)), { refused: 'all-answered' });
+  assert.equal(L.isIncomplete(L.attemptsOf(p, 'CH6')[0]), false);
+  const s = L.submitAttempt(p, c6, id, min(30));
+  assert.deepEqual([s.submitted, s.incomplete], [true, false]);
+  assert.equal(L.canRevealReference(p, 'CH6'), true);
+  // text: the empty check the screen makes before confirming
+  const t = empty();
+  const tid = L.startAttempt(t, ch('CH1'), T0).attemptId;
+  assert.equal(L.isIncomplete(L.attemptsOf(t, 'CH1')[0]), true);
+  L.setAnswer(t, ch('CH1'), tid, 'something', min(1));
+  assert.equal(L.isIncomplete(L.attemptsOf(t, 'CH1')[0]), false);
+});

@@ -5,12 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && node scripts/roadmap-check.mjs && npm test && vite build && node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\" && node scripts/route-pages.mjs && node scripts/prerender.mjs && node scripts/seo-check.mjs",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && node scripts/roadmap-check.mjs && npm test && vite build && node scripts/check-reference-chunks.mjs && node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\" && node scripts/route-pages.mjs && node scripts/prerender.mjs && node scripts/seo-check.mjs",
     "preview": "vite preview",
     "seo:check": "node scripts/seo-check.mjs",
     "roadmap:check": "node scripts/roadmap-check.mjs",
     "test:guard": "node --import ./scripts/lib/resolve-hook.mjs --test scripts/roadmap-p1p5-guard.test.mjs",
-    "test": "node --import ./scripts/lib/resolve-hook.mjs --test scripts/roadmap-progress.test.mjs scripts/roadmap-edits.test.mjs scripts/roadmap-sync.test.mjs scripts/roadmap-p1p5-guard.test.mjs scripts/roadmap-practice.test.mjs scripts/roadmap-release-switch.test.mjs scripts/roadmap-sync-schema.test.mjs scripts/roadmap-challenges.test.mjs scripts/roadmap-path-guard.test.mjs scripts/roadmap-projects-layout.test.mjs scripts/roadmap-reset-tombstone.test.mjs scripts/roadmap-simulator-report.test.mjs"
+    "test": "node --import ./scripts/lib/resolve-hook.mjs --test scripts/roadmap-progress.test.mjs scripts/roadmap-edits.test.mjs scripts/roadmap-sync.test.mjs scripts/roadmap-p1p5-guard.test.mjs scripts/roadmap-practice.test.mjs scripts/roadmap-release-switch.test.mjs scripts/roadmap-sync-schema.test.mjs scripts/roadmap-challenges.test.mjs scripts/roadmap-path-guard.test.mjs scripts/roadmap-projects-layout.test.mjs scripts/roadmap-reset-tombstone.test.mjs scripts/roadmap-simulator-report.test.mjs scripts/roadmap-challenge-visibility.test.mjs"
   },
   "dependencies": {
     "@xyflow/react": "^13.0.3",
