@@ -109,3 +109,11 @@ test('RS-6b the reset-tombstone tests exist and are part of npm test (checked no
   const script = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).scripts.test;
   assert.ok(script.split(/\s+/).includes('scripts/roadmap-reset-tombstone.test.mjs'), 'package.json "test" does not run scripts/roadmap-reset-tombstone.test.mjs');
 });
+
+test('PC-2 the merged curriculum is version 1.4.0, with the practice switch on or off', () => {
+  assert.equal(content('overrides.json').meta.set.version, '1.4.0');
+  assert.equal(on.full.meta.version, '1.4.0');
+  assert.equal(off.full.meta.version, '1.4.0');
+  assert.equal(off.learner.meta.version, '1.4.0');
+  assert.notEqual(content('curriculum.json').meta.version, '1.4.0', 'the version comes from the override, curriculum.json is untouched');
+});

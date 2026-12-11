@@ -307,7 +307,7 @@ Rubrics come from final-decision §4.
 - **PC-1:** the mini-project ids are `['M1','M3']`; there are 6 challenges; `practiceErrors` is empty.
 - **H-2 and H-3 rerun with the real `practice.json`:** the relations hold, and `practiceProjectHours` equals 9 + 18 computed from the file. The `roadmap-check` reconciliation line is expected to read `2,119 + 76 + 27 = 2,222`; it's shown in review, not asserted as a constant.
 - **CR-1:** M3's `competencies` deep-equal `['EV-15','GV-14','AI-28']`; GV-08's `projects` equal its baseline P-ids (it gains no `M3`); GV-08 is in M3's `prereqs`.
-- **CR-2:** for **every** mini-project, the credited ids equal the approved lists in this table, so no credit can be added by accident. Whether credit shared with an existing project is allowed in general is decision **U1**, below. **CR-2 enforces the approved lists, not a general rule.**
+- **CR-2:** for **every** mini-project, the credited ids equal the approved lists in this table, so no credit can be added by accident. Whether credit shared with an existing project is allowed in general remains undecided (**U1**). **CR-2 enforces the approved lists only; it does not establish a general rule about shared credit.**
 - **PC-3:** while `kitUrl === ''`, M3's view reports `startable: false` with the reason above.
 
 **Steps:**
