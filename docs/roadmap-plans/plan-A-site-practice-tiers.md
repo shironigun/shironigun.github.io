@@ -720,6 +720,12 @@ report_sha256: <64 hex>
 - **Sync rehearsal** in two tabs with separate storage, using the mock fetch: SY-4, MG-3, MG-4, MG-6 and MG-7 end to end.
 - **Hand-off:** publish only on "Push to main".
 
+**As built (Task 14, code and tests; the browser sweep and the release are still to do):**
+- **Switch-off preservation:** `sanitize` keeps a well-formed project entry whose id (a letter and 1 to 3 digits) is not in the curriculum in `archived.projects[id]`, `evidenceRun` included, and sessions logged against such a project in `archived.sessions`. Both keys exist only while something is set aside; they are reserved, so they never become archived competencies. They are restored automatically when the project is listed again (a live entry wins; restored sessions come back after the existing ones). The import summary says how many projects and sessions were kept aside; only non-project-shaped ids are still "ignored". Challenge attempts were already kept for unknown challenge ids and RL-1a asserts it. No new write path, so the PATH-1 registry is unchanged. Test RL-1a to RL-1e: `scripts/roadmap-switch-off.test.mjs` (on, off through the store and a save, on again deep-equal; export, import and a two-browser sync round trip while off).
+- **Rehearsals as tests** (`scripts/roadmap-release-rehearsal.test.mjs`, live curriculum): RL-2 (the schema-2 fixture through load, the real `exportProgress`, import into a fresh browser and export again; P1 to P5 byte-identical to the baseline; identical apart from `exported`, `updated` and `meta.lastExported`) and RL-3 (SY-4, MG-3, MG-4, MG-6, MG-7 through `connect` and `syncNow`; each simulated browser has its own storage and its own sync module instance, the store is reloaded from that storage on each switch, and one mock gist is shared).
+- **Activation:** `practice.json` `"live": true`. RS-0 now asserts it plus the gates (the tombstone, switch-off, rehearsal and content test files exist and are in the `test` script; RL-1 and the PV tests are present). RS-1 and RS-2 keep testing the `live:false` learner view from in-memory fixtures. `roadmap-check` and the build pass; the learner total is 2,222 h.
+- **Found and fixed (MG-17):** pushing a newly scored attempt over GitHub's earlier unscored copy used to archive that unscored copy as an empty `review` entry. A losing version with an empty mutable part (no scores, no non-blank notes, no `scoredAt`) is no longer archived; a non-empty loser still is (see the decisions log).
+
 ---
 
 ## Self-review

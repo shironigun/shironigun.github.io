@@ -293,6 +293,25 @@ test('MG-12 different review notes with the same scores: the later scoredAt wins
   assert.deepEqual(M2(st([B]), st([A])), m);
 });
 
+test('MG-17 scoring over an unscored copy archives nothing; a losing review with real scores or notes is still archived', () => {
+  const plain = sub();
+  const scored = sub({ scores: { x: 70 }, review: [{ index: 0, note: 'n' }], scoredAt: at(45) });
+  for (const empty of [plain, sub({ scores: {} }), sub({ review: [] }), sub({ review: [{ index: 0, note: '  ' }] })]) {
+    const ab = M2(st([empty]), st([scored]));
+    assert.deepEqual(ab.challenges.CH1.attempts[0].scores, { x: 70 }, 'the scores win');
+    assert.deepEqual(keys(ab), [[], []], 'nothing archived');
+    assert.deepEqual(M2(st([scored]), st([empty])), ab, 'commutative');
+    assert.deepEqual(M2(ab, st([empty])), ab, 'idempotent');
+  }
+  // the reverse: the loser has something recorded, so it is archived as before
+  for (const real of [sub({ scores: { x: 1 }, scoredAt: at(40) }), sub({ review: [{ index: 0, note: 'real' }], scoredAt: at(40) }), sub({ scores: { x: 1 } })]) {
+    const m = M2(st([real]), st([scored]));
+    assert.equal(m.archived.challengeConflicts.length, 1);
+    assert.equal(m.archived.challengeConflicts[0].kind, 'review');
+    assert.deepEqual(M2(st([scored]), st([real])), m);
+  }
+});
+
 test('MG-13 three devices, all six orderings of three different submissions: identical attempts and identical archive keys', () => {
   const V = [sub({ answer: 'A' }), sub({ answer: 'B', submittedAt: at(29) }), sub({ answer: 'C', submittedAt: at(29) })].map((x) => st([x]));
   const results = [];
