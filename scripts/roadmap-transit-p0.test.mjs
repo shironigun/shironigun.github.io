@@ -250,11 +250,14 @@ test('TL-20 hit areas are at least 44 px on screen (or shrunk, flagged), never m
     const visuals = [
       ...m.out.stops.flatMap((st) => [['phase label', P.phaseLabelBox(st, z)], ['phase stop', P.stopBox(st)], ...(m.items.some((i) => i.phase === st.phase.id && i.kind !== 'challenge') ? [] : [['no project', P.noProjectBox(st, z)]])]),
       ...Object.values(m.out.at).map((p) => ['"You are here"', P.hereBox(p, z)]),
-      ...m.out.branches.flatMap((b) => P.branchBoxes(b).map((q) => ['branch curve', q])),
+      ...m.out.branches.flatMap((b) => P.branchBoxes(b).map((q) => ['branch curve', q, b])),
     ];
     for (const [id, h] of Object.entries(hits)) {
-      for (const [what, box] of visuals) {
-        if (what === 'branch curve' && m.out.at[id]) continue;   // a station is where the branch curve leaves or joins it, by design
+      for (const [what, box, br] of visuals) {
+        // The one exception: where the branch leaves its departure station (P2) the first curve box overlaps that station's own
+        // edge by its 5 px half-width. Only a point whose centre is still within 5 px of that edge (x <= sx + 5) is let through.
+        // Everything else is checked: all other stations (P1, P3, P4, P5 included), and every other point of the curve against P2.
+        if (what === 'branch curve' && m.out.at[id] && P.stationBox(m.out.at[id]).x1 === br.sx && (box.x0 + box.x1) / 2 <= br.sx + 5) continue;
         assert.ok(!hit(h, box), `${id}@${z}: hit area meets a ${what}`);
       }
     }
