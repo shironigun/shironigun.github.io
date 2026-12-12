@@ -1,102 +1,142 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { dailyHistory, projectDependencies, challengeNote, challengePreview, challengeStatus } from './logic';
+import { createPortal } from 'react-dom';
+import { dailyHistory, projectDependencies, challengeNote, challengePreview } from './logic';
 import { Chip } from './ui';
-import { layout, hereTop, hereCentre, labelWidth, haltCaptionBoxes, challengeCaptionBoxes, Y, ST, HALT, DIA, ZOOM, fitZoom, restoreZoom, stepZoom } from './projectsLayout';
+import { layout, hereTop, hereCentre, labelWidth, stationLabelBox, haltBox, diamondSquare, stationBox, haltCaptionBoxes, challengeCaptionBoxes, phaseLabelBox, hitAreas, placePreview, scaleSet, Y, ST, ZOOM, fitZoomFor, restoreZoom, stepZoom } from './projectsLayout';
+import { STATE_UI, CHALLENGE_GLYPH, stateLabel, stationNote, haltNote, progressBar, itemLabel, focusTarget, NAV_KEYS, PREVIEW_ID, describedBy } from './lineModel';
 import { update } from './store';
 import s from './Projects.module.css';
 
-// One label and glyph per computed state, shared by the line, the board and the focus panel.
-export const STATE_UI = {
-  counts: { label: 'Counts', glyph: 'done' },
-  held: { label: "Doesn't count yet", glyph: 'held' },
-  locked: { label: 'Locked', glyph: 'locked' },
-  active: { label: 'In progress', glyph: 'active' },
-  ready: { label: 'Ready to start', glyph: 'available' },
-};
-export const stateLabel = (v) => (v.state === 'counts' && v.status === 'validated' ? 'Validated' : STATE_UI[v.state].label);
-// A challenge's own states (never a lock): the glyph the board draws for each.
-export const CHALLENGE_GLYPH = { new: 'available', later: 'available', draft: 'active', submitted: 'done' };
+export { STATE_UI, CHALLENGE_GLYPH, stateLabel };
 
-// Short station labels come from the item (practicalItems); the full name is in the preview and the panel.
-const stationNote = (v) => {
-  const blockers = [...v.missingProjects, ...v.missingCompetencies];
-  if (v.state === 'held') return `held · needs ${blockers.slice(0, 2).join(', ')}${blockers.length > 2 ? ` +${blockers.length - 2}` : ''}`;
-  if (v.state === 'locked') return 'locked';
-  if (v.state === 'active') return `in progress · ${v.deliverablesDone}/${v.deliverablesTotal}`;
-  if (v.state === 'ready') return 'ready to start';
-  return v.status === 'validated' ? 'validated' : 'counts';
-};
+// The preview is drawn in a portal on the page (position: fixed, above every other layer), so no scroller, card or panel can
+// clip or cover it, and it needs no zoom scaling. It is real text with a stable id, and the item it describes points at it
+// (aria-describedby) only while it is shown. It is placed from the item's on-screen rectangle (below, else above, always
+// inside the window), follows scrolling, resizing and zoom while open, and closes if its item scrolls out of view or on Escape.
+function PreviewPortal({ id, scrollerRef, dep, onClose, children }) {
+  const box = useRef(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  const [pos, setPos] = useState(null);
+  useLayoutEffect(() => {
+    const sc = scrollerRef.current;
+    const place = () => {
+      const el = sc?.querySelector(`[data-station="${id}"]`);
+      if (!el || !box.current) return;
+      // The item's rectangle is its button plus its caption, which hangs outside the button.
+      const rects = [el, ...el.querySelectorAll('span')].map((n) => n.getBoundingClientRect()).filter((r) => r.width > 0);
+      const r = { left: Math.min(...rects.map((q) => q.left)), top: Math.min(...rects.map((q) => q.top)), right: Math.max(...rects.map((q) => q.right)), bottom: Math.max(...rects.map((q) => q.bottom)) };
+      const v = sc.getBoundingClientRect();
+      if (r.right <= v.left || r.left >= v.right || r.bottom <= v.top || r.top >= v.bottom) { closeRef.current(); return; }
+      const b = box.current.getBoundingClientRect();
+      setPos(placePreview(r, { width: b.width, height: b.height }, { width: window.innerWidth, height: window.innerHeight }));
+    };
+    const esc = (e) => { if (e.key === 'Escape') closeRef.current(); };
+    place();
+    sc?.addEventListener('scroll', place);
+    window.addEventListener('scroll', place, true);
+    window.addEventListener('resize', place);
+    window.addEventListener('keydown', esc);
+    return () => { sc?.removeEventListener('scroll', place); window.removeEventListener('scroll', place, true); window.removeEventListener('resize', place); window.removeEventListener('keydown', esc); };
+  }, [id, dep, scrollerRef]);
+  return createPortal(
+    <div ref={box} id={PREVIEW_ID} className={s.preview} style={{ left: pos ? pos.left : 0, top: pos ? pos.top : 0, visibility: pos ? 'visible' : 'hidden' }} role="tooltip">{children}</div>,
+    document.body,
+  );
+}
 
-// A preview opens at its anchor; inside the zoomed stage it is scaled back up so it stays readable at any zoom.
-function Preview({ v, pos, inv }) {
+function PreviewBody({ v }) {
   const needs = [...v.missingProjects, ...v.missingCompetencies];
-  // Main-line stations sit near the top of the card, so their preview opens below the label; the branch's opens above.
-  const up = pos.branch;
   return (
-    <div className={`${s.preview} ${up ? s.previewUp : ''}`} style={{ left: pos.x, top: up ? pos.y - ST.h / 2 - 10 : pos.y + ST.h / 2 + 58, transform: `${up ? 'translate(-50%, -100%)' : 'translateX(-50%)'} scale(${inv})`, transformOrigin: up ? 'bottom center' : 'top center' }} role="tooltip">
+    <>
       <p className={s.pvTitle}>{v.id} · {v.project.name}</p>
       <p className={s.pvLine}>{stateLabel(v)}{v.isNext ? ' · you are here' : ''}</p>
       {v.startable === false && <p className={s.pvLine}>Not ready: {v.startableReason}</p>}
       <p className={s.pvLine}>Required {v.requiredMet}/{v.required.length} · Deliverables {v.deliverablesDone}/{v.deliverablesTotal}</p>
       {needs.length > 0 && <p className={s.pvLine}>{v.state === 'held' ? 'Counts once' : 'Needs'} {needs.slice(0, 4).join(', ')}{needs.length > 4 ? ` +${needs.length - 4}` : ''}</p>}
       <p className={s.pvHint}>Click for details</p>
-    </div>
+    </>
   );
 }
 
 // A challenge's preview: title, type, minutes, state, attempts, best after. Never any reference content.
-function ChallengePreview({ it, pos, inv }) {
+function ChallengeBody({ it }) {
   const [title, ...lines] = challengePreview(it);
   return (
-    <div className={s.preview} style={{ left: pos.x, top: pos.y + ST.h / 2 + 58, transform: `translateX(-50%) scale(${inv})`, transformOrigin: 'top center' }} role="tooltip">
+    <>
       <p className={s.pvTitle}>{title}</p>
       {lines.map((l) => <p key={l} className={s.pvLine}>{l}</p>)}
       <p className={s.pvHint}>Practice only, it never counts. Click to open</p>
-    </div>
+    </>
   );
 }
 
-const HALT_NOTE = { counts: 'counts', held: 'held', locked: 'locked', active: 'in progress', ready: 'ready' };
-const caption = (cap, p, text, cls, onClick, setHover, id) => (
-  <span className={`${cls} ${s.haltLbl} ${s.chLbl}`} style={{ left: (cap.x0 + cap.x1) / 2, width: p.capW, top: cap.y0, height: cap.y1 - cap.y0 }} onClick={onClick} onMouseEnter={() => setHover(id)} onMouseLeave={() => setHover(null)}>{text}</span>
-);
+// The positions inside an item's one button: its marker and captions are drawn at their stage positions, relative to the
+// button's own (hit area) box.
+const inBox = (r, hit) => ({ left: r.x0 - hit.x0, top: r.y0 - hit.y0, width: r.x1 - r.x0, height: r.y1 - r.y0 });
+const hitBox = (hit) => ({ left: hit.x0, top: hit.y0, width: hit.x1 - hit.x0, height: hit.y1 - hit.y0 });
+const capStyle = (cap, p, hit) => ({ left: (cap.x0 + cap.x1) / 2 - hit.x0, width: p.capW, top: cap.y0 - hit.y0, height: cap.y1 - cap.y0 });
+// The thin bar inside an in-progress marker: its fill is the share of deliverables ticked.
+const Bar = ({ v, small }) => {
+  const b = progressBar(v);
+  return b ? <span className={small ? `${s.pbar} ${s.pbarSmall}` : s.pbar} aria-hidden="true"><span style={{ width: `${b.fill}%` }} /></span> : null;
+};
+
+// One control per item: the marker and its caption are children of a single button, so there is one tab stop, one
+// accessible name, one focus state, and a click on either opens the same place. The caption text is hidden from the
+// accessibility tree by the button's own name (aria-label), never by a second control.
 // A mini-project halt: a small rounded square on the main line, with the same states, preview and click as a station.
-function Halt({ v, short, p, selected, openItem, onKey, setHover }) {
-  const note = v.startable === false ? 'Not ready' : HALT_NOTE[v.state];
-  const cap = haltCaptionBoxes(p);
+export function Halt({ it, p, hit, z, selected, openItem, onKey, setHover, shown }) {
+  const v = it.v;
+  const cap = haltCaptionBoxes(p, z);
   return (
-    <div>
-      <button type="button" data-station={v.id} className={`${s.station} ${s.halt} ${s[`st_${v.state}`]} ${selected ? s.isSelected : ''}`}
-        style={{ left: p.x - HALT / 2, top: p.y - HALT / 2, width: HALT, height: HALT }}
-        onClick={() => openItem('p', v.id)} onKeyDown={(e) => onKey(e, v.id)} onMouseEnter={() => setHover(v.id)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(v.id)} onBlur={() => setHover(null)}
-        aria-current={selected ? 'true' : undefined}
-        aria-label={`${v.id} ${v.project.name}, mini-project, phase ${v.phase}. ${v.startable === false ? 'Not ready. ' : ''}${stateLabel(v)}. Open details.`}>
-        {v.id}
-      </button>
-      {caption(cap.name, p, short, s.haltName, () => openItem('p', v.id), setHover, v.id)}
-      {caption(cap.note, p, note, s.haltNote, () => openItem('p', v.id), setHover, v.id)}
-    </div>
+    <button type="button" data-station={v.id} className={`${s.item} ${selected ? s.isSelected : ''}`} style={hitBox(hit)}
+      onClick={() => openItem('p', v.id)} onKeyDown={(e) => onKey(e, v.id)} onMouseEnter={() => setHover(v.id)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(v.id)} onBlur={() => setHover(null)}
+      aria-current={selected ? 'true' : undefined} aria-describedby={describedBy(shown, v.id)} aria-label={itemLabel(it)}>
+      <span className={`${s.station} ${s.halt} ${s[`st_${v.state}`]} ${selected ? s.isSelected : ''}`} style={inBox(haltBox(p, z), hit)}>{v.id}<Bar v={v} small /></span>
+      <span className={`${s.haltLbl} ${s.chLbl} ${s.haltName}`} style={capStyle(cap.name, p, hit)}>{it.short}</span>
+      {cap.note && <span className={`${s.haltLbl} ${s.chLbl} ${s.haltNote}`} style={capStyle(cap.note, p, hit)}>{haltNote(v)}</span>}
+    </button>
   );
 }
 
 // A practice challenge: a diamond on the main line in its own phase. Click opens the challenge drawer (?h=).
-function Mark({ it, p, selected, openItem, onKey, setHover }) {
-  const cap = challengeCaptionBoxes(p);
-  const open = () => openItem(it.destination.kind, it.destination.id);
+export function Mark({ it, p, hit, z, selected, openItem, onKey, setHover, shown }) {
+  const cap = challengeCaptionBoxes(p, z);
   return (
-    <div>
-      <button type="button" data-station={it.id} className={`${s.station} ${s.chDia} ${s[`ch_${it.state}`]} ${selected ? s.isSelected : ''}`}
-        style={{ left: p.x - DIA / 2, top: p.y - DIA / 2, width: DIA, height: DIA }}
-        onClick={open} onKeyDown={(e) => onKey(e, it.id)} onMouseEnter={() => setHover(it.id)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(it.id)} onBlur={() => setHover(null)}
-        aria-current={selected ? 'true' : undefined}
-        aria-label={`${it.id} ${it.title}, practice challenge, ${it.type}, ${it.minutes} minutes, phase ${it.phase}. ${challengeStatus(it)}${it.draft && it.submitted > 0 ? ', draft in progress' : ''}. Best after ${it.bestAfter.map((b) => b.id).join(', ')}. Open the challenge.`}>
+    <button type="button" data-station={it.id} className={`${s.item} ${selected ? s.isSelected : ''}`} style={hitBox(hit)}
+      onClick={() => openItem(it.destination.kind, it.destination.id)} onKeyDown={(e) => onKey(e, it.id)} onMouseEnter={() => setHover(it.id)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(it.id)} onBlur={() => setHover(null)}
+      aria-current={selected ? 'true' : undefined} aria-describedby={describedBy(shown, it.id)} aria-label={itemLabel(it)}>
+      <span className={`${s.station} ${s.chDia} ${s[`ch_${it.state}`]} ${selected ? s.isSelected : ''}`} style={inBox(diamondSquare(p, z), hit)}>
         <span className={s.chTxt}>{it.id}</span>
-      </button>
-      {caption(cap.name, p, it.short, s.haltName, open, setHover, it.id)}
-      {caption(cap.note, p, challengeNote(it), s.haltNote, open, setHover, it.id)}
-    </div>
+      </span>
+      <span className={`${s.haltLbl} ${s.chLbl} ${s.haltName}`} style={capStyle(cap.name, p, hit)}>{it.short}</span>
+      {cap.note && <span className={`${s.haltLbl} ${s.chLbl} ${s.haltNote}`} style={capStyle(cap.note, p, hit)}>{challengeNote(it)}</span>}
+    </button>
   );
 }
+
+// A major project's station, with its label under it, as one control.
+export function Station({ it, p, z, deps, selected, openItem, onKey, setHover, shown }) {
+  const v = it.v;
+  const hit = stationBox(p);
+  const lab = stationLabelBox(p, z);
+  return (
+    <button type="button" data-station={v.id} className={`${s.item} ${selected ? s.isSelected : ''}`} style={hitBox(hit)}
+      onClick={() => openItem('p', v.id)} onKeyDown={(e) => onKey(e, v.id)} onMouseEnter={() => setHover(v.id)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(v.id)} onBlur={() => setHover(null)}
+      aria-current={selected ? 'true' : undefined} aria-describedby={describedBy(shown, v.id)} aria-label={itemLabel(it)}>
+      <span className={`${s.station} ${s[`st_${v.state}`]} ${v.isNext ? s.isNext : ''} ${selected ? s.isSelected : ''}`} style={inBox(hit, hit)}>{v.id}<Bar v={v} /></span>
+      <span className={s.stLbl} style={{ left: p.x - hit.x0, top: lab.y0 - hit.y0, width: labelWidth(p, z) }}>
+        <span className={s.stLblName}>{it.short}</span>
+        <span className={s.stLblNote}>{stationNote(v)}</span>
+        {p.branch && <span className={s.stLblNote}>branch from {deps.filter((d) => d.to === v.id).map((d) => d.from).join(', ')}</span>}
+      </span>
+    </button>
+  );
+}
+
+// The scroller's inner padding (see .scroller in the CSS): room so a focus ring at the line's edge is never clipped.
+const SCROLL_PAD = { x: 12, y: 8 };
 
 function ZoomBar({ pct, fit, onStep, onFit }) {
   return (
@@ -115,21 +155,25 @@ function Track({ ctx, items, selectedProject, selectedChallenge }) {
   const itemOf = useMemo(() => new Map(items.map((it) => [it.id, it])), [items]);
   const chs = useMemo(() => items.filter((it) => it.kind === 'challenge'), [items]);
   const deps = useMemo(() => projectDependencies(ctx.idx), [ctx.idx]);
-  const L = useMemo(() => layout(views, ctx.idx.phases, deps, chs), [views, ctx.idx.phases, deps, chs]);
   const [hover, setHover] = useState(null);
+  // Zoom: Fit (the default, not stored) scales to the width; a chosen zoom is kept in prefs.projZoom and clamped on restore.
+  const scroller = useRef(null);
+  const [avail, setAvail] = useState(null);
+  const chosen = restoreZoom(ctx.progress.prefs.projZoom);
+  // The labels are counter-scaled below 100%, so the line widens a little as the zoom drops: Fit is the largest zoom whose line fits.
+  const phases = ctx.idx.phases;
+  const fitPct = useMemo(() => (avail === null ? 100 : fitZoomFor(avail, (zz) => layout(views, phases, deps, chs, zz).width)), [avail, views, phases, deps, chs]);
+  const pct = chosen ?? fitPct;
+  const z = pct / 100;
+  const L = useMemo(() => layout(views, phases, deps, chs, z), [views, phases, deps, chs, z]);
+  const hits = useMemo(() => hitAreas(L, z), [L, z]);
+  const K = scaleSet(z);
   const next = views.find((v) => v.isNext);
   const nextPos = next ? L.at[next.id] : null;
   const lastX = Math.max(...Object.values(L.at).map((p) => p.x));
   // The blue stretch runs to your position; a branch station colours the main line up to where the branch leaves.
   const reached = !next ? lastX : nextPos.branch ? L.branches.find((b) => b.id === next.id).sx : nextPos.x;
   const branchDone = (id) => { const v = views.find((x) => x.id === id); return v.isNext || v.state === 'counts' || v.state === 'active'; };
-  // Zoom: Fit (the default, not stored) scales to the width; a chosen zoom is kept in prefs.projZoom and clamped on restore.
-  const scroller = useRef(null);
-  const [avail, setAvail] = useState(null);
-  const chosen = restoreZoom(ctx.progress.prefs.projZoom);
-  const fitPct = avail === null ? 100 : fitZoom(avail, L.width);
-  const pct = chosen ?? fitPct;
-  const z = pct / 100;
   const setZoom = (n) => update((d) => { if (n === null) delete d.prefs.projZoom; else d.prefs.projZoom = n; });
   // Open scrolled to your position; when the line overflows, fade the cut edges and offer scroll buttons.
   const [edges, setEdges] = useState({ left: false, right: false });
@@ -137,7 +181,7 @@ function Track({ ctx, items, selectedProject, selectedChallenge }) {
     const el = scroller.current;
     if (!el) return;
     setEdges({ left: el.scrollLeft > 4, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
-    setAvail(el.clientWidth - 16);
+    setAvail(el.clientWidth - 2 * SCROLL_PAD.x);
   };
   useLayoutEffect(() => { measure(); }, []);
   // A zoom change keeps the middle of the view where it was.
@@ -158,13 +202,18 @@ function Track({ ctx, items, selectedProject, selectedChallenge }) {
     return () => ro.disconnect();
   }, [reached, ready]);
   const scrollBy = (dir) => scroller.current?.scrollBy({ left: dir * Math.max(240, scroller.current.clientWidth * 0.6), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  // Arrow keys visit every item once, in the order a learner meets them (phase, mini-project, major project, challenge).
+  // Arrow keys visit every item once, in the order a learner meets them (phase, mini-project, major project, challenge);
+  // Home and End jump to the first and last, scrolling it into view; Escape dismisses a preview that is showing.
   const order = items.map((it) => it.id); // practicalItems is already in that order
   const onKey = (e, id) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    if (e.key === 'Escape') { if (hover) setHover(null); return; }
+    if (!NAV_KEYS.includes(e.key)) return;
     e.preventDefault();
-    const i = order.indexOf(id) + (e.key === 'ArrowRight' ? 1 : -1);
-    if (i >= 0 && i < order.length) scroller.current?.querySelector(`[data-station="${order[i]}"]`)?.focus();
+    const to = focusTarget(order, id, e.key);
+    const el = to && scroller.current?.querySelector(`[data-station="${to}"]`);
+    if (!el) return;
+    el.focus();
+    if (e.key === 'Home' || e.key === 'End') el.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'auto' });
   };
   const onRegionKey = (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -173,15 +222,17 @@ function Track({ ctx, items, selectedProject, selectedChallenge }) {
     else if (e.key === '0') { e.preventDefault(); setZoom(null); }
   };
   const hv = hover && itemOf.get(hover);
-  const posOf = (id) => L.at[id] || L.halts[id] || L.challenges[id];
+  const scale = { '--k-stname': K.stName, '--k-stnote': K.stNote, '--k-name': K.name, '--k-note': K.note, '--k-phase': K.phase, '--k-here': K.here, '--k-hid': K.haltId, '--k-chid': K.chId };
+  const arrowTop = Math.round(Y * z) + SCROLL_PAD.y;
   return (
-    <div className={`${s.trackWrap} ${edges.left ? s.fadeL : ''} ${edges.right ? s.fadeR : ''}`}>
-    <ZoomBar pct={pct} fit={chosen === null} onStep={(d) => setZoom(stepZoom(pct, d))} onFit={() => setZoom(null)} />
-    {edges.left && <button type="button" className={`${s.scrollBtn} ${s.scrollL}`} style={{ top: Math.round(Y * z) - 15 }} onClick={() => scrollBy(-1)} aria-label="Scroll the line left">‹</button>}
-    {edges.right && <button type="button" className={`${s.scrollBtn} ${s.scrollR}`} style={{ top: Math.round(Y * z) - 15 }} onClick={() => scrollBy(1)} aria-label="Scroll the line right">›</button>}
-    <div ref={scroller} className={s.scroller} onScroll={measure} onKeyDown={onRegionKey} role="region" aria-label="Project journey, phase by phase. Scroll sideways to see it all; use the arrow keys to move between projects and challenges, and plus, minus and zero to zoom." tabIndex={0}>
+    <div className={s.trackWrap}>
+    <div className={s.zoomRow}><ZoomBar pct={pct} fit={chosen === null} onStep={(d) => setZoom(stepZoom(pct, d))} onFit={() => setZoom(null)} /></div>
+    <div className={`${s.scrollArea} ${edges.left ? s.fadeL : ''} ${edges.right ? s.fadeR : ''}`}>
+    {edges.left && <button type="button" className={`${s.scrollBtn} ${s.scrollL}`} style={{ top: arrowTop }} onClick={() => scrollBy(-1)} aria-label="Scroll the line left">‹</button>}
+    {edges.right && <button type="button" className={`${s.scrollBtn} ${s.scrollR}`} style={{ top: arrowTop }} onClick={() => scrollBy(1)} aria-label="Scroll the line right">›</button>}
+    <div ref={scroller} className={s.scroller} onScroll={measure} onKeyDown={onRegionKey} role="region" aria-label="Project journey, phase by phase. Scroll sideways to see it all; use the arrow keys to move between projects and challenges, Home and End to jump to the first and last, and plus, minus and zero to zoom." tabIndex={0}>
       <div className={s.stageBox} style={{ width: L.width * z, height: L.height * z }}>
-      <div className={s.stage} style={{ width: L.width, height: L.height, transform: `scale(${z})`, transformOrigin: '0 0', margin: 0 }}>
+      <div className={s.stage} style={{ width: L.width, height: L.height, transform: `scale(${z})`, transformOrigin: '0 0', margin: 0, ...scale }}>
         <svg className={s.svg} width={L.width} height={L.height} aria-hidden="true">
           {L.branches.map((b) => <path key={b.id} d={b.d} className={branchDone(b.id) ? s.trackDone : s.track} />)}
           <line x1={L.stops[0].x} y1={Y} x2={lastX} y2={Y} className={s.track} />
@@ -190,36 +241,26 @@ function Track({ ctx, items, selectedProject, selectedChallenge }) {
         </svg>
         {L.stops.map((st) => (
           <div key={st.phase.id}>
-            <span className={s.phaseLbl} style={{ left: st.x, top: Y - 52 }} title={st.phase.name}>Phase {st.phase.id}</span>
+            <span className={s.phaseLbl} style={{ left: st.x, top: phaseLabelBox(st, z).y0 }} title={st.phase.name}>Phase {st.phase.id}</span>
             {!items.some((it) => it.phase === st.phase.id && it.kind !== 'challenge') && <span className={s.noProj} style={{ left: st.x, top: Y + 28 }}>no project</span>}
           </div>
         ))}
         {items.map((it) => {
-          if (it.kind === 'challenge') return <Mark key={it.id} it={it} p={L.challenges[it.id]} selected={selectedChallenge === it.id} openItem={openItem} onKey={onKey} setHover={setHover} />;
+          if (it.kind === 'challenge') return <Mark key={it.id} it={it} p={L.challenges[it.id]} hit={hits[it.id]} z={z} selected={selectedChallenge === it.id} openItem={openItem} onKey={onKey} setHover={setHover} shown={hv ? hv.id : null} />;
           const v = it.v;
-          if (v.kind === 'mini') return <Halt key={v.id} v={v} short={it.short} p={L.halts[v.id]} selected={selectedProject === v.id} openItem={openItem} onKey={onKey} setHover={setHover} />;
+          if (v.kind === 'mini') return <Halt key={v.id} it={it} p={L.halts[v.id]} hit={hits[v.id]} z={z} selected={selectedProject === v.id} openItem={openItem} onKey={onKey} setHover={setHover} shown={hv ? hv.id : null} />;
           const p = L.at[v.id];
           return (
             <div key={v.id}>
-              {v.isNext && <span className={`${s.here} ${p.branch ? s.hereSide : ''} ${v.state === 'held' ? s.hereHeld : ''}`} style={{ left: hereCentre(p), top: hereTop(p) }}>You are here</span>}
-              <button type="button" data-station={v.id} className={`${s.station} ${s[`st_${v.state}`]} ${v.isNext ? s.isNext : ''} ${selectedProject === v.id ? s.isSelected : ''}`}
-                style={{ left: p.x - ST.w / 2, top: p.y - ST.h / 2, width: ST.w, height: ST.h }}
-                onClick={() => openItem('p', v.id)} onKeyDown={(e) => onKey(e, v.id)} onMouseEnter={() => setHover(v.id)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(v.id)} onBlur={() => setHover(null)}
-                aria-current={selectedProject === v.id ? 'true' : undefined}
-                aria-label={`${v.id} ${v.project.name}, phase ${v.phase}. ${stateLabel(v)}.${v.isNext ? ' You are here.' : ''} Open details.`}>
-                {v.id}
-              </button>
-              <span className={s.stLbl} style={{ left: p.x, top: p.y + ST.h / 2 + 10, width: labelWidth(p) }} onClick={() => openItem('p', v.id)} onMouseEnter={() => setHover(v.id)} onMouseLeave={() => setHover(null)}>
-                <span className={s.stLblName}>{it.short}</span>
-                <span className={s.stLblNote}>{stationNote(v)}</span>
-                {p.branch && <span className={s.stLblNote}>branch from {deps.filter((d) => d.to === v.id).map((d) => d.from).join(', ')}</span>}
-              </span>
+              {v.isNext && <span className={`${s.here} ${p.branch ? s.hereSide : ''} ${v.state === 'held' ? s.hereHeld : ''}`} style={{ left: hereCentre(p, z), top: hereTop(p, z) }}>You are here</span>}
+              <Station it={it} p={p} z={z} deps={deps} selected={selectedProject === v.id} openItem={openItem} onKey={onKey} setHover={setHover} shown={hv ? hv.id : null} />
             </div>
           );
         })}
-        {hv && (hv.kind === 'challenge' ? <ChallengePreview it={hv} pos={posOf(hv.id)} inv={1 / z} /> : <Preview v={hv.v} pos={posOf(hv.id)} inv={1 / z} />)}
       </div>
       </div>
+    </div>
+    {hv && <PreviewPortal id={hv.id} scrollerRef={scroller} dep={`${pct}|${L.width}`} onClose={() => setHover(null)}>{hv.kind === 'challenge' ? <ChallengeBody it={hv} /> : <PreviewBody v={hv.v} />}</PreviewPortal>}
     </div>
     </div>
   );
@@ -235,7 +276,8 @@ function Key({ halts, challenges }) {
     ...(challenges ? [[s.kChallenge, 'Practice challenge: a timed self-study task in its phase. Optional, it never counts and never locks anything']] : []),
     [s.kBranch, 'Branch: a project that needs an earlier one and feeds a later one (P4 needs P2, and P5 needs P4)'],
     [s.kNext, 'You are here: your next project'],
-    [s.kReady, 'Ready or in progress'],
+    [s.kReady, 'Ready to start'],
+    [s.kActive, 'In progress: the bar under the number fills as deliverables are ticked'],
     [s.kLocked, 'Locked: its prerequisites are not done'],
     [s.kHeld, "Held: delivered, but doesn't count until its prerequisites are done"],
     [s.kCounts, 'Counts: delivered with every prerequisite done'],

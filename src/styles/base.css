@@ -83,6 +83,9 @@
   --art-card: rgba(255, 255, 255, 0.9);
   color-scheme: light;
 
+  /* Layers: the roadmap's tooltip is drawn above every other layer on the page (the highest in use is 1000). */
+  --z-tooltip: 2000;
+
   /* Motion */
   --dur-fast: 160ms;
   --dur: 240ms;
