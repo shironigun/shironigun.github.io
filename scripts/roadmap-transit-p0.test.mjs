@@ -245,6 +245,19 @@ test('TL-20 hit areas are at least 44 px on screen (or shrunk, flagged), never m
         for (const box of [o.marker, ...o.caps]) assert.ok(!hit(h, box), `${r.id}@${z}: hit area meets ${o.id}'s marker, caption or label`);
       }
     }
+    // The non-item visuals too: phase labels, "no project" notes, phase stops, every "You are here" bubble (main line, branch, and
+    // the branch station when it is next) and the points along the branch curves.
+    const visuals = [
+      ...m.out.stops.flatMap((st) => [['phase label', P.phaseLabelBox(st, z)], ['phase stop', P.stopBox(st)], ...(m.items.some((i) => i.phase === st.phase.id && i.kind !== 'challenge') ? [] : [['no project', P.noProjectBox(st, z)]])]),
+      ...Object.values(m.out.at).map((p) => ['"You are here"', P.hereBox(p, z)]),
+      ...m.out.branches.flatMap((b) => P.branchBoxes(b).map((q) => ['branch curve', q])),
+    ];
+    for (const [id, h] of Object.entries(hits)) {
+      for (const [what, box] of visuals) {
+        if (what === 'branch curve' && m.out.at[id]) continue;   // a station is where the branch curve leaves or joins it, by design
+        assert.ok(!hit(h, box), `${id}@${z}: hit area meets a ${what}`);
+      }
+    }
     // The other interactive things: the zoom bar (top right, 52 px high on a coarse pointer, 6 px from the top) never sits over an item.
     const top = Math.min(...Object.values(hits).map((h) => 8 + h.y0 * z));
     assert.ok(top >= 6 + 52, `@${z} the highest hit area starts ${top.toFixed(1)} px down, under the zoom bar`);
@@ -348,7 +361,7 @@ test('TL-24 aria-describedby points at the preview only while it is shown, and i
   assert.equal(previews.length, 1, 'one preview element, shared by projects and challenges');
   for (const p of previews) assert.ok(!p.includes('aria-hidden') && p.includes('role="tooltip"'));
   assert.ok(/\{hv && <PreviewPortal id=\{hv\.id\}/.test(src), 'rendered only for the item shown');
-  assert.ok(src.includes("if (e.key === 'Escape') { if (hover) setHover(null); return; }"));
+  assert.ok(src.includes("if (e.key === 'Escape') { pvDispatch({ type: 'escape' }); return; }"));
   assert.ok(src.includes('shown={hv ? hv.id : null}'));
 });
 
@@ -512,4 +525,41 @@ test('TL-29 the preview is placed fully inside the window (below, else above), a
   // No zoom scaling any more; it recomputes on scroll, resize and zoom, and closes when its item leaves the scroller.
   assert.ok(!src.includes('inv={') && !src.includes('scale(${inv})'));
   for (const needle of ["sc?.addEventListener('scroll', place)", "window.addEventListener('scroll', place, true)", "window.addEventListener('resize', place)", 'dep={`${pct}|${L.width}`}', 'closeRef.current(); return;']) assert.ok(src.includes(needle), needle);
+});
+
+test('TL-30 pointer hover and keyboard focus own the preview independently: neither ending dismisses what the other needs; Escape sticks to its trigger', () => {
+  const run = (...evs) => evs.reduce((s, [type, id]) => M.previewReduce(s, { type, id }), M.PREVIEW_START);
+  const own = (...evs) => M.previewOwner(run(...evs));
+  assert.equal(own(), null);
+  assert.equal(own(['focus', 'P1']), 'P1');                                   // focus only
+  assert.equal(own(['enter', 'P1']), 'P1');                                   // hover only
+  assert.equal(own(['focus', 'P1'], ['enter', 'P1']), 'P1');                  // both on the same item
+  assert.equal(own(['focus', 'P1'], ['enter', 'P2']), 'P2');                  // different items: the latest wins
+  assert.equal(own(['focus', 'P1'], ['enter', 'P2'], ['leave', 'P2']), 'P1'); // and the other takes over when it ends
+  assert.equal(own(['enter', 'P2'], ['focus', 'P1']), 'P1');
+  assert.equal(own(['enter', 'P2'], ['focus', 'P1'], ['blur', 'P1']), 'P2');
+  // The bug: focused, mouse in then out, still focused: the preview stays.
+  assert.equal(own(['focus', 'P1'], ['enter', 'P1'], ['leave', 'P1']), 'P1');
+  // Blur while hovered: it stays.
+  assert.equal(own(['enter', 'P1'], ['focus', 'P1'], ['blur', 'P1']), 'P1');
+  // Everything ended: gone.
+  assert.equal(own(['focus', 'P1'], ['enter', 'P1'], ['leave', 'P1'], ['blur', 'P1']), null);
+  // Escape dismisses, and stays dismissed for the same trigger while it is focused or hovered.
+  const esc = run(['focus', 'P1'], ['enter', 'P1'], ['escape']);
+  assert.equal(M.previewOwner(esc), null);
+  assert.equal(M.previewOwner(M.previewReduce(esc, { type: 'leave', id: 'P1' })), null, 'still focused, still dismissed');
+  assert.equal(M.previewOwner(M.previewReduce(esc, { type: 'blur', id: 'P1' })), null, 'still hovered, still dismissed');
+  assert.equal(M.previewOwner(M.previewReduce(esc, { type: 'enter', id: 'P1' })), null, 'the same hover again is not new');
+  // Re-arming: another item, or leaving the trigger completely and coming back, or a fresh pointer entry.
+  assert.equal(M.previewOwner(M.previewReduce(esc, { type: 'enter', id: 'P2' })), 'P2');
+  assert.equal(M.previewOwner(M.previewReduce(esc, { type: 'focus', id: 'P2' })), 'P2');
+  assert.equal(M.previewOwner(run(['focus', 'P1'], ['enter', 'P1'], ['escape'], ['leave', 'P1'], ['enter', 'P1'])), 'P1', 'pointer leaves and returns');
+  assert.equal(own(['focus', 'P1'], ['escape'], ['blur', 'P1'], ['focus', 'P1']), 'P1', 'focus leaves and returns');
+  assert.equal(own(['enter', 'P1'], ['escape'], ['leave', 'P1'], ['enter', 'P1']), 'P1');
+  // Escape with nothing showing changes nothing.
+  assert.deepEqual(run(['escape']), M.PREVIEW_START);
+  // The line uses it for every item, and aria-describedby follows the derived owner.
+  assert.ok(src.includes('previewOwner(pvState)') && src.includes('useReducer(previewReduce'));
+  assert.ok(!src.includes('setHover'));
+  assert.ok(src.includes('shown={hv ? hv.id : null}'));
 });

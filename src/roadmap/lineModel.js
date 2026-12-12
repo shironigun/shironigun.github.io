@@ -66,3 +66,34 @@ export const NAV_KEYS = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
 // The preview is real text with a stable id; an item points at it with aria-describedby only while it is on screen.
 export const PREVIEW_ID = 'transit-preview';
 export const describedBy = (shownId, id) => (shownId && shownId === id ? PREVIEW_ID : undefined);
+
+// Who owns the preview. Pointer hover and keyboard focus are tracked separately, so one ending never dismisses what the
+// other still needs. The most recently started of the two wins; if it ends, the other takes over if it is still active.
+// Escape dismisses the preview and keeps it dismissed for that trigger while it stays hovered or focused; it re-arms when
+// the pointer comes in afresh, focus comes in afresh, a different item is reached, or the trigger is left entirely.
+export const PREVIEW_START = { hover: null, focus: null, last: null, dismissed: null };
+export function previewOwner(st) {
+  const id = st.last === 'hover' ? (st.hover ?? st.focus) : (st.focus ?? st.hover);
+  return id && id !== st.dismissed ? id : null;
+}
+export function previewReduce(st, ev) {
+  let n = { ...st };
+  if (ev.type === 'enter') {
+    const fresh = st.hover !== ev.id;
+    n = { ...st, hover: ev.id, last: 'hover' };
+    if (st.dismissed && (st.dismissed !== ev.id || fresh)) n.dismissed = null;
+  } else if (ev.type === 'focus') {
+    const fresh = st.focus !== ev.id;
+    n = { ...st, focus: ev.id, last: 'focus' };
+    if (st.dismissed && (st.dismissed !== ev.id || fresh)) n.dismissed = null;
+  } else if (ev.type === 'leave') {
+    if (st.hover === ev.id) n.hover = null;
+  } else if (ev.type === 'blur') {
+    if (st.focus === ev.id) n.focus = null;
+  } else if (ev.type === 'escape') {
+    const o = previewOwner(st);
+    if (o) n.dismissed = o;
+  }
+  if (n.dismissed && n.dismissed !== n.hover && n.dismissed !== n.focus) n.dismissed = null;
+  return n;
+}

@@ -1,9 +1,9 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { dailyHistory, projectDependencies, challengeNote, challengePreview } from './logic';
 import { Chip } from './ui';
 import { layout, hereTop, hereCentre, labelWidth, stationLabelBox, haltBox, diamondSquare, stationBox, haltCaptionBoxes, challengeCaptionBoxes, phaseLabelBox, hitAreas, placePreview, scaleSet, Y, ST, ZOOM, fitZoomFor, restoreZoom, stepZoom } from './projectsLayout';
-import { STATE_UI, CHALLENGE_GLYPH, stateLabel, stationNote, haltNote, progressBar, itemLabel, focusTarget, NAV_KEYS, PREVIEW_ID, describedBy } from './lineModel';
+import { STATE_UI, CHALLENGE_GLYPH, stateLabel, stationNote, haltNote, progressBar, itemLabel, focusTarget, NAV_KEYS, PREVIEW_ID, describedBy, previewReduce, previewOwner, PREVIEW_START } from './lineModel';
 import { update } from './store';
 import s from './Projects.module.css';
 
@@ -86,12 +86,12 @@ const Bar = ({ v, small }) => {
 // accessible name, one focus state, and a click on either opens the same place. The caption text is hidden from the
 // accessibility tree by the button's own name (aria-label), never by a second control.
 // A mini-project halt: a small rounded square on the main line, with the same states, preview and click as a station.
-export function Halt({ it, p, hit, z, selected, openItem, onKey, setHover, shown }) {
+export function Halt({ it, p, hit, z, selected, openItem, onKey, pv, shown }) {
   const v = it.v;
   const cap = haltCaptionBoxes(p, z);
   return (
     <button type="button" data-station={v.id} className={`${s.item} ${selected ? s.isSelected : ''}`} style={hitBox(hit)}
-      onClick={() => openItem('p', v.id)} onKeyDown={(e) => onKey(e, v.id)} onMouseEnter={() => setHover(v.id)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(v.id)} onBlur={() => setHover(null)}
+      onClick={() => openItem('p', v.id)} onKeyDown={(e) => onKey(e, v.id)} onMouseEnter={() => pv('enter', v.id)} onMouseLeave={() => pv('leave', v.id)} onFocus={() => pv('focus', v.id)} onBlur={() => pv('blur', v.id)}
       aria-current={selected ? 'true' : undefined} aria-describedby={describedBy(shown, v.id)} aria-label={itemLabel(it)}>
       <span className={`${s.station} ${s.halt} ${s[`st_${v.state}`]} ${selected ? s.isSelected : ''}`} style={inBox(haltBox(p, z), hit)}>{v.id}<Bar v={v} small /></span>
       <span className={`${s.haltLbl} ${s.chLbl} ${s.haltName}`} style={capStyle(cap.name, p, hit)}>{it.short}</span>
@@ -101,11 +101,11 @@ export function Halt({ it, p, hit, z, selected, openItem, onKey, setHover, shown
 }
 
 // A practice challenge: a diamond on the main line in its own phase. Click opens the challenge drawer (?h=).
-export function Mark({ it, p, hit, z, selected, openItem, onKey, setHover, shown }) {
+export function Mark({ it, p, hit, z, selected, openItem, onKey, pv, shown }) {
   const cap = challengeCaptionBoxes(p, z);
   return (
     <button type="button" data-station={it.id} className={`${s.item} ${selected ? s.isSelected : ''}`} style={hitBox(hit)}
-      onClick={() => openItem(it.destination.kind, it.destination.id)} onKeyDown={(e) => onKey(e, it.id)} onMouseEnter={() => setHover(it.id)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(it.id)} onBlur={() => setHover(null)}
+      onClick={() => openItem(it.destination.kind, it.destination.id)} onKeyDown={(e) => onKey(e, it.id)} onMouseEnter={() => pv('enter', it.id)} onMouseLeave={() => pv('leave', it.id)} onFocus={() => pv('focus', it.id)} onBlur={() => pv('blur', it.id)}
       aria-current={selected ? 'true' : undefined} aria-describedby={describedBy(shown, it.id)} aria-label={itemLabel(it)}>
       <span className={`${s.station} ${s.chDia} ${s[`ch_${it.state}`]} ${selected ? s.isSelected : ''}`} style={inBox(diamondSquare(p, z), hit)}>
         <span className={s.chTxt}>{it.id}</span>
@@ -117,13 +117,13 @@ export function Mark({ it, p, hit, z, selected, openItem, onKey, setHover, shown
 }
 
 // A major project's station, with its label under it, as one control.
-export function Station({ it, p, z, deps, selected, openItem, onKey, setHover, shown }) {
+export function Station({ it, p, z, deps, selected, openItem, onKey, pv, shown }) {
   const v = it.v;
   const hit = stationBox(p);
   const lab = stationLabelBox(p, z);
   return (
     <button type="button" data-station={v.id} className={`${s.item} ${selected ? s.isSelected : ''}`} style={hitBox(hit)}
-      onClick={() => openItem('p', v.id)} onKeyDown={(e) => onKey(e, v.id)} onMouseEnter={() => setHover(v.id)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(v.id)} onBlur={() => setHover(null)}
+      onClick={() => openItem('p', v.id)} onKeyDown={(e) => onKey(e, v.id)} onMouseEnter={() => pv('enter', v.id)} onMouseLeave={() => pv('leave', v.id)} onFocus={() => pv('focus', v.id)} onBlur={() => pv('blur', v.id)}
       aria-current={selected ? 'true' : undefined} aria-describedby={describedBy(shown, v.id)} aria-label={itemLabel(it)}>
       <span className={`${s.station} ${s[`st_${v.state}`]} ${v.isNext ? s.isNext : ''} ${selected ? s.isSelected : ''}`} style={inBox(hit, hit)}>{v.id}<Bar v={v} /></span>
       <span className={s.stLbl} style={{ left: p.x - hit.x0, top: lab.y0 - hit.y0, width: labelWidth(p, z) }}>
@@ -155,7 +155,9 @@ function Track({ ctx, items, selectedProject, selectedChallenge }) {
   const itemOf = useMemo(() => new Map(items.map((it) => [it.id, it])), [items]);
   const chs = useMemo(() => items.filter((it) => it.kind === 'challenge'), [items]);
   const deps = useMemo(() => projectDependencies(ctx.idx), [ctx.idx]);
-  const [hover, setHover] = useState(null);
+  const [pvState, pvDispatch] = useReducer(previewReduce, PREVIEW_START);
+  const pv = (type, id) => pvDispatch({ type, id });
+  const shownId = previewOwner(pvState);
   // Zoom: Fit (the default, not stored) scales to the width; a chosen zoom is kept in prefs.projZoom and clamped on restore.
   const scroller = useRef(null);
   const [avail, setAvail] = useState(null);
@@ -206,7 +208,7 @@ function Track({ ctx, items, selectedProject, selectedChallenge }) {
   // Home and End jump to the first and last, scrolling it into view; Escape dismisses a preview that is showing.
   const order = items.map((it) => it.id); // practicalItems is already in that order
   const onKey = (e, id) => {
-    if (e.key === 'Escape') { if (hover) setHover(null); return; }
+    if (e.key === 'Escape') { pvDispatch({ type: 'escape' }); return; }
     if (!NAV_KEYS.includes(e.key)) return;
     e.preventDefault();
     const to = focusTarget(order, id, e.key);
@@ -221,7 +223,7 @@ function Track({ ctx, items, selectedProject, selectedChallenge }) {
     else if (e.key === '-' || e.key === '_') { e.preventDefault(); setZoom(stepZoom(pct, -1)); }
     else if (e.key === '0') { e.preventDefault(); setZoom(null); }
   };
-  const hv = hover && itemOf.get(hover);
+  const hv = shownId && itemOf.get(shownId);
   const scale = { '--k-stname': K.stName, '--k-stnote': K.stNote, '--k-name': K.name, '--k-note': K.note, '--k-phase': K.phase, '--k-here': K.here, '--k-hid': K.haltId, '--k-chid': K.chId };
   const arrowTop = Math.round(Y * z) + SCROLL_PAD.y;
   return (
@@ -246,21 +248,21 @@ function Track({ ctx, items, selectedProject, selectedChallenge }) {
           </div>
         ))}
         {items.map((it) => {
-          if (it.kind === 'challenge') return <Mark key={it.id} it={it} p={L.challenges[it.id]} hit={hits[it.id]} z={z} selected={selectedChallenge === it.id} openItem={openItem} onKey={onKey} setHover={setHover} shown={hv ? hv.id : null} />;
+          if (it.kind === 'challenge') return <Mark key={it.id} it={it} p={L.challenges[it.id]} hit={hits[it.id]} z={z} selected={selectedChallenge === it.id} openItem={openItem} onKey={onKey} pv={pv} shown={hv ? hv.id : null} />;
           const v = it.v;
-          if (v.kind === 'mini') return <Halt key={v.id} it={it} p={L.halts[v.id]} hit={hits[v.id]} z={z} selected={selectedProject === v.id} openItem={openItem} onKey={onKey} setHover={setHover} shown={hv ? hv.id : null} />;
+          if (v.kind === 'mini') return <Halt key={v.id} it={it} p={L.halts[v.id]} hit={hits[v.id]} z={z} selected={selectedProject === v.id} openItem={openItem} onKey={onKey} pv={pv} shown={hv ? hv.id : null} />;
           const p = L.at[v.id];
           return (
             <div key={v.id}>
               {v.isNext && <span className={`${s.here} ${p.branch ? s.hereSide : ''} ${v.state === 'held' ? s.hereHeld : ''}`} style={{ left: hereCentre(p, z), top: hereTop(p, z) }}>You are here</span>}
-              <Station it={it} p={p} z={z} deps={deps} selected={selectedProject === v.id} openItem={openItem} onKey={onKey} setHover={setHover} shown={hv ? hv.id : null} />
+              <Station it={it} p={p} z={z} deps={deps} selected={selectedProject === v.id} openItem={openItem} onKey={onKey} pv={pv} shown={hv ? hv.id : null} />
             </div>
           );
         })}
       </div>
       </div>
     </div>
-    {hv && <PreviewPortal id={hv.id} scrollerRef={scroller} dep={`${pct}|${L.width}`} onClose={() => setHover(null)}>{hv.kind === 'challenge' ? <ChallengeBody it={hv} /> : <PreviewBody v={hv.v} />}</PreviewPortal>}
+    {hv && <PreviewPortal id={hv.id} scrollerRef={scroller} dep={`${pct}|${L.width}`} onClose={() => pvDispatch({ type: 'escape' })}>{hv.kind === 'challenge' ? <ChallengeBody it={hv} /> : <PreviewBody v={hv.v} />}</PreviewPortal>}
     </div>
     </div>
   );
