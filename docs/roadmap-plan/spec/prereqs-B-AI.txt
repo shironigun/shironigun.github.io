@@ -1,0 +1,85 @@
+# Prerequisite reason records, batch B (downstream AI). ChatGPT chat (17), 14 Dec 2026, dev SHA a82a7dd.
+# RULE: where a link appears in both HARD and DOWNGRADE, DOWNGRADE is final (ChatGPT's summary confirms the intent).
+#   Affected: AI-03>AI-06, AI-02>AI-10, AI-10>AI-13, AI-12>AI-13, AI-13>AI-14, AI-19>AI-24, AI-08>AI-24, AI-20>AI-25, AI-20>AI-30.
+# ⚠️ Knock-on for the Map: with AI-13>AI-14 and AI-10/AI-12>AI-13 downgraded, the AI phase 2–3 order relies more on teaching order than on prerequisites. Re-run the sequence engine after applying.
+
+## HARD (final; links also in DOWNGRADE are dropped from here)
+AI-01>AI-02 | HARD | CAPABILITY | The fresh-clone exercise converts the AI-01 script into a runnable project with tests, configuration and CI. | high
+AI-01>AI-03 | HARD | ARTIFACT | The Git exercise requires the AI-01 script in a repository and uses it for branching, conflict and revert practice. | high
+AI-01>AI-12 | HARD | CAPABILITY | The NumPy demonstration requires basic Python to run and inspect the cosine-similarity calculation. | high
+AI-02>AI-04 | HARD | CAPABILITY | The debugging exercise requires running the unfamiliar module and its tests to isolate planted failures. | high
+AI-03>AI-04 | HARD | CAPABILITY | The repository-tracing and diff-review exercise requires terminal navigation and source-control inspection. | high
+AI-01>AI-06 | HARD | CAPABILITY | The API-client exercise requires Python to make requests, handle responses and paginate through issues. | high
+AI-02>AI-07 | HARD | CAPABILITY | The API must run from a fresh clone with tests and a reproducible project environment. | high
+AI-06>AI-07 | HARD | KNOWLEDGE | Endpoint contracts, authentication, status codes and error behaviour depend on HTTP and API fundamentals. | high
+AI-08>AI-07 | HARD | KNOWLEDGE | The API exercise persists validated bookings in a database and requires sound relational data handling. | high
+AI-08>AI-09 | HARD | KNOWLEDGE | The data-access decision must compare NoSQL and caching choices against relational storage as the default. | high
+SF-01>AI-13 | HARD | KNOWLEDGE | Cross-validation, classification metrics and threshold selection require statistical reasoning. | high
+AI-12>AI-14 | HARD | KNOWLEDGE | Forward pass, loss and backpropagation require matrix and gradient intuition. | high
+AI-14>AI-16 | HARD | KNOWLEDGE | The transformer explanation builds on neural-network training, weights, layers and optimisation concepts. | high
+SF-08>AI-17 | HARD | KNOWLEDGE | The LLM deep dive assumes foundational AI concepts and vocabulary to explain model architecture and behaviour. | med
+AI-17>AI-18 | HARD | KNOWLEDGE | Model selection and adaptation require understanding model capabilities, limitations and inference behaviour. | high
+AI-17>AI-19 | HARD | KNOWLEDGE | Prompt and context engineering requires understanding how LLMs consume context and produce probabilistic outputs. | high
+AI-02>AI-19 | HARD | CAPABILITY | The evaluation exercise requires a reproducible project that reruns prompt tests from a fresh clone. | med
+AI-02>AI-20 | HARD | CAPABILITY | The application must run as a tested, reproducible project with configuration and secrets handled safely. | high
+AI-06>AI-20 | HARD | KNOWLEDGE | Retries, timeouts, rate limits and provider errors depend directly on HTTP and API behaviour. | high
+AI-17>AI-20 | HARD | KNOWLEDGE | Structured outputs and tool calling require understanding LLM behaviour and model interaction. | high
+AI-20>AI-24 | HARD | CAPABILITY | The agent exercise builds on application-level tool calls, structured outputs, error handling and provider integration. | high
+SF-05>AI-24 | HARD | KNOWLEDGE | Every write action requires human approval, so the agent design must apply human oversight and control. | high
+AI-20>AI-26 | HARD | CAPABILITY | The MCP integration exercise connects a server to an existing agent and requires application integration. | high
+AI-24>AI-26 | HARD | ARTIFACT | The exercise explicitly connects an MCP server to the AI-24 agent built earlier. | high
+SF-03>AI-26 | HARD | KNOWLEDGE | Delegated scopes, audit records and MCP security risks require security and access-control fundamentals. | high
+AI-07>AI-26 | HARD | CAPABILITY | The MCP server exercise requires specifying and building a tool API with schemas and error contracts. | high
+SF-03>AI-27 | HARD | ARTIFACT | The architecture exercise explicitly starts from the SF-03 data-flow and threat-boundary diagram. | high
+GV-09>AI-27 | HARD | KNOWLEDGE | The enterprise architecture must apply threat and control knowledge to trust boundaries and identity flows. | high
+AI-26>AI-27 | HARD | KNOWLEDGE | The architecture must correctly model delegated identity, scopes and agent-to-tool access. | high
+SF-04>AI-28 | HARD | KNOWLEDGE | Deployment and promotion decisions require lifecycle, environment and release-management concepts. | high
+SF-07>AI-28 | HARD | KNOWLEDGE | The CI quality gate and rollout plan require observability and operational monitoring concepts. | high
+AI-20>AI-28 | HARD | ARTIFACT | The deployment exercise explicitly adds CI, prompt versioning and rollback to the AI-20 application. | high
+AI-19>AI-28 | HARD | ARTIFACT | The CI gate explicitly runs evaluation cases developed in AI-19 and fails on quality regression. | high
+AI-20>AI-29 | HARD | ARTIFACT | The reliability exercise instruments the AI-20 application and measures its latency, cost and caching behaviour. | high
+SF-07>AI-29 | HARD | KNOWLEDGE | SLOs, latency percentiles and outage response require observability and monitoring fundamentals. | high
+AI-17>AI-30 | HARD | KNOWLEDGE | The emerging-capability brief must assess model readiness, limitations and failure modes accurately. | med
+AI-03>AI-31 | HARD | CAPABILITY | The agent-directed build requires source-control discipline to inspect, compare and track implementation changes. | high
+AI-04>AI-31 | HARD | CAPABILITY | The exercise requires reviewing diffs and identifying plausible but incorrect changes in agent-written code. | high
+AI-07>AI-31 | HARD | ARTIFACT | The agent-ready feature specification and implementation are built on the AI-07 API project. | high
+
+## DOWNGRADE (hard → recommended)
+AI-02>AI-06 | DOWNGRADE | The HTTP client can be built without the broader uv, pytest, Docker and CI workflow taught in AI-02.
+AI-03>AI-06 | DOWNGRADE | API request and response inspection does not depend on Git collaboration or merge-conflict resolution.
+AI-02>AI-10 | DOWNGRADE | Pandas cleaning and reproducible scripts don't require Docker, pre-commit or GitHub Actions; basic Python is sufficient.
+AI-10>AI-13 | DOWNGRADE | Classical ML can use NumPy, scikit-learn and agent-assisted data preparation; pandas fluency is not a blocker.
+AI-12>AI-13 | DOWNGRADE | The classical ML exercise relies on statistical reasoning and scikit-learn, not linear algebra or gradient calculus.
+AI-13>AI-14 | DOWNGRADE | Neural-network forward passes, loss curves and overfitting can be learned without classical ML first.
+AI-06>AI-19 | DOWNGRADE | Prompt iteration can use an SDK; detailed HTTP status, pagination and webhook knowledge isn't required.
+AI-19>AI-24 | DOWNGRADE | Agent loops, tool schemas, state and stop conditions can be specified without prompt-compaction techniques.
+AI-08>AI-24 | DOWNGRADE | SQLite persistence can be implemented and reviewed with a coding agent; independent SQL isn't required.
+AI-20>AI-25 | DOWNGRADE | The multi-agent exercise extends the AI-24 agent without needing AI-20 as an extra gate.
+AI-20>AI-21 | DOWNGRADE | BM25, dense and hybrid retrieval can be built as a standalone search exercise.
+AI-04>AI-28 | DOWNGRADE | CI and deployment extend AI-20; debugging an unfamiliar repo and manual code review aren't prerequisites.
+AI-07>AI-28 | DOWNGRADE | Deployment concepts apply to the AI-20 app without building the separate FastAPI project.
+AI-20>AI-30 | DOWNGRADE | A small capability test can use a hosted interface or prepared harness.
+PM-14>AI-18 | DOWNGRADE | (decided earlier) Cost is one comparison dimension, not a prerequisite.
+EV-13>AI-28 | DOWNGRADE | Evaluation tooling helps operationalise CI but isn't needed to understand deployment and rollback.
+
+## REC (existing recommended links)
+SF-08>AI-01 | REC | Adds AI context to the first Python exercises and coding-agent review.
+SF-08>AI-08 | REC | Connects relational data concepts to AI product data use cases.
+AI-08>AI-04 | REC | Adds database examples for tracing queries and spotting inefficient designs.
+AI-07>AI-09 | REC | Provides an API context for optional caching implementation.
+SF-02>AI-10 | REC | Adds data quality and provenance context to cleaning rules.
+AI-10>AI-11 | REC | Adds practical tabular-data handling before pipeline design.
+AI-13>AI-11 | REC | Adds ML data-consumption context to pipeline decisions.
+AI-16>AI-21 | REC | Explains embeddings and tokenisation before implementing vector search.
+AI-08>AI-21 | REC | Adds relational and query foundations for comparing retrieval approaches.
+AI-22>AI-24 | REC | Shows how RAG components can become tools in an agent workflow.
+AI-25>AI-26 | REC | Adds multi-agent context to the A2A integration discussion.
+AI-07>AI-27 | REC | Adds API architecture context to enterprise system design.
+AI-22>AI-27 | REC | Adds retrieval and permission-flow context to enterprise architecture.
+AI-28>AI-29 | REC | Adds deployment and release controls to production reliability planning.
+PM-14>AI-29 | REC | Adds product cost and pricing context to production cost SLOs.
+AI-09>AI-29 | REC | Adds caching and invalidation context to reliability and performance.
+AI-24>AI-30 | REC | Adds agent architecture context for computer-use and autonomous capabilities.
+AI-16>AI-30 | REC | Adds transformer and multimodal model context for emerging capability tests.
+GV-10>AI-30 | REC | Adds privacy and data-handling context to emerging capability readiness.
+AI-19>AI-31 | REC | Adds prompt and context practices to agent-ready specifications.

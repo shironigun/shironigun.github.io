@@ -1,0 +1,37 @@
+# Visual addendum and final fixes, ChatGPT chat (17), 14 Dec 2026. Apply on top of the seq-*.txt files.
+# Line format: COMP | ORDER | POSITION | RES-ID | SECTION | PURPOSE | VISUAL | CHANGE
+# "Order" = slot in the current list; a new placement takes the next free slot within its position band.
+# Where the line changes an EXISTING placement (same COMP and RES-ID), it updates that placement's section and marks it visual.
+
+GV-05 decision: KEEP NIST AI RMF as START, NIST AI 600-1 as PRACTISE. Reason: GV-05 covers general AI risk management (identification, treatment, residual-risk acceptance); the AI RMF is the broader foundation and 600-1 a specialised GenAI catalogue. The earlier "600-1 as START" verdict was too narrow.
+
+PM-06 | 1 | START | producttalk-ost | Opportunity Solution Tree diagram and worked example | Visualizes outcome → opportunities → solutions → assumption tests, clarifying the structure of opportunity framing. | Y | visual added (existing START)
+PM-16 | 7 | REFERENCE | identiflows | OAuth 2.0, OIDC and SAML sequence diagrams | Makes identity redirects, tokens and trust boundaries visible when translating enterprise SSO requirements into product requirements. | Y | visual added (new placement)
+AI-04 | 5 | DEEPEN | python-tutor | Step-through of a short buggy function | Shows variable and object state changing line by line, reinforcing debugger mental models and traceback-led investigation. | Y | visual added (new placement, distinct purpose from AI-01)
+AI-09 | 1 | START | system-design-primer | NoSQL and caching diagrams | Makes key-value and document stores, cache placement and cache-update patterns easier to compare before selecting data-access patterns. | Y | visual added (existing START)
+AI-11 | 2 | PRACTISE | confluent-batch-stream | Stream/table duality and streaming data-pipeline diagrams | Visualizes batch versus continuous processing and how events move through a pipeline to downstream systems. | Y | visual added (existing placement)
+AI-25 | 6 | DEEPEN | aiatlas-llm-basics | Multi-Agent Systems module | Animates agent delegation and inter-agent communication, complementing the orchestration patterns studied here. | Y | visual added (new placement, section-scoped)
+EV-08 | 6 | DEEPEN | arena-ai | Side-by-side model answer comparison | Shows pairwise preference comparison as an evaluation format; not evidence of judge quality or calibration. | Y | visual added (new placement)
+EV-09 | 4 | DEEPEN | nb-rag | Query embedding, top-2 retrieval, prompt assembly and answer generation | Makes retrieval and generation stages visible, helping locate failure boundaries before interpreting RAG metrics. | Y | visual added (new placement)
+GV-01 | 2 | PRACTISE | nist-ai-rmf | Figure 4: Characteristics of trustworthy AI systems | Visually shows the trustworthy-AI characteristics and their relationships. | Y | visual added (existing placement, section updated)
+GV-03 | 1 | START | nist-ai-rmf | Figure 5: AI RMF Core functions | Shows GOVERN as cross-cutting over MAP, MEASURE and MANAGE. | Y | visual added (existing START, section updated)
+GV-08 | 5 | DEEPEN | nist-ai-rmf | Figure 2: Lifecycle and key dimensions of an AI system | Connects system dimensions to lifecycle stages for control placement. | Y | visual added (new placement)
+GV-12 | 1 | START | paper-model-cards | Figure 1: Summary of model-card sections | Shows how the model-card sections fit into one disclosure artefact. | Y | visual added (existing START)
+GV-15 | 7 | DEEPEN | zp-agent-tool-call | Permission and credentials checks; execution and returned observation | Makes the agent tool-call trust boundary visible for identity, permission and authority controls. | Y | visual added (new placement, section-scoped)
+
+# VISUAL NOT APPLICABLE (recorded decisions, with reasons)
+PM-05 | Interview quality depends on questioning and synthesis; no strong free demo.
+PM-10 | Calibration charts don't explain shaping, prioritisation or stop/go; no free visual adds clarity.
+PM-11 | Pilot stages are best learned through entry criteria, success measures and rollout decisions.
+PM-17 | Decision and process skill; a lifecycle diagram would repeat SF-04.
+AI-02 | Project tooling, tests and CI are best learned by configuring a real project.
+EV-07 | Deterministic grader logic is best learned through assertions and outputs; threshold visuals teach a different concept.
+EV-12 | Showing samples doesn't teach how to judge multimodal quality.
+EV-13 | A generic CI diagram doesn't teach threshold or release judgement.
+EV-17 | Depends on causal study design; generic A/B simulators would conflate it with product experimentation.
+GV-13 | The skill is reading terms and evidence; a vendor-lifecycle diagram wouldn't teach it.
+
+# VERIFIED BY CLAUDE, 14 Dec 2026 (NIST's own page, nist.gov/itl/ai-risk-management-framework):
+# On 9 Dec 2026 NIST released the DRAFT "Super Intelligence Risk Management Framework (SI RMF) 2.0", the first update to the 2023 AI RMF.
+# Public comments until 8 Feb 2027; NIST will revise the Playbook, Roadmap and Crosswalk after the final release.
+# → Every NIST AI RMF and Playbook placement (SF-04, GV-01, GV-03, GV-05, GV-07, GV-08, EV-16) gets a note: "Draft successor (SI RMF 2.0) out for comment; this roadmap uses the final 1.0 until 2.0 is final." Re-verify after Feb 2027.

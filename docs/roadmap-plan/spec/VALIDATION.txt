@@ -1,0 +1,7 @@
+Spec validation, 2026-12-13
+Competencies in data: 86; in spec: 86
+Placements: 547 (START 86, PRACTISE 194, DEEPEN 109, REFERENCE 158)
+Learn-counting placements (START+PRACTISE): 280
+NEW resources (10): govuk-ai-ready-data-guidance, svpg-product-management-introduction, vector-principles-in-action, graphrag-visualization-guide, temporal-docs, mlflow-agent-tracing, owasp-genai-red-teaming-manual-v1, uk-public-sector-ai-governance-operating-model, mitre-atlas, nist-privacy-framework-11
+Competencies with no visual and not recorded "visual not applicable" (0): none
+Problems (0):

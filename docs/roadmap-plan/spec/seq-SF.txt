@@ -1,0 +1,71 @@
+# Final resource sequence, Shared Foundations (SF). ChatGPT chat (16), 14 Dec 2026. Reads curriculum.json on dev, SHA a82a7dd.
+# Line format: COMP | ORDER | POSITION | RES-ID | SECTION | PURPOSE | VISUAL | CHANGE
+# Corrections sent back to ChatGPT (fix them when building):
+#  (1) SF-01 breaks the position order: its DEEPEN items 5-6 sit before PRACTISE items 7-8. The correct order is PRACTISE (2,3,4,7,8), then DEEPEN (5,6,9), then REFERENCE (10).
+#  (2) hax-playbook and paper-passi-overreliance are EXISTING resources, not new: hax-playbook is in PM-08 and EV-14, paper-passi-overreliance in EV-17. Reuse the existing records.
+
+SF-01 | 1 | START | statquest-video-index | Statistics Fundamentals playlist: Histograms; Mean, Variance and Standard Deviation; Conditional Probabilities; Expected Values; CLT; Standard Error; Bootstrapping; Confidence Intervals; Hypothesis Testing; p-values; Power; Power Analysis; p-hacking | Build the statistical vocabulary needed to describe data, reason about uncertainty and interpret evaluation results. | Y | keep
+SF-01 | 2 | PRACTISE | seeing-theory | Probability distributions and the law of large numbers | Manipulate probability models to connect individual outcomes with long-run frequencies and distributions. | Y | section-scoped
+SF-01 | 3 | PRACTISE | seeing-theory | Sampling distributions and the central limit theorem | Repeatedly sample distributions to see why sample averages become more predictable. | Y | section-scoped
+SF-01 | 4 | PRACTISE | seeing-theory | Confidence intervals | Build intervals interactively and observe how sampling variability affects their coverage. | Y | section-scoped
+SF-01 | 5 | DEEPEN | 3b1b-probability-lessons | The medical test paradox, and redesigning Bayes' rule | Use base-rate reasoning to explain why apparently accurate tests can produce many false alarms. | Y | section-scoped
+SF-01 | 6 | DEEPEN | 3b1b-probability-lessons | Bayes theorem, the geometry of changing beliefs | Develop intuition for Bayesian updating and how evidence changes prior beliefs. | Y | section-scoped
+SF-01 | 7 | PRACTISE | rpsychologist-confidence-intervals | Interpreting confidence intervals: repeated samples, capture rate, sample size and confidence level | Change sample settings and inspect how often intervals capture the true population value. | Y | section-scoped
+SF-01 | 8 | PRACTISE | rpsychologist-power-significance | Effect size, sample size, alpha, power and Type I and Type II errors | Adjust the parameters and observe how statistical power and error risks change together. | Y | section-scoped
+SF-01 | 9 | DEEPEN | dlai-math-for-ml | Course 3: Probability and Statistics; selected interactive tools and A/B Testing lesson | Use the selected lessons to strengthen probability, inference and statistical testing beyond the core sequence. | Y | keep
+SF-01 | 10 | REFERENCE | openintro-stats | Chapters 1, 2, 5, 6 and 7.1–7.4; sections 3.2, 3.4 and 4.1 only | Look up inference methods, experimental design and Python labs while completing the statistical decision exercise. | N | keep
+
+SF-02 | 1 | START | google-data-cards-playbook | Answer module; Provenance theme; Access, Retention and Wipeout theme | Document a dataset's purpose, provenance, access conditions and lifecycle so its fitness can be judged. | N | moved from recommended
+SF-02 | 2 | PRACTISE | paper-datasheets | Section 3 Questions and workflow: Motivation, Composition, Collection, Preprocessing, Uses, Distribution and Maintenance | Apply the datasheet questions to assess whether a dataset is appropriate for a proposed AI use. | N | moved from core
+SF-02 | 3 | PRACTISE | uk-gov-data-quality-framework | Data quality dimensions – how to measure your data quality | Assess completeness, uniqueness, consistency, timeliness, validity and accuracy using measurable checks. | N | moved from recommended
+SF-02 | 4 | PRACTISE | NEW:govuk-ai-ready-data-guidance | The four pillars and entire data lifecycle diagram | Map technical, quality, governance and compliance requirements across an AI dataset's lifecycle. | Y | new
+SF-02 | 5 | REFERENCE | gdpr | Article 5 principles only | Consult the legal principles governing purpose, minimisation, accuracy, retention, security and accountability. | N | keep
+
+SF-03 | 1 | START | cs50-cybersecurity | Lecture 0 Securing Accounts in full; Lecture 1 selected: encryption in transit, encryption at rest and secure deletion; Lecture 3 selected: injection, SQL injection, prepared statements, validation, CSRF and OWASP introduction | Learn core account, data and software security concepts through the selected CS50 lectures; skip assignments, exam and project. | Y | section-scoped
+SF-03 | 2 | PRACTISE | owasp-threat-modeling-cheatsheet | Four questions; data-flow diagrams and trust boundaries; STRIDE table; Cloud Threat Modeling section | Draw a threat model, identify trust boundaries and classify threats for a fictional AI application. | N | keep
+SF-03 | 3 | PRACTISE | hacksplaining | Selected lessons: SQL injection, XSS, CSRF, SSRF and broken access control | Work through representative attacks on a mock application and identify the corresponding defensive controls. | Y | section-scoped
+SF-03 | 4 | PRACTISE | oauth-playground | Authorization code, PKCE, device code and OpenID Connect flows | Step through simulated identity flows and inspect redirects, requests, tokens and authorization exchanges. | Y | section-scoped
+SF-03 | 5 | PRACTISE | github-secure-repo-quickstart | Dependency graph, Dependabot alerts and updates, secret scanning and push protection | Secure a practice repository by enabling dependency protection and preventing secrets from being committed. | N | keep
+SF-03 | 6 | DEEPEN | owasp-top10-2025 | 2025 list; A01 Broken Access Control; A05 Injection; A07 Authentication Failures | Recognise common application vulnerabilities and connect them to risks in AI-enabled products. | N | moved from reference
+SF-03 | 7 | DEEPEN | owasp-api-security-top10-2023 | API1, API5 and API6 in detail; scan the complete API risk list | Identify object-level and function-level authorization failures and sensitive business-flow abuse in APIs. | N | moved from reference
+SF-03 | 8 | REFERENCE | owasp-authorization-cheatsheet | Least privilege, deny by default, per-request authorization checks, ABAC and ReBAC | Consult implementation guidance when defining access policies and reviewing authorization decisions. | N | keep
+
+SF-04 | 1 | START | nist-ai-rmf | AI RMF 1.0 Part 1 Section 2: Figure 2 lifecycle and Figure 3 AI actors; Appendix A AI actor tasks | Understand the AI system lifecycle and identify the actors responsible across its stages. | Y | keep
+SF-04 | 2 | DEEPEN | azure-genaiops-for-mlops | Generative AI technical patterns: prompting, retrieval and fine-tuning; concept-level only | Compare LLM lifecycle patterns and operational loops without treating Azure services as universal requirements. | N | moved from recommended
+SF-04 | 3 | REFERENCE | dlai-ai-for-everyone | Week 2 Building AI Projects; Week 3 Building AI in Your Company | Revisit project selection and organisational adoption when connecting the AI lifecycle to business delivery. | N | new
+SF-04 | 4 | REFERENCE | gcp-mlops-cd-pipelines | Lifecycle diagram only; MLOps levels 0–2 excluded here | Consult a predictive-ML lifecycle diagram for comparison; detailed operational maturity belongs in AI-28. | Y | keep
+
+SF-05 | 1 | START | google-pair-guidebook | Third edition: User Needs and Defining Success; Mental Models and Expectations; Trust and Explanations; Errors and Graceful Failures; specified subsections only | Learn how to design AI interactions around user needs, calibrated trust and recoverable failures. | N | keep
+SF-05 | 2 | PRACTISE | anthropic-academy-ai-fluency | Four dimensions: Delegation, Description, Discernment and Diligence | Apply a repeatable framework for delegating work to AI and critically reviewing its output. | N | moved from SF-08
+SF-05 | 3 | PRACTISE | hax-design-library | 18 Guidelines for Human-AI Interaction; filter by AI type, product type and design goal | Inspect concrete interaction patterns and evaluate whether a product supports appropriate reliance and transparency. | Y | section-scoped
+SF-05 | 4 | PRACTISE | hax-playbook | Generate failure scenarios for a planned AI feature | Generate and review likely human-AI failure scenarios before designing controls and recovery paths. | Y | new (existing resource, new placement)
+SF-05 | 5 | DEEPEN | paper-levels-of-autonomy | Five autonomy levels and the user role at each: operator, collaborator, consultant, approver and observer | Compare levels of delegated authority and decide which human role each interaction requires. | N | keep
+SF-05 | 6 | DEEPEN | shape-of-ai | Six pattern groups: wayfinders, inputs, tuners, governors, trust builders and identifiers | Study real product examples to broaden the range of human-AI interaction patterns considered. | Y | moved from visual
+SF-05 | 7 | DEEPEN | pair-calibration | Confidence scores, calibration curves and calibration drift | Explore when model confidence corresponds to observed accuracy and why trust must be calibrated. | Y | moved from visual
+SF-05 | 8 | DEEPEN | paper-passi-overreliance | Full literature review | Examine research on overreliance and identify implications for human oversight and product design. | N | new (existing resource, new placement)
+
+SF-07 | 1 | START | opentelemetry-docs | Concepts: Observability Primer; Signals; Context Propagation; Sampling | Learn vendor-neutral observability concepts and understand how traces, metrics and logs describe system behaviour. | N | moved from recommended
+SF-07 | 2 | PRACTISE | langfuse-get-started | Whole guide: send a first LLM trace, then inspect model, tokens, latency and cost | Instrument a sample LLM interaction and inspect its trace in a provider example. | N | moved from core
+SF-07 | 3 | PRACTISE | honeycomb-sandbox | Guided tours: traces, service map, BubbleUp and slow-checkout investigation | Investigate sample telemetry to understand how traces reveal latency and system behaviour. | Y | section-scoped
+SF-07 | 4 | PRACTISE | langchain-academy-intro-langsmith | Module 1 Tracing: basics, run types and threads | Compare a second provider's tracing interface and recognise the information represented by a trace. | Y | moved from optional
+SF-07 | 5 | DEEPEN | sre-monitoring | Google SRE Book Chapter 6: Monitoring Distributed Systems | Connect application traces to service-level signals, symptoms, causes and actionable alerting. | N | new
+SF-07 | 6 | REFERENCE | opentelemetry-genai-semconv | GenAI span attributes, agent spans and events; opt-in prompt and completion capture | Look up draft GenAI conventions when deciding which attributes and events an LLM trace should record. | N | keep
+SF-07 | 7 | REFERENCE | langfuse-cost | Usage and cost per generation; model price definitions and dashboards | Consult a provider example when adding token and cost attribution to traces. | N | keep
+
+SF-08 | 1 | START | dlai-generative-ai-for-everyone | Week 1: What is Generative AI?; What Can Generative AI Do?; How Generative AI Works | Build an accessible mental model of generative AI, its capabilities and its limitations. | Y | new
+SF-08 | 2 | PRACTISE | transformer-explainer | Enter a sentence; inspect embeddings, attention and next-token probabilities; change sampling settings | Explore how a transformer processes text and how sampling settings affect generated outputs. | Y | new
+SF-08 | 3 | PRACTISE | zp-agent-tool-call | One tool call: emission, schema check, permission, credentials, transport, execution and returned observation | Trace a tool call end to end and distinguish model decisions from tool execution. | Y | new
+SF-08 | 4 | PRACTISE | anthropic-building-effective-agents | Workflow versus agent; common composable agent patterns | Compare workflows with agents and recognise when an agent architecture is justified. | N | new
+SF-08 | 5 | DEEPEN | karpathy-deep-dive-llms | Full lecture: pretraining, tokens, inference, post-training, hallucination and tool use | Deepen the mental model of LLM training and inference after completing the introductory material. | Y | moved from core
+
+## REMOVED
+SF-03 | google-saif | Move the AI-specific security framework map to GV-09; avoid teaching the same security map twice.
+SF-03 | owasp-llm-top10-2026 | Move the LLM application risk taxonomy to GV-09, where AI-specific security controls are taught.
+SF-07 | otel-python-getting-started | Remove the Python-specific walkthrough; the competency is vendor-neutral and the exercise can use agent-written instrumentation.
+SF-08 | aiatlas-llm-basics | Remove this duplicate visual from SF-08; retain its single optional placement in AI-24.
+SF-08 | anthropic-academy-ai-fluency | Move to SF-05, where AI literacy, discernment and human-AI interaction belong.
+
+## NEW (still to verify in the browser)
+NEW:govuk-ai-ready-data-guidance | Guidelines and best practices for making government datasets ready for AI | UK Government (GOV.UK) | https://www.gov.uk/government/publications/making-government-datasets-ready-for-ai/guidelines-and-best-practices-for-making-government-datasets-ready-for-ai | doc | free | AI-specific data guidance with a lifecycle diagram (the SF-02 visual)
+(sre-monitoring: an existing resource "Monitoring Distributed Systems (SRE book, chapter 6)", new placement, not new)
+(hax-playbook and paper-passi-overreliance: existing resources, not new)

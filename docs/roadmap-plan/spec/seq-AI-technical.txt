@@ -1,0 +1,120 @@
+# Final resource sequence, AI Technical (AI-01, 02, 03, 04, 06, 07, 08, 10, 12, 13, 14, 16, 17, 31). ChatGPT chat (16), 14 Dec 2026, dev SHA a82a7dd.
+# Line format: COMP | ORDER | POSITION | RES-ID | SECTION | PURPOSE | VISUAL | CHANGE
+# Four STARTs changed vs batch 2, each with a reason: AI-04, AI-14, AI-16, AI-31 (AI-31 restores the batch 2 verdict). AI-03 restored to Pro Git.
+
+AI-01 | 1 | START | cs50p | Lectures 0–6, 8 and 9; Lecture 7 for regular expressions | Builds practical Python fluency through functions, control flow, errors, tests, files and core language features. | N | keep
+AI-01 | 2 | PRACTISE | python-tutor | Step through short scripts and predict changes to variables, lists, dictionaries and objects | Check predicted execution and build confidence reading agent-written Python before running it. | Y | keep
+AI-01 | 3 | REFERENCE | py-tut | Chapters 3–9; chapter 15 for floating-point limitations | Use the official tutorial to clarify language concepts when CS50 explanations move too quickly. | N | keep
+AI-01 | 4 | REFERENCE | python-unicode-howto | Introduction to Unicode: Definitions and Encodings; Reading and Writing Unicode Data | Consult when handling CSV exports, text encodings and garbled customer names. | N | keep
+
+AI-02 | 1 | START | missing-semester | 2026 lectures: Packaging and Shipping Code; Code Quality | Establishes reproducible Python projects, dependencies, testing, linting, hooks and continuous integration. | N | keep
+AI-02 | 2 | PRACTISE | pytest-docs | Get Started; assertions, fixtures, parametrisation, temporary directories and monkeypatch | Apply the standard Python test framework to the project's required test suite. | N | keep
+AI-02 | 3 | PRACTISE | docker-get-started | What is a container; Run your first container; multi-container app with Compose | Build the container and Compose foundations needed to run the project's Postgres service. | N | keep
+AI-02 | 4 | REFERENCE | uv-projects | Creating a project; project structure; dependencies; running commands | Consult when creating or reviewing pyproject.toml, virtual environments and lockfiles. | N | keep
+AI-02 | 5 | REFERENCE | pre-commit | Introduction; installation; adding Ruff and secret-scanning hooks | Use when configuring automated checks before each commit. | N | keep
+AI-02 | 6 | REFERENCE | github-actions-python | Building and testing Python; dependency installation, caching and pytest | Consult when configuring automated test and lint workflows on pull requests. | N | keep
+AI-02 | 7 | REFERENCE | py-tut | Chapter 12; JSON in chapter 7; iterators and generators in chapter 9 | Look up packaging, structured data and advanced Python concepts as they arise. | N | keep
+AI-02 | 8 | REFERENCE | python-logging-howto | Basic Logging Tutorial; Logging Levels | Use when replacing print-based debugging with structured application logging. | N | keep
+
+AI-03 | 1 | START | pro-git | Chapters 2–3; sections 7.3 and 7.7 for undoing work | Provides a systematic Git foundation for commits, branching, merging, conflicts and recovering from mistakes. | N | moved from missing-semester
+AI-03 | 2 | PRACTISE | missing-semester | 2026 lectures: Shell; Command-line Environment; Version Control and Git | Practise terminal fluency and Git workflows required by the hands-on collaboration exercise. | N | moved from START
+AI-03 | 3 | PRACTISE | learn-git-branching | Levelled challenges: commits, branches, merge, rebase and remotes | Practise Git operations in an animated environment before resolving conflicts in a real repository. | Y | keep
+AI-03 | 4 | PRACTISE | explainshell | Paste commands and inspect each argument against its manual-page explanation | Understand unfamiliar terminal commands before executing them. | Y | keep
+
+AI-04 | 1 | START | missing-semester | 2026 Debugging and Profiling; Beyond the Code: Reviewing; Agentic Coding: What to watch out for | Directly covers debugging, logging, debugger use and reviewing agent-written code required by the exercise. | N | CHANGED START: prioritises the exercise's debugging and review work over a review-only foundation.
+AI-04 | 2 | PRACTISE | eng-review | How To Do A Code Review; What to look for; The CL Author's Guide | Apply Google's practical review criteria to the agent-written module and make a defensible merge decision. | N | keep
+AI-04 | 3 | REFERENCE | cs50x | Week 3 Algorithms and Week 5 Data Structures lectures | Consult for Big-O intuition and the implications of data-structure choices in reviewed code. | N | keep
+AI-04 | 4 | REFERENCE | sentry-n-plus-one | Whole page | Use as a concrete example when reviewing database access and performance problems. | N | keep
+
+AI-06 | 1 | START | mdn-http | Overview of HTTP; typical session; messages; authentication; request methods; response status codes | Establishes vendor-neutral HTTP fundamentals needed to inspect API requests and responses. | N | keep
+AI-06 | 2 | PRACTISE | aws-backoff | Whole article: timeouts, retries, backoff and jitter | Apply resilient request behaviour to the exercise's simulated timeout and rate-limit failures. | N | keep
+AI-06 | 3 | PRACTISE | encore-retries | Interactive failure rates; fixed delay; exponential backoff; jitter | Observe retry storms and compare strategies for preventing cascading failures. | Y | keep
+AI-06 | 4 | PRACTISE | ef1p-internet | Illustrated journey through packets, DNS and TLS; use embedded tools selectively | Connect HTTP requests to the underlying internet concepts that support them. | Y | keep
+AI-06 | 5 | PRACTISE | jwt-io-debugger | Decode token headers and claims; inspect signature verification | Practise inspecting a common token format used in API authentication. | Y | keep
+AI-06 | 6 | REFERENCE | gh-pagination | Link headers; items per page; scripting with pagination | Consult when implementing and verifying the exercise's multi-page GitHub API client. | N | keep
+AI-06 | 7 | REFERENCE | gh-ratelimits | Primary and secondary rate limits; backoff advice | Consult when interpreting GitHub API rate-limit responses and headers. | N | keep
+AI-06 | 8 | REFERENCE | stripe-webhooks | Verify signatures; prevent replay; handle duplicate events; return 2xx quickly | Use as a concrete reference for webhook security and reliable event handling. | N | keep
+
+AI-07 | 1 | START | fastapi-tutorial | First Steps through Handling Errors; Dependencies; Testing | Provides a practical path to building, validating and testing a Python API. | N | keep
+AI-07 | 2 | PRACTISE | pydantic-docs | Models, Fields and Validators | Apply request and data validation to the exercise's booking rules and input constraints. | N | keep
+AI-07 | 3 | PRACTISE | openapi-learn | OpenAPI Description; endpoints; parameters and payload; API security | Practise describing API behaviour and contracts in a standard machine-readable format. | N | keep
+AI-07 | 4 | PRACTISE | swagger-petstore | Expand endpoints, inspect schemas and responses, execute sample requests | Explore a live API description and test the relationship between endpoints, schemas and responses. | Y | keep
+AI-07 | 5 | REFERENCE | rfc9457 | Sections 1 and 3: problem details object and members | Consult when standardising error responses across API endpoints. | N | keep
+
+AI-08 | 1 | START | cs50-sql | Weeks 0–5: Querying, Relating, Designing, Writing, Viewing and Optimizing | Establishes SQL foundations through querying, joins, schema design, data modification and performance. | N | keep
+AI-08 | 2 | PRACTISE | sqlbolt | Interactive lessons from SELECT through joins, aggregates and writing data | Build query fluency through short exercises with immediate result checking. | Y | keep
+AI-08 | 3 | PRACTISE | select-star-sql | Interactive book: queries against a real dataset, progressing to aggregation and joins | Practise reading an unfamiliar dataset and building more complex queries independently. | Y | keep
+AI-08 | 4 | REFERENCE | pg-window-functions | PostgreSQL tutorial: OVER, PARTITION BY, ORDER BY, frames and WINDOW | Consult when writing the exercise's monthly ranking and cohort queries. | N | keep
+AI-08 | 5 | REFERENCE | pg-with-queries | Section 7.8.1 SELECT in WITH; skim 7.8.2 Recursive Queries | Consult when structuring readable multi-step queries with common table expressions. | N | keep
+# (sql-murder-mystery isn't listed by ChatGPT for AI-08. Check at build time whether this is an intentional removal.)
+
+AI-10 | 1 | START | pandas-getting-started | All ten illustrated tutorials, from reading tabular data to textual data | Establishes the pandas workflow needed to clean, transform and summarise the exercise's messy CSV. | N | keep
+AI-10 | 2 | PRACTISE | pandas-tutor | Paste a pandas chain and inspect filtering, merging and grouping row by row | Check whether agent-written cleaning operations transform the expected rows and columns. | Y | keep
+AI-10 | 3 | REFERENCE | pandas10 | Whole page | Use as a concise pandas syntax reference after completing the tutorials. | N | keep
+AI-10 | 4 | REFERENCE | mckinney-pda3 | Open-access book; consult relevant chapters when needed | Look up pandas operations when reviewing unfamiliar data-cleaning code. | N | keep
+
+AI-12 | 1 | START | 3b1b-linear-algebra | Chapter 1: Vectors; first half of Chapter 9: Dot products and duality | Builds the vector and dot-product intuition needed to understand embeddings and similarity. | N | keep
+AI-12 | 2 | PRACTISE | sq-cosine-similarity | Whole video | Connects vector geometry to the cosine-similarity measure used in retrieval. | N | keep
+AI-12 | 3 | PRACTISE | sq-gradient-descent | Whole video | Develops an intuitive understanding of gradients and the optimisation process. | N | keep
+AI-12 | 4 | PRACTISE | immersive-linear-algebra | Interactive vectors, dot products, transformations and matrix multiplication | Manipulate vectors directly to test geometric intuition rather than memorising operations. | Y | keep
+AI-12 | 5 | PRACTISE | jalammar-nn-basics | Adjust weights and bias; observe gradient-descent steps and error changes | Connects model weights and gradients to a visible optimisation process. | Y | keep
+AI-12 | 6 | DEEPEN | dlai-math-for-ml | Course 1 Week 3 dot products and matrix multiplication; Course 2 Week 2 gradients | Optional structured depth for learners who need another explanation of the mathematical operations. | N | keep
+AI-12 | 7 | DEEPEN | 3b1b-calculus | Chapter 2: The paradox of the derivative | Optional visual depth for understanding the slope and derivative intuition behind gradients. | N | keep
+# (3b1b-neural-networks isn't listed for AI-12; it stays in AI-14 and AI-16.)
+
+AI-13 | 1 | START | google-mlcc | Classification; thresholds; confusion matrix; precision/recall; ROC-AUC; datasets; generalisation and overfitting | Provides a concise foundation for model evaluation and classification decisions in the exercise. | N | keep
+AI-13 | 2 | PRACTISE | dlai-ml-specialization | Selected videos: logistic regression, overfitting, ML advice, skewed-data metrics and decision trees | Apply core ML concepts to model choice, evaluation and the exercise's non-LLM comparison. | N | keep
+AI-13 | 3 | PRACTISE | sq-roc-auc | Whole video | Reinforces how ranking quality and classification thresholds affect evaluation. | N | keep
+AI-13 | 4 | PRACTISE | mlu-bias-variance | Change model complexity and observe bias, variance and test error | Explore the trade-off between underfitting and overfitting. | Y | keep
+AI-13 | 5 | PRACTISE | mlu-train-test-validation | Animated train, validation and test split | See why each dataset split exists and how leakage creates misleading results. | Y | keep
+AI-13 | 6 | PRACTISE | mlu-precision-recall | Move the threshold and observe confusion matrix, precision and recall | Explore the threshold trade-offs that the exercise requires learners to justify. | Y | keep
+AI-13 | 7 | DEEPEN | scikit-learn-mooc | Predictive modelling pipeline; model selection; performance evaluation; skip coding exercises | Optional depth on the model-selection and evaluation workflow without requiring additional programming work. | N | keep
+AI-13 | 8 | REFERENCE | sklearn-ug | Common pitfalls; data leakage; decision thresholds; calibration; clustering and inspection | Consult when checking model-evaluation practices and common implementation pitfalls. | N | keep
+AI-13 | 9 | REFERENCE | p-grinsztajn | Abstract and results | Research evidence for why tree-based models remain strong on tabular data. | N | keep
+AI-13 | 10 | REFERENCE | stanford-cs229-2026 | Lecture 6: Dataset Split and ML Advice | Optional academic reference for dataset splitting and practical ML advice. | N | keep
+
+AI-14 | 1 | START | 3b1b-neural-networks | Chapters 1–4: neural networks, gradient descent, analysing a network and backpropagation intuition | Gives a visual, conceptual explanation of the forward pass, loss and backpropagation without requiring deep implementation. | N | CHANGED START: replaces the more programming-intensive Karpathy series with a direct fit for this five-hour conceptual competency.
+AI-14 | 2 | PRACTISE | google-mlcc | Overfitting module: Interpreting loss curves | Connect the concepts to loss curves and identify overfitting in a training run. | N | keep
+AI-14 | 3 | PRACTISE | tf-playground | Train a small network; change layers, neurons, learning rate, regularisation and noise | Experiment with training choices and observe their effects on decision boundaries and loss. | Y | keep
+AI-14 | 4 | PRACTISE | mlu-neural-networks | Scroll-driven network explainer: neurons, activations and training | Follow how inputs and activations move through a small neural network. | Y | keep
+AI-14 | 5 | PRACTISE | backprop-explainer | Fit a curve and watch backpropagation update weights step by step | Make the weight-update process visible instead of treating backpropagation as a black box. | Y | keep
+AI-14 | 6 | DEEPEN | dlai-deep-learning-specialization | Course 1 Weeks 1–3; Course 2 regularisation and optimisation; Course 3 Week 1 ML strategy | Optional structured depth in neural networks, regularisation, optimisation and project strategy. | N | keep
+AI-14 | 7 | DEEPEN | karpathy-zero-to-hero | Stretch: Lecture 1 micrograd, followed in a notebook | Optional implementation depth for learners who want to understand automatic differentiation by building it. | N | keep
+AI-14 | 8 | DEEPEN | cs230-2025 | Lectures 1, 3 and 6: introduction, full-cycle project and AI project strategy | Optional Stanford depth on how deep-learning projects are framed and delivered. | N | keep
+
+AI-16 | 1 | START | dlai-how-transformer-llms-work | All 13 lessons and quiz: embeddings, attention, tokenisers, transformer blocks, self-attention and MoE | Gives a current, decoder-only explanation of transformer LLMs, closely matching the competency's conceptual scope. | N | CHANGED START: replaces the broader Hugging Face course with a focused, current 13-lesson LLM architecture course.
+AI-16 | 2 | PRACTISE | hf-llm-course | Chapter 1; Chapter 2 including 2.4 Tokenizers; notebooks | Practise tokenisation and inspect the transformer ecosystem through a hands-on, open course. | N | keep
+AI-16 | 3 | PRACTISE | transformer-explainer | Walk one prompt through embedding, attention, MLP and output probabilities | Trace the components of a transformer through one prompt in an interactive model. | Y | keep
+AI-16 | 4 | PRACTISE | bbycroft-llm-viz | Guided 3D walkthrough of matrix operations in nano-GPT, GPT-2 and GPT-3 | Visualise the forward pass and the matrix operations inside a language model. | Y | keep
+AI-16 | 5 | PRACTISE | nb-attention | Adjust query, key and value; inspect scores, softmax weights and causal masking | Explore how attention weights are calculated and how masking changes the result. | Y | keep
+AI-16 | 6 | DEEPEN | cs224n-2024 | Lectures 8–9 from 2023 and Lecture 10 from 2024 | Optional academic depth on self-attention, pretraining and post-training. | N | keep
+AI-16 | 7 | REFERENCE | dlai-deep-learning-specialization | Course 5 Week 1 first five RNN videos; Week 2 Word Embeddings | Consult for earlier NLP architectures and embeddings that predate transformer LLMs. | N | keep
+# (3b1b-neural-networks isn't listed for AI-16, though the competency lists it today; its transformer chapters could be a PRACTISE visual. Check at build time.)
+
+AI-17 | 1 | START | karpathy-deep-dive-llms | Tokenisation, inference and sampling, and hallucination sections | Provides a coherent model-level explanation for the exercise's output variability, hallucination and inference probes. | N | keep
+AI-17 | 2 | PRACTISE | anthropic-academy-claude-api | First section: Accessing Claude with the API | Practise running model requests before building the exercise's repeated-prompt harness. | N | keep
+AI-17 | 3 | PRACTISE | dlai-transformers-in-practice | Module 1; Module 3 quantisation lesson | Connects inference behaviour to practical sampling and quantisation concepts. | N | keep
+AI-17 | 4 | PRACTISE | nb-decoding-lab | Step a toy model through tokens; adjust temperature, top-k and top-p | Observe how decoding settings change candidate selection and output variation. | Y | keep
+AI-17 | 5 | PRACTISE | ud-lost-in-the-middle | Sweep context length and the position of the target fact | Explore context-position effects before running the exercise's buried-fact test. | Y | keep
+AI-17 | 6 | DEEPEN | 3b1b-cross-entropy | Part 2: Cross-entropy; watch Part 1 on entropy first | Optional mathematical depth on the loss function behind next-token prediction. | N | keep
+AI-17 | 7 | REFERENCE | ant-api-versioning | Version history entry 2026-10-21: sampling parameters and current API behaviour | Consult when checking provider-specific parameter support and API-version changes. | N | keep
+AI-17 | 8 | REFERENCE | anthropic-model-deprecations | Current deprecation and retirement table | Consult as a provider-specific example of model retirement and migration policy. | N | keep
+AI-17 | 9 | REFERENCE | ant-thinking-effort | Effort levels; cost control; thinking-token usage | Consult when comparing reasoning effort and its cost implications. | N | keep
+AI-17 | 10 | REFERENCE | p-lost-middle | Abstract, figures and conclusion | Research reference for position-dependent retrieval behaviour in long contexts. | N | keep
+# Note: the earlier batch kept ud-lost-in-the-middle in AI-19, not AI-17 (duplicate-placement rule). ChatGPT now places it in AI-17. Reconcile against the AI-19 line in the Applied batch.
+
+AI-31 | 1 | START | dlai-spec-driven-development | All lessons: constitution, feature specification, implementation, validation and replanning | Teaches the agent-directed specification-to-validation workflow without making one coding-agent vendor the foundation. | N | CHANGED START: restores the batch 2-approved, more transferable foundation.
+AI-31 | 2 | PRACTISE | anthropic-academy-claude-code-in-action | Lessons 1–4, 7 and 8: context files, steering, review, permissions and verification | Apply the workflow to a concrete coding agent, including verification and controlled execution. | N | keep
+AI-31 | 3 | PRACTISE | ai-software-factory | Guided course: setup, context, planning, feedback loops, skills, hooks, review and parallel agents | Practise the full coding-agent workflow through a guided sequence with self-checks. | Y | keep
+AI-31 | 4 | DEEPEN | missing-semester | 2026 lecture: Agentic Coding | Optional additional perspective on agentic coding and its relationship to conventional development workflows. | N | keep
+AI-31 | 5 | DEEPEN | langchain-academy-dcode-essentials | Whole course | Compare a second, open coding-agent approach after learning the general spec-driven workflow. | N | keep
+AI-31 | 6 | REFERENCE | claude-code-best-practices | Specific prompts; brainstorming; CLAUDE.md; checks; hooks; permissions; model and effort selection | Consult when writing or reviewing concrete coding-agent instructions and controls. | N | keep
+AI-31 | 7 | REFERENCE | cc-workflows | Plan before editing; tests; pull requests; worktrees and subagents | Consult for repeatable agent workflows and safe collaboration patterns. | N | keep
+# (dlai-claude-code isn't listed for AI-31. Check at build time whether it was meant to be removed.)
+
+## REMOVED
+AI-04 | python-tutor | Duplicate visual practice retained in AI-01.
+AI-17 | transformer-explainer | Duplicate visual retained in AI-16.
+
+## NEW
+none (all resources exist).
