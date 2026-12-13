@@ -1,0 +1,139 @@
+# Final resource sequence, AI Applied (AI-09, 11, 18–30). ChatGPT chat (16), 14 Dec 2026, dev SHA a82a7dd.
+# SF-07 (now in the Applied layer) is in seq-SF.txt.
+# No START changed vs batch 2. MITRE ATLAS belongs in GV-09, not here.
+# Line format: COMP | ORDER | POSITION | RES-ID | SECTION | PURPOSE | VISUAL | CHANGE
+# ⚠️ AI Atlas: ChatGPT says it's "retained only in AI-24" but left it out of the AI-24 list. Fix requested (see the AI-24 note).
+# ⚠️ AI-29 litellm-fallbacks is scoped to the "Retries, fallbacks and cooldowns" page (https://docs.litellm.ai/docs/router/learn/reliability), a different URL from the resource's stored one (/docs/proxy/reliability). Add it as a section URL.
+
+AI-09 | 1 | START | system-design-primer | Database section: NoSQL key-value and document stores; SQL versus NoSQL; Cache section and cache-update strategies | Establishes the storage and caching trade-offs needed to choose an appropriate data-access architecture. | N | keep
+AI-09 | 2 | PRACTISE | aws-caching | Whole page: cache locations, cache-aside and write-through patterns | Apply caching patterns to decide where application, retrieval and LLM response data should be cached. | N | keep
+AI-09 | 3 | DEEPEN | book-ddia | Relevant sections on data models, storage and retrieval, and partitioning | Optional deeper treatment of database trade-offs beyond the competency's practical caching and NoSQL scope. | N | new placement
+
+AI-11 | 1 | START | madewithml | Data engineering lesson only: warehouses, lakes, ETL, ELT and orchestration | Gives a practical, end-to-end view of data pipelines and platform components without requiring a full MLOps specialisation. | N | moved from optional
+AI-11 | 2 | PRACTISE | google-mlcc | Real-world ML: Production ML systems section | Connects pipeline design to the data and infrastructure needs of production machine-learning systems. | N | moved from core
+AI-11 | 3 | PRACTISE | confluent-batch-stream | Whole article: batch versus stream processing | Compare processing patterns and select an approach based on freshness, volume and operational constraints. | N | keep
+AI-11 | 4 | PRACTISE | system-design-primer | Asynchronism: message queues, task queues and back pressure | Apply asynchronous processing concepts to pipeline workloads and manage pressure between dependent services. | N | keep
+AI-11 | 5 | DEEPEN | dlai-preprocessing-unstructured-data | Lessons on metadata extraction, chunking, PDFs, images and tables | Optional depth on preparing unstructured data for downstream AI applications. | N | keep
+
+AI-18 | 1 | START | dlai-generative-ai-with-llms | Week 2: instruction fine-tuning, PEFT and LoRA, evaluation and benchmarks; Week 3: LLM-powered applications | Provides a transferable foundation for comparing prompting, retrieval and fine-tuning before selecting a model strategy. | N | moved from optional
+AI-18 | 2 | PRACTISE | ant-choose-model | Whole page: selection matrix, when to upgrade and combining models | Apply model-selection criteria to the competency's labelled comparison exercise rather than relying on brand preference. | N | moved from core
+AI-18 | 3 | PRACTISE | nb-lora | Adjust LoRA rank; compare approximation quality, trainable parameters and memory across full fine-tuning, LoRA and QLoRA | Explore the practical trade-offs between adaptation methods and their resource requirements. | Y | keep
+AI-18 | 4 | DEEPEN | book-ai-engineering | Chapter 4: Model Selection; Chapter 7: When to Finetune, including fine-tuning and RAG | Optional deeper treatment of model selection and adaptation decisions from an AI engineering perspective. | N | keep
+AI-18 | 5 | REFERENCE | anthropic-pricing | Per-model input/output rates, caching and batch multipliers; PM-14 owns the source | Reuse current provider pricing when calculating cost per task for a model comparison. | N | keep
+AI-18 | 6 | REFERENCE | openai-pricing | Per-model input, cached-input and output rates; PM-14 owns the source | Compare a second provider's cost structure using the same cost-per-task assumptions. | N | keep
+AI-18 | 7 | REFERENCE | ant-thinking-effort | Effort levels, cost control and thinking-token usage | Check whether changing reasoning effort is preferable to switching models. | N | keep
+
+AI-19 | 1 | START | oai-prompt-engineering | Prompting reasoning models and versioning prompts in code | Provides a provider-independent prompting workflow and a concrete basis for systematic prompt iteration and evaluation. | N | moved from REFERENCE
+AI-19 | 2 | PRACTISE | anthropic-academy-claude-api | Prompt evaluation and Prompt engineering techniques sections; skip the API-access section completed in AI-17 | Practise an eval-driven prompting loop and compare techniques against a second provider's implementation. | N | moved from core
+AI-19 | 3 | PRACTISE | anthropic-context-engineering | Whole article: context anatomy, context rot, agentic search, compaction, note-taking and sub-agents | Apply context construction and management techniques to the competency's context-engineering work. | N | keep
+AI-19 | 4 | PRACTISE | ud-lost-in-the-middle | Sweep context length and target-fact position; observe retrieval accuracy | Explore how context length and information position affect retrieval reliability. | Y | keep
+AI-19 | 5 | PRACTISE | nb-kv-cache | Generate tokens with and without KV caching; inspect recomputation and memory | Observe how context length and caching affect inference cost and performance. | Y | keep
+AI-19 | 6 | DEEPEN | dbreunig-context-fails | Whole article: poisoning, distraction, confusion and clash | Optional depth for classifying context failures and turning them into concrete evaluation cases. | N | keep
+AI-19 | 7 | REFERENCE | ant-prompt-eng | Overview and linked Prompting best practices | Consult for provider-specific prompt syntax and implementation details. | N | keep
+# Note: ud-lost-in-the-middle also appears in AI-17 (Technical batch). Under the section rule that's fine only if the two placements teach distinct outcomes. AI-17 probes inference behaviour; AI-19 designs context. Acceptable.
+
+AI-20 | 1 | START | dlai-pydantic-for-llm-workflows | All lessons: validating LLM responses, passing a model in an API call, tool calling and project | Provides a structured, transferable entry into validating model outputs and building reliable LLM application workflows. | N | moved from optional
+AI-20 | 2 | PRACTISE | anthropic-academy-claude-api | Accessing Claude with the API, Tool use and Features of Claude; skip API access if completed in AI-19 | Build and inspect a working model client, structured interaction and tool-use flow. | N | moved from core
+AI-20 | 3 | PRACTISE | anthropic-structured-outputs | Whole page, including JSON Schema limitations | Apply schema-constrained output and inspect the limits of structured generation. | N | keep
+AI-20 | 4 | PRACTISE | zp-inference-stack | Guided 8-layer walkthrough from application and SDK through gateway, batching, prefill/decode, KV cache and GPU | Trace an application request through the inference stack to understand where execution and performance constraints arise. | Y | keep
+AI-20 | 5 | DEEPEN | langchain-academy-langchain-essentials | Whole Python quickstart: agents, tools, MCP, streaming and structured outputs | Compare a framework-based implementation with the hand-built client after understanding the underlying workflow. | N | keep
+AI-20 | 6 | REFERENCE | anthropic-tool-use | Tool-use mechanics, strict tool use, tool selection and build-a-tool-using-agent tutorial | Consult when implementing or reviewing provider-specific tool contracts and execution behaviour. | N | keep
+AI-20 | 7 | REFERENCE | oai-function-calling | Whole page | Compare a second provider's function-calling format when designing a provider interface. | N | keep
+AI-20 | 8 | REFERENCE | streamlit-llm-chat | Whole tutorial: chat elements, streaming replies and API-key secrets | Consult when building the prototype interface and handling its API credentials. | N | keep
+AI-20 | 9 | REFERENCE | streamlit-community-cloud | Deploy, Secrets management and Share your app | Consult when publishing a restricted prototype and managing its deployment secrets. | N | keep
+AI-20 | 10 | REFERENCE | hf-spaces-overview | Gradio and Docker Spaces; free-tier and paid-tier visibility limitations | Compare an alternative hosting route and check current plan restrictions before deployment. | N | keep
+
+AI-21 | 1 | START | sbert | Computing Embeddings, Semantic Search, and Retrieve and Re-Rank | Establishes a framework-neutral understanding of embedding generation, semantic retrieval and reranking. | N | moved from REFERENCE
+AI-21 | 2 | PRACTISE | dlai-rag | Module 1 overview; Modules 2–3 videos on BM25, semantic/hybrid search, vector databases and ANN indexes | Apply retrieval fundamentals and understand how embeddings fit into a broader search pipeline. | N | moved from core
+AI-21 | 3 | PRACTISE | anthropic-contextual-retrieval | Whole article: hybrid BM25 and embeddings; retrieval failure-rate measurement | Compare hybrid retrieval with embedding-only approaches and examine how retrieval quality is measured. | N | keep
+AI-21 | 4 | PRACTISE | embedding-projector | Explore word2vec embeddings in 3D using PCA, t-SNE or UMAP; inspect nearest neighbours | Make embedding similarity and dimensionality reduction tangible through direct exploration. | Y | keep
+AI-21 | 5 | PRACTISE | hnsw-viz | Follow a query through graph layers and compare approximate with exact search | Visualise how approximate nearest-neighbour search narrows candidate results. | Y | keep
+AI-21 | 6 | REFERENCE | pgvector | Getting Started, Storing, Querying, Indexing, Filtering and Hybrid Search | Consult when implementing the exercise's single Postgres-backed vector store. | N | keep
+AI-21 | 7 | REFERENCE | pg-textsearch-intro | Whole page: PostgreSQL full-text search introduction | Use as a keyword-search baseline alongside semantic retrieval. | N | keep
+
+AI-22 | 1 | START | dlai-rag | Modules 1, 4 and 5 videos: RAG overview, LLMs and text generation, RAG systems in production | Provides a coherent architecture foundation from retrieval-augmented generation concepts through production system design. | N | moved from core
+AI-22 | 2 | PRACTISE | nb-rag | Move a query in 2D embedding space; inspect retrieved documents, assembled prompt and generated answer | Observe how retrieval results shape the context and final answer in a working RAG flow. | Y | keep
+AI-22 | 3 | PRACTISE | owasp-llm09-2026 | Example attack scenarios used as retrieval and embedding weakness test cases | Identify how vector and embedding weaknesses can undermine retrieval quality and application security. | N | keep
+AI-22 | 4 | REFERENCE | azure-doc-level-access | Approaches, source permissions, query-time enforcement and permission freshness | Consult when designing document-level authorisation for retrieved content. | N | keep
+AI-22 | 5 | REFERENCE | pinecone-multitenancy | Namespace per tenant versus metadata filtering | Compare tenant-isolation approaches for retrieval systems. | N | keep
+
+AI-23 | 1 | START | dlai-context-engineering | Module 2: Agentic search, search strategies, tool registries and evaluating agentic search | Establishes advanced retrieval as an agentic search and context-construction problem, not simply another vector database choice. | N | keep
+AI-23 | 2 | PRACTISE | NEW:graphrag-visualization-guide | Explore the visualisation outputs; inspect entities, relationships, communities and reports | Explore how graph construction and community structure support global and relationship-based retrieval. | Y | new
+AI-23 | 3 | DEEPEN | p-graphrag | Introduction and results | Adds research depth on graph-based retrieval for questions that require global corpus understanding. | N | keep
+AI-23 | 4 | DEEPEN | langchain-academy-deep-research | Whole project: multi-agent deep-research agent and its evaluation | Optional applied depth on agentic retrieval and multi-step research workflows. | N | keep
+
+AI-24 | 1 | START | dlai-agentic-ai | Modules 1–4 videos: agentic workflows, reflection, tool use, evaluations and error analysis | Provides a structured foundation for agent design, execution patterns and evaluation before framework-specific orchestration. | N | keep
+AI-24 | 2 | PRACTISE | anthropic-building-effective-agents | Whole article, including Appendix 2 on prompt engineering tools | Apply workflow-versus-agent decisions and practical design patterns to the competency's agent build. | N | keep
+AI-24 | 3 | PRACTISE | dlai-context-engineering | Modules 1, 3 and 4: context failure modes, harnesses, context management and agentic memory | Apply context and memory management to the stateful agent exercise. | N | keep
+AI-24 | 4 | PRACTISE | zp-agent-tool-call | Follow one tool call through schema checking, permissions, credentials, transport, execution and returned observation | Trace the complete tool-use loop and identify where validation and control belong. | Y | keep
+AI-24 | 5 | DEEPEN | langchain-academy-intro-langchain | Module 3: middleware, long conversations and human-in-the-loop | Compare framework-managed state and approval flows after building the framework-free agent. | N | keep
+AI-24 | 6 | DEEPEN | langchain-academy-langgraph-essentials | Whole Python quickstart: state, nodes, edges and memory | Optional framework depth for learners who want to compare explicit graph orchestration. | N | keep
+AI-24 | 7 | DEEPEN | stanford-cs329z-2026 | L7 memory; L12–14 benchmark design, LLM-as-a-judge, prompt injection and guardrails | Adds university-level depth on agent memory, evaluation and safety. | N | keep
+AI-24 | 8 | REFERENCE | ant-tools-for-agents | Whole article: designing tool names, schemas and error contracts | Consult when refining tool interfaces and reducing ambiguity in agent tool use. | N | keep
+# AI-24: the aiatlas-llm-basics placement is pending ChatGPT's fix.
+
+AI-25 | 1 | START | langchain-academy-intro-langgraph | Whole course: Introduction to LangGraph - Python | Establishes explicit graph-based orchestration, state and control flow for the multi-agent competency. | N | moved from optional
+AI-25 | 2 | PRACTISE | dlai-agentic-ai | Module 5 videos: planning, multi-agent workflows and communication patterns | Connects multi-agent planning and communication patterns to the orchestration exercise. | N | section-scoped
+AI-25 | 3 | PRACTISE | ant-multi-agent | Whole article: architecture, lead-agent delegation, subagents, evaluation and production reliability | Analyse a real multi-agent architecture and identify where delegation and evaluation are necessary. | N | keep
+AI-25 | 4 | DEEPEN | langchain-academy-deep-agents | Module 4: delegation and sub-agent teams | Optional depth on long-running agent harnesses and delegated work. | N | keep
+AI-25 | 5 | DEEPEN | langchain-academy-ambient-agents | Whole project: ambient email agent with human-in-the-loop and LangSmith evaluation | Optional project-based comparison of persistent agent workflows and human approval. | N | keep
+
+AI-26 | 1 | START | mcp-docs | Architecture; Build an MCP server; Build an MCP client; Understanding Authorization in MCP; Security Best Practices; 2026-07-28 specification | Provides the protocol's authoritative, current foundation, including delegated authorisation and security requirements. | N | keep
+AI-26 | 2 | PRACTISE | anthropic-academy-mcp-intro | All lessons: guided first build of an MCP application | Build a first MCP client/server workflow after understanding the protocol specification. | N | moved from recommended
+AI-26 | 3 | PRACTISE | dlai-mcp-anthropic | Lessons 2–10: guided MCP application build; retain concepts where SDK examples differ from the 2026-07-28 revision | Practise a second guided implementation while treating current protocol documentation as authoritative. | N | keep
+AI-26 | 4 | PRACTISE | a2a-spec | Concept sections: What is A2A, A2A and MCP, Life of a Task | Compare agent-to-agent task exchange with MCP tool and context integration without building an A2A system. | N | keep
+AI-26 | 5 | PRACTISE | ud-mcp-architecture | Step through successful lookup, permission denied, tool error and unknown tool scenarios | Visualise MCP message exchange and how protocol outcomes differ across success and failure cases. | Y | keep
+AI-26 | 6 | DEEPEN | dlai-a2a | Whole course, only if building an A2A server and client is desired | Optional implementation depth beyond the competency's MCP integration requirement. | N | keep
+AI-26 | 7 | REFERENCE | mcp-authorization | Roles, protected-resource metadata, scope selection, token handling, audience validation and step-up | Consult when specifying delegated access and authorisation boundaries. | N | keep
+AI-26 | 8 | REFERENCE | mcp-security-best-practices | Whole page: scope minimisation and confused-deputy problem | Consult when reviewing MCP server and client security. | N | keep
+AI-26 | 9 | REFERENCE | rfc8693 | Sections 1.1 and 2.1: delegation versus impersonation and token-exchange request | Consult for the OAuth token-exchange concepts used by enterprise integrations. | N | keep
+AI-26 | 10 | REFERENCE | ms-obo | Protocol diagram only | Use as a provider example of a middle tier acting for a signed-in user. | N | keep
+# (mcp-explained (Runlayer) isn't listed for AI-26. Check at build time whether this is an intentional removal.)
+
+AI-27 | 1 | START | huyen-genai-platform | Whole article: context construction, guardrails, router/gateway, cache, write actions and observability | Provides a vendor-neutral component map for designing an enterprise AI platform. | N | moved from recommended
+AI-27 | 2 | PRACTISE | azure-mt | Architectural considerations: tenancy models, tenant lifecycle, identity; AI/ML and storage/data approaches | Apply multi-tenant architecture concepts to the enterprise architecture exercise. | N | moved from core
+AI-27 | 3 | PRACTISE | oauth-playground | Authorization code, PKCE, device code and OpenID Connect flows | Explore authentication and delegated-access flows that appear in enterprise platform architecture. | Y | keep
+AI-27 | 4 | PRACTISE | identiflows | Interactive OAuth, OIDC, SAML, WebAuthn, token exchange, DPoP and backend-for-frontend diagrams | Compare enterprise identity flows and identify where each fits in a platform design. | Y | keep
+AI-27 | 5 | PRACTISE | jwt-io-debugger | Decode token headers and claims; inspect signature verification | Inspect the identity tokens that support service and user authorisation decisions. | Y | keep
+AI-27 | 6 | DEEPEN | pg-row-security | Whole page: enabling row security and writing per-tenant and per-role policies | Optional depth on database-layer tenant isolation and access enforcement. | N | keep
+AI-27 | 7 | REFERENCE | ms-obo | Introduction, protocol diagram, middle-tier access-token request and consent section | Consult for a concrete delegated-identity implementation pattern. | N | keep
+AI-27 | 8 | REFERENCE | rfc8693 | Sections 2 and 4: token-exchange request/response and act, scope and may_act claims | Consult for the standard protocol semantics behind delegated service identity. | N | keep
+AI-27 | 9 | REFERENCE | ms-client-credentials | Introduction, direct authorisation and application permissions | Consult when a service identity, rather than delegated user identity, is appropriate. | N | keep
+
+AI-28 | 1 | START | docker-get-started | What is a container; run your first container; multi-container app with Compose | Establishes the practical deployment foundation for packaging and running an AI application and its dependencies. | N | moved from optional
+AI-28 | 2 | PRACTISE | sre-workbook-canary | What Is Canarying; Choosing a Canary Population and Duration; Selecting and Evaluating Metrics | Apply controlled rollout and monitoring concepts to a deployment and rollback decision. | N | moved from core
+AI-28 | 3 | PRACTISE | ms-learn-cloud-concepts | All three modules: cloud computing, shared responsibility, benefits and service types | Build enough cloud literacy to understand deployment responsibilities and hosting choices. | N | keep
+AI-28 | 4 | PRACTISE | kubernetes-explained-kubesimplify | Animated scenarios: command to pod, scheduling, Services, ingress and cluster map | Understand the basic deployment and networking concepts behind container orchestration without requiring Kubernetes implementation. | Y | keep
+AI-28 | 5 | DEEPEN | langchain-academy-managed-agents | Whole course: deploy an agent on a hosted runtime with user authentication and early evaluations | Optional depth on managed agent deployment after understanding container and release fundamentals. | N | keep
+AI-28 | 6 | REFERENCE | github-actions-python | Extend the AI-02 workflow: build an image and add an evaluation pass-rate gate | Consult when extending continuous integration into an application deployment pipeline. | N | keep
+AI-28 | 7 | REFERENCE | aws-budgets | Whole page: budgets, forecast alerts and budget actions | Consult when setting cloud spend limits and alerts. | N | keep
+AI-28 | 8 | REFERENCE | k8s-overview | Why Kubernetes is needed and what Kubernetes is not | Use as a boundary reference; hands-on Kubernetes and Terraform are outside this competency. | N | keep
+AI-28 | 9 | REFERENCE | langchain-academy-agent-server | Course outline: managed agent server, memory and multi-tenant authentication | Consult when comparing managed agent-runtime capabilities. | N | keep
+AI-28 | 10 | REFERENCE | honeycomb-sandbox | Guided tours: traces, service map and BubbleUp | Consult for an observability workflow during deployment and operational investigation. | N | keep
+
+AI-29 | 1 | START | sre-slo | Whole chapter: SLIs, SLOs, SLAs, percentiles and objectives in practice | Establishes vendor-neutral reliability measurement and service-level objectives for production AI systems. | N | keep
+AI-29 | 2 | PRACTISE | stripe-idempotency | Whole page: idempotency keys and safe retries after timeouts | Apply idempotency to prevent duplicate side effects when agent tools and webhooks are retried. | N | keep
+AI-29 | 3 | PRACTISE | samwho-load-balancing | Animated round-robin, weighted and least-connections routing; observe dropped requests and latency | Explore how load-balancing choices affect throughput, latency and resilience. | Y | keep
+AI-29 | 4 | PRACTISE | encore-retries | Simulate client/server failures; compare fixed delay, exponential backoff and jitter | Observe retry storms and test strategies that reduce cascading failures. | Y | keep
+AI-29 | 5 | DEEPEN | NEW:temporal-docs | Durable Execution concepts, workflows, activities, retries and failure recovery | Optional depth on durable execution for long-running, stateful AI workflows. | N | new
+AI-29 | 6 | DEEPEN | litellm-fallbacks | Retries, fallbacks and cooldowns page (router/learn/reliability) | Optional provider-routing depth for handling transient failures, provider outages and recovery. | N | new placement
+AI-29 | 7 | DEEPEN | langfuse-eval-overview | Evaluation methods, datasets and evaluation workflows | Optional depth connecting production reliability monitoring with ongoing evaluation of model behaviour. | N | new placement
+AI-29 | 8 | REFERENCE | anthropic-prompt-caching | Caching strategies, automatic and explicit cache breakpoints, pricing and invalidation | Consult when diagnosing latency and inference-cost behaviour for Anthropic workloads. | N | keep
+AI-29 | 9 | REFERENCE | oai-prompt-caching | Whole page: OpenAI prompt caching | Compare provider caching behaviour and its effect on latency and cost. | N | keep
+AI-29 | 10 | REFERENCE | nvidia-llm-metrics | Time to first token, inter-token latency, end-to-end latency and throughput | Consult for consistent terminology when measuring LLM performance. | N | keep
+AI-29 | 11 | REFERENCE | ngrok-prompt-caching | Interactive tokenizer, embeddings, attention grid and cache animation | Use as a visual reference for understanding why repeated prompt prefixes can reduce cost and latency. | Y | keep
+
+AI-30 | 1 | START | dlai-open-source-models-hugging-face | Model selection and speech, vision and multimodal lessons | Provides a broad, provider-neutral introduction to open-source model capabilities across emerging modalities. | N | moved from optional
+AI-30 | 2 | PRACTISE | claude-vision | Send images to a model; inspect image limits, costs and limitations | Practise a concrete vision workflow while treating the provider documentation as an implementation example. | N | moved from core
+AI-30 | 3 | PRACTISE | dlai-building-toward-computer-use | Multimodal request and computer-use lessons; retain loop and safety concepts, not outdated code | Explore computer-use capabilities and safety considerations through a guided applied example. | N | keep
+AI-30 | 4 | PRACTISE | cnn-explainer | Click through neurons, convolutions, ReLU and pooling on real image pixels | Visualise how a convolutional image classifier processes image data. | Y | keep
+AI-30 | 5 | PRACTISE | diffusion-explainer | Step through text-to-image generation; adjust guidance scale and seed across denoising timesteps | Observe how diffusion models transform noise into an image through iterative denoising. | Y | keep
+AI-30 | 6 | REFERENCE | anthropic-academy-ai-capabilities-limitations | Whole course: model capabilities and limitations | Consult when assessing new model capabilities and separating demonstrated behaviour from marketing claims. | N | keep (verify the ID exists)
+
+## REMOVED
+AI-20 | zp-agent-tool-call | Duplicate visual retained in AI-24.
+AI-21, AI-22, AI-25, AI-26, AI-30 | aiatlas-llm-basics | Duplicate visual; retain only in AI-24 (but see the AI-24 note).
+
+## NEW (still to verify in the browser; both already verified live on 13 Dec 2026)
+NEW:graphrag-visualization-guide | GraphRAG Visualization Guide | Microsoft | https://microsoft.github.io/graphrag/visualization_guide/ | interactive guide | free
+NEW:temporal-docs | Temporal Documentation | Temporal Technologies | https://docs.temporal.io/ | documentation | free

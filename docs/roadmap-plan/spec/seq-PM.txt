@@ -1,0 +1,189 @@
+# Final resource sequence, Product (PM). ChatGPT chat (16), 14 Dec 2026, curriculum.json dev SHA a82a7dd.
+# Line format: COMP | ORDER | POSITION | RES-ID | SECTION | PURPOSE | VISUAL | CHANGE
+# Only 20 PM competencies exist (PM-03 and PM-15 aren't in the file).
+# ⚠️ This is the batch as received. 12 START choices differed from batch 1 and were challenged.
+#    See the "START RESOLUTION" section at the end, which overrides any line here.
+# SF-01 corrected order: statquest-video-index → seeing-theory → rpsychologist-confidence-intervals → rpsychologist-power-significance → 3b1b-probability-lessons → dlai-math-for-ml → openintro-stats
+
+PM-01 | 1 | START | NEW:svpg-product-management-introduction | Entire article: Product Management role, key skills, product risks, discovery and delivery | Establishes the PM role and its accountability before AI-specific product decisions. | N | new
+PM-01 | 2 | PRACTISE | sim-loyalty | Full simulator: acquisition, retention segments, cohort decay and stacked cohort growth | Experiment with retention assumptions and observe how acquisition and cohort behaviour affect product growth. | Y | keep
+PM-01 | 3 | DEEPEN | svpg-ai-product-management | Whole article: four product risks, AI in name only, ethics and data | Deepens understanding of how probabilistic products change conventional product-management responsibilities. | N | keep
+PM-01 | 4 | DEEPEN | svpg-creating-intelligent-products | Whole article: probabilistic behaviour and blending deterministic with probabilistic behaviour | Explains why AI behaviour must be designed into the product rather than treated as an edge case. | N | keep
+PM-01 | 5 | DEEPEN | firstround-superhuman-pmf | 40% very-disappointed survey, high-expectation customers and tracking the score over time | Provides a practical PMF signal while teaching why the benchmark is a heuristic, not a universal rule. | N | keep
+PM-01 | 6 | REFERENCE | svpg-product-operating-model | Dimensions, product concepts and competencies | Use as a reference when assessing the team's operating model and product responsibilities. | N | keep
+PM-01 | 7 | REFERENCE | gitlab-pm-competencies | Competency table by level | Compare expectations across product-management levels and identify changes in scope. | N | section-scoped
+PM-01 | 8 | REFERENCE | svpg-product-vs-feature-teams | Whole article: empowered product teams versus feature teams | Use to distinguish outcome ownership from feature delivery and backlog administration. | N | keep
+
+PM-02 | 1 | START | roger-martin-strategy-cascade | All five choices: Winning Aspiration, Where to Play, How to Win, Must-Have Capabilities, Enabling Management Systems | Provides a coherent strategy structure that connects ambition, market choices and organisational capabilities. | N | keep
+PM-02 | 2 | PRACTISE | mars-market-sizing | TAM, SAM and SOM; bottom-up versus top-down sizing | Apply market-sizing methods and make assumptions explicit rather than relying on unsupported market estimates. | N | keep
+PM-02 | 3 | PRACTISE | dunford-quickstart-positioning | Whole guide: positioning, competitive alternatives, positioning components and improving positioning | Build a defensible position against alternatives, including the customer's option to do nothing. | N | keep
+PM-02 | 4 | PRACTISE | online-wardley-maps | Create a simple value-chain map; place components by visibility and evolution | Turn a strategic landscape into a visual map that supports choices about where to compete. | Y | keep
+PM-02 | 5 | DEEPEN | book-obviously-awesome | Five positioning components, finding unique value and three positioning styles | Optional paid depth for a fuller positioning method after completing the free guide. | N | keep
+PM-02 | 6 | REFERENCE | sequoia-business-plan | Why now, market potential and competition/alternatives headings | Use the template as a concise structure for communicating market opportunity and strategic rationale. | N | keep
+PM-02 | 7 | REFERENCE | hbs-five-forces | Five Forces framework | Consult when analysing industry structure, competitive pressure and long-term market attractiveness. | N | keep
+
+PM-04 | 1 | START | learn-wardley-mapping-intro | Introduction, evolution stages and climatic patterns | Introduces Wardley Mapping and how component evolution changes strategic choices. | N | keep
+PM-04 | 2 | PRACTISE | online-wardley-maps | Build a value-chain map and place components by visibility and evolution | Map a product capability and identify which components are differentiating or commoditised. | Y | keep
+PM-04 | 3 | DEEPEN | wardley-maps-book | Chapter 2 Finding a Path; Chapter 4 Doctrine, use appropriate methods | Optional deeper treatment for making build, buy or partner decisions using component evolution. | N | keep
+PM-04 | 4 | REFERENCE | nordicapis-api-as-product | Product Mindset; Know Thy Dev; Nail The Human Experience | Consult when evaluating APIs as products with developer customers and adoption requirements. | N | keep
+PM-04 | 5 | REFERENCE | bvp-ai-pricing-playbook | Copilot, agent and services business models and their charge metrics | Reuse the relevant business-model sections when comparing commercial implications of build, buy or partner. | N | section-scoped
+
+PM-05 | 1 | START | torres-customer-interviews | Recruiting; what to ask and avoid; specific stories; interview snapshots; synthesis across interviews; stakeholder communication | Establishes a repeatable customer-interview process from recruitment through synthesis and communication. | N | keep
+PM-05 | 2 | PRACTISE | nng-task-analysis | Whole article: goals, tasks, steps and gathering task evidence | Apply task analysis to observed customer workflows rather than relying on feature requests. | N | keep
+PM-05 | 3 | DEEPEN | jtbd-rewired | Complete guide: job statements, forces of progress and switch interviews | Adds a structured way to understand why customers change products or retain existing solutions. | N | keep
+PM-05 | 4 | DEEPEN | book-mom-test | Whole book: unbiased questions, getting meetings and judging buying intent | Optional deeper reading for avoiding leading questions and distinguishing interest from real buying intent. | N | keep
+PM-05 | 5 | REFERENCE | nng-user-interviews | Interviews versus usability tests; limits of interviews | Consult when selecting research methods and deciding what interviews cannot establish. | N | keep
+PM-05 | 6 | REFERENCE | nng-contextual-inquiry | Whole article | Consult before observing users performing real tasks in their working environment. | N | keep
+
+PM-06 | 1 | START | producttalk-ost | Outcome, opportunity space, target opportunity, solutions, scope and iteration management | Provides the core opportunity-solution-tree method for moving from desired outcomes to testable opportunities. | N | keep
+PM-06 | 2 | PRACTISE | producttalk-assumption-testing | Five assumption types, mapping, test types and decisions from results | Identify the riskiest assumptions and choose tests that reduce uncertainty before committing to solutions. | N | keep
+PM-06 | 3 | PRACTISE | producttalk-compare-contrast | We Don't Consider Enough Ideas; Focus Ideation; Dot Voting; Compare and Contrast Experiments | Practise generating alternatives and using experiments to distinguish promising solutions. | N | keep
+PM-06 | 4 | DEEPEN | book-continuous-discovery | Opportunity solution trees and Chapter 10 Testing Assumptions | Optional full-book depth after learning the practical method from Product Talk. | N | keep
+PM-06 | 5 | REFERENCE | anthropic-pm-ai-exponential | Product development, then and now | Consult when deciding when to prototype and when a written specification is insufficient evidence. | N | keep
+
+PM-07 | 1 | START | dlai-generative-ai-for-everyone | Week 2: Software applications and Advanced technologies; Week 3: Generative AI and business, Generative AI and society | Builds the business-level understanding needed to assess where generative AI can create product value. | N | keep
+PM-07 | 2 | PRACTISE | google-ml-problem-framing | State the goal; ML use-case fit; predictions versus actions; non-ML and heuristic baselines | Evaluate whether an AI approach is justified against simpler alternatives and the actual product objective. | N | keep
+PM-07 | 3 | PRACTISE | pair-guidebook-patterns | Browse patterns by when to use AI, trust, feedback and errors | Compare an opportunity with established human-AI design patterns before recommending an AI solution. | Y | keep
+PM-07 | 4 | DEEPEN | meadows-leverage-points | Twelve leverage points, especially feedback loops, information flows and goals | Adds systems-thinking depth for assessing second-order effects of AI product interventions. | N | keep
+PM-07 | 5 | REFERENCE | anthropic-building-effective-agents | Five workflow patterns and when not to use an agent | Reuse the agent-versus-workflow decision framework when assessing an opportunity. | N | section-scoped
+
+PM-08 | 1 | START | google-pair-guidebook | Data + Model Evolution: all three sections, including Define your AI and data requirements and Evolve AI with evaluation | Connects AI product requirements to data, model behaviour, evaluation and ongoing change. | N | section-scoped
+PM-08 | 2 | PRACTISE | hax-playbook | Answer questions about a planned AI feature; inspect generated human-AI failure scenarios | Generate and review likely failure scenarios before translating them into product requirements and tests. | Y | keep
+PM-08 | 3 | DEEPEN | anthropic-claude-constitution | Summary; Overview and core values; helpfulness; principals; operator-user conflicts; instructable behaviours | Optional provider example for understanding how behavioural principles can shape product requirements. | N | keep
+PM-08 | 4 | REFERENCE | anthropic-success-criteria | Turning quality targets into success criteria and evaluations | Consult when translating evaluation thresholds into testable acceptance criteria. | N | keep
+PM-08 | 5 | REFERENCE | openai-model-spec-2026-10-29 | Overview; Definitions; chain of command; scope of autonomy; untrusted data; honesty and uncertainty | Use as a provider example when specifying behavioural constraints and instruction hierarchy. | N | keep
+PM-08 | 6 | REFERENCE | braintrust-evals-are-the-new-prd | What an eval is; translating PRDs into evals; example; common mistakes; PM's new job | Consult when connecting product requirements to measurable evaluation criteria. | N | keep
+PM-08 | 7 | REFERENCE | sre-slo | Service Level Terminology; Choosing Targets | Consult when specifying measurable latency and availability requirements. | N | keep
+PM-08 | 8 | REFERENCE | atlassian-prd | PRD sections | Use as the conventional PRD skeleton that the AI-specific requirements extend. | N | keep
+
+PM-09 | 1 | START | microsoft-hax-toolkit | 18 Guidelines for Human-AI Interaction, grouped by interaction phase | Establishes a practical baseline for designing and auditing human-AI interaction. | N | keep
+PM-09 | 2 | PRACTISE | hax-design-library | Filter guideline patterns by product type, AI type and design goal | Find concrete design patterns for improving a specific failed human-AI interaction guideline. | Y | keep
+PM-09 | 3 | PRACTISE | google-pair-guidebook | Feedback + Controls; Principles and Patterns pages | Apply user-control and feedback guidance to AI interactions without repeating the earlier chapters. | N | section-scoped
+PM-09 | 4 | PRACTISE | shape-of-ai | Browse 57 patterns across wayfinders, inputs, tuners, governors, trust builders and identifiers | Compare proposed AI UX patterns with real product examples and identify appropriate interaction choices. | Y | keep
+PM-09 | 5 | DEEPEN | apple-hig-genai | Transparency, Inputs, Outputs and Continuous improvement | Deepens practical design guidance for generative AI interfaces and iterative refinement. | N | keep
+PM-09 | 6 | DEEPEN | smashing-agentic-ai-ux-patterns | Intent Preview; Autonomy Dial; Explainable Rationale; Confidence Signal; Action Audit and Undo; Escalation Pathway | Adds agent-specific patterns for authorisation, transparency, reversibility and escalation. | N | keep
+PM-09 | 7 | DEEPEN | anthropic-safe-trustworthy-agents | Principles for trustworthy agents: human control and transparency in agent behaviour | Adds a provider example for designing trustworthy agent experiences and human oversight. | N | keep
+PM-09 | 8 | DEEPEN | figma-design-for-beginners-2025 | Course overview, requirements, resources and selected video lessons | Optional hands-on design-tool practice; not a prerequisite for understanding AI UX principles. | N | keep
+PM-09 | 9 | REFERENCE | nng-usability-testing-101 | Why Run a Usability Test; Elements; Types; Usability Testing and AI; Cost | Consult when choosing and planning usability studies for AI product experiences. | N | keep
+PM-09 | 10 | REFERENCE | nng-usability-test-checklist | Nine-step usability testing checklist; pilot study; test plan; observer participation | Use as a procedural checklist when preparing and running usability tests. | N | keep
+PM-09 | 11 | REFERENCE | nng-ten-usability-heuristics | All ten usability heuristic headings; design critique sections | Use as shared vocabulary when reviewing usability problems and design proposals. | N | keep
+PM-09 | 12 | REFERENCE | nng-paced | PACED: Policy, Audience, Context, Expectations and Degree | Consult when deciding how much AI disclosure a particular user experience requires. | N | keep
+
+PM-10 | 1 | START | shape-up | Chapter 1; Part 1 Shaping; Part 2 Betting; Chapter 14 Decide When to Stop | Establishes a practical delivery method for shaping bounded work under uncertainty and fixed time constraints. | N | keep
+PM-10 | 2 | PRACTISE | prodpad-now-next-later | What belongs in each column; stakeholder communication; pitfalls; outcomes over output; a decade on | Apply outcome-based roadmap communication without turning the roadmap into a dated feature promise. | N | keep
+PM-10 | 3 | REFERENCE | intercom-rice | Reach, Impact, Confidence and Effort; calculation and cautions | Consult when using RICE as one prioritisation input rather than an automatic decision rule. | N | keep
+
+PM-11 | 1 | START | github-copilot-pilot | All six sections: pilot preparation, success criteria, pilot group, budget ceiling and expand-or-rollback decision | Provides a concrete AI pilot structure with explicit success criteria, cost limits and decision gates. | N | keep
+PM-11 | 2 | PRACTISE | pma-launch-tiers | Launch tiers 1–3 and choosing the go-to-market motion per tier | Choose a launch approach proportionate to product maturity, customer impact and market exposure. | N | keep
+PM-11 | 3 | DEEPEN | pragmatic-engineer-fdes | Sections 1, 3 and 6: FDE role, OpenAI FDE structure and role comparisons | Adds practical context for customer-facing implementation work and the product-delivery boundary. | N | keep
+PM-11 | 4 | DEEPEN | a16z-trading-margin-for-moat | Implementation necessity; agents as coworkers; onboarding; first services teams | Explains why AI product adoption may require implementation services and customer-facing teams. | N | keep
+PM-11 | 5 | REFERENCE | gitlab-development-stages | Experiment, Beta, Limited Availability and GA; entry and exit criteria | Consult when defining release-stage gates, readiness evidence and operational requirements. | N | keep
+# (Not placed by ChatGPT here: the UK AI Governance Operating Model, earlier proposed as the PM-11 visual. Decide at build time.)
+
+PM-12 | 1 | START | amplitude-north-star | Chapters 1–4 and 6: framework, checklist, metric definition, inputs, troubleshooting and application | Establishes a product metric framework connecting user value to measurable product outcomes. | N | keep
+PM-12 | 2 | PRACTISE | zendesk-deflection-vs-resolution | Definitions and metrics for deflection, resolution and confirmed resolution | Distinguish activity reduction from genuine customer resolution when defining AI support outcomes. | N | keep
+PM-12 | 3 | PRACTISE | amplitude-demo | Build funnel, retention and segmentation charts using the preloaded demo workspace | Practise turning product questions into funnels, retention views and user-segment analysis. | Y | keep
+PM-12 | 4 | PRACTISE | NEW:vector-principles-in-action | Pages 7–8 and 18–19: model-to-product metrics; proxy and counter metrics; baselines; subgroup analysis; fairness | Connects AI quality and fairness measures to product outcomes, measurement ownership and launch decisions. | N | new
+PM-12 | 5 | REFERENCE | google-heart-paper | HEART categories and goals-signals-metrics process | Consult when structuring user-centred product metrics and selecting signals for defined goals. | N | keep
+
+PM-13 | 1 | START | udacity-ab-testing | Lessons 1, 3, 4 and 5: overview, metrics, experiment design and results analysis | Provides a structured foundation for designing and interpreting controlled product experiments. | N | keep
+PM-13 | 2 | PRACTISE | evanmiller-ab-peeking | Whole article: repeated significance checks, false positives, sample-size rule and sequential methods | Understand and identify peeking errors before interpreting experiment results or stopping tests. | N | keep
+PM-13 | 3 | PRACTISE | evanmiller-sample-size | Calculator: baseline rate, minimum detectable effect, power and significance | Calculate the sample size required for a defensible experiment before launching it. | Y | keep
+PM-13 | 4 | PRACTISE | rpsychologist-power-significance | Interactive: effect size, sample size, alpha, power, Type I and Type II errors | Explore how statistical power changes with experiment design choices and error trade-offs. | Y | keep
+PM-13 | 5 | DEEPEN | lenny-kohavi-ab | Episode: experiment failure rates, sample ratio mismatch, Twyman's law and p-values | Adds practitioner experience about common failures in real-world online experimentation. | N | keep
+PM-13 | 6 | REFERENCE | statsig-perspectives | A/B testing for LLMs: when statistical significance misleads; selected articles on power and sequential testing | Consult as a vendor perspective on experimental pitfalls in LLM product testing. | N | keep
+PM-13 | 7 | REFERENCE | kohavi-book | Chapter 1 and selected chapters on metrics, sample ratio mismatch and pitfalls | Optional paid reference for the standard treatment of trustworthy online controlled experiments. | N | keep
+
+PM-14 | 1 | START | bvp-ai-pricing-playbook | Core lessons; choosing a price; AI business models; charge metrics; pricing principles; outcome-based pricing; ROI and renewal cliff | Establishes the core commercial models and pricing logic for AI products. | N | keep
+PM-14 | 2 | PRACTISE | llm-prices | Enter input, cached-input and output token counts; compare current model costs | Practise estimating inference cost from usage assumptions rather than treating model cost as fixed. | Y | keep
+PM-14 | 3 | PRACTISE | artificial-analysis | Compare intelligence, cost per task, time per task, tokens per task and latency | Compare provider economics alongside quality and speed, while recognising third-party benchmark limitations. | Y | keep
+PM-14 | 4 | DEEPEN | iconiq-state-of-ai-2026 | Are AI products paying off: gross margin, inference cost by stage and pricing-model mix | Adds current enterprise survey evidence for pricing choices and AI product economics. | N | keep
+PM-14 | 5 | DEEPEN | stripe-ai-monetization | Whole article: layered pricing, predictability and proving AI value to finance teams | Deepens understanding of usage-based and hybrid pricing models and their commercial trade-offs. | N | keep
+PM-14 | 6 | REFERENCE | fin-pricing | Per-outcome model and definition of a successful outcome | Consult as a concrete vendor example of outcome-based pricing and its measurement definition. | N | keep
+PM-14 | 7 | REFERENCE | anthropic-pricing | Model prices; caching; Batch; long context; data residency; tool use; Managed Agents example | Use as a dated provider example when building an end-to-end AI cost model. | N | keep
+PM-14 | 8 | REFERENCE | openai-pricing | Input, cached-input and output prices; Batch; background requests; tools and regional processing | Compare a second provider's pricing structure and record the date of every price check. | N | keep
+PM-14 | 9 | REFERENCE | anthropic-prompt-caching | How prompt caching works and what invalidates the cache | Consult when estimating cache-hit rates and their effect on inference economics. | N | keep
+# (Not placed by ChatGPT here: FinOps Unit Economics, earlier verified for PM-14. Decide at build time.)
+
+PM-16 | 1 | START | enterpriseready | SSO, role-based access control, audit logs, change management and SLA feature pages | Establishes the enterprise-readiness capabilities product teams must account for in enterprise requirements. | N | keep
+PM-16 | 2 | PRACTISE | csa-ai-caiq | AI-CAIQ v1.1 questionnaire, grouped by AI Controls Matrix domains | Work through a real AI security questionnaire and identify evidence an enterprise buyer may request. | N | keep
+PM-16 | 3 | DEEPEN | vanta-soc2 | Trust Services Criteria; Type 1 versus Type 2; opinions; timeline and cost | Adds a practical secondary explanation of SOC 2 reports and enterprise assurance expectations. | N | keep
+PM-16 | 4 | REFERENCE | azure-mt-tenant-lifecycle | Trials, onboarding, commercial versus tenant states, offboarding and deactivation | Consult when specifying enterprise tenant lifecycle states and their product consequences. | N | keep
+PM-16 | 5 | REFERENCE | vanta-iso27001 | Requirements; management-system clauses versus Annex A; certification | Use as a secondary guide to the structure and purpose of ISO 27001. | N | keep
+PM-16 | 6 | REFERENCE | workos-sso-and-scim-guides | SSO basics, SAML terminology and UX; SCIM directory sync and provisioning | Consult when specifying enterprise identity, provisioning and onboarding requirements. | N | keep
+
+PM-17 | 1 | START | anthropic-model-deprecations | Lifecycle terms; migration; notifications; usage audits; best practices and deprecation history | Establishes model lifecycle management through a concrete provider's deprecation and migration policies. | N | keep
+PM-17 | 2 | PRACTISE | anthropic-migration-guides | One per-model migration guide, used as a behaviour-change case study | Examine how model changes affect product behaviour and what migration work must verify. | N | keep
+PM-17 | 3 | REFERENCE | openai-deprecations | Notice periods and recent deprecation list | Compare provider policies and consult when setting model migration and replacement expectations. | N | keep
+PM-17 | 4 | REFERENCE | anthropic-academy-intro-evals | Lessons 1 and 3: model selection; iterate prompts before upgrading models | Reuse relevant EV-03 learning when deciding whether a model upgrade is actually necessary. | N | section-scoped
+
+PM-18 | 1 | START | amazon-2017-shareholder-letter | Six-Page Narratives and high standards sections | Establishes narrative writing as a tool for communicating decisions, reasoning and standards. | N | keep
+PM-18 | 2 | PRACTISE | working-backwards-prfaq | PR/FAQ format; internal FAQ for surfacing objections | Practise writing a decision-oriented narrative that makes customer value and objections explicit. | N | keep
+PM-18 | 3 | PRACTISE | clearer-thinking-calibration | Answer confidence questions and inspect calibration chart and score across rounds | Practise communicating uncertainty with confidence levels that reflect actual judgement accuracy. | Y | keep
+PM-18 | 4 | REFERENCE | working-backwards-resources | PR/FAQ template and Correction of Errors template | Consult when preparing product narratives or documenting the cause and response to failures. | N | keep
+
+PM-19 | 1 | START | kotter-8-steps | All eight steps of the change model | Provides an organisation-level structure for planning and leading transformation. | N | keep
+PM-19 | 2 | PRACTISE | prosci-change-metrics | Change-management performance, individual performance and organisational performance measures | Define measures that distinguish change activity from individual adoption and organisational impact. | N | keep
+PM-19 | 3 | PRACTISE | ncase-loopy | Build a causal loop diagram and explore positive and negative feedback | Map how adoption interventions can create reinforcing or balancing organisational feedback loops. | Y | keep
+PM-19 | 4 | REFERENCE | github-copilot-measure-success | Adoption, engagement, impact metrics, metrics API and expand decision | Consult as a worked example of measuring adoption and deciding whether to expand a rollout. | N | keep
+
+PM-20 | 1 | START | a16z-enterprise-ai-2026 | Enterprise provider choices, multi-model use, routing, build versus buy, trust and switching costs | Provides current enterprise buying evidence for comparing model providers and commercial dependencies. | N | keep
+PM-20 | 2 | PRACTISE | artificial-analysis | Compare quality indexes, cost per task, speed, latency and open-weight options | Build a provider comparison while treating public benchmarks as screening evidence, not final proof. | Y | section-scoped
+PM-20 | 3 | PRACTISE | arena-ai | Compare model answers side by side and inspect the crowd-sourced leaderboard | Experience pairwise preference comparisons and understand their limits as provider-selection evidence. | Y | keep
+PM-20 | 4 | DEEPEN | a16z-llmflation | Price decline at equal capability and implications for contract length | Adds market context for negotiating contract duration and avoiding assumptions about stable model costs. | N | keep
+PM-20 | 5 | REFERENCE | litellm-fallbacks | Fallback concepts: what failover can switch between | Consult for provider-resilience terminology while leaving configuration and implementation to engineering. | N | keep
+PM-20 | 6 | REFERENCE | anthropic-pricing | Data residency, Batch and tool costs; reread PM-14 notes | Reuse provider pricing evidence when comparing contract and operating-cost implications. | N | section-scoped
+PM-20 | 7 | REFERENCE | openai-pricing | Processing tiers, regional pricing and provider cost comparison | Reuse the same pricing comparison framework for a second provider. | N | section-scoped
+PM-20 | 8 | REFERENCE | osi-open-source-ai-definition | Requirements for data information, code and parameters | Consult when distinguishing open-source AI from open-weight or closed models. | N | keep
+
+PM-21 | 1 | START | gitlab-leadership | Making decisions; feedback; one-to-ones; coaching; stable counterparts; escalations; high-performing teams | Establishes practical leadership behaviours for managing and developing a product team. | N | keep
+PM-21 | 2 | PRACTISE | prosci-adkar | Five elements and application to one team change | Apply an individual-level change model to a real team transition or capability-building initiative. | N | keep
+PM-21 | 3 | PRACTISE | ncase-evolution-of-trust | Repeated trust games, strategy tournaments, changing payoffs and mistake rates | Explore how trust and cooperation change under different incentives and interaction patterns. | Y | keep
+PM-21 | 4 | DEEPEN | rework-great-managers | Project Oxygen's ten manager behaviours | Adds research-backed context for coaching, feedback and manager effectiveness. | N | keep
+PM-21 | 5 | DEEPEN | rework-team-effectiveness | Five team dynamics in order of importance | Deepens understanding of team conditions that support sustainable performance. | N | keep
+PM-21 | 6 | REFERENCE | team-topologies-key-concepts | Four team types and three interaction modes | Consult when diagnosing team boundaries, dependencies and collaboration patterns. | N | keep
+PM-21 | 7 | REFERENCE | gitlab-pm-competencies | Product Leadership CDF | Compare leadership expectations and scope when developing other product managers. | N | section-scoped
+
+PM-22 | 1 | START | lenny-jules-walter-product-sense | What exactly is product sense; four parts of Building product sense; how to tell if improving | Establishes product judgement through observation, product deconstruction and deliberate practice. | N | keep
+PM-22 | 2 | PRACTISE | product-uncle-practice | Timed product-sense cases, staged hints, worked answers and self-grading rubric | Practise making product decisions under time pressure and compare reasoning against worked examples. | Y | keep
+PM-22 | 3 | DEEPEN | lenny-ai-product-sense-part-2 | Free preview: three failure-mode rituals; minimum viable quality; strategic context; cost envelope; guardrails | Adds an AI-specific routine for mapping failure modes and defining acceptable, delight and do-not-ship bars. | N | keep
+PM-22 | 4 | DEEPEN | lenny-how-to-build-ai-product-sense | Free preview: Steps 1–6, especially building a small agent and inspecting tool calls | Optional hands-on depth for using coding agents during product work and noticing model guesses. | N | keep
+PM-22 | 5 | REFERENCE | shreyas-product-sense-ai-age | Whole essay: working backwards from what AI absorbs and what product judgement retains | Consult for a strategic perspective on how product judgement changes as AI takes on more execution. | N | keep
+
+## REMOVED
+PM-01 | dlai-ai-for-everyone | Moved to SF-04 REFERENCE; not the right PM foundations START resource.
+PM-02 | a16z-enterprise-ai-2026 | Consolidated under PM-20.
+PM-02 | product-uncle-practice | Consolidated under PM-22.
+PM-04 | a16z-enterprise-ai-2026 | Consolidated under PM-20.
+PM-06 | product-uncle-practice | Consolidated under PM-22.
+PM-07 | ncase-loopy | Consolidated under PM-19.
+PM-09 | pair-guidebook-patterns | Overlaps HAX Design Library and Shape of AI.
+PM-10 | clearer-thinking-calibration | Belongs with PM-18 communication.
+PM-11 | prosci-adkar | Consolidated under PM-21.
+PM-13 | ab-test-simulator-cuth | Global removal (approved earlier).
+PM-14 | atlassian-ai-monetization | Undated, partly gated, weaker than BVP and Stripe.
+PM-14 | sklearn-cost-sensitive | Implementation belongs to AI-13.
+PM-14 | a16z-new-business-of-ai | 2020 figures dated; covered by BVP, ICONIQ and Stripe.
+PM-14 | tiktokenizer | Token counting isn't a pricing learning outcome.
+PM-20 | llm-prices | Consolidated under PM-14.
+PM-22 | aced-product-sense-interview, aced-ai-pm-interview-questions, prepfully-meta-product-sense-with-ai, learnui-portfolio-case-study | Global removals (approved earlier).
+
+## NEW (still to verify in the browser)
+NEW:svpg-product-management-introduction | Product Management: An Introduction | SVPG | https://www.svpg.com/product-management-an-introduction/ | article | free
+NEW:vector-principles-in-action | Principles in Action: A Playbook for Responsible AI Product Development | Vector Institute | https://principlesinaction.vectorinstitute.ai/files/Playbook.pdf | PDF | free
+
+## START RESOLUTION (12 challenged START changes). These lines override the START lines above.
+# Build rule: the displaced resource takes the new START's former slot and position.
+PM-01 | 1 | START | NEW:svpg-product-management-introduction | Entire article | Directly introduces the PM role; the operating-model article is better as an organisational reference. | N | KEPT CHANGE
+PM-07 | 1 | START | google-ml-problem-framing | State the goal; ML use-case fit; predictions vs actions; non-ML and heuristic baselines | The exercise requires rejecting ideas better solved by rules or classical ML; this teaches that decision directly. | N | REVERTED (GenAI for Everyone W2-3 takes its old PRACTISE slot)
+PM-08 | 1 | START | anthropic-success-criteria | Turning quality targets into success criteria and evaluations | The PRD exercise requires measurable quality targets and launch criteria. | N | REVERTED (PAIR Data+Model Evolution takes its old REFERENCE slot)
+PM-09 | 1 | START | microsoft-hax-toolkit | All 18 Guidelines, grouped by interaction phase | The exercise audits and redesigns an interface against these 18 guidelines. | N | KEPT CHANGE
+PM-10 | 1 | START | intercom-rice | Reach, Impact, Confidence, Effort; calculation and cautions | The exercise scores twelve requests with RICE; Shape Up is one method, not the universal foundation. | N | REVERTED (Shape Up moves to RICE's old REFERENCE slot)
+PM-12 | 1 | START | amplitude-north-star | Chapters 1–4 and 6 | The exercise builds a north-star metric tree, input metrics and guardrails; more direct than HEART. | N | KEPT CHANGE
+PM-16 | 1 | START | csa-ai-caiq | AI-CAIQ v1.1 by AICM domain | The exercise completes an AI controls questionnaire; a neutral framework beats a vendor checklist. | N | REVERTED (EnterpriseReady takes CAIQ's old PRACTISE slot)
+PM-17 | 1 | START | anthropic-academy-intro-evals | Lessons 1 and 3 | Teach the transferable regression-evaluation process before provider-specific retirement policies. | N | REVERTED (anthropic-model-deprecations takes its old REFERENCE slot)
+PM-18 | 1 | START | working-backwards-prfaq | PR/FAQ format; internal FAQ | A reusable PR/FAQ method is more actionable than shareholder-letter excerpts. | N | REVERTED (Amazon 2017 letter takes its old PRACTISE slot)
+PM-19 | 1 | START | kotter-8-steps | All eight steps | The exercise maps a six-month adoption plan to Kotter's steps. | N | KEPT CHANGE
+PM-20 | 1 | START | litellm-fallbacks | Fallback concepts | The exercise recommends a primary and fallback provider; avoids dated market commentary. | N | REVERTED (a16z Enterprise AI 2026 takes LiteLLM's old REFERENCE slot)
+PM-22 | 1 | START | lenny-jules-walter-product-sense | What product sense is; four parts; how to tell if improving | The four-week teardown exercise needs a practical method. | N | KEPT CHANGE
+# PM-14: atlassian-ai-monetization and tiktokenizer are removed from the placement (not deleted from the global catalogue).

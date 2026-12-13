@@ -1,0 +1,103 @@
+# The 107 resources used only in topics and projects (not in any learn[]). ChatGPT chat (17), 14 Dec 2026, dev SHA a82a7dd.
+# Format: RES-ID | KEEP/REMOVE/REPLACE | ANCHOR | LABEL | VISUAL | reason
+# Totals: 81 KEEP (25 visual), 26 REMOVE, 0 REPLACE. 1 paid, 1 vendor marketing, 1 deprecated, 17 duplicates removed.
+# Ordering rule: topic resources sit right after their parent competency/topic; project resources at the project's unlock point; unanchored ones go to "Supplemental / Reference".
+#
+# DECIDED 14 Dec 2026: book-ddia and microsoft-rai-transparency-report-2026 are REMOVED everywhere; all 21 StatQuest videos are KEPT as topic links (overrides the REMOVE lines below).
+# ⚠️ (Original) CONFLICTS with the learn[] sequences (resolve at build time; my suggestion in brackets):
+#   book-ddia: REMOVE here (paid, 670 pages) vs AI-09 DEEPEN placement in seq-AI-applied.txt. [Follow REMOVE: paid depth beyond the competency.]
+#   microsoft-rai-transparency-report-2026: REMOVE here (vendor marketing) vs GV-01 REFERENCE in seq-GV.txt. [Follow REMOVE: consistent with the vendor rule.]
+#   sre-monitoring and anthropic-academy-ai-capabilities-limitations: KEEP as topic resources, and they also have learn[] placements (SF-07, AI-30). Their topic links stay.
+# ⚠️ ChatGPT's caution: remove the individual StatQuest videos ONLY if the statquest-video-index gives learners the same topic-level links. Otherwise keep them as topic resources.
+# ⚠️ Content fix: topic "AI-26 / Roots (deprecated 2026-07-28)" is outdated. Rename or remove it (separate from removing anthropic-academy-mcp-advanced).
+
+anthropic-academy-ai-capabilities-limitations | KEEP | AI-17/Capabilities and limits | Topic resource | N | Non-technical mental model of model behaviour and limitations.
+anthropic-academy-ai-native-sdlc | KEEP | PM-19/Process redesign | Topic resource | N | Connects AI-assisted delivery to organisational process redesign.
+anthropic-academy-mcp-advanced | REMOVE | AI-26/Roots (deprecated 2026-07-28) | Topic resource | N | Roots are deprecated; don't teach obsolete MCP behaviour.
+book-ddia | REMOVE | AI-09/Data models and storage | Topic resource | N | Paid, 670-page depth exceeds the data-literacy target.
+dlai-evaluating-ai-agents | REMOVE | AI-25/Tracing across agents | Topic resource | N | Subset of the larger DeepLearning.AI agent-evaluation course already used.
+dlai-safe-and-reliable-ai-via-guardrails | KEEP | AI-20/Guardrails | Topic resource | N | Hands-on guardrail implementation for input and output validation.
+hf-agents-course | KEEP | AI-24/Agent loop | Topic resource | N | Framework-neutral agent fundamentals and a framework comparison.
+hf-context-course | REMOVE | AI-19/Context files (taught in AI-31) | Topic resource | N | Overlaps AI-31's context, skills, MCP, hooks and subagent material.
+hf-smol-course | REMOVE | AI-30/Hands-on fine-tuning (see AI-18) | Topic resource | N | Post-training depth not required; unclear release status.
+huyen-sampling | KEEP | AI-17/Output variability | Topic resource | N | First-principles explanation of sampling and test-time compute.
+iapp-aigp-bok | KEEP | GV-07/Control objectives coverage | Topic resource | N | Free body-of-knowledge outline as a coverage checklist; certification is paid.
+kaggle-5day-agents | KEEP | AI-28/Managed model services | Topic resource | N | Current Google agent whitepapers and codelabs, prototype to production.
+microsoft-rai-transparency-report-2026 | REMOVE | GV-07/Operating model patterns | Topic resource | N | Vendor marketing report; not enough for a core placement.
+ms-learn-rai-principles | REMOVE | GV-01/Why principles matter | Topic resource | N | Duplicates stronger responsible-AI material in learn[].
+nist-ai-100-2 | KEEP | EV-11/Jailbreaks | Topic resource | N | Primary NIST adversarial-ML taxonomy.
+paper-checklist | KEEP | EV-11/Robustness tests | Topic resource | N | Foundational behavioural-testing method (CheckList).
+pc-indexes | KEEP | AI-21/Vector indexes | Topic resource | N | Vector-index families: speed, memory, recall trade-offs.
+py4e | REMOVE | AI-06/REST and JSON APIs | Topic resource | N | Duplicates the Python foundation; unnecessary general coverage.
+pypa-packaging-projects | KEEP | AI-02/pyproject.toml | Topic resource | N | Official packaging tutorial for project metadata and builds.
+weng-extrinsic-hallucinations | KEEP | AI-17/Hallucination | Topic resource | N | Taxonomy of hallucination causes and detection.
+weng-harness-engineering | KEEP | AI-24/Harness engineering | Topic resource | N | Harness patterns and agent-system optimisation.
+willison-prompt-injection-series | KEEP | AI-19/Prompt injection basics | Topic resource | N | Practitioner history of evolving attack patterns; selective reference.
+distill-momentum | KEEP | AI-14/Gradient descent | Topic resource | Y | Interactive loss-surface exploration of momentum and convergence.
+pair-grokking | KEEP | AI-14/Overfitting and regularisation | Topic resource | Y | Visualises memorisation becoming generalisation.
+mlu-decision-tree | KEEP | AI-13/Decision trees | Topic resource | Y | Interactive split-by-split explanation.
+r2d3-intro-ml | KEEP | AI-13/ML concepts | Topic resource | Y | Visual intro to ML, training, testing and overfitting.
+kmeans-viz | KEEP | AI-13/Unsupervised learning | Topic resource | Y | Interactive clustering; assignment and centroid updates.
+nb-embedding-lookup | KEEP | AI-16/Text representation basics | Topic resource | Y | How tokens index embedding vectors and how training changes them.
+hf-tokenizer-playground | KEEP | AI-16/Tokenisation | Topic resource | Y | Compare real tokenisation across model families.
+ud-token-decoding | KEEP | AI-17/Decoding and sampling | Topic resource | Y | Sampling controls reveal output variability and entropy.
+pair-fill-in-the-blank | KEEP | AI-16/Pretraining | Topic resource | Y | Learned associations and prediction shifts, interactively.
+rpsychologist-cohens-d | KEEP | SF-01/Practical significance | Topic resource | Y | Effect size and distribution overlap.
+setosa-conditional-probability | KEEP | SF-01/Probability | Topic resource | Y | Conditional probability through interactive counts.
+dagitty-simpson-machine | KEEP | SF-01/Study design flaws | Topic resource | Y | Confounding and sign reversal through causal structures.
+mess-with-dns | REMOVE | AI-06/How HTTP works | Topic resource | Y | DNS experimentation is peripheral to the HTTP/API outcomes.
+httpbin | KEEP | AI-06/HTTP messages | Topic resource | Y | Direct request and response inspection.
+illustrated-tls13 | KEEP | AI-06/How HTTP works | Topic resource | Y | Interactive TLS handshake explanation.
+cyberchef | KEEP | SF-03/Encryption | Topic resource | Y | Safe playground for encoding vs hashing vs encryption.
+smudge-rate-limiting | KEEP | AI-06/Rate limits | Topic resource | Y | Fixed-window, sliding-window and token-bucket compared.
+latency-numbers-interactive | KEEP | PM-14/Latency, cost and quality | Topic resource | Y | Infrastructure latency trade-offs made concrete.
+deps-dev | KEEP | GV-09/AI supply chain | Topic resource | Y | Dependency graph and advisory inspection for supply-chain threats.
+sq-histograms, sq-mean-variance-sd, sq-conditional-probability, sq-expected-values, sq-clt, sq-sd-vs-se, sq-bootstrapping, sq-confidence-intervals, sq-p-values, sq-hypothesis-testing, sq-statistical-power, sq-power-analysis, sq-p-hacking | REMOVE | SF-01/(matching topics) | Topic resource | N | Covered by statquest-video-index in learn[] (see the caution above).
+sq-confusion-matrix, sq-sensitivity-specificity, sq-logistic-regression, sq-decision-trees, sq-cross-validation, sq-bias-variance | REMOVE | AI-13/(matching topics) | Topic resource | N | Duplicate the selected ML fundamentals and visuals.
+sq-word-embedding, sq-softmax | REMOVE | AI-16/(matching topics) | Topic resource | N | Duplicate stronger embedding and transformer resources.
+3b1b-medical-test-paradox | REMOVE | SF-01/Base rates | Topic resource | N | Already within 3b1b-probability-lessons.
+3b1b-binomial | KEEP | EV-02/Intervals for pass rates | Topic resource | N | Binomial uncertainty; why small samples mislead.
+cc-correlation-causation | KEEP | SF-01/Correlation vs causation | Topic resource | N | Short accessible complement to study design.
+cc-controlled-experiments | KEEP | SF-01/Confounding | Topic resource | N | Why randomisation reduces confounding.
+setosa-simpsons | KEEP | SF-01/Simpson's paradox | Topic resource | Y | Aggregation reversals made visible.
+rpsychologist-pvalue | KEEP | SF-01/P-values | Topic resource | Y | p-value distributions vs sample size and effect.
+mlu-logistic-regression | KEEP | AI-13/Logistic regression | Topic resource | Y | Scores, probabilities and thresholds, interactively.
+mlu-random-forest | KEEP | AI-13/Random forests | Topic resource | Y | Ensemble voting visualised.
+mlu-cross-validation | KEEP | AI-13/K-fold cross-validation | Topic resource | Y | Folds taking turns as test data.
+jalammar-word2vec | KEEP | AI-16/Word2vec and GloVe | Topic resource | Y | Word vectors and semantic relationships.
+evanmiller-sequential | KEEP | PM-13/Sequential testing | Topic resource | N | Sequential testing and repeated-look error control.
+pinecone-vector-similarity | KEEP | AI-21/Similarity measures | Topic resource | N | Cosine vs dot product vs Euclidean.
+numiqo-cohens-kappa | KEEP | EV-05/Cohen's kappa | Topic resource | N | Worked example of agreement beyond chance.
+arize-judge-alignment | KEEP | EV-05/Prevalence and the kappa paradox | Topic resource | N | Prevalence effects; report raw agreement with kappa.
+promptfoo-model-graded | KEEP | EV-08/Promptfoo llm-rubric | Topic resource | N | Official model-graded assertion reference.
+promptfoo-rag-guide | KEEP | EV-09/Promptfoo | Topic resource | N | Separates retrieval from generation evaluation.
+ragas-agent-metrics | KEEP | EV-10/Tool-call accuracy | Topic resource | N | Agent and tool-use metrics.
+sre-launches | KEEP | EV-16/Staged rollout | Topic resource | N | Staged launches, checklists, rollback.
+sre-monitoring | KEEP | SF-07/Monitoring and alerting | Topic resource | N | Signals, symptoms, alerting (also a learn[] placement).
+git-worktree-docs | KEEP | AI-31/Git worktrees | Topic resource | N | Parallel agent work in isolated worktrees.
+gh-about-prs | KEEP | AI-03/Pull requests | Topic resource | N | Review and merge workflow.
+mcp-inspector | KEEP | AI-26/MCP Inspector | Topic resource | N | Makes MCP server calls observable.
+mcp-extensions | KEEP | AI-26/MCP extensions | Topic resource | N | Extension status vs core protocol.
+a2a-and-mcp | KEEP | AI-26/A2A versus MCP | Topic resource | N | Agent-to-agent vs agent-to-tool.
+a2a-key-concepts | KEEP | AI-26/Agent cards | Topic resource | N | Agent cards, tasks, messages, artifacts.
+hf-mcp-course | KEEP | AI-26/Hosts, clients and servers | Topic resource | N | Concise MCP architecture intro.
+claude-agent-sdk | KEEP | AI-24/Claude Agent SDK | Topic resource | N | Provider example: Anthropic's agent runtime.
+openai-agents-sdk | KEEP | AI-24/OpenAI Agents SDK | Topic resource | N | Provider example: OpenAI agent primitives and tracing.
+langgraph-docs | KEEP | AI-24/LangGraph | Topic resource | N | State, persistence, human-in-the-loop.
+oai-practical-guide-agents | KEEP | AI-24/Agents vs workflows | Topic resource | N | When an agent is justified over a workflow.
+oai-agents-guide | REMOVE | AI-24/Agent frameworks | Topic resource | N | Overlaps the OpenAI Agents SDK docs.
+mteb-leaderboard | KEEP | AI-21/MTEB leaderboard | Topic resource | N | Compare embedding models by task and language.
+claude-embeddings | KEEP | AI-21/Provider embedding APIs | Topic resource | N | Provider example.
+oai-embeddings | KEEP | AI-21/Provider embedding APIs | Topic resource | N | Provider example.
+claude-token-counting | KEEP | AI-17/Counting tokens | Topic resource | N | Context and cost estimation (provider example).
+oai-model-optimization | KEEP | AI-18/Fine-tuning for behaviour and format | Topic resource | N | Prompting vs evaluation vs fine-tuning decisions.
+agents-md | KEEP | AI-31/AGENTS.md | Topic resource | N | Open repository-instruction convention.
+claude-code-skills | KEEP | AI-31/Agent Skills | Topic resource | N | Official skills reference (provider example).
+anthropic-academy-agent-skills | REMOVE | AI-31/Agent Skills | Topic resource | N | Duplicates the official skills docs.
+claude-code-mcp | KEEP | AI-31/Connecting MCP servers (usage only; the protocol is taught in AI-26) | Topic resource | N | MCP scopes and connection permissions.
+claude-computer-use | KEEP | AI-30/Computer-use agents | Topic resource | N | Computer-use interaction, limits, security.
+ms-graphrag | KEEP | AI-23/Microsoft GraphRAG | Topic resource | N | GraphRAG indexing, search, cost.
+langchain-rag | KEEP | AI-22/LangChain | Topic resource | N | Framework implementation example, not the baseline.
+gcp-vector-search-demo | KEEP | AI-21/Hybrid search | Topic resource | Y | Dense vs sparse vs hybrid vs reranking, interactively.
+acp-agentic-commerce | KEEP | PM-04/Agents as users and channels | Topic resource | N | Agent-mediated commerce protocol example.
+langchain-academy-ambient-agents | KEEP | P3 | Project resource | N | P3 build: LangGraph, evals, approval, memory, deployment.

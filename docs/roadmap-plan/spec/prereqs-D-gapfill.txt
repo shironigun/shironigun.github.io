@@ -1,0 +1,39 @@
+# Gap-fill records (validator found these missing), ChatGPT chat (17), 14 Dec 2026
+
+## HARD
+PM-01>PM-16 | HARD | knowledge | Enterprise product management requires product lifecycle, value, feasibility and viability reasoning. | high
+GV-10>PM-16 | HARD | knowledge | The architecture and questionnaire must specify personal-data flows, retention, deletion, residency and access controls. | high
+GV-07>PM-19 | HARD | knowledge | The transformation plan must align adoption tiers and governance checkpoints with an operating model and decision rights. | high
+AI-03>AI-02 | HARD | capability | The fresh-clone, pull-request and CI exercise requires Git and terminal collaboration skills. | high
+SF-02>AI-11 | HARD | knowledge | The pipeline design must identify source ownership, data quality, lineage, retention and where personal data enters. | high
+AI-06>AI-17 | HARD | knowledge | The inference exercise compares provider API behaviour and parameters, requiring request/response understanding. | med
+AI-20>AI-18 | HARD | artifact | Model selection compares candidates in an application context with routing, validation and measured behaviour. | high
+AI-22>AI-18 | HARD | knowledge | The adaptation decision compares prompting, RAG and fine-tuning using an actual retrieval design. | high
+AI-12>AI-21 | HARD | knowledge | Embedding similarity and vector search require dot-product, cosine similarity and vector-shape intuition. | high
+AI-21>AI-22 | HARD | capability | The RAG build requires working knowledge of keyword, dense and hybrid retrieval and their failure modes. | high
+SF-02>AI-22 | HARD | knowledge | The RAG architecture must enforce source fitness, provenance, tenant boundaries and data-access rules. | high
+SF-03>AI-22 | HARD | knowledge | The RAG design must enforce role and tenant permissions across retrievers, indexes and document sources. | high
+AI-19>AI-22 | HARD | capability | The RAG assistant must control instructions and context, including token budgets and context failure modes. | high
+AI-22>AI-23 | HARD | knowledge | Advanced retrieval decisions require understanding where plain RAG succeeds and fails. | high
+AI-24>AI-23 | HARD | knowledge | Comparing with agentic retrieval requires understanding agent loops, tool use, state and stop conditions. | med
+AI-24>AI-25 | HARD | artifact | The multi-agent exercise explicitly extends the AI-24 agent into an orchestrator-worker implementation. | high
+
+## REC
+AI-26>PM-04 | REC | Adds MCP and agent-channel context to build-buy-partner choices.
+AI-18>PM-04 | REC | Adds model adaptation and provider-selection context to capability sourcing.
+AI-17>PM-08 | REC | Improves requirements for model variability, effort settings and failure behaviour.
+AI-19>PM-08 | REC | Adds prompt and context constraints to testable behaviour requirements.
+AI-31>PM-08 | REC | Adds structured agent-assisted specification and review practices.
+EV-02>PM-13 | REC | Adds interval and repeated-run reasoning to experiment interpretation.
+AI-13>PM-14 | REC | Adds classical ML feasibility and model-cost comparison context.
+EV-16>PM-17 | REC | Adds release-gate and residual-risk evidence to lifecycle decisions.
+EV-14>PM-17 | REC | Adds failure taxonomy and root-cause evidence to model-change reviews.
+GV-08>PM-17 | REC | Adds lifecycle-control and evidence requirements to model operations.
+GV-13>PM-20 | REC | Adds vendor assurance and contractual risk context to provider strategy.
+EV-04>PM-20 | REC | Adds dataset provenance and evaluation-set integrity to model comparisons.
+AI-01>AI-08 | REC | Adds programming context for understanding database scripts and application data.
+AI-08>AI-10 | REC | Adds SQL and relational concepts for joining and validating tabular data.
+EV-02>AI-18 | REC | Adds statistical confidence to candidate-model comparisons.
+AI-19>AI-20 | REC | Adds prompt and context practices to application behaviour and failure handling.
+SF-08>AI-20 | REC | Adds LLM and agent fundamentals to application architecture decisions.
+EV-13>AI-28 | REC | Adds practical evaluation-platform context to CI quality gates.
