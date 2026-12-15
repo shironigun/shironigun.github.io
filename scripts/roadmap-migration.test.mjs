@@ -174,3 +174,17 @@ test('MIG-NOTE the import summary does not count archived.resources as a kept-as
   const { summary } = S.inspectBackup(JSON.parse(json({ ...s4, exported: 'x' })), cur);
   assert.ok(!summary.notes.some((n) => /competenc/.test(n) && /kept aside/.test(n) && /resource/.test(n)));
 });
+
+test('MIG-NOTE-2 every resource tick sanitize discards from either map is reported once; one kept in either place is not', () => {
+  const ignored = (raw) => { const n = S.inspectBackup(raw, cur).summary.notes.find((x) => /resource or topic ticks? that/.test(x)); return n ? Number(n.split(' ')[0]) : 0; };
+  const base = { ...fixture('schema3-full.json'), resources: {}, topics: {}, archived: {} };
+  assert.equal(ignored(base), 0, 'the fixture alone reports nothing');
+  assert.equal(ignored({ ...base, archived: { resources: { 'Not Valid': true } } }), 1, 'an invalid id inside archived.resources');
+  const full = Object.fromEntries(Array.from({ length: 5000 }, (_, i) => [`r-${i}`, true]));
+  assert.equal(ignored({ ...base, resources: full, archived: { resources: { 'r-extra': true } } }), 1, 'a valid archived tick past the combined 5000 cap');
+  const live = cur.resources[0].id;
+  const both = { ...base, resources: { [live]: true, 'gone-res': true }, archived: { resources: { [live]: true, 'gone-res': true } } };
+  const { next } = S.inspectBackup(both, cur);
+  assert.deepEqual([next.resources[live], next.archived.resources['gone-res'], next.archived.resources[live]], [true, true, undefined]);
+  assert.equal(ignored(both), 0, 'an id in both maps is kept once and never reported as discarded');
+});

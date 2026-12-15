@@ -157,6 +157,24 @@ test('T-LOCK the base ref: a missing ref is a warning locally and an error in CI
   assert.deepEqual(runModelChecks({ root: ROOT, cur, raw, env: { ROADMAP_LOCK_BASE: root, CI: 'true' } }).errors, []);
 });
 
+test('T-LOCK-READ only a lock file the base tree lacks is an empty baseline; malformed or unreadable is an error in CI', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'roadmap-lock-'));
+  const g = (...a) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.test', '-c', 'commit.gpgsign=false', ...a], { cwd: tmp, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  g('init', '-q'); fs.mkdirSync(path.join(tmp, 'src/content/roadmap'), { recursive: true });
+  fs.writeFileSync(path.join(tmp, 'src/content/roadmap/unit-keys.lock.json'), '{ not json'); g('add', '-A'); g('commit', '-q', '-m', 'bad lock');
+  const bad = readBaseLock(tmp, { ROADMAP_LOCK_BASE: 'HEAD' });
+  assert.deepEqual([bad.base, bad.initial], [null, undefined]); assert.match(bad.note, /not valid JSON/);
+  const ci = runModelChecks({ root: ROOT, cur, raw, env: { ROADMAP_LOCK_BASE: 'HEAD', CI: 'true' } }); // ROOT's own HEAD: a readable lock
+  assert.ok(!ci.errors.some((e) => /V-KEYLOCK.*not checked/.test(e)));
+  fs.rmSync(tmp, { recursive: true, force: true });
+  // The file is listed but cannot be read (a damaged or partial clone): a note, never an empty baseline.
+  const unreadable = (...a) => { if (a[0] === 'show') throw new Error('fatal: bad object'); return a[0] === 'ls-tree' ? 'src/content/roadmap/unit-keys.lock.json\n' : ''; };
+  const u = readBaseLock(ROOT, { ROADMAP_LOCK_BASE: 'x' }, unreadable);
+  assert.deepEqual([u.base, u.initial], [null, undefined]); assert.match(u.note, /could not be read/);
+  const treeFails = (...a) => { if (a[0] === 'ls-tree') throw new Error('fatal: not a tree'); return ''; };
+  assert.match(readBaseLock(ROOT, { ROADMAP_LOCK_BASE: 'x' }, treeFails).note, /tree of x could not be read/);
+});
+
 test('T-REC valid records pass; each malformed record fails with its own message', () => {
   assert.equal(text(M.vPrereq({ prereq })), '');
   const hard = prereq.records.find((r) => r.target === 'hard'), down = prereq.records.find((r) => r.kind === 'hard' && r.target === 'recommended'), anomaly = prereq.records.find((r) => r.anomaly === 'no-such-link');

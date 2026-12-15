@@ -13,13 +13,16 @@ export const BASELINE = 'scripts/fixtures/spec-baseline.json';
 export const TARGET = 'scripts/fixtures/spec-target-partition.json';
 const lockFile = 'src/content/roadmap/unit-keys.lock.json';
 
-// The lock as it is on the base branch. A missing base ref is an error in CI and a warning on a laptop.
-export function readBaseLock(root, env = process.env) {
+// The lock as it is on the base branch. Only a lock file the base tree demonstrably lacks is an empty baseline; a missing ref, an
+// unreadable tree or file, or invalid JSON is a note (an error in CI, a warning on a laptop). git is injectable for tests.
+export function readBaseLock(root, env = process.env, git = (...a) => execFileSync('git', a, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' })) {
   const ref = env.ROADMAP_LOCK_BASE || 'origin/dev';
-  const git = (...a) => execFileSync('git', a, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' });
-  try { git('rev-parse', '--verify', '--quiet', `${ref}^{commit}`); } catch { return { base: null, note: `lock history not checked: base ref ${ref} is not available`, ref }; }
-  let text; try { text = git('show', `${ref}:${lockFile}`); } catch { return { base: { version: 1, resources: {} }, ref, initial: true }; } // the lock is new on this branch: an empty baseline
-  try { return { base: JSON.parse(text), ref }; } catch { return { base: null, note: `lock history not checked: ${lockFile} on ${ref} is not valid JSON`, ref }; }
+  const note = (why) => ({ base: null, note: `lock history not checked: ${why}`, ref });
+  try { git('rev-parse', '--verify', '--quiet', `${ref}^{commit}`); } catch { return note(`base ref ${ref} is not available`); }
+  let listed; try { listed = git('ls-tree', '--name-only', ref, '--', lockFile).trim(); } catch { return note(`the tree of ${ref} could not be read`); }
+  if (!listed) return { base: { version: 1, resources: {} }, ref, initial: true }; // the lock is new on this branch
+  let text; try { text = git('show', `${ref}:${lockFile}`); } catch { return note(`${lockFile} on ${ref} could not be read`); }
+  try { return { base: JSON.parse(text), ref }; } catch { return note(`${lockFile} on ${ref} is not valid JSON`); }
 }
 
 // The baseline is a regression guard, not an allowlist: every computed discrepancy must be listed with its source, counting
