@@ -60,6 +60,10 @@ AI-18>PM-20 | DOWNGRADE | (decided earlier) The provider comparison, cost, data 
 # Removed entirely (decided earlier): AI-18>PM-17.
 
 ## REC (existing recommended links: benefit shown to the learner)
+AI-10>SF-01 | REC | Pandas helps analyse the ticket dataset.
+EV-03>PM-13 | REC | Offline evaluation context helps.
+EV-13>PM-17 | REC | Tooling knowledge helps operationalise lifecycle gates.
+PM-02>PM-04 | REC | Product strategy improves build-buy-partner alignment.
 AI-08>SF-02 | REC | Helps identify data structures and storage choices when classifying sources.
 SF-08>SF-04 | REC | Gives useful LLM and agent context for mapping the AI lifecycle.
 SF-08>SF-05 | REC | Improves examples and decisions about agent autonomy and human oversight.

@@ -6,7 +6,7 @@
 
 GV-01 | 1 | START | microsoft-rai-standard | Responsible AI Standard v2: About this release; goals A1–A5, T1–T3, F1–F3, RS1–RS3, PS1–PS2 and I1 | Establishes concrete, testable responsible-AI requirements through a widely recognised industry implementation example. | N | KEEP; PROVIDER EXAMPLE
 GV-01 | 2 | PRACTISE | nist-ai-rmf | AI RMF 1.0 Part 1, Section 3: seven trustworthy characteristics and their trade-offs | Connects Microsoft's principles to a vendor-neutral vocabulary for discussing trustworthy AI. | N | KEEP; NIST CORE OWNED BY GV-03
-GV-01 | 3 | REFERENCE | microsoft-rai-transparency-report-2026 | Selected sections: governance, accountability and responsible-AI implementation | Offers a current example of how a provider reports progress against its responsible-AI commitments. | N | KEEP; PROVIDER EXAMPLE
+# DROPPED by owner decision 4 (README.md:42), not built: GV-01 | 3 | REFERENCE | microsoft-rai-transparency-report-2026 | Selected sections: governance, accountability and responsible-AI implementation | Offers a current example of how a provider reports progress against its responsible-AI commitments. | N | KEEP; PROVIDER EXAMPLE
 
 GV-02 | 1 | START | eu-ai-act-service-desk | EU: implementation timeline; Explorer Articles 3, 4, 5, 6/Annex III, 25 and 50; phase 5 Articles 26 and 27 | Builds practical familiarity with the EU AI Act through its official, maintained interpretation and navigation portal. | N | KEEP; EU LAW
 GV-02 | 2 | PRACTISE | eu-reg-2026-1744 | EU: Digital Omnibus amending Regulation; check amended dates, Article 4 and new prohibitions | Teaches learners to verify changes against binding legislation rather than relying on summaries. | N | KEEP; EU LAW

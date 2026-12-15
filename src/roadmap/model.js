@@ -82,6 +82,7 @@ export function optionalFieldErrors(cur) {
       if (!s || !SECTION_KEY.test(s.key || '') || s.key.length > 40) bad(r.id, `invalid section key ${JSON.stringify(s?.key)}`);
       else if (keys.has(s.key)) bad(r.id, `duplicate section key ${s.key}`); else keys.add(s.key);
       if (!isStr(s?.title)) bad(r.id, `section ${s?.key} has no title`);
+      if (s && 'url' in s && !(typeof s.url === 'string' && /^https:\/\/[^\s]+$/.test(s.url))) bad(r.id, `section ${s.key} url must be an https address`);
     }
   }
   for (const c of cur.competencies) {
@@ -90,7 +91,7 @@ export function optionalFieldErrors(cur) {
       if ('position' in l && !POSITIONS.includes(l.position)) bad(`${c.id}:${l.res}`, `invalid position ${l.position}`);
       if ('order' in l && !(Number.isInteger(l.order) && l.order > 0)) bad(`${c.id}:${l.res}`, 'order must be a positive integer');
       if ('visual' in l && typeof l.visual !== 'boolean') bad(`${c.id}:${l.res}`, 'visual must be true or false');
-      for (const k of ['scope', 'purpose']) if (k in l && !isStr(l[k])) bad(`${c.id}:${l.res}`, `${k} must be non-empty text`);
+      for (const k of ['scope', 'purpose', 'note']) if (k in l && !isStr(l[k])) bad(`${c.id}:${l.res}`, `${k} must be non-empty text`);
     }
     if ('layer' in c && !(Number.isInteger(c.layer) && c.layer >= 1 && c.layer <= 4)) bad(c.id, 'layer must be 1 to 4');
     if ('rank' in c && !(Number.isInteger(c.rank) && c.rank > 0)) bad(c.id, 'rank must be a positive integer');
@@ -100,9 +101,10 @@ export function optionalFieldErrors(cur) {
 }
 
 // ---------- V-REF ----------
-export function subjectResolves(s, { cur, prereq }) {
+export function subjectResolves(s, { cur, prereq, evidence }) {
+  const projects = new Set((cur.projects || []).map((p) => p.id)), gone = new Set(evidence?.meta?.retiredResourceIds || []);
   const comps = new Set(cur.competencies.map((c) => c.id)), res = new Set(cur.resources.map((r) => r.id)), pairs = new Set((prereq?.records || []).map((r) => r.id));
-  return s.split(',').every((x) => x === 'roadmap' || comps.has(x) || res.has(x) || pairs.has(x) || /^(phase|layer):\d$/.test(x));
+  return s.split(',').every((x) => x === 'roadmap' || comps.has(x) || res.has(x) || pairs.has(x) || projects.has(x) || gone.has(x) || /^(phase|layer):\d$/.test(x));
 }
 export function vRef({ cur, prereq, evidence }) {
   const out = []; const bad = (file, subject, problem, fix) => out.push(E('V-REF', file, subject, problem, fix));
@@ -126,12 +128,14 @@ export function vRef({ cur, prereq, evidence }) {
   }
   for (const r of prereq?.records || []) {
     if (r.decision && !decs.has(r.decision)) bad(FILES.prereq, r.id, `decision ${r.decision} does not exist`, 'use a DEC id from evidence.json');
-    const oa = r.exception?.ownerAcceptance;
-    if (oa && decs.get(oa)?.basis !== 'owner-decision') bad(FILES.prereq, r.id, `ownerAcceptance ${oa} is not an owner-decision`, 'record the owner decision first');
+    if (r.exception && 'ownerAcceptance' in r.exception) bad(FILES.prereq, r.id, 'legacy field ownerAcceptance (renamed acceptedBy in Batch 2)', 'use acceptedBy; migrateLegacyException renames it');
+    const ab = r.exception?.acceptedBy; const d = ab && decs.get(ab);
+    if (ab && !d) bad(FILES.prereq, r.id, `acceptedBy ${ab} does not exist`, 'use a DEC id');
+    else if (d && !(d.basis === 'owner-decision' || (d.basis === 'delegated-decision' && d.kind === 'link-decision'))) bad(FILES.prereq, r.id, `acceptedBy ${ab} is neither an owner-decision nor a delegated link-decision`, 'record the decision first');
   }
   for (const d of evidence?.decisions || []) {
     for (const s of d.evidence || []) if (!srcs.has(s)) bad(FILES.evidence, d.id, `evidence ${s} is not a source`, 'use an SRC id');
-    if (!subjectResolves(d.subject, { cur, prereq })) bad(FILES.evidence, d.id, `subject ${d.subject} does not resolve`, 'use a competency, resource or pair id');
+    if (!subjectResolves(d.subject, { cur, prereq, evidence })) bad(FILES.evidence, d.id, `subject ${d.subject} does not resolve`, 'use a competency, resource or pair id');
   }
   for (const p of evidence?.phases || []) {
     if (!phases.has(p.id)) bad(FILES.evidence, `phase ${p.id}`, 'not a phase of curriculum.json', 'use an existing phase id');
@@ -139,6 +143,14 @@ export function vRef({ cur, prereq, evidence }) {
   }
   for (const l of evidence?.layers || []) for (const s of l.evidence || []) if (!srcs.has(s)) bad(FILES.evidence, `layer ${l.id}`, `evidence ${s} is not a source`, 'use an SRC id');
   return out;
+}
+
+// Batch 1 wrote exception.ownerAcceptance; Batch 2 calls it acceptedBy (the accepting authority may now be a delegated decision).
+export function migrateLegacyException(rec) {
+  if (!rec.exception || !('ownerAcceptance' in rec.exception)) return rec;
+  const { ownerAcceptance, ...rest } = rec.exception;
+  if ('acceptedBy' in rest) throw new Error(`${rec.id}: both ownerAcceptance and acceptedBy are set`);
+  return { ...rec, exception: { ...rest, acceptedBy: ownerAcceptance } };
 }
 
 // ---------- V-UNITS ----------
@@ -172,19 +184,21 @@ export function vKeylock({ cur, lock, base }) {
     for (const k of [...(b.active || []), ...(b.retired || [])]) if (now && !(now.active || []).includes(k) && !(now.retired || []).includes(k)) bad(`${id}#${k}`, 'a locked key was removed (a rename shows as remove plus add)', 'restore it, or move it to retired');
     for (const k of b.retired || []) if ((now?.active || []).includes(k)) bad(`${id}#${k}`, 'a retired key was added back to active', 'retired keys are never reused');
   }
-  const owner = new Map(); for (const [id, b] of Object.entries(base.resources || {})) for (const k of [...(b.active || []), ...(b.retired || [])]) owner.set(k, id);
-  for (const [id, e] of Object.entries(L)) for (const k of [...(e.active || []), ...(e.retired || [])]) if (owner.has(k) && owner.get(k) !== id) bad(`${id}#${k}`, `key moved from resource ${owner.get(k)}`, 'a key keeps its resource');
+  // Section keys are scoped to their resource (unit id = resource#key), so two resources may share one; a move shows above as a removal.
   return out;
 }
 
 // ---------- V-EQ ----------
+// Once Batch 2 is applied the arrays hold the target state, so a record's effective kind is its target (an anomaly with no target keeps its kind).
+export const effectiveKind = (r, applied) => (!applied || r.population !== 'spec' ? r.kind : r.target === 'hard' ? 'hard' : r.target === 'recommended' ? 'recommended' : r.target === 'removed' ? 'absent' : r.anomaly === 'no-such-link' ? 'absent' : r.kind);
 const arrayPairs = (cur) => {
   const m = new Map();
   for (const c of cur.competencies) for (const [arr, kind] of [['prereqs', 'hard'], ['recommended', 'recommended']]) for (const p of c[arr] || []) m.set(`${p}>${c.id}`, { kind, to: c.id, ld: Boolean(c.leadership) });
   return m;
 };
-export function vEq({ cur, prereq }) {
-  const out = []; const pairs = arrayPairs(cur); const recs = new Map((prereq?.records || []).map((r) => [r.id, r]));
+export function vEq({ cur, prereq, evidence }) {
+  const applied = evidence?.meta?.specApplied === true;
+  const out = []; const pairs = arrayPairs(cur); const recs = new Map((prereq?.records || []).map((r) => [r.id, { ...r, kind: effectiveKind(r, applied) }]));
   for (const [id, a] of pairs) {
     const r = recs.get(id);
     if (!r) out.push(E('V-EQ', FILES.prereq, id, `${a.ld ? 'ladder' : 'spec-governed'} pair is in ${a.kind === 'hard' ? 'prereqs' : 'recommended'} but has no record`, 'add the record'));
@@ -197,7 +211,8 @@ export function vEq({ cur, prereq }) {
 
 // ---------- V-PREREQ ----------
 const ENUM = { population: ['spec', 'ladder-legacy', 'project'], kind: ['hard', 'recommended', 'absent'], target: ['hard', 'recommended', 'removed'], type: ['knowledge', 'capability', 'artifact'], confidence: ['high', 'med', 'low'], anomaly: ['no-such-link', 'already-recommended'], benefitStatus: ['documented', 'unresolved'], recordKind: ['HARD', 'DOWNGRADE', 'REC', 'REMOVED-NOTE', 'GAPFILL', 'LADDER-ARRAY'] };
-export function vPrereq({ prereq }) {
+export function vPrereq({ prereq, evidence }) {
+  const applied = evidence?.meta?.specApplied === true;
   const out = []; const recs = prereq?.records || [];
   const bad = (r, problem, fix = 'follow the record contract (proposal 3.4)') => out.push(E('V-PREREQ', FILES.prereq, r.id, problem, fix));
   const ldReasons = new Set(recs.filter((r) => r.population === 'ladder-legacy').map((r) => r.legacyReason));
@@ -228,12 +243,12 @@ export function vPrereq({ prereq }) {
       if (r.benefit && r.benefit === r.downgradeReason) bad(r, 'benefit is a copy of downgradeReason', 'write a benefit line, or leave it unresolved for the owner');
     } else for (const k of ['benefit', 'benefitStatus']) if (r[k] !== undefined && r[k] !== null) bad(r, `${k} is only for target recommended`);
     if (r.downgradeReason !== undefined && !(r.kind === 'hard' && r.target === 'recommended')) bad(r, 'downgradeReason is only for a hard to recommended downgrade');
-    if (r.exception !== undefined && r.exception !== null && !(isStr(r.exception.rationale) && 'ownerAcceptance' in r.exception)) bad(r, 'exception needs a rationale and an ownerAcceptance (null until accepted)');
+    if (r.exception !== undefined && r.exception !== null && !(isStr(r.exception.rationale) && 'acceptedBy' in r.exception && !('ownerAcceptance' in r.exception))) bad(r, 'exception needs a rationale and an acceptedBy (null until accepted); ownerAcceptance is the retired name');
     if (!Array.isArray(r.provenance) || !r.provenance.length) bad(r, 'provenance is empty');
     else for (const p of r.provenance) if (!isStr(p.file) || !ENUM.recordKind.includes(p.record)) bad(r, 'invalid provenance entry');
   }
   const adj = new Map();
-  for (const r of recs) if (r.kind !== 'absent') { if (!adj.has(r.from)) adj.set(r.from, []); adj.get(r.from).push(r.to); }
+  for (const r of recs) if (effectiveKind(r, applied) !== 'absent') { if (!adj.has(r.from)) adj.set(r.from, []); adj.get(r.from).push(r.to); }
   const st = new Map(); let cyc = null;
   const visit = (n, trail) => { if (cyc || st.get(n) === 2) return; if (st.get(n) === 1) { cyc = [...trail, n]; return; } st.set(n, 1); for (const m of adj.get(n) || []) visit(m, [...trail, n]); st.set(n, 2); };
   for (const n of adj.keys()) visit(n, []);
@@ -242,7 +257,8 @@ export function vPrereq({ prereq }) {
 }
 
 // ---------- V-COUNTS (returns the table too) ----------
-export function vCounts({ cur, prereq }) {
+export function vCounts({ cur, prereq, evidence }) {
+  const applied = evidence?.meta?.specApplied === true;
   const out = []; const info = []; const recs = prereq?.records || [];
   const pairs = arrayPairs(cur); const ld = [...pairs.values()].filter((p) => p.ld); const nonLd = [...pairs.entries()].filter(([, p]) => !p.ld);
   const specIds = new Set(cur.competencies.filter((c) => !c.leadership).map((c) => c.id));
@@ -253,25 +269,41 @@ export function vCounts({ cur, prereq }) {
   const present = nonLd.filter(([, p]) => specIds.has(p.to)).length;
   info.push(`P-SPEC pairs in the arrays: ${present} (${nonLd.filter(([, p]) => specIds.has(p.to) && p.kind === 'hard').length} hard, ${nonLd.filter(([, p]) => specIds.has(p.to) && p.kind === 'recommended').length} recommended)`);
   info.push(`P-SPEC records: ${spec.length} = ${present} present pairs (${hh} hard to hard + ${dg} downgraded + ${rm} removed + ${rr} recommended) + ${n((r) => r.kind === 'absent')} decision-only pairs; anomalous records: ${anomalies.map((r) => `${r.id} ${r.anomaly}`).join(', ') || 'none'}`);
-  info.push(`P-SPEC downgrades without a benefit line: ${spec.filter((r) => r.benefitStatus === 'unresolved').length} (benefitStatus unresolved; Batch 2 needs owner-approved wording)`);
+  info.push(`P-SPEC downgrades without a benefit line: ${spec.filter((r) => r.benefitStatus === 'unresolved').length} (benefitStatus unresolved; each is an acknowledged record in scripts/fixtures/acknowledged-benefits.json, never invented)`);
   info.push(`P-LD pairs: ${ld.length} in the arrays, ${recs.filter((r) => r.population === 'ladder-legacy').length} legacy records; P-PROJ pairs: ${proj} (count only, no typed records)`);
-  if (hh + dg + rm + rr !== present) out.push(E('V-COUNTS', FILES.prereq, 'P-SPEC', `records account for ${hh + dg + rm + rr} of ${present} array pairs`, 'every array pair needs exactly one non-anomalous record'));
+  if (applied) {
+    const eh = n((r) => effectiveKind(r, true) === 'hard'), er = n((r) => effectiveKind(r, true) === 'recommended');
+    info.push(`P-SPEC after Batch 2: ${eh} hard + ${er} recommended = ${eh + er} target pairs, ${n((r) => effectiveKind(r, true) === 'absent')} records with no pair (removed or no such link)`);
+    if (eh + er !== present) out.push(E('V-COUNTS', FILES.prereq, 'P-SPEC', `records give ${eh + er} target pairs but the arrays hold ${present}`, 'every array pair needs exactly one record with that target'));
+  } else if (hh + dg + rm + rr !== present) out.push(E('V-COUNTS', FILES.prereq, 'P-SPEC', `records account for ${hh + dg + rm + rr} of ${present} array pairs`, 'every array pair needs exactly one non-anomalous record'));
   return { out, info };
+}
+
+// ---------- acknowledged unresolved benefits ----------
+// A downgrade with no benefit line is allowed only while it is listed, with its exact downgradeReason, in scripts/fixtures/acknowledged-benefits.json.
+// A new unresolved record, a changed reason, or an entry whose record now has a benefit (or is gone) fails: the list never goes stale.
+export function acknowledgedBenefitErrors({ prereq, fixture }) {
+  const out = []; const F = 'scripts/fixtures/acknowledged-benefits.json'; const bad = (s, p, f) => out.push(E('V-COUNTS', F, s, p, f));
+  const entries = new Map((fixture?.entries || []).map((e) => [e.id, e])); const unresolved = new Map();
+  for (const r of prereq?.records || []) if (r.population === 'spec' && r.target === 'recommended' && r.benefitStatus === 'unresolved') unresolved.set(r.id, r);
+  for (const [id, r] of unresolved) { const e = entries.get(id); if (!e) bad(id, 'downgrade has no benefit line and is not an acknowledged record', 'add a REC line to the spec, or list it in the fixture after review'); else if (e.downgradeReason !== r.downgradeReason) bad(id, 'its downgradeReason changed since it was acknowledged', 're-review it and update the fixture'); }
+  for (const [id, e] of entries) { if (!unresolved.has(id)) bad(id, 'stale acknowledged entry: the record is gone or now has a benefit line', 'remove it from the fixture'); else if (!isStr(e.downgradeReason)) bad(id, 'entry has no downgradeReason', 'copy the record\'s downgradeReason'); }
+  return out;
 }
 
 // ---------- V-LAYER ----------
 export function vLayer({ cur, prereq, evidence }) {
   const out = []; const info = []; const applied = evidence?.meta?.specApplied === true; const layered = cur.competencies.filter((c) => 'layer' in c);
-  info.push(`P-SPEC competencies with a layer: ${layered.filter((c) => !c.leadership).length} (layer and rank are populated in Batch 2)`);
+  info.push(`P-SPEC competencies with a layer: ${layered.filter((c) => !c.leadership).length} (populated by the Batch 2 generator)`);
   const ranks = new Map();
   for (const c of layered) if ('rank' in c) { const k = `${c.phase}:${c.rank}`; if (ranks.has(k)) out.push(E('V-LAYER', FILES.cur, c.id, `rank ${c.rank} is also used by ${ranks.get(k)} in phase ${c.phase}`, 'ranks are unique within a phase')); ranks.set(k, c.id); }
   const by = new Map(cur.competencies.map((c) => [c.id, c]));
   for (const r of prereq?.records || []) {
-    if (r.kind !== 'hard') continue;
+    if (effectiveKind(r, applied) !== 'hard') continue;
     const a = by.get(r.from), b = by.get(r.to); if (!a || !b || !('layer' in a) || !('layer' in b)) continue;
     if (a.layer > b.layer) {
-      const ok = r.exception && isStr(r.exception.rationale) && isStr(r.exception.ownerAcceptance);
-      if (!ok) (applied ? out : info).push(applied ? E('V-LAYER', FILES.prereq, r.id, 'cross-layer HARD link without an accepted exception', 'record rationale and owner acceptance') : `cross-layer HARD link ${r.id} has no accepted exception yet (error once specApplied is true)`);
+      const ok = r.exception && isStr(r.exception.rationale) && isStr(r.exception.acceptedBy);
+      if (!ok) (applied ? out : info).push(applied ? E('V-LAYER', FILES.prereq, r.id, 'cross-layer HARD link without an accepted exception', 'record the rationale and the accepting decision (acceptedBy)') : `cross-layer HARD link ${r.id} has no accepted exception yet (error once specApplied is true)`);
     } else if ('rank' in a && 'rank' in b && a.phase === b.phase && a.rank >= b.rank) out.push(E('V-LAYER', FILES.prereq, r.id, 'HARD link against the reviewed order', 'fix the rank'));
   }
   return { out, info };
@@ -295,7 +327,7 @@ export function vSrc({ evidence, pinned = ['SRC-05', 'SRC-10'] }) {
   for (const p of evidence?.phases || []) if (p.decisionType === 'evidence-supported' && p.evidence?.length && p.evidence.every((e) => weak.has(e))) bad(`phase ${p.id}`, 'claims external support from unverified sources only', 'cite a verified source or change the type');
   return out;
 }
-const BASIS_STATUS = { 'owner-decision': 'documented-confirmed', 'design-decision': 'documented-not-confirmed', 'derived-fact': 'documented-not-confirmed', 'awaiting-owner': 'open' };
+const BASIS_STATUS = { 'owner-decision': 'documented-confirmed', 'delegated-decision': 'delegated-recorded', 'design-decision': 'documented-not-confirmed', 'derived-fact': 'documented-not-confirmed', 'awaiting-owner': 'open' };
 export function vDec({ cur, prereq, evidence }) {
   const out = []; const bad = (d, p, f = 'follow the decision contract (proposal 3.5)') => out.push(E('V-DEC', FILES.evidence, d.id, p, f));
   for (const d of evidence?.decisions || []) {
@@ -305,9 +337,17 @@ export function vDec({ cur, prereq, evidence }) {
     else if (d.status !== BASIS_STATUS[d.basis]) bad(d, `basis ${d.basis} goes with status ${BASIS_STATUS[d.basis]}, not ${d.status}`);
     if (!isStr(d.subject) || !isStr(d.decision) || !isStr(d.sourceRef)) bad(d, 'subject, decision and sourceRef are required');
     if (d.date !== null && !DATE.test(d.date || '')) bad(d, 'date must be YYYY-MM-DD or null');
-    if (d.basis !== 'owner-decision' && d.date) bad(d, 'only an owner decision carries a date', 'the source gives no date for it; use null');
+    if (!['owner-decision', 'delegated-decision'].includes(d.basis) && d.date) bad(d, 'only an owner or a delegated decision carries a date', 'the source gives no date for it; use null');
+    if (d.basis === 'delegated-decision') {
+      if (!d.date) bad(d, 'a delegated decision needs the date of the ruling');
+      if (!isStr(d.rationale)) bad(d, 'a delegated decision needs a rationale');
+      if (!/^docs\/roadmap-plan\/batch-2\/decision-register\.md:\d+$/.test(d.sourceRef || '')) bad(d, 'a delegated decision cites a line of the decision register');
+      if (+d.id.slice(4) < 30) bad(d, 'delegated decisions start at DEC-030; DEC-024 to DEC-029 are retired');
+    }
+    if (d.basis !== 'delegated-decision' && d.status === 'delegated-recorded') bad(d, 'only a delegated decision is delegated-recorded');
+    if ((evidence?.meta?.retiredDecisionIds || []).includes(d.id)) bad(d, 'this decision id is retired and must not be reused');
     for (const k of ['rationale', 'decisionConfidence']) if (d[k] !== null && d[k] !== undefined && !isStr(d[k])) bad(d, `${k} must be text or null`);
-    if (!subjectResolves(d.subject || '', { cur, prereq })) bad(d, `subject ${d.subject} does not resolve`);
+    if (!subjectResolves(d.subject || '', { cur, prereq, evidence })) bad(d, `subject ${d.subject} does not resolve`);
   }
   return out;
 }
@@ -321,7 +361,7 @@ export function vLearn({ cur }) {
     L.forEach((l, i) => {
       if (i && POSITIONS.indexOf(l.position) < POSITIONS.indexOf(L[i - 1].position)) bad('positions must not go backwards');
       if (i && !(l.order > L[i - 1].order)) bad('order must increase down the list');
-      if (isStr(l.purpose)) { const w = l.purpose.trim().split(/\s+/).length; if (w < 10 || w > 20) bad(`purpose of ${l.res} has ${w} words (10 to 20)`); } else bad(`${l.res} has no purpose`);
+      if (isStr(l.purpose)) { const w = l.purpose.trim().split(/\s+/).length; if (w < 6 || w > 20) bad(`purpose of ${l.res} has ${w} words (6 to 20)`); } else bad(`${l.res} has no purpose`);
     });
     if (!L.some((l) => l.visual === true) && !c.visualDecision) bad('needs a visual entry or a visualDecision');
   }

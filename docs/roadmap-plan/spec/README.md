@@ -62,3 +62,12 @@ node docs/roadmap-plan/spec/tools/validate-spec.mjs src/content/roadmap/curricul
 node docs/roadmap-plan/spec/tools/validate-prereqs.mjs src/content/roadmap/curriculum.json docs/roadmap-plan/spec
 ```
 They rewrite `VALIDATION.txt` and `VALIDATION-prereqs.txt`. After the build, point them at the new data model to confirm the spec was applied in full.
+
+## Batch 2 amendments (15 Dec 2026)
+
+These edits were made when the spec was applied to the data (decision-register.md in `../batch-2/` has the rulings). The counts on line 18 (174 hard, 43 downgraded, 547 placements) are the historical audit claims; the build computes the real ones and `scripts/fixtures/spec-baseline.json` records each difference.
+- `AI-01>AI-10 | HARD | CAPABILITY` added to `prereqs-B-AI.txt`: AI-10's own text needs basic Python, which the downgraded AI-02 link no longer supplied. Final HARD links are 175, not 174.
+- Five REC (benefit) lines added for the downgrades AI-10>SF-01, EV-03>PM-13, EV-13>PM-17, PM-02>PM-04 and EV-13>GV-08, using the first clause of their downgrade reasons. The other 35 downgrades have no benefit line and stay `unresolved` on purpose.
+- The two placement lines dropped by owner decision 4 (book-ddia in AI-09, microsoft-rai-transparency-report-2026 in GV-01) are commented out in `seq-AI-applied.txt` and `seq-GV.txt`: 545 placements are built, not 547.
+- `seq-AI-technical.txt`: the AI-12 note now says 3b1b-neural-networks stays in AI-14 only (the AI-16 placement is dropped). `seq-AI-applied.txt`: the AI-20 cross-reference now names AI-17.
+- `roadmap-audit-2026-12-14-map-final.md`: the SF-01 labels now name AI-01 (owner decision 2), not AI-10.

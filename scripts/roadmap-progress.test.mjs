@@ -164,8 +164,8 @@ test('T13 every competency and project unlocks exactly when its whole chain is d
   }
 });
 
-test('T14 a new learner is offered the same starting points', () => {
-  assert.deepEqual(L.recommendations(idx, clean(), 89).map((c) => c.id).sort(), ['AI-01', 'AI-08', 'EV-01', 'GV-01', 'PM-01', 'SF-02', 'SF-04', 'SF-05', 'SF-08']);
+test('T14 a new learner is offered the Batch 1 starting points plus the two the 40 downgrades open (GV-03, PM-05)', () => {
+  assert.deepEqual(L.recommendations(idx, clean(), 89).map((c) => c.id).sort(), ['AI-01', 'AI-08', 'EV-01', 'GV-01', 'GV-03', 'PM-01', 'PM-05', 'SF-02', 'SF-04', 'SF-05', 'SF-08']);
 });
 
 test('T15 held items count for nothing in progress figures, and are tallied separately', () => {
@@ -206,7 +206,7 @@ test('P2 project states: ready, active, locked, held and counts', () => {
 // The projects map layout (canvas/layout.js) imports JSX, so its checks run in the browser audit, not here.
 
 // ---------------- Projects views share one model (11 Dec 2026) ----------------
-test('P4 both Projects views read one model: same states, one next project, sequence and phases unchanged', () => {
+test('P4 both Projects views read one model: same states, one next project, sequence unchanged and P4 in phase 5', () => {
   for (const p of [clean(), sanitize(fixture, cur), withStatus(clean(), chain('P2').filter((x) => idx.byId.has(x)))]) {
     // The five major projects keep their sequence; mini-projects (practice.json) follow them, and the Projects views
     // draw only the majors as stations (Plan A, D6), so this test looks at the majors.
@@ -214,7 +214,7 @@ test('P4 both Projects views read one model: same states, one next project, sequ
     const views = all.filter((v) => v.kind === 'major');
     assert.deepEqual(all.map((v) => v.id), ['P1', 'P2', 'P3', 'P4', 'P5', ...all.filter((v) => v.kind === 'mini').map((v) => v.id)], 'mini-projects come after the majors');
     assert.deepEqual(views.map((v) => v.id), ['P1', 'P2', 'P3', 'P4', 'P5'], 'sequence');
-    assert.deepEqual(views.map((v) => v.phase), [2, 3, 4, 4, 6], 'phases');
+    assert.deepEqual(views.map((v) => v.phase), [2, 3, 4, 5, 6], 'phases (P4 moved from 4 to 5 in Batch 2)');
     for (const v of views) assert.equal(v.state, L.projectState(idx, p, v.id), `${v.id} state comes from the shared logic`);
     const next = L.nextProject(idx, p);
     assert.deepEqual(views.filter((v) => v.isNext).map((v) => v.id), next ? [next.id] : [], 'exactly one next project');

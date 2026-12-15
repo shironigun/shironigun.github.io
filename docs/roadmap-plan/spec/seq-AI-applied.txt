@@ -7,7 +7,7 @@
 
 AI-09 | 1 | START | system-design-primer | Database section: NoSQL key-value and document stores; SQL versus NoSQL; Cache section and cache-update strategies | Establishes the storage and caching trade-offs needed to choose an appropriate data-access architecture. | N | keep
 AI-09 | 2 | PRACTISE | aws-caching | Whole page: cache locations, cache-aside and write-through patterns | Apply caching patterns to decide where application, retrieval and LLM response data should be cached. | N | keep
-AI-09 | 3 | DEEPEN | book-ddia | Relevant sections on data models, storage and retrieval, and partitioning | Optional deeper treatment of database trade-offs beyond the competency's practical caching and NoSQL scope. | N | new placement
+# DROPPED by owner decision 4 (README.md:42), not built: AI-09 | 3 | DEEPEN | book-ddia | Relevant sections on data models, storage and retrieval, and partitioning | Optional deeper treatment of database trade-offs beyond the competency's practical caching and NoSQL scope. | N | new placement
 
 AI-11 | 1 | START | madewithml | Data engineering lesson only: warehouses, lakes, ETL, ELT and orchestration | Gives a practical, end-to-end view of data pipelines and platform components without requiring a full MLOps specialisation. | N | moved from optional
 AI-11 | 2 | PRACTISE | google-mlcc | Real-world ML: Production ML systems section | Connects pipeline design to the data and infrastructure needs of production machine-learning systems. | N | moved from core
@@ -33,7 +33,7 @@ AI-19 | 7 | REFERENCE | ant-prompt-eng | Overview and linked Prompting best prac
 # Note: ud-lost-in-the-middle also appears in AI-17 (Technical batch). Under the section rule that's fine only if the two placements teach distinct outcomes. AI-17 probes inference behaviour; AI-19 designs context. Acceptable.
 
 AI-20 | 1 | START | dlai-pydantic-for-llm-workflows | All lessons: validating LLM responses, passing a model in an API call, tool calling and project | Provides a structured, transferable entry into validating model outputs and building reliable LLM application workflows. | N | moved from optional
-AI-20 | 2 | PRACTISE | anthropic-academy-claude-api | Accessing Claude with the API, Tool use and Features of Claude; skip API access if completed in AI-19 | Build and inspect a working model client, structured interaction and tool-use flow. | N | moved from core
+AI-20 | 2 | PRACTISE | anthropic-academy-claude-api | Accessing Claude with the API, Tool use and Features of Claude; skip API access if completed in AI-17 | Build and inspect a working model client, structured interaction and tool-use flow. | N | moved from core
 AI-20 | 3 | PRACTISE | anthropic-structured-outputs | Whole page, including JSON Schema limitations | Apply schema-constrained output and inspect the limits of structured generation. | N | keep
 AI-20 | 4 | PRACTISE | zp-inference-stack | Guided 8-layer walkthrough from application and SDK through gateway, batching, prefill/decode, KV cache and GPU | Trace an application request through the inference stack to understand where execution and performance constraints arise. | Y | keep
 AI-20 | 5 | DEEPEN | langchain-academy-langchain-essentials | Whole Python quickstart: agents, tools, MCP, streaming and structured outputs | Compare a framework-based implementation with the hand-built client after understanding the underlying workflow. | N | keep

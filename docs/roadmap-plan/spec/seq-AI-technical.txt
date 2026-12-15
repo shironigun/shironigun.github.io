@@ -60,7 +60,7 @@ AI-12 | 4 | PRACTISE | immersive-linear-algebra | Interactive vectors, dot produ
 AI-12 | 5 | PRACTISE | jalammar-nn-basics | Adjust weights and bias; observe gradient-descent steps and error changes | Connects model weights and gradients to a visible optimisation process. | Y | keep
 AI-12 | 6 | DEEPEN | dlai-math-for-ml | Course 1 Week 3 dot products and matrix multiplication; Course 2 Week 2 gradients | Optional structured depth for learners who need another explanation of the mathematical operations. | N | keep
 AI-12 | 7 | DEEPEN | 3b1b-calculus | Chapter 2: The paradox of the derivative | Optional visual depth for understanding the slope and derivative intuition behind gradients. | N | keep
-# (3b1b-neural-networks isn't listed for AI-12; it stays in AI-14 and AI-16.)
+# (3b1b-neural-networks isn't listed for AI-12; it stays in AI-14 only. Corrected 15 Dec 2026: the AI-16 placement is dropped, see the AI-16 note below and decision-register.md.)
 
 AI-13 | 1 | START | google-mlcc | Classification; thresholds; confusion matrix; precision/recall; ROC-AUC; datasets; generalisation and overfitting | Provides a concise foundation for model evaluation and classification decisions in the exercise. | N | keep
 AI-13 | 2 | PRACTISE | dlai-ml-specialization | Selected videos: logistic regression, overfitting, ML advice, skewed-data metrics and decision trees | Apply core ML concepts to model choice, evaluation and the exercise's non-LLM comparison. | N | keep

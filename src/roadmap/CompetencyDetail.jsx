@@ -227,12 +227,12 @@ export default function CompetencyDetail({ ctx, id, back }) {
             {byTier.map(({ t, items }) => (
               <ResBox key={t} tone={t === 'core' ? 'free' : t === 'visual' ? 'visual' : t === 'recommended' ? 'topics' : t === 'optional' ? 'paid' : 'ref'} icon={t === 'core' ? '●' : t === 'visual' ? '◈' : t === 'recommended' ? '◐' : t === 'optional' ? '○' : '▤'}
                 title={`${TIER_NAME[t]}${t === 'core' ? ' · needed for the Learn step' : t === 'visual' ? ' · see it work and play with it' : t === 'reference' ? ' · docs to look things up in' : ''}`}>
-                {items.map((l) => {
+                {items.map((l, i) => {
                   const r = idx.resById.get(l.res);
                   const alt = l.free && idx.resById.get(l.free);
                   const done = Boolean(progress.resources[r.id]);
                   return (
-                    <ResRow key={l.res} r={r} done={done} onDetails={() => openItem('r', r.id)}
+                    <ResRow key={`${l.res}-${i}`} r={r} done={done} onDetails={() => openItem('r', r.id)}
                       control={<Checkbox checked={done} label={`Mark ${r.title} completed`} onChange={() => edit((e, d) => { if (done) delete d.resources[r.id]; else d.resources[r.id] = true; })} />}
                       more={(
                         <>
