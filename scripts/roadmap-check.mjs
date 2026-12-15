@@ -5,6 +5,7 @@ import Ajv2020 from 'ajv/dist/2020.js'; // build time only: never imported from 
 import { mergeLadder, learnerCurriculum, ladderErrors, practiceErrors, practiceFileErrors, hourTerms } from '../src/roadmap/ladder.js';
 import { sequenceErrors, projectPhaseErrors } from './roadmap-sequence.mjs';
 import { runModelChecks } from './roadmap-model-check.mjs';
+import { conflictCheck } from '../src/roadmap/sequence.js';
 
 // The generated curriculum plus the hand-edited ladder (its leadership competencies and resources), the overrides
 // and the practice content (mini-projects and challenges).
@@ -165,6 +166,10 @@ errors.push(...sequenceErrors(cur.competencies));
 const model = runModelChecks({ cur, raw: rawCur });
 errors.push(...model.errors);
 
+// Batch 3 sequence engine: a cycle, a later-phase or against-rank HARD link, a duplicate rank and an unexplained cross-layer link fail the build; a missing rank or layer warns.
+const sequence = conflictCheck(cur, { prereq: read('src/content/roadmap/prerequisites.json'), layers: read('src/content/roadmap/evidence.json').layers });
+errors.push(...sequence.filter((x) => x.severity === 'error').map((x) => `sequence[${x.code}] ${x.subject}: ${x.problem}`));
+
 const learner = learnerCurriculum(cur, practice);
 if (learner.phases.reduce((a, p) => a + p.hours, 0) !== learner.meta.hours) errors.push(`hours: the learner-facing phases add up to ${n(learner.phases.reduce((a, p) => a + p.hours, 0))}, not ${n(learner.meta.hours)}`);
 if (practice.live !== true && (learner.projects.some((p) => p.kind === 'mini') || learner.challenges.length)) errors.push('practice is not live but the learner-facing curriculum still holds practice content');
@@ -177,3 +182,5 @@ console.log(`✓ ${hoursLine}`);
 if (practice.live !== true) console.log(`✓ practice is not live (practice.json "live": false): learners see ${n(learner.meta.hours)} h with no mini-projects or challenges; the full content above is still validated`);
 
 model.info.forEach((l) => console.log(l));
+sequence.filter((x) => x.severity === 'warning').forEach((x) => console.warn(`! sequence[${x.code}] ${x.subject}: ${x.problem}`));
+console.log('✓ sequence engine: no conflicts in the shared competency order');
