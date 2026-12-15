@@ -10,6 +10,8 @@ import { Checkbox } from './controls';
 import { Glyph } from './canvas/nodes';
 import SessionLog from './SessionLog';
 import { rungsFor } from './ladder';
+import { inOrder, layerLabel } from './tabModel';
+import { prereqsInOrder } from './sequence';
 import v from './Views.module.css';
 
 const now = () => new Date().toISOString();
@@ -62,7 +64,8 @@ export default function CompetencyDetail({ ctx, id, back }) {
   const entry = progress.comps[id] || {};
   const steps = stepsOf(idx, progress, id);
   const next = nextAction(idx, progress, id);
-  const missing = missingPrereqs(idx, progress, id);
+  const missing = missingPrereqs(idx, progress, id); // in the Map order: the one "Needs X first" list
+  const stage = idx.seq.byId.get(id).stage;
   const st = (x) => stateOf(idx, progress, x);
   const path = idx.paths.find((p) => p.competencies.includes(id));
   const focused = progress.focus.includes(id);
@@ -116,7 +119,7 @@ export default function CompetencyDetail({ ctx, id, back }) {
     <article className={`${v.detail} ${v[`p_${c.pillar}`]}`}>
       <header className={v.detailHead}>
         {back && <button type="button" className={v.backLink} onClick={back.go}>← {back.label}</button>}
-        <p className={v.crumb}><span className={v.pillarDot} aria-hidden="true" />{pillarName(idx, c.pillar)} · {c.group} · <span className={v.idChip}>{c.id}</span></p>
+        <p className={v.crumb}><span className={v.pillarDot} aria-hidden="true" />{pillarName(idx, c.pillar)} · {c.group} · <span className={v.idChip}>{c.id}</span> · {stage.layer ? `Layer ${stage.layer}, ${layerLabel(idx, stage.layer)}` : layerLabel(idx, null)}{stage.parallelGroup ? ', runs alongside its layer-mates' : ''}</p>
         <h2 id="detail-title" className={v.detailTitle}><Glyph state={st(id)} size={20} /> {c.title}</h2>
         <StepTracker steps={steps} />
         <div className={v.headActions}>
@@ -140,7 +143,7 @@ export default function CompetencyDetail({ ctx, id, back }) {
         <div className={`${v.lockNote} ${held ? v.heldNote : ''}`} role="note">
           {held
             ? <p><strong>Done — waiting on prerequisites.</strong> You completed this before {missing.length === 1 ? 'its prerequisite was' : 'its prerequisites were'} done. Your work is kept as it is; it counts again, by itself, once {missing.length === 1 ? 'this is' : 'these are'} done with {missing.length === 1 ? 'its' : 'their'} own prerequisites:</p>
-            : <p><strong>Locked for now.</strong> Finish {missing.length === 1 ? 'this competency' : `these ${missing.length} competencies`}, with {missing.length === 1 ? 'its' : 'their'} own prerequisites, first. You can still read ahead, tick resources and draft your evidence; the exercise, criteria and Demonstrated open once it unlocks.</p>}
+            : <p><strong>Needs {missing.join(', ')} first.</strong> {missing.length === 1 ? 'Its' : 'Their'} own prerequisites come first too. You can still read ahead, tick resources and draft your evidence; the exercise, criteria and Demonstrated open once it unlocks.</p>}
           <div className={v.chips}>{missing.map((m) => <Chip key={m} idx={idx} progress={progress} id={m} onOpen={openItem} stateOf={st} />)}</div>
         </div>
       )}
@@ -296,10 +299,10 @@ export default function CompetencyDetail({ ctx, id, back }) {
 
         {tab === 'links' && (
           <>
-            {c.prereqs.length > 0 && (<><h3 className={v.h3}>Required first</h3><div className={v.chips}>{c.prereqs.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}
-            {c.recommended.length > 0 && (<><h3 className={v.h3}>Helps to know first</h3><div className={v.chips}>{c.recommended.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}
+            {c.prereqs.length > 0 && (<><h3 className={v.h3}>Required first</h3><div className={v.chips}>{prereqsInOrder(idx.seq, id).map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}
+            {c.recommended.length > 0 && (<><h3 className={v.h3}>Helps to know first</h3><div className={v.chips}>{inOrder(idx, c.recommended).map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}
             {dependents.length > 0 && (<><h3 className={v.h3}>Unlocks</h3><div className={v.chips}>{dependents.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}
-            {c.related?.length > 0 && (<><h3 className={v.h3}>Related</h3><div className={v.chips}>{c.related.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}
+            {c.related?.length > 0 && (<><h3 className={v.h3}>Related</h3><div className={v.chips}>{inOrder(idx, c.related).map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}
             {projects.length > 0 && (<><h3 className={v.h3}>Applied in projects</h3><div className={v.chips}>{projects.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} />)}</div></>)}
             {practise.length > 0 && (<><h3 className={v.h3}>Practise</h3><div className={v.chips}>{practise.map((x) => <ChallengeChip key={x.id} challenge={x} onOpen={openItem} />)}</div></>)}
           </>

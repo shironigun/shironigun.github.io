@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { nextAction, pillarProgress } from '../logic';
+import { focusInOrder } from '../tabModel';
 import { update } from '../store';
 import { PILLAR_ORDER, PRIORITY_NAME, LEVEL_NAME, pillarName } from '../ui';
 import { isFiltering } from '../Filters';
@@ -88,7 +89,7 @@ export default function Sidebar({ dockRef, ctx, states, visible, onPhase, onFly,
               <p className={s.emptyMini}>Pin up to three competencies to keep them here. Open one and choose “Add to focus”.</p>
             ) : (
               <ul className={s.focusList}>
-                {progress.focus.map((id) => {
+                {focusInOrder(idx, progress).map((id) => {
                   const c = idx.byId.get(id);
                   return (
                     <li key={id}>

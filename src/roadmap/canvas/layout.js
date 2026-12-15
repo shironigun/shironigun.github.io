@@ -4,7 +4,7 @@
 // Every node is sized to its text: nothing is truncated. Subtrees are laid out as tidy trees
 // that grow outward from the spine, each parent centred on its children.
 
-import { PILLAR_ORDER, pillarName } from '../ui';
+import { mapSpine, pathItems, spineSide } from '../tabModel';
 import { textWidth, tagWidth, lineCount } from './measure';
 
 export const SIZES = { comp: 320, milestone: 680, project: 600 };
@@ -13,6 +13,7 @@ const LEVEL_GAP = 56;      // between tree levels
 const ROW = 44;            // vertical slot per topic row (node 34 + gap 10)
 const NODE_H = 34;
 const STACK = 40;          // between competency blocks
+const STAGGER = 56;        // a card sits at least this far below the previous card in the sequence, even on the other side
 const BLOCK = 96;          // between sections
 const PHASE_GAP = 180;
 const MILESTONE_H = 150;
@@ -85,20 +86,6 @@ export function compHeight(c, inline) {
   return Math.round(h);
 }
 
-// Which competencies a path shows: the pillar's own, plus the shared foundations they build on.
-export function pathCompetencies(idx, path) {
-  if (path === 'all') return idx.competencies;
-  const need = new Set();
-  const visit = (id) => {
-    for (const p of idx.byId.get(id).prereqs) {
-      const pc = idx.byId.get(p);
-      if (pc.pillar === 'SF' && !need.has(p)) { need.add(p); visit(p); }
-    }
-  };
-  idx.competencies.filter((c) => c.pillar === path).forEach((c) => visit(c.id));
-  return idx.competencies.filter((c) => c.pillar === path || need.has(c.id));
-}
-
 // Trim a topic tree to the chosen depth (detail: 0 none, 1 main topics, 3 every level).
 const trim = (list, depth, max) => (depth > max ? [] : list.map((n) => ({ ...n, kids: trim(n.kids || [], depth + 1, max) })));
 const rows = (n) => (n.kids?.length ? n.kids.reduce((a, k) => a + rows(k), 0) : 1);
@@ -110,14 +97,16 @@ export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narro
   // A phone shows the same two-sided map as a wide screen (as roadmap.sh does), opened zoomed to fit the width;
   // at Competencies level each card lists its topics as chips; deeper levels draw the topic trees as on desktop.
   const W = { milestone: SIZES.milestone, project: SIZES.project };
-  const comps = pathCompetencies(idx, path).filter((c) => (!pillars.length || pillars.includes(c.pillar)) && (!only || only.has(c.id)));
+  // The shared sequence (tabModel.pathItems), filtered, never re-sorted: the spine is its phases, and each phase its layer runs.
+  const items = pathItems(idx, { path, pillars, only });
+  const comps = items.map((i) => idx.byId.get(i.id));
+  const spineOf = new Map(mapSpine(idx, items).map((p) => [p.phase, p.runs]));
   const nodes = [];
   const edges = [];
   const spine = [];
   const spinePhase = [];
   const phaseBounds = {};
   let y = 0;
-  let side = 0;
   let maxReach = 600;
   const place = (n) => { nodes.push(n); return n; };
 
@@ -165,7 +154,7 @@ export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narro
   };
 
   for (const ph of idx.phases) {
-    const inPhase = comps.filter((c) => c.phase === ph.id);
+    const inPhase = spineOf.has(ph.id) ? comps.filter((c) => c.phase === ph.id) : [];
     const projects = only ? [] : idx.majors.filter((p) => p.phase === ph.id && (path === 'all' ? !pillars.length : p.competencies.some((x) => idx.byId.get(x)?.pillar === path)));
     if (!inPhase.length && !projects.length) continue;
     const top = y;
@@ -174,38 +163,29 @@ export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narro
     spine.push(`ms-${ph.id}`); spinePhase.push(ph.id);
     y += msH + 80;
 
-    // Sections: pillars in the combined path, skill groups (in curriculum order) in a pillar path.
-    const sections = [];
-    if (path === 'all') {
-      for (const p of PILLAR_ORDER) {
-        const list = inPhase.filter((c) => c.pillar === p);
-        if (list.length) sections.push({ key: p, label: pillarName(idx, p), pillar: p, list });
-      }
-    } else {
-      for (const c of inPhase) {
-        const key = `${c.pillar}:${c.group}`;
-        let sec = sections.find((x) => x.key === key);
-        if (!sec) { sec = { key, label: c.pillar === path ? c.group : `Foundations: ${c.group}`, pillar: c.pillar, list: [] }; sections.push(sec); }
-        sec.list.push(c);
-      }
-      sections.sort((a, b) => (a.pillar === path) - (b.pillar === path));
-    }
+    // Sections are the layer runs of the shared sequence: consecutive items of one layer (mapSpine), in sequence order.
+    // A parallel layer says so in its name; the unlayered leadership slot says that it has no order. Cards sit left or right by
+    // their place in the sequence (spineSide), so a filter never moves a card to the other side.
+    const sections = (spineOf.get(ph.id) || []).map((run) => ({
+      key: run.key, label: run.ordered ? run.label : `${run.label} · no order among these`, layer: run.layer, parallel: run.parallel, ordered: run.ordered, list: run.ids.map((id) => idx.byId.get(id)),
+    }));
 
     for (const sec of sections) {
-      side += 1;
-      const firstLeft = side % 2 === 1;
       const hubId = `hub-${ph.id}-${sec.key}`;
       const hw = hubWidth(sec.label);
-      place({ id: hubId, type: 'topic', position: { x: -hw / 2, y }, data: { pillar: sec.pillar, label: sec.label, ids: sec.list.map((c) => c.id), w: hw }, width: hw, height: HUB_H });
+      place({ id: hubId, type: 'topic', position: { x: -hw / 2, y }, data: { layer: sec.layer, parallel: sec.parallel, ordered: sec.ordered, label: sec.label, ids: sec.list.map((c) => c.id), w: hw }, width: hw, height: HUB_H });
       spine.push(hubId); spinePhase.push(ph.id);
 
-      const cols = { left: [], right: [] };
-      sec.list.forEach((c, i) => cols[(i % 2 === 0) === firstLeft ? 'left' : 'right'].push(c));
+      // Cards are placed in sequence order, each on its side. Each side stacks from the hub, but a card is never placed level with
+      // or above the one before it in the sequence (STAGGER lower at least), so reading top to bottom is reading in sequence order.
       let bottom = y + HUB_H;
-      for (const dirName of ['left', 'right']) {
-        const dir = dirName === 'right' ? 1 : -1;
-        let cy = y;
-        for (const c of cols[dirName]) {
+      const cursor = { left: y, right: y };
+      let prevY = null;
+      for (const c of sec.list) {
+        const dirName = spineSide(idx, c.id);
+        {
+          const dir = dirName === 'right' ? 1 : -1;
+          const cy = Math.max(cursor[dirName], prevY === null ? y : prevY + STAGGER);
           const tree = trim(c.treeResolved || [], 1, maxDepth);
           const ch = compHeight(c, inline);
           const inner0 = hw / 2 + HUB_GAP;
@@ -222,9 +202,10 @@ export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narro
             className: `rm-branch rm-p-${c.pillar}${c.priority === 'E' ? '' : ' rm-dashed'}`, focusable: false, selectable: false, data: { comp: c.id },
           });
           maxReach = Math.max(maxReach, Math.abs(cx) + SIZES.comp);
-          cy += bh + STACK;
+          cursor[dirName] = cy + bh + STACK;
+          prevY = cy;
+          bottom = Math.max(bottom, cursor[dirName] - STACK);
         }
-        bottom = Math.max(bottom, cy - STACK);
       }
       y = bottom + BLOCK;
     }

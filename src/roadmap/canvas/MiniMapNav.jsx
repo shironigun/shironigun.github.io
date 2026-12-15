@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MiniMap, Panel, useReactFlow } from '@xyflow/react';
 import s from './Canvas.module.css';
 
-const PILLAR_FILL = { SF: '#5B6577', PM: '#2446DB', AI: '#0F766E', EV: '#B45309', GV: '#2F6F8F' };
+const LAYER_FILL = { 1: '#5B6577', 2: '#2446DB', 3: '#0F766E', 4: '#B45309', none: '#4A5263' }; // the layer-run hubs
 const WIDTH = 120; // the same narrow width on every map and screen
 
 // Height when open: the map's own proportions at WIDTH, from the layout itself (the store can be empty on the
@@ -71,7 +71,7 @@ export default function MiniMapNav({ nodes, states, label }) {
         style={{ width: WIDTH, height }}
         offsetScale={2}
         nodeBorderRadius={6}
-        nodeColor={(n) => (n.type === 'comp' ? (states[n.id] === 'done' ? '#15803D' : '#8E939C') : n.type === 'topic' ? PILLAR_FILL[n.data.pillar] : n.type === 'project' ? '#2446DB' : n.type === 'tnode' ? '#CFCFC8' : '#14161B')}
+        nodeColor={(n) => (n.type === 'comp' ? (states[n.id] === 'done' ? '#15803D' : '#8E939C') : n.type === 'topic' ? LAYER_FILL[n.data.layer ?? 'none'] : n.type === 'project' ? '#2446DB' : n.type === 'tnode' ? '#CFCFC8' : '#14161B')}
         maskColor="rgba(120, 124, 132, 0.18)"
         ariaLabel={label}
       />

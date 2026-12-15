@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { curriculum, ladder } from './data';
+import { curriculum, ladder, layers } from './data';
 import { currentPhase, indexCurriculum } from './logic';
 import { initStore, useProgress } from './store';
 import { startSync } from './sync';
@@ -21,7 +21,7 @@ import v from './Views.module.css';
 // /roadmap: a personal professional-development roadmap. Reached only by its address:
 // no link from the site, not in the sitemap, and marked noindex.
 
-const idx = indexCurriculum(curriculum);
+const idx = indexCurriculum(curriculum, layers);
 initStore(curriculum);
 startSync(); // GitHub gist sync, when this browser is connected (sync.js)
 

@@ -59,7 +59,7 @@ const TopicNode = memo(({ data }) => {
   const { idx, states, rel, filtering } = useContext(CanvasContext);
   const done = data.ids.filter((id) => states[id] === 'done').length;
   return (
-    <div className={`${s.topic} ${s[`p_${data.pillar}`]} ${(rel || filtering) ? s.dimSoft : ''}`} style={{ width: data.w }}>
+    <div className={`${s.topic} ${data.layer !== undefined ? s[`lay_${data.layer ?? 'none'}`] : s[`p_${data.pillar}`]} ${data.parallel ? s.topicParallel : ''} ${(rel || filtering) ? s.dimSoft : ''}`} style={{ width: data.w }}>
       <Handles />
       <span className={s.topicName}>{data.label || pillarName(idx, data.pillar)}</span>
       <span className={s.topicCount}>{done}/{data.ids.length}</span>
@@ -68,7 +68,7 @@ const TopicNode = memo(({ data }) => {
 });
 
 const CompNode = memo(({ data }) => {
-  const { idx, progress, states, rel, visible, filtering, openItem, selected, setHover, nextUp, onFocusNode, need } = useContext(CanvasContext);
+  const { idx, progress, states, rel, visible, filtering, openItem, selected, setHover, nextIds, onFocusNode, need } = useContext(CanvasContext);
   const c = idx.byId.get(data.id);
   const asks = need?.[c.id]; // on a rung's map: the level this rung asks, and the level the rung below asked
   const st = states[c.id];
@@ -80,7 +80,7 @@ const CompNode = memo(({ data }) => {
   return (
     <div className={`${s.compWrap} ${s[`p_${c.pillar}`]} ${dim ? s.dim : ''}`} style={{ width: 320 }}>
       <Handles />
-      {(focus || nextUp === c.id) && <span className={`${s.flag} ${focus ? s.flagFocus : s.flagNext}`}>{focus ? 'In focus' : 'Next up'}</span>}
+      {(focus || nextIds.has(c.id)) && <span className={`${s.flag} ${focus ? s.flagFocus : s.flagNext}`}>{focus ? 'In focus' : nextIds.size > 1 ? 'Ready, any order' : 'Next up'}</span>}
       <button
         type="button"
         className={[s.comp, s[`st_${st}`], r ? s[`rel_${r}`] : '', selected === c.id ? s.selected : '', focus ? s.isFocus : ''].join(' ')}
