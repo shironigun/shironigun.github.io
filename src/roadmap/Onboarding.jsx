@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { recommendations } from './logic';
+import { nextUp } from './tabModel';
 import { update, exportProgress } from './store';
 import { PILLAR_ORDER, pillarName } from './ui';
 import { Checkbox, Segmented } from './controls';
@@ -13,7 +13,9 @@ export default function Onboarding({ ctx, onDone }) {
   const [step, setStep] = useState(0);
   const [hours, setHours] = useState(progress.meta.weeklyHours || 15);
   const [base, setBase] = useState(() => Object.fromEntries(PILLAR_ORDER.map((p) => [p, String(progress.pillarBaseline[p] ?? 0)])));
-  const recs = recommendations(idx, progress, 3);
+  // The same recommendation as Overview: the next ready item, then the next two. Nothing is offered when only an unordered group is ready.
+  const nu = nextUp(idx, progress);
+  const recs = (nu.primary ? [nu.primary, ...nu.then] : []).map((p) => idx.byId.get(p.id));
   const [pick, setPick] = useState(() => recs.map((c) => c.id));
   const box = useRef(null);
   const heading = useRef(null);

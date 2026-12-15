@@ -9,7 +9,7 @@ import MiniMapNav from './MiniMapNav';
 import ZoomBar from './ZoomBar';
 import { HelpControls, HelpRow, HelpSection, SampleCard, SampleChip, SampleLine, StateGrid } from './HelpKit';
 import { isFiltering } from '../Filters';
-import { recommendations } from '../logic';
+import { nextMarker } from '../tabModel';
 import { update } from '../store';
 import s from './Canvas.module.css';
 
@@ -60,7 +60,10 @@ function Canvas({ ctx, selected, selectedTopic, states, visible, currentPhase, i
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const layout = useMemo(() => buildLayout(idx, { path, detail, pillars: filters.pillars, narrow, currentPhase }), [idx, path, detail, filters.pillars, narrow, currentPhase, fontsV]);
   const byId = useMemo(() => new Map(layout.nodes.map((n) => [n.id, n])), [layout]);
-  const nextUp = useMemo(() => recommendations(idx, progress, 1)[0]?.id, [idx, progress]);
+  // The "next" flag: the one ready item, or every ready member of an unordered group (never one picked from it).
+  const nextIds = useMemo(() => nextMarker(idx, progress), [idx, progress]);
+  const nextUp = nextIds.size === 1 ? [...nextIds][0] : null; // the one place to centre on; a group has none
+
 
   const rel = useMemo(() => {
     if (!focus || !idx.byId.has(focus)) return null;
@@ -102,8 +105,8 @@ function Canvas({ ctx, selected, selectedTopic, states, visible, currentPhase, i
     if (area && box && (box.top < area.top + 48 || box.bottom > area.bottom || box.left < area.left || box.right > area.right)) centreOn(id);
   }, [centreOn]);
 
-  const value = useMemo(() => ({ idx, progress, states, rel, visible, filtering, openItem, selected, selectedTopic, setHover, nextUp, currentPhase, onFocusNode }),
-    [idx, progress, states, rel, visible, filtering, openItem, selected, selectedTopic, nextUp, currentPhase, onFocusNode]);
+  const value = useMemo(() => ({ idx, progress, states, rel, visible, filtering, openItem, selected, selectedTopic, setHover, nextIds, currentPhase, onFocusNode }),
+    [idx, progress, states, rel, visible, filtering, openItem, selected, selectedTopic, nextIds, currentPhase, onFocusNode]);
 
   const fitPhase = useCallback((id, duration = 500) => {
     const b = layout.phaseBounds[id];

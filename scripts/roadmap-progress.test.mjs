@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { mergeLadder } from '../src/roadmap/ladder.js';
 import * as L from '../src/roadmap/logic.js';
+import * as T from '../src/roadmap/tabModel.js';
 import { sanitize } from '../src/roadmap/store.js';
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL(`../src/content/roadmap/${f}`, import.meta.url), 'utf8'));
@@ -14,6 +15,7 @@ const idx = L.indexCurriculum(cur);
 const fixture = JSON.parse(fs.readFileSync(new URL('./fixtures/inconsistent-progress.json', import.meta.url), 'utf8'));
 
 const clean = () => sanitize(null, cur);
+const readyIds = (p) => T.nextUp(idx, p).ready.flatMap((s) => s.ids); // every ready competency: what Next up chooses from
 const node = (id) => idx.byId.get(id) || idx.projById.get(id);
 const chain = (id) => { const out = []; const walk = (x) => { for (const p of node(x)?.prereqs || []) if (!out.includes(p)) { walk(p); out.push(p); } }; walk(id); return out; };
 const withStatus = (p, ids, status = 'exercise-done') => { const d = structuredClone(p); for (const id of ids) d.comps[id] = { ...(d.comps[id] || {}), status }; return d; };
@@ -90,7 +92,7 @@ test('T8 the legitimate chain unlocks P1, each step available only when reached'
     p = write(p, id, (e) => { e.exercise = true; });
   }
   assert.deepEqual(L.missingPrereqs(idx, p, 'P1'), []);
-  assert.equal(L.recommendations(idx, withStatus(clean(), ['AI-01', 'AI-02', 'AI-03', 'AI-06']), 89).some((c) => c.id === 'AI-31'), false, 'Next up never offers a locked AI-31');
+  assert.equal(readyIds(withStatus(clean(), ['AI-01', 'AI-02', 'AI-03', 'AI-06'])).includes('AI-31'), false, 'Next up never offers a locked AI-31');
 });
 
 test('T9 a locked project cannot gain deliverables or be delivered; what is stored is kept', () => {
@@ -140,7 +142,7 @@ test('T12 progress survives: sanitize is stable, every field is kept, readers ne
   const frozen = JSON.stringify(once);
   for (const c of idx.competencies) { L.stateOf(idx, once, c.id); L.effectiveStatus(idx, once, c.id); L.nextAction(idx, once, c.id); }
   for (const x of idx.projects) L.missingPrereqs(idx, once, x.id);
-  L.pillarProgress(idx, once); L.currentPhase(idx, once); L.recommendations(idx, once, 89);
+  L.pillarProgress(idx, once); L.currentPhase(idx, once); T.nextUp(idx, once);
   assert.equal(JSON.stringify(once), frozen, 'reading never changes stored progress');
   // A held competency that was validly Demonstrated (exercise, every criterion, evidence) keeps that status
   // through any edit: the lock never downgrades it. (A Demonstrated status with criteria missing is moved back
@@ -165,7 +167,7 @@ test('T13 every competency and project unlocks exactly when its whole chain is d
 });
 
 test('T14 a new learner is offered the Batch 1 starting points plus the two the 40 downgrades open (GV-03, PM-05)', () => {
-  assert.deepEqual(L.recommendations(idx, clean(), 89).map((c) => c.id).sort(), ['AI-01', 'AI-08', 'EV-01', 'GV-01', 'GV-03', 'PM-01', 'PM-05', 'SF-02', 'SF-04', 'SF-05', 'SF-08']);
+  assert.deepEqual(readyIds(clean()).sort(), ['AI-01', 'AI-08', 'EV-01', 'GV-01', 'GV-03', 'PM-01', 'PM-05', 'SF-02', 'SF-04', 'SF-05', 'SF-08']);
 });
 
 test('T15 held items count for nothing in progress figures, and are tallied separately', () => {

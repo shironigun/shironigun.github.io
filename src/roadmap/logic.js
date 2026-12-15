@@ -4,6 +4,7 @@
 import { MAX_ATTEMPTS, canonical, entryKey, mutOf, reviewPart } from './challengeMerge';
 import { isSafeKey } from './safeKey';
 import { learnUnitsOf, setUnitTick, unitDoneFor, unitId } from './model';
+import { competencyOrder, prereqsInOrder, projectOrder, resourceOrder } from './sequence';
 
 export const STATUS_ORDER = ['not-started', 'in-progress', 'resources-done', 'exercise-done', 'demonstrated', 'validated'];
 export const rank = (status) => Math.max(0, STATUS_ORDER.indexOf(status));
@@ -26,12 +27,16 @@ export function textKey(text) {
   return (h >>> 0).toString(36);
 }
 
-export function indexCurriculum(cur) {
+// layers: evidence.layers (their parallel markers); the app passes them from data.js, a curriculum built in a test may omit them.
+export function indexCurriculum(cur, layers = []) {
   const byId = new Map(cur.competencies.map((c) => [c.id, c]));
   const resById = new Map(cur.resources.map((r) => [r.id, r]));
   const projById = new Map(cur.projects.map((p) => [p.id, p]));
+  // The one competency order (sequence.js). "Unlocks" lists follow it, so no screen orders competencies itself.
+  const seq = competencyOrder(cur, layers);
   const dependents = new Map(cur.competencies.map((c) => [c.id, []]));
-  for (const c of cur.competencies) for (const p of c.prereqs) dependents.get(p)?.push(c.id);
+  const inSeq = [...seq.list.map((i) => byId.get(i.id)), ...seq.unplaced.map((id) => byId.get(id))]; // unplaced: only a cycle, which the build forbids
+  for (const c of inSeq) for (const p of c.prereqs) dependents.get(p)?.push(c.id);
   const usedBy = new Map(cur.resources.map((r) => [r.id, []]));
   for (const c of cur.competencies) for (const l of c.learn) {
     usedBy.get(l.res)?.push({ id: c.id, tier: l.tier, use: l.use, position: l.position ?? null, section: l.section || null });
@@ -65,7 +70,13 @@ export function indexCurriculum(cur) {
   const challenges = cur.challenges || [];
   const chById = new Map(challenges.map((c) => [c.id, c]));
   const majors = cur.projects.filter((p) => p.kind !== 'mini');
-  return { ...cur, challenges, byId, resById, projById, chById, majors, dependents, usedBy, projectsOf, topicById, resTopics };
+  // projSeq and resSeq are built on first use: nothing reads them until Batches 5b and 5c.
+  let projSeq; let resSeq;
+  return {
+    ...cur, challenges, byId, resById, projById, chById, majors, dependents, usedBy, projectsOf, topicById, resTopics, seq, layers,
+    get projSeq() { return (projSeq ||= projectOrder(cur, seq)); },
+    get resSeq() { return (resSeq ||= resourceOrder(cur, seq)); },
+  };
 }
 
 export const statusOf = (progress, id) => progress.comps[id]?.status || 'not-started';
@@ -94,10 +105,16 @@ export function satisfied(idx, progress, id) {
 }
 
 // Direct prerequisites that are not yet satisfied (each judged on its own whole chain).
+// In the order the Map reads them (prereqsInOrder) for a competency; a project's prerequisites stay in array order until Batch 5c.
+// This is the ONE "Needs X first" list: isLocked, lockReason, the panels and Next up all read it.
 export function missingPrereqs(idx, progress, id) {
   const node = idx.byId.get(id) || idx.projById.get(id);
-  return (node?.prereqs || []).filter((p) => !satisfied(idx, progress, p));
+  const own = node?.prereqs || [];
+  const known = idx.byId.has(id) && idx.seq ? prereqsInOrder(idx.seq, id) : [];
+  const ordered = [...known, ...own.filter((p) => !known.includes(p))]; // an unknown id (a data error) stays, as before: it is never satisfied
+  return ordered.filter((p) => !satisfied(idx, progress, p));
 }
+export const needsFirst = missingPrereqs;
 export const isLocked = (idx, progress, id) => missingPrereqs(idx, progress, id).length > 0;
 
 // Held: completion was recorded (exercise done or more, or a project delivered) but the item is locked now,
@@ -480,25 +497,6 @@ export function pillarProgress(idx, progress, pillar) {
   return { total: list.length, counts, demonstrated, held, pct: list.length ? score / list.length : 0 };
 }
 
-// What to work on next: unlocked, not yet demonstrated; in progress first, then earliest phase,
-// then essentials, then whatever unlocks the most.
-export function recommendations(idx, progress, limit = 5) {
-  const score = (c) => {
-    const s = statusOf(progress, c.id);
-    return [
-      rank(s) >= rank('in-progress') ? 0 : 1,
-      c.phase,
-      { E: 0, I: 1, S: 2 }[c.priority],
-      -(idx.dependents.get(c.id)?.length || 0),
-    ];
-  };
-  return idx.competencies
-    .filter((c) => !effectivelyDemonstrated(idx, progress, c.id) && !isLocked(idx, progress, c.id))
-    .map((c) => ({ c, k: score(c) }))
-    .sort((a, b) => a.k.reduce((acc, v, i) => acc || v - b.k[i], 0))
-    .slice(0, limit)
-    .map((x) => x.c);
-}
 
 export function currentPhase(idx, progress) {
   for (const ph of idx.phases) {

@@ -50,14 +50,24 @@ export function competencyOrder(cur, layers = []) {
 // The one source for "Needs X first": a competency's direct HARD prerequisites, in sequence order.
 export const prereqsInOrder = (seq, id) => seq.byId.get(id)?.hardPrereqs || [];
 
-// The next place to work: the first slot holding an undone competency whose HARD prerequisites are all done.
-// Returns { ids, ordered } (one id in an ordered slot; every ready member of an unordered slot) or null. isDone is injected.
-export function nextReady(seq, isDone) {
+// Every slot that holds at least one ready competency, in sequence order: undone, with all direct HARD prerequisites met.
+// isDone says a competency is finished; isMet says a prerequisite counts (default: the same test). They differ in the app: a
+// prerequisite is met at exercise-done, but a competency is finished only when Demonstrated. Returns [{ index, ids, ordered }];
+// the ids of an unordered slot are a set (their array order carries no preference). isDone and isMet are injected.
+export function readyInOrder(seq, isDone, isMet = isDone) {
+  const out = [];
   for (const s of seq.slots) {
-    const ids = s.ids.filter((id) => !isDone(id) && seq.byId.get(id).hardPrereqs.every(isDone));
-    if (ids.length) return { ids, ordered: s.ordered };
+    const ids = s.ids.filter((id) => !isDone(id) && seq.byId.get(id).hardPrereqs.every(isMet));
+    if (ids.length) out.push({ index: s.index, ids, ordered: s.ordered });
   }
-  return null;
+  return out;
+}
+
+// The next place to work: the first slot holding an undone, ready competency.
+// Returns { ids, ordered } (one id in an ordered slot; every ready member of an unordered slot) or null.
+export function nextReady(seq, isDone, isMet = isDone) {
+  const [first] = readyInOrder(seq, isDone, isMet);
+  return first ? { ids: first.ids, ordered: first.ordered } : null;
 }
 
 // A view of the sequence: the matching items in sequence order, never re-sorted. pullIn(item) true makes a matched item's

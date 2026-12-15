@@ -4,6 +4,7 @@ import { update } from './store';
 import { pillarProgress, projectStatusOf, missingPrereqs } from './logic';
 import Filters, { isFiltering } from './Filters';
 import { PILLAR_ORDER, PILLAR_SHORT, StateIcon, STATE_NAME, Bar, pillarName, LEVEL_NAME } from './ui';
+import { layerLabel, mapGrid } from './tabModel';
 import s from './Roadmap.module.css';
 
 export default function MapView({ ctx, selected }) {
@@ -26,6 +27,7 @@ export default function MapView({ ctx, selected }) {
   }, [focus, idx]);
 
   const filtering = isFiltering(f);
+  const grid = useMemo(() => mapGrid(idx), [idx]); // each cell is the shared sequence restricted to its phase and pillar
   const columns = PILLAR_ORDER.filter((p) => !f.pillars.length || f.pillars.includes(p));
 
   return (
@@ -101,7 +103,7 @@ export default function MapView({ ctx, selected }) {
                 <p className={s.phaseFocus}>{ph.focus}</p>
               </header>
               {columns.map((p) => {
-                const list = idx.competencies.filter((c) => c.phase === ph.id && c.pillar === p);
+                const list = grid.find((g) => g.phase === ph.id).cells[p].map((i) => idx.byId.get(i.id));
                 return (
                   <div key={p} className={`${s.cell} ${s[`p_${p}`]}`}>
                     <h4 className={s.cellHead}>{pillarName(idx, p)}</h4>
@@ -116,7 +118,7 @@ export default function MapView({ ctx, selected }) {
                             <button
                               type="button"
                               className={[s.node, s[`st_${st}`], c.priority === 'E' ? s.essential : '', r ? s[`rel_${r}`] : '', dim ? s.dim : ''].join(' ')}
-                              aria-label={`${c.id} ${c.title}. ${STATE_NAME[st]}. Target level ${c.target}, ${LEVEL_NAME[c.target]}.${r && r !== 'self' ? ` ${r === 'needs' ? 'Required first' : r === 'helps' ? 'Helps first' : 'Unlocked by the selected competency'}.` : ''}`}
+                              aria-label={`${c.id} ${c.title}. ${STATE_NAME[st]}. Target level ${c.target}, ${LEVEL_NAME[c.target]}. ${layerLabel(idx, idx.seq.byId.get(c.id).layer)}.${r && r !== 'self' ? ` ${r === 'needs' ? 'Required first' : r === 'helps' ? 'Helps first' : 'Unlocked by the selected competency'}.` : ''}`}
                               aria-current={selected === c.id ? 'true' : undefined}
                               onClick={() => openItem('c', c.id)}
                               onMouseEnter={() => setHover(c.id)}
@@ -129,6 +131,7 @@ export default function MapView({ ctx, selected }) {
                                 <span className={s.nodeId}>{c.id}</span>
                                 <span className={s.nodeTitle}>{c.title}</span>
                               </span>
+                              <span className={s.nodeLayer} title={layerLabel(idx, idx.seq.byId.get(c.id).layer)}>{idx.seq.byId.get(c.id).layer ? `Layer ${idx.seq.byId.get(c.id).layer}` : 'No layer'}</span>
                               <span className={s.nodeLevel} aria-hidden="true">L{c.target}</span>
                             </button>
                           </li>
