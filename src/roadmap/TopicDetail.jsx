@@ -1,4 +1,5 @@
 import { update } from './store';
+import { resourceDone } from './model';
 import { pillarName } from './ui';
 import { Chips, Lead, ResBox, ResRow, StatusSwitch, TopicChip, splitByCost, useDescription } from './PanelKit';
 import v from './Views.module.css';
@@ -35,7 +36,7 @@ export default function TopicDetail({ ctx, id, back }) {
     if (val === 'todo') delete d.topics[id];
     else d.topics[id] = val === 'done' ? true : val;
   }, { toast: MSG[val] });
-  const row = ({ r, s }) => <ResRow key={r.id + s} r={r} part={s} done={Boolean(progress.resources[r.id])} onDetails={() => openItem('r', r.id)} />;
+  const row = ({ r, s }) => <ResRow key={r.id + s} r={r} part={s} done={resourceDone(progress, r)} onDetails={() => openItem('r', r.id)} />;
 
   return (
     <article className={`${v.detail} ${v[`p_${c.pillar}`]}`}>

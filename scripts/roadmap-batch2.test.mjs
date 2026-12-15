@@ -316,13 +316,21 @@ test('T-PROGRESS C: a manually completed Learn stays complete whatever the START
   const p = withTicks([], { [changedId]: { learned: true } });
   assert.equal(p.comps[changedId].learned, true); assert.equal(L.stepsOf(idx, p, changedId).done[0], true);
 });
-test('T-PROGRESS D: ticking the new START completes the Learn step', () => {
-  const p = withTicks([startChanges[changedId].newStart]);
-  assert.equal(L.stepsOf(idx, p, changedId).done[0], true);
+// Batch 4: Learn = every START and PRACTISE unit of the competency (units, not whole resources). D and E are rewritten for that rule.
+const withUnits = (units, comps = {}) => { const p = fresh(); p.resources = {}; p.units = Object.fromEntries(units.map((u) => [u, true])); p.comps = comps; return S.sanitize(p, cur); };
+const unitsFor = (id) => M.learnUnitsOf(rawComp(id)).map((u) => u.unit);
+test('T-PROGRESS D: ticking the new START alone no longer completes Learn when the competency has PRACTISE units; START plus every PRACTISE unit does', () => {
+  const id = changedId; const all = unitsFor(id); const start = all[0];
+  assert.ok(all.length > 1, 'this competency has PRACTISE units');
+  assert.equal(start.split('#')[0], startChanges[id].newStart);
+  assert.equal(L.stepsOf(idx, withUnits([start]), id).done[0], false);
+  assert.equal(L.stepsOf(idx, withUnits(all), id).done[0], true);
 });
-test('T-PROGRESS E: a competency whose START did not change behaves as before: its START tick completes Learn', () => {
-  const id = raw.competencies.find((c) => !startChanges[c.id] && c.learn.filter((l) => l.res === c.learn[0].res).length === 1).id;
-  const p = withTicks([startOf(id)]); assert.equal(L.stepsOf(idx, p, id).done[0], true);
+test('T-PROGRESS E: a competency whose START did not change: its START tick alone no longer completes Learn either; START plus every PRACTISE unit does', () => {
+  const id = raw.competencies.find((c) => !startChanges[c.id] && c.learn.filter((l) => l.res === c.learn[0].res).length === 1 && unitsFor(c.id).length > 1).id;
+  const all = unitsFor(id);
+  assert.equal(L.stepsOf(idx, withUnits([all[0]]), id).done[0], false);
+  assert.equal(L.stepsOf(idx, withUnits(all), id).done[0], true);
 });
 test('T-PROGRESS F: a tick on a retired resource moves to archived.resources, and no other tick or learned value changes', () => {
   const gone = [...retiredTarget(spec)][0]; const keep = startOf('SF-02');

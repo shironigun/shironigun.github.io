@@ -2,6 +2,7 @@ import { createContext, memo, useContext } from 'react';
 import { Handle, Position } from '@xyflow/react';
 import { costLabel, LEVEL_NAME, pillarName, PRIORITY_NAME, STATE_NAME } from '../ui';
 import { missingPrereqs, projectState, projectStatusOf, stepsOf, STEP_NAMES } from '../logic';
+import { resourceDone } from '../model';
 import s from './Canvas.module.css';
 
 export const CanvasContext = createContext(null);
@@ -170,7 +171,7 @@ const TCluster = memo(({ data }) => {
 const ResourceNode = memo(({ data }) => {
   const { idx, progress, openItem } = useContext(CanvasContext);
   const r = idx.resById.get(data.res);
-  const done = Boolean(progress.resources[r.id]);
+  const done = resourceDone(progress, r);
   const cost = costLabel(r);
   return (
     <div className={s.resWrap} style={{ width: data.w }}>

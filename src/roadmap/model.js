@@ -10,6 +10,51 @@ export const unitId = (l) => (l.section ? `${l.res}#${l.section}` : l.res);
 // A whole-resource tick never completes a section, and nothing else is consulted: progress.resources is ignored on purpose.
 export const unitDone = (progress, unit) => progress?.units?.[unit] === true;
 
+import { byBandOrder } from './sequence.js'; // a cycle with sequence.js (it imports unitId); both only use the other inside functions
+
+// ---------- completion (Batch 4): the ONE place that reads or writes a resource tick ----------
+// Screens and logic never touch progress.resources: they use these. A unit is done when progress.units says so; the only other
+// way is the legacy whole-resource tick of a resource that has NO sections (its single unit). A legacy tick on a sectioned
+// resource completes nothing: it stays in progress.resources, unread, and is only reported by legacyWholeTick.
+export const hasSections = (r) => Array.isArray(r?.sections) && r.sections.length > 0;
+export const unitsOfResource = (r) => (hasSections(r) ? r.sections.map((s) => `${r.id}#${s.key}`) : [r.id]);
+export function unitDoneFor(progress, unit, r) {
+  if (unitDone(progress, unit)) return true;
+  return !unit.includes('#') && !hasSections(r) && progress?.resources?.[unit] === true;
+}
+export const resourceProgress = (progress, r) => { const us = unitsOfResource(r); return { done: us.filter((u) => unitDoneFor(progress, u, r)).length, total: us.length }; };
+export const resourceDone = (progress, r) => { const p = resourceProgress(progress, r); return p.total > 0 && p.done === p.total; };
+// An old whole-resource tick on a resource that is now sectioned: reported to the learner, never counted.
+export const legacyWholeTick = (progress, r) => hasSections(r) && progress?.resources?.[r.id] === true;
+// Tick or untick one unit in a progress draft. Un-ticking a non-sectioned unit also clears its legacy tick so the box really clears.
+export function setUnitTick(draft, unit, r, on) {
+  draft.units ||= {};
+  if (on) { draft.units[unit] = true; return; }
+  delete draft.units[unit];
+  if (!unit.includes('#') && !hasSections(r) && draft.resources) delete draft.resources[unit];
+}
+// What a placement counts as inside ITS competency. Entries from before Batch 2 (the ladder's) have no position: only core counts, as before.
+export const placementPosition = (l) => l.position ?? (l.tier === 'core' ? 'START' : null);
+// The units a competency's Learn step needs: its START and PRACTISE placements, each unit once, ordered START first then PRACTISE,
+// each by `order` (sequence.js byBandOrder; never array order). DEEPEN and REFERENCE never count.
+export function learnUnitsOf(comp) {
+  const entries = (comp.learn || []).map((l, i) => ({ unit: unitId(l), res: l.res, position: placementPosition(l), order: l.order ?? i + 1 }))
+    .filter((u) => u.position === 'START' || u.position === 'PRACTISE').sort(byBandOrder);
+  const seen = new Set();
+  return entries.filter((u) => (seen.has(u.unit) ? false : seen.add(u.unit))).map(({ unit, res, position }) => ({ unit, res, position }));
+}
+// Where a placement is shown on the Learn tab. Entries from before Batch 2 (the ladder's) have no position: core is START, reference is
+// REFERENCE, anything else is DEEPEN (shown, never counted, as in learnUnitsOf).
+export const displayPosition = (l) => l.position ?? (l.tier === 'core' ? 'START' : l.tier === 'reference' ? 'REFERENCE' : 'DEEPEN');
+// The Learn tab's groups: START, PRACTISE, DEEPEN, REFERENCE in that order, each sorted by `order`. A visual marker is a flag on the
+// entry (`visual`), never a group of its own.
+export function learnGroups(comp) {
+  const entries = (comp.learn || []).map((l, i) => ({ l, position: displayPosition(l), order: l.order ?? i + 1 })).sort(byBandOrder);
+  const out = [];
+  for (const e of entries) { const g = out[out.length - 1]; if (g && g.position === e.position) g.items.push(e.l); else out.push({ position: e.position, items: [e.l] }); }
+  return out;
+}
+
 const walkRes = (tree, fn) => { for (const n of tree || []) { (n.res || []).forEach((r) => fn(r.id || r)); walkRes(n.kids, fn); } };
 
 // Resource ids used by a topic tree or by a project (project sources are URLs, matched to the catalogue by URL).
