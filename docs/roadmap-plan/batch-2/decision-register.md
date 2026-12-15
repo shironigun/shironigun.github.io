@@ -109,3 +109,43 @@
 - The generator is deterministic and reviewable, and the PR carries a before/after report: placements, units, arrays, resources, phases, projects and progress.
 - Browser checks at desktop and phone widths, in light and dark, including React key collisions on repeated resources and section labels and URLs.
 - CI still fails on broken references, invalid data, inconsistent arrays, wrong retirements or generator drift. Known unresolved content must be told apart precisely from integrity failures.
+
+# r2 rulings (15 Dec 2026, on proposal-r2.md at 18a5ed0)
+
+**Authority:** decided by the external reviewer under the owner's delegation, 15 Dec 2026. None is owner-approved. These rulings add to and correct r1 above. Where they conflict, r2 wins.
+
+**Status:** implementation is authorized once the P0 amendments below are documented, with no further approval round for the decisions here. Merge approval still needs the reviewer's review of the actual PR.
+
+## Unit boundaries: 13 MERGE, 2 PARTIAL, 16 SPLIT
+- Approve r2's verdicts except two, which become SPLIT:
+  - **rpsychologist-confidence-intervals:** SF-01 adds confidence level as an explicit learning dimension. EV-02's narrower activity must not credit it.
+  - **shape-of-ai:** PM-09 covers browsing 57 patterns across six groups. SF-05 covers the six groups only. The narrower one must not credit the broader one.
+- Kept as proposed: online-wardley-maps MERGE (same mapping activity and output), csa-ai-caiq MERGE (the same AI-CAIQ v1.1 questionnaire), mcp-security-best-practices SPLIT (whole page versus selected topics), honeycomb-sandbox SPLIT (the slow-checkout investigation).
+- **Targets:** 60 sectioned resources, 147 keys, 536 active units, 102 supplementary, 545 placements. Each new split adds one sectioned resource, two keys in place of one whole unit, and one active unit. These are expected counts, not permission to freeze without validation.
+- Before the lock freezes, spot-check the six disputed resources against their actual source pages.
+
+## AI-01 > AI-10: HARD, capability, high confidence
+- whatBreaks: "The learner must be able to read, run and review basic Python scripts, including CSV handling, before independently completing data-cleaning and validation exercises."
+- AI-02 > AI-10 stays recommended.
+- A gateway test proves that removing AI-01 brings the Python dependency error back.
+- The EV-13 / Langfuse allowance and all seven gateway tests are approved as proposed. Promptfoo stays the primary harness.
+
+## Decision IDs and authority fields
+- **No reuse.** DEC-024 to DEC-029 stay retired in their original meaning. The five delegated cross-layer decisions get new ids from DEC-030 upward, and all later ids shift.
+- `ownerAcceptance` becomes `acceptedBy`, with an explicit, validated migration of existing records. Legacy fields are rejected afterwards, and there is no permissive fallback.
+- `owner-decision` and `delegated-decision` are separate authorities with separate rules, explicit delegated dates and a `delegated-recorded` status.
+- One test per owner-only requirement, each trying to satisfy it with a delegated decision.
+
+## Other rulings
+- "Consult when" START purposes: **three**, not four (PM-08 anthropic-success-criteria, PM-10 intercom-rice, PM-20 litellm-fallbacks). The r1 text above saying four is corrected. All 14 are still rewritten in Batch 7.
+- **NEW resources:** Claude drafts the 10 `why` sentences from the live pages, and they appear in full in the PR for review. They explain what the resource helps the learner do, are not a reworded purpose, claim nothing that was not verified, and say when a resource is reference material. MITRE ATLAS is doc. All 10 are free and current, verified 2026-12-15. An unverified resource never becomes current.
+- **Reconfirmed:**
+  - the 7 silent drops as explicit delegated dispositions;
+  - archiving the 17 retired resources;
+  - the 35 unresolved benefits kept visible;
+  - the 5 benefit lines;
+  - P4 to phase 5, with its regression test;
+  - the 86 layer and rank assignments as data;
+  - the 14 purpose rewrites in Batch 7;
+  - the 9 empty topics left empty;
+  - the 31 START changes, with disclosure and tests.
