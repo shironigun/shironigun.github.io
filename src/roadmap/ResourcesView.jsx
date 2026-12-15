@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { update } from './store';
 import { currentPhase } from './logic';
+import { resourceDone } from './model';
 import { costLabel, FORMATS, platformOf, TIER_NAME } from './ui';
 import { Select, Segmented } from './controls';
 import ResourceMap from './canvas/ResourceMap';
@@ -44,12 +45,12 @@ export default function ResourcesView({ ctx, states }) {
     if (platform && platformOf(r) !== platform) return false;
     if (format && !FORMATS.find((f) => f.value === format).types.includes(r.type)) return false;
     if (tier && best !== tier) return false;
-    if (done === 'yes' && !progress.resources[r.id]) return false;
-    if (done === 'no' && progress.resources[r.id]) return false;
+    if (done === 'yes' && !resourceDone(progress, r)) return false;
+    if (done === 'no' && resourceDone(progress, r)) return false;
     if (q.trim() && !`${r.title} ${r.provider} ${r.type}`.toLowerCase().includes(q.trim().toLowerCase())) return false;
     return true;
   }).sort((a, b) => a.firstPhase - b.firstPhase || TIER_RANK[a.best] - TIER_RANK[b.best] || a.r.title.localeCompare(b.r.title)),
-    [rows, finding, scope, progress.focus, progress.resources, phase, cost, platform, format, tier, done, q]);
+    [rows, finding, scope, progress.focus, progress, phase, cost, platform, format, tier, done, q]);
 
   // The map draws only resources that teach a mapped topic; the count follows whichever view is open.
   // Keyed on the ids themselves, so the map only redraws (and re-centres) when the set of resources changes.
@@ -149,7 +150,7 @@ export default function ResourcesView({ ctx, states }) {
                     </span>
                   </td>
                   <td className={v.num}>{firstPhase < 9 ? firstPhase : ''}</td>
-                  <td>{progress.resources[r.id] && <span className={v.doneMark} aria-label="Completed">✓</span>}</td>
+                  <td>{resourceDone(progress, r) && <span className={v.doneMark} aria-label="Completed">✓</span>}</td>
                 </tr>
               ))}
             </tbody>

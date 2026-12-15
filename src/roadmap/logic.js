@@ -3,6 +3,7 @@
 
 import { MAX_ATTEMPTS, canonical, entryKey, mutOf, reviewPart } from './challengeMerge';
 import { isSafeKey } from './safeKey';
+import { learnUnitsOf, setUnitTick, unitDoneFor, unitId } from './model';
 
 export const STATUS_ORDER = ['not-started', 'in-progress', 'resources-done', 'exercise-done', 'demonstrated', 'validated'];
 export const rank = (status) => Math.max(0, STATUS_ORDER.indexOf(status));
@@ -33,7 +34,7 @@ export function indexCurriculum(cur) {
   for (const c of cur.competencies) for (const p of c.prereqs) dependents.get(p)?.push(c.id);
   const usedBy = new Map(cur.resources.map((r) => [r.id, []]));
   for (const c of cur.competencies) for (const l of c.learn) {
-    usedBy.get(l.res)?.push({ id: c.id, tier: l.tier, use: l.use });
+    usedBy.get(l.res)?.push({ id: c.id, tier: l.tier, use: l.use, position: l.position ?? null, section: l.section || null });
     if (l.free) usedBy.get(l.free)?.push({ id: c.id, tier: 'alternative', use: `Free alternative for ${l.res}` });
   }
   const projectsOf = new Map(cur.competencies.map((c) => [c.id, []]));
@@ -356,7 +357,7 @@ function stripNestedUnsafeKeys(next) {
 export function enforceWrite(idx, before, next) {
   const refused = new Set();
   // Dangerous keys never stay in a map keyed by data, including entries this function would otherwise pass through untouched.
-  for (const map of ['comps', 'projects', 'resources', 'topics', 'archived', 'challenges']) stripUnsafeKeys(next[map]);
+  for (const map of ['comps', 'projects', 'resources', 'units', 'topics', 'archived', 'challenges']) stripUnsafeKeys(next[map]);
   stripUnsafeKeys(next.prefs?.detail);
   stripUnsafeKeys(next.ladder?.show);
   stripNestedUnsafeKeys(next);
@@ -403,6 +404,28 @@ export function projectAfterEdit(idx, progress, id, before, next) {
   if (['delivered', 'validated'].includes(next.status) && removed) { next.status = 'in-progress'; downgraded = true; }
   if (next.status === 'not-started' && Object.keys(next.deliverables || {}).length) next.status = 'in-progress';
   return { downgraded };
+}
+
+// Tick or untick one learning unit (everywhere: the competency Learn tab and the resource page). The unit has one state; every
+// competency that places it as START or PRACTISE re-derives its status (it can only reach resources-done from here: a unit tick sets no
+// exercise, criterion, evidence, topic, project, challenge or Demonstrated, and enforceWrite still runs on top of this).
+export function tickUnit(idx, draft, unit, on) {
+  const was = structuredClone(draft);
+  const res = unit.split('#')[0];
+  setUnitTick(draft, unit, idx.resById.get(res), on);
+  const stamp = new Date().toISOString();
+  for (const c of idx.competencies) {
+    if (!learnUnitsOf(c).some((u) => u.unit === unit)) continue;
+    const next = statusAfterEdit(idx, was, draft, c.id);
+    if (next === (draft.comps[c.id]?.status || 'not-started')) continue;
+    draft.comps[c.id] = { status: 'not-started', criteria: {}, evidence: '', notes: '', validatedBy: '', exercise: false, learned: false, ...draft.comps[c.id], status: next, updated: stamp };
+  }
+}
+
+// The line shown when the Learn step is complete but its units are not: the count stays honest, the step keeps what was recorded.
+export function learnNote(steps) {
+  if (!steps.done[0] || steps.learnTotal === 0 || steps.unitsComplete) return null;
+  return `Previously recorded as complete; ${steps.learnTotal - steps.learnDone} of ${steps.learnTotal} learning units remain unticked.`;
 }
 
 // Competencies. `before` and `after` are the whole progress before and after the edit.
@@ -498,15 +521,20 @@ export const STEP_NAMES = ['Learn', 'Exercise', 'Criteria', 'Evidence', 'Demonst
 export function stepsOf(idx, progress, id) {
   const c = idx.byId.get(id);
   const e = progress.comps[id] || {};
-  const core = c.learn.filter((l) => l.tier === 'core');
-  const coreDone = core.filter((l) => progress.resources[l.res]).length;
-  const learn = Boolean(e.learned) || (core.length > 0 && coreDone === core.length) || rank(e.status) >= rank('resources-done');
+  // Learn = every START and PRACTISE unit of THIS competency (a unit counts by its position here). learnDone/learnTotal count units
+  // only: they are never raised because the step is complete by `learned` or by a stored status (see learnNote).
+  const need = learnUnitsOf(c);
+  const isDone = (u) => unitDoneFor(progress, u.unit, idx.resById.get(u.res));
+  const learnDone = need.filter(isDone).length;
+  const coreDone = need.filter((u) => u.position === 'START' && isDone(u)).length; const coreTotal = need.filter((u) => u.position === 'START').length;
+  const unitsComplete = need.length > 0 && learnDone === need.length;
+  const learn = Boolean(e.learned) || unitsComplete || rank(e.status) >= rank('resources-done');
   const exercise = Boolean(e.exercise) || rank(e.status) >= rank('exercise-done');
   const crit = criteriaState(progress, c);
   const evidence = Boolean(e.evidence?.trim());
   const demonstrated = rank(e.status) >= rank('demonstrated');
   const done = [learn, exercise, crit.all, evidence, demonstrated];
-  return { done, coreDone, coreTotal: core.length, crit, validated: e.status === 'validated', count: done.filter(Boolean).length };
+  return { done, coreDone, coreTotal, learnDone, learnTotal: need.length, unitsComplete, crit, validated: e.status === 'validated', count: done.filter(Boolean).length };
 }
 
 // The status a competency should hold given what has been ticked.
@@ -523,7 +551,7 @@ export function derivedStatus(idx, progress, id) {
   else if (st.done[1]) next = 'exercise-done';
   else if (st.done[0]) next = 'resources-done';
   else {
-    const touched = st.coreDone > 0 || st.crit.done > 0 || Boolean(e.evidence) || (progress.sessions || []).some((x) => x.ref === id);
+    const touched = st.learnDone > 0 || st.crit.done > 0 || Boolean(e.evidence) || (progress.sessions || []).some((x) => x.ref === id);
     next = touched || e.status === 'in-progress' ? 'in-progress' : 'not-started';
   }
   if (rank(next) > rank(e.status) && rank(next) > rank('resources-done') && isLocked(idx, progress, id)) {
@@ -539,9 +567,11 @@ export function nextAction(idx, progress, id) {
   if (isHeld(idx, progress, id)) return { step: -1, text: 'Done, waiting on prerequisites. It counts again once they are done.' };
   if (isLocked(idx, progress, id)) return { step: -1, text: 'Finish the prerequisites first. You can still read ahead.' };
   if (!st.done[0]) {
-    const next = c.learn.find((l) => l.tier === 'core' && !progress.resources[l.res]);
+    const need = learnUnitsOf(c).find((u) => !unitDoneFor(progress, u.unit, idx.resById.get(u.res))); // START first, then PRACTISE, in Learn order
+    const next = need && c.learn.find((l) => unitId(l) === need.unit);
     const r = next && idx.resById.get(next.res);
-    return { step: 0, text: r ? `Study ${r.title}` : 'Work through the core resources.', detail: next?.use, res: next?.res };
+    const sec = next?.section && r?.sections?.find((s) => s.key === next.section);
+    return { step: 0, text: r ? `Study ${r.title}${sec ? ` (${sec.title})` : ''}` : 'Work through the Start here and Practise units.', detail: next?.use, res: next?.res };
   }
   if (!st.done[1]) return { step: 1, text: 'Do the practical exercise.' };
   if (!st.done[2]) return { step: 2, text: `Meet the remaining criteria (${st.crit.done} of ${st.crit.total} ticked).` };

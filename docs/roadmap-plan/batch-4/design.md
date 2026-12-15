@@ -75,3 +75,18 @@ Branch `feat/roadmap-batch-4-units`, off dev at 12b54b3. Spec line: "section-lev
 4. **Merge unit ticks across devices/tabs (union) instead of last-writer-wins?** **Recommend:** no, keep the existing whole-state rule so ticks and un-ticks behave like every other key; document it. **Alternative:** union-merge `units` (never loses a tick, but un-ticks resurrect). Needs its own conflict tests.
 5. **Read-time fallback or a real migration for non-sectioned ticks?** **Recommend:** read-time fallback (no data rewritten, schema stays 4, older app still reads `resources`). **Alternative:** copy `resources[id]` to `units[id]` for non-sectioned resources in `sanitize` (one record per unit, but writes data on load and needs schema 5 to be safe with older devices).
 6. **Where does a unit tick's status effect stop?** **Recommend:** only up to `resources-done` (as today). **Alternative:** none; ignore status and derive everything from units (a larger change that belongs to Batch 5's Today logic).
+
+## Rulings (15 Dec 2026)
+
+**Authority:** decided by the external reviewer (ChatGPT) under the owner's delegation, 15 Dec 2026. **Not owner-approved**; the owner can veto any of them in the final review.
+
+- **Q1 to Q6: all six recommendations approved.** Learn is START plus every PRACTISE unit (so most competencies now need about 3.3 ticks, disclosed as a migration effect on top of the 31 START changes); the clause "stored status at least `resources-done`" stays; no "mark all sections" button; last-writer-wins sync stays; a read-time fallback (no migration, schema stays 4); a unit tick moves a status up to `resources-done` and no further.
+- **Constraint 1.** Unit progress is separate from the Learn step. `learnDone/learnTotal` count completed START and PRACTISE units only and are never raised because `learned` or a stored status completes the step. When the step is complete but units remain, the panel says "Previously recorded as complete; N of M learning units remain unticked." (`learnNote` in `logic.js`).
+- **Constraint 2.** A shared unit has one identity and one checkbox state, but counts for Learn only where it is START or PRACTISE in that competency. A unit that is REFERENCE or DEEPEN in one competency never blocks it, even if it is START elsewhere.
+- **Constraint 3.** All four positions stay visible on the Learn tab; only START and PRACTISE count.
+- **Constraint 4.** No unit tick sets exercise, criteria, evidence, topics, projects, challenges or Demonstrated. `enforceWrite` is not weakened (it only gains `units` in its list of key-sanitised maps).
+- **Constraint 5.** No schema-migration side effects: legacy ticks stay where they are, the fallback is read-time only, and `sanitize`, import and export stay idempotent.
+- **Constraint 6.** Last-writer-wins sync can lose a tick when two writes compete; documented in `before-after.md`.
+- **One helper everywhere.** `unitDoneFor`, `resourceDone`, `resourceProgress`, `legacyWholeTick`, `setUnitTick` and `learnUnitsOf` in `model.js` are the only code that reads or writes a resource tick; `U-GUARD` fails if any other file under `src/` touches `progress.resources`.
+- **Seeing Theory has 4 sections, not 3.** SF-01 places three of them; the fourth is used elsewhere. The design note's "three sections" refers to SF-01's placements.
+- **Out of scope (Batch 8):** the old-tab overwrite risk in `docs/roadmap-plan/release-gates.md`.
