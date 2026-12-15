@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "note": "SHA-256 of the pre-Batch-1 content (line endings normalised to LF), so Batch 1 provably changed none of it. A later batch that edits this content updates this file on purpose.",
+ "files": {
+  "src/content/roadmap/curriculum.json": "9a5a7afb6f4c6369b331c609569b31df74a634dbb84fc09c8b3641b57359d12e",
+  "src/content/roadmap/ladder.json": "7f10e830003e6bb9f3488dc7b241d2ef1f514a999d09004dcba0059f2fe6caac",
+  "src/content/roadmap/practice.json": "5659e1dd7bc7c07947b935b43970772b6f542c6d37a1f7acd82215656b0e21a1",
+  "src/content/roadmap/overrides.json": "b98f9e6c92c592f1a4f3edf4fea7f9923c46b822e2717bbe495f7d330a26cc04"
+ },
+ "prereqRecommendedArrays": "d7230af80e617034040e5ce3c0c3ffd57f736853f43ae6e84d2ceccf052846c8",
+ "learnEntries": {
+  "count": 584,
+  "sha256": "48bd5c165fd1a3d55184878b9a7dc676b8bd737357f1cf91364fe1ca8476595b"
+ }
+}

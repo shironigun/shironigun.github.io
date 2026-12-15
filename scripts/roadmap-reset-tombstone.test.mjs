@@ -381,13 +381,14 @@ test('RT-6 a schema-3 store written before the tombstone loads unchanged', () =>
   upd((d) => { d.challenges = a.challenges; d.archived = { ...d.archived, ...a.archived }; });
   const old = JSON.parse(JSON.stringify(S.getProgress()));
   delete old.challengeReset; // what a build before Task 10 saved
+  old.schema = 3; delete old.units; // and before schema 4
   assert.equal(old.schema, 3);
   storage.set(KEY, JSON.stringify(old));
   handlers.storage.forEach((fn) => fn({ key: KEY }));
   const p = S.getProgress();
   assert.deepEqual(p.challengeReset, tomb(), 'an empty tombstone');
   assert.equal(M.canonical([p.challenges, p.archived]), M.canonical([old.challenges, old.archived]), 'attempts and archives untouched');
-  assert.equal(p.schema, 3);
+  assert.equal(p.schema, 4);
   for (const k of ['comps', 'projects', 'sessions', 'prefs', 'ladder', 'meta']) assert.equal(M.canonical(p[k]), M.canonical(old[k]), k);
   // And it round-trips through sanitize and import without a change.
   assert.equal(M.canonical(S.sanitize(old, cur)), M.canonical(S.sanitize(JSON.parse(JSON.stringify(S.sanitize(old, cur))), cur)));

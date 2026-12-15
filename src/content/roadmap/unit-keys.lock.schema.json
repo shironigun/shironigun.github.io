@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Frozen section keys (unit-keys.lock.json)",
+  "description": "A section key is authored once and never reused. scripts/roadmap-model-check.mjs (V-KEYLOCK) checks the data against this file and this file against the base branch.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "resources"],
+  "properties": {
+    "version": { "const": 1 },
+    "resources": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["active", "retired"],
+        "properties": {
+          "active": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/key" } },
+          "retired": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/key" } }
+        }
+      }
+    }
+  },
+  "$defs": { "key": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 40 } }
+}

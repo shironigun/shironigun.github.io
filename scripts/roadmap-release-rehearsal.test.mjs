@@ -81,7 +81,7 @@ const baseline = fixture('p1p5-baseline.json');
 const P15 = ['P1', 'P2', 'P3', 'P4', 'P5'];
 const exportNow = async () => { S.exportProgress(); return JSON.parse(await lastBlob.text()); };
 
-test('RL-2 a v1.3 export through the real load path: P1-P5 and everything else unchanged, schema 3, no challenges', async () => {
+test('RL-2 a v1.3 export through the real load path: P1-P5 and everything else unchanged, schema 4, no challenges', async () => {
   resetWorld();
   const raw = fixture('schema2-full.json');
   assert.equal(raw.schema, 2);
@@ -90,7 +90,7 @@ test('RL-2 a v1.3 export through the real load path: P1-P5 and everything else u
   handlers.storage.forEach((fn) => fn({ key: KEY })); // load it, as the app does on open
   const was = baseline.progress['schema2-full'].sanitized;
   const now = S.getProgress();
-  assert.equal(now.schema, 3);
+  assert.equal(now.schema, 4);
   assert.deepEqual(now.challenges, {});
   assert.deepEqual(now.archived.challengeConflicts, []);
   assert.deepEqual(now.archived.challengeOverflow, []);
@@ -109,7 +109,7 @@ test('RL-2 a v1.3 export through the real load path: P1-P5 and everything else u
 
 test('RL-2b export, import into a fresh store, export again: byte-identical apart from exported, meta.lastExported and updated', async () => {
   const first = await exportNow();
-  assert.equal(first.schema, 3);
+  assert.equal(first.schema, 4);
   // the P1-P5 entries are still the schema-2 ones in the file
   const was = baseline.progress['schema2-full'].sanitized;
   for (const id of P15) assert.equal(JSON.stringify(first.projects[id]), JSON.stringify(was.projects[id]), `${id} in the export`);

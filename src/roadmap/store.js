@@ -3,6 +3,7 @@ import { STATUS_ORDER, PROJECT_STATUSES, enforceWrite, indexCurriculum, isHeld, 
 import { cleanEvidenceRun } from './simulatorReport';
 import { restoreZoom } from './projectsLayout';
 import { safeEntries } from './safeKey';
+import { UNIT_ID } from './model';
 import { attemptCount, countUnusableAttempts, emptyReset, latestStart, mergeChallengeState, mergeForRestore, mergeReset, resetCutoff, sameChallengeState, sanitizeChallenges, withChallengeMerge } from './challengeMerge';
 
 export { mergeChallengeState };
@@ -12,8 +13,9 @@ export { mergeChallengeState };
 // secret gist on his own GitHub account (sync.js); the token for that never enters this progress.
 
 const KEY = 'roadmap-progress';
-// Schema 3 (v1.4) adds practice-challenge attempts and their conflict archives. A schema-2 file loads unchanged.
-let SCHEMA = 3;
+// Schema 3 (v1.4) adds practice-challenge attempts and their conflict archives. Schema 4 (Batch 1) adds units (empty until Batch 4)
+// and archived.resources (ticks of resources the catalogue no longer lists). Schema 2 and 3 files load unchanged.
+let SCHEMA = 4;
 export const __setSchemaForTest = (n) => { SCHEMA = n; }; // tests only: act as an older app
 export const __clearTombstoneForTest = () => { state.challengeReset = emptyReset(); state.updated = null; }; // tests only: a browser that never cleared its progress
 const PILLARS = ['SF', 'PM', 'AI', 'EV', 'GV'];
@@ -23,6 +25,7 @@ const empty = () => ({
   curriculum: null,
   comps: {},
   resources: {},
+  units: {},
   topics: {},
   projects: {},
   focus: [],
@@ -43,7 +46,8 @@ const CHALLENGE_ARCHIVES = ['challengeConflicts', 'challengeOverflow'];
 // ids always contain a dash, so neither key can collide with an archived competency. Both are put back as soon as the
 // project is in the curriculum again, and neither key exists unless something is set aside.
 const ASIDE_ARCHIVES = ['projects', 'sessions'];
-const RESERVED_ARCHIVES = [...CHALLENGE_ARCHIVES, ...ASIDE_ARCHIVES];
+// archived.resources holds ticks of resources not in the catalogue: a resource id never collides with a competency id either.
+const RESERVED_ARCHIVES = [...CHALLENGE_ARCHIVES, ...ASIDE_ARCHIVES, 'resources'];
 const PROJECT_ID = /^[A-Z]\d{1,3}$/;
 const str = (v, max = 2000) => (typeof v === 'string' ? v.slice(0, max) : '');
 const iso = (v) => (typeof v === 'string' && !Number.isNaN(Date.parse(v)) ? v.slice(0, 40) : null);
@@ -95,7 +99,16 @@ export function sanitize(raw, cur) {
   out.challenges = kept.challenges;
   out.archived.challengeConflicts = kept.archived.challengeConflicts;
   out.archived.challengeOverflow = kept.archived.challengeOverflow;
-  for (const [id, v] of safeEntries(raw.resources)) if (resIds.has(id) && v === true) out.resources[id] = true;
+  // A tick lives in exactly one place, chosen by catalogue membership: live when the resource is listed, archived when it is not
+  // (ticks of unlisted resources used to be dropped). Ids held in both input places collapse the same way, so a restore needs no extra step.
+  // Only well-formed ids are kept aside (and at most 5000), so an imported file cannot fill the browser's storage with junk.
+  const asideRes = {}; let asideN = 0;
+  for (const src of [raw.resources, raw.archived?.resources]) for (const [id, v] of safeEntries(src)) {
+    if (v !== true) continue;
+    if (resIds.has(id)) out.resources[id] = true; else if (id.length <= 100 && UNIT_ID.test(id) && !id.includes('#') && asideN < 5000 && !(id in asideRes)) { asideRes[id] = true; asideN += 1; }
+  }
+  if (Object.keys(asideRes).length) out.archived.resources = asideRes;
+  for (const [id, v] of safeEntries(raw.units)) if (v === true && UNIT_ID.test(id)) out.units[id] = true;
   const topicIds = new Set();
   const walk = (list) => { for (const n of list || []) { if (n.id) topicIds.add(n.id); walk(n.kids); } };
   cur.competencies.forEach((c) => walk(c.tree));
@@ -382,7 +395,12 @@ export function inspectBackup(raw, curriculum) {
   add(asideProjects, 'project that this version of the roadmap does not list was kept aside and comes back when it does', 'projects that this version of the roadmap does not list were kept aside and come back when it does');
   add(asideSessionsTotal, 'session for such a project was kept aside', 'sessions for such projects were kept aside');
   add(rawProjects.filter(([id]) => !next.projects[id] && !next.archived.projects?.[id]).length, 'project that is not in the roadmap was ignored', 'projects that are not in the roadmap were ignored');
-  add(Object.entries(raw.resources || {}).filter(([id]) => !next.resources[id]).length + Object.entries(raw.topics || {}).filter(([id]) => !(id in next.topics)).length, 'resource or topic tick that is not in the roadmap was ignored', 'resource or topic ticks that are not in the roadmap were ignored');
+  // Ticks of resources the catalogue no longer lists are kept aside (schema 4); only malformed ones are still ignored.
+  const asideRes = next.archived.resources || {};
+  add(Object.keys(asideRes).filter((id) => !isObj(raw.archived?.resources) || !raw.archived.resources[id]).length, 'resource tick that this version of the roadmap does not list was kept aside and comes back when it does', 'resource ticks that this version of the roadmap does not list were kept aside and come back when it does');
+  // sanitize reads both maps, so count every id from either (once) that survived in neither place: malformed, not a tick, or over the cap.
+  const rawResIds = new Set([raw.resources, raw.archived?.resources].flatMap((o) => Object.keys(isObj(o) ? o : {})));
+  add([...rawResIds].filter((id) => !next.resources[id] && !asideRes[id]).length + Object.entries(raw.topics || {}).filter(([id]) => !(id in next.topics)).length, 'resource or topic tick that is not in the roadmap was ignored', 'resource or topic ticks that are not in the roadmap were ignored');
   add((raw.sessions || []).length - next.sessions.length - Math.max(0, asideSessions), 'session that was incomplete or points to something not in the roadmap was ignored', 'sessions that were incomplete or point to something not in the roadmap were ignored');
   add(rawComps.filter(([, e]) => (typeof e.evidence === 'string' && e.evidence.length > 2000) || (typeof e.notes === 'string' && e.notes.length > 8000)).length, 'competency with very long evidence or notes was shortened', 'competencies with very long evidence or notes were shortened');
 

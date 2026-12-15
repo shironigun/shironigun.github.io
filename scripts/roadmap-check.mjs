@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js'; // build time only: never imported from src/, so never in the browser bundle
 import { mergeLadder, learnerCurriculum, ladderErrors, practiceErrors, practiceFileErrors, hourTerms } from '../src/roadmap/ladder.js';
 import { sequenceErrors } from './roadmap-sequence.mjs';
+import { runModelChecks } from './roadmap-model-check.mjs';
 
 // The generated curriculum plus the hand-edited ladder (its leadership competencies and resources), the overrides
 // and the practice content (mini-projects and challenges).
@@ -162,6 +163,10 @@ const visit = (id, trail) => {
 // before a competency that teaches it is in its chain. See scripts/roadmap-sequence.mjs.
 errors.push(...sequenceErrors(cur.competencies));
 
+// Batch 1 data model: typed prerequisite records, evidence, unit keys, inventory and spec baseline (scripts/roadmap-model-check.mjs).
+const model = runModelChecks({ cur, raw: rawCur });
+errors.push(...model.errors);
+
 const learner = learnerCurriculum(cur, practice);
 if (learner.phases.reduce((a, p) => a + p.hours, 0) !== learner.meta.hours) errors.push(`hours: the learner-facing phases add up to ${n(learner.phases.reduce((a, p) => a + p.hours, 0))}, not ${n(learner.meta.hours)}`);
 if (practice.live !== true && (learner.projects.some((p) => p.kind === 'mini') || learner.challenges.length)) errors.push('practice is not live but the learner-facing curriculum still holds practice content');
@@ -172,3 +177,5 @@ if (errors.length) {
 console.log(`✓ roadmap curriculum v${cur.meta.version}: ${comp.size} competencies, ${res.size} resources, ${proj.size} projects (${cur.projects.filter((p) => p.kind === 'mini').length} mini), ${cur.challenges.length} challenges, ${ladder.rungs.length} ladder rungs, no broken references or cycles`);
 console.log(`✓ ${hoursLine}`);
 if (practice.live !== true) console.log(`✓ practice is not live (practice.json "live": false): learners see ${n(learner.meta.hours)} h with no mini-projects or challenges; the full content above is still validated`);
+
+model.info.forEach((l) => console.log(l));
