@@ -200,3 +200,53 @@ Dependencies: all three need section 1 (seq in `idx`, `tabModel.js`, `needsFirst
 4. **Strict guard vs files owned by 5b and 5c.** They still sort legitimately-for-now (`ResourcesView.jsx:51` A-Z, `logic.js:310`). A guard that fails on them in 5a would block the PR; **Plan:** a "pending" list that must empty in 5b and 5c (above), which is wider than the ruling's narrow allowlist only in time, not in kind. Needs the reviewer's confirmation.
 5. **Project prerequisites in `needsFirst`.** The ruling wants one `needsFirst` source with the same ids and order everywhere, but a project's prerequisites mix projects and competencies and the engine orders them only through `projSeq` (5c). 5a keeps array order for projects and says so; 5c finishes it.
 6. **`isMet` and held items.** `satisfied` requires a recorded completion plus a satisfied chain, so a held competency (done before its chain) is correctly not met; the engine's `hardPrereqs.every(isMet)` is a direct-prerequisite test, but `satisfied` is already recursive, so the two agree. Confirmed by reading `logic.js:83-103`, to be proven by the readiness tests.
+
+## 5b implementation plan (no code yet)
+
+Scope: Resources (map and table), Resource detail, Topic detail, on the ONE first-encounter order (`idx.resSeq`) and `progress.units`. Facts below were measured on real data on `feat/roadmap-batch-5b-resources` (off dev 0034ebe): 551 resources = 449 placed by a competency + 102 topic-only + 0 project-only + 0 unattached; 77 are used again; 59 are sectioned; 24 teach no mapped topic; 15 have a first placement with no `position` (the unordered LD slot).
+
+**Files.** New in `tabModel.js` (pure, no sorts); changed: `ResourcesView.jsx`, `ResourceDetail.jsx`, `TopicDetail.jsx`, `canvas/ResourceMap.jsx`, `canvas/nodes.jsx` (ResourceNode count), `canvas/layout.js` (`buildResourceLayout` input only), `logic.js` (drop `usedBy`), `Views.module.css`, `scripts/roadmap-tabs.test.mjs` (+ new tests), `scripts/roadmap-tabs-guard.test.mjs`. Not touched: `sequence.js` (`resourceOrder` stays the one source), `model.js`.
+
+**tabModel additions.**
+- `resourceRows(idx) -> [{ res, r, kind: 'competency'|'topic'|'project'|'unattached', first: {comp, position, section, unit}|null, after: compId|null, usedAgain: [{comp, position, section, unit}], comps: [compId], phase, tie, mapped }]`. `comps` = first then usedAgain, de-duplicated in that order. `phase` = phase of `first.comp` (or `after`). `mapped` = `resTopics` non-empty.
+- `resourcePlacements(idx, id) -> [{comp, position, section, unit, first}]`: one resource's placements, first encounter first, then usedAgain in `resSeq` order. Detail reads this, not `usedBy`.
+- `resourceUnits(idx, progress, r) -> { done, total, units: [{unit, title, done}] }`, over `resourceProgress`/`unitDoneFor`; the one reader for table, map and detail.
+- `fitsBands(row) -> Set<'START'|'PRACTISE'|'DEEPEN'|'REFERENCE'>`, over first and usedAgain. `mapRows(rows)` = rows with `mapped`. `unmappedCount(rows)` = rows without.
+- `elsewhereTopics(idx, topicId)` and `topicResources(idx, topic)`, below.
+
+**Table and map from `resSeq`.** `resourceRows` merges `resSeq.list` and `topicOnly` in one pass on `slot`: each topic-only resource goes after the last competency-placed row whose `first.slot <= its slot` (so right after its competency's own placements), in `topicOnly` order; project-only after the rows at or before its unlock slot; unattached last. No sort anywhere. The table renders `resourceRows` filtered; the map gets `mapRows` of the same filtered list, so map ids are a subsequence of table ids by construction. `buildResourceLayout` already keeps input order and drops resources with no mapped topic; it also de-duplicates by id, with a test. Cap on the map: none.
+
+**Used again.** The row's first position is only `first`. `usedAgain` renders as secondary text ("Used again in EV-04, Practise, Error analysis"), capped at 2 in the table with "+N" and the full list in detail. Nothing re-places the row; a test moves usedAgain around and asserts the row index is unchanged. Topic-only rows read "Topic resource, after SF-03".
+
+**Q9 summary.** The map side panel adds one line from data: `${unmappedCount(list)} resources teach no mapped topic; they are available in the table.` (24 unfiltered today; hidden when 0; computed on the filtered list so it stays true under filters). The existing totals sentence is kept.
+
+**Where it fits (Q8).** Replaces "Importance": options Any, Start here, Practise, Deepen, Reference; a row passes when `fitsBands(row)` contains the choice, so one resource can match several. Pure hide: `rows.filter(...)`, never a sort. It does not read `tier`. `best`, `TIER_RANK`, the Importance column and `TIER_NAME` in the table/detail go; the column becomes "First used" (first placement). Placements with no `position` match no band (they show only under Any).
+
+**Filters only hide.** Scope (focus: any of `comps` in focus; phase: `row.phase`), cost, format, platform, completed, search, fits: all `.filter`. Platform chips stay count desc then A-Z as a filter control: one `order-ok` marker, pinned in `ORDER_OK` (`ResourcesView.jsx: 1`), and nothing else may sort. Behaviour change to state in the PR: topic-only resources now belong to their competency, so "For my focus" and the phase scope include them (today they have no phase and fall out of both).
+
+**Unit ticks (Q7).** Table: each row expands (a disclosure button, `aria-expanded`) to its sections with a checkbox each, written by `tickUnit(idx, d, `${id}#${key}`, on)`; a non-sectioned resource gets one tick on `id`. No whole-resource box for a sectioned resource (kept, asserted). The row shows `resourceUnits` "3 of 8" and the existing check mark when all are done. Map: read-only "3 of 8" (or "Done") on the ResourceNode, no input. Detail: the existing section ticks stay; each section's "where" text now reads `resourcePlacements` in order. A legacy whole-resource tick is shown by the existing note and still completes nothing.
+
+**Resource detail "Used for".** Replaced by `resourcePlacements`: first encounter first, then usedAgain; each line = competency link, position label from `position` only, section. The old `use` text and tier label come from `l.use`/`l.tier`; `use` is kept as a lookup by (comp, res) from the competency's `learn` (not the sort), tier is dropped. The `l.free` "Free alternative for X" lines have no `resSeq` equivalent; they move to `idx.altFor` (resource -> [{comp, res}]) built in `seq.list` order in `indexCurriculum` and shown last under "Also offered as a free alternative". `idx.usedBy` is deleted.
+
+**Topic detail.** "Where to learn it" keeps its free/paid/visual boxes but each box lists resources by `resSeq` index (stable; the same resource in two sections keeps tree order). "Also appears in": `elsewhereTopics` = same-title topics ordered by `seq.indexOf(comp)`; the cap of 8 applies after ordering and never cuts inside an unordered slot (all LD members shown or none), with "+N more". The status switch stays manual: no unit tick writes `progress.topics`. A line "2 of 3 supporting units done" reads `resourceUnits` (display only).
+
+**Tests** (production `tabModel`/`resourceOrder`, shuffled hand-built world with hand-written expected order, unordered slots as sets; plus real-data checks):
+1. TAB-RES-ORDER: shuffled fixture gives the hand-written first-encounter order, topic-only merged after their competency, on 26 shuffles.
+2. TAB-RES-AGREE: map ids are a subsequence of table ids (real data and fixture), each id once on the map, via the real `buildResourceLayout` nodes.
+3. TAB-RES-OMIT: the 24 unmapped stay in the table, are absent from the map, and the summary count equals the data count.
+4. TAB-RES-AGAIN: adding or reordering a `usedAgain` placement never changes any row's index.
+5. TAB-RES-FILTER: every filter (each alone and combined) returns a subsequence of the full order; "Where it fits" matches multi-band resources; null-position rows match no band.
+6. TAB-RES-UNITS: one `tickUnit` on a section shows in table, map and detail counts, leaves sibling sections untouched, never sets `progress.topics`, exercise, criteria or demonstrated state.
+7. TAB-RES-DETAIL / TAB-TOPIC: placements in `resSeq` order; `elsewhereTopics` in sequence order, uncut inside an unordered slot; `altFor` present.
+8. Guard: add `ResourcesView.jsx`, `ResourceDetail.jsx`, `TopicDetail.jsx`, `canvas/ResourceMap.jsx` to GUARDED; ban `idx.usedBy` and `TIER_RANK`; `ORDER_OK['ResourcesView.jsx'] = 1`.
+
+**PENDING entries cleared (exactly 5, all `5b`):** ResourcesView `a.r.title.localeCompare(b.r.title)`; ResourcesView `const TIER_RANK =`; ResourceDetail `const uses = idx.usedBy.get(id) || [];`; logic `usedBy.get(l.res)?.push({ id: c.id, tier: l.tier`; TopicDetail `const elsewhere = [...idx.topicById.values()]`. Then `MIGRATED = ['5a', '5b']`; the guard's 5b check proves none remain. The 8 `5c` entries stay.
+
+**Temporary inconsistencies left for 5c (to name in the PR):** project order and placement (Projects board, line, Map spine) unchanged; `projectOnly` resources are 0 today, so project placement of resources is untested on real data (fixture only); project prerequisites still array order; Today tile wording still Batch 7.
+
+**Where a ruling meets the code (decide before I build).**
+1. **Q7 "unit ticks never complete competencies" vs `tickUnit`.** `tickUnit` runs `statusAfterEdit`, so ticking the last Learn unit can advance a competency's status to the learned/resources step (Batch 4 behaviour). I will assert only that ticks never reach exercise, criteria or Demonstrated, and never touch topics; I will not change `tickUnit`. Confirm.
+2. **Q8 vs data.** 15 first placements have no `position`; `model.displayPosition` would give them a position from legacy `tier`, which Q8 forbids. Plan: show no label and match no band. Confirm.
+3. **`usedBy` removal** also drops "Free alternative" lines unless `idx.altFor` is added (plan above). Confirm that is acceptable as an addition.
+4. **Topic detail resource order.** One-order rule says `resSeq` order; the tree order inside a topic is the author's teaching order. I follow `resSeq`; say if tree order must win inside a topic.
+5. **Not verified:** the `projectOnly` slot shape (`unlock`) was not read; 0 rows today, built from `resourceOrder`'s output only.
