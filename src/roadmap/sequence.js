@@ -101,6 +101,8 @@ export function projectOrder(cur, seq) {
 // Position bands in learning order; a placement with no position sorts after REFERENCE.
 export const POSITION_BAND = { START: 0, PRACTISE: 1, DEEPEN: 2, REFERENCE: 3 };
 const band = (p) => POSITION_BAND[p.position] ?? 4;
+// Inside one competency: position band, then the explicit `order`. The one comparator for Learn lists and Learn units.
+export const byBandOrder = (a, b) => band(a) - band(b) || a.order - b.order;
 const byPlace = (a, b) => a.slot - b.slot || band(a) - band(b) || a.order - b.order;
 
 export function resourceOrder(cur, seq) {

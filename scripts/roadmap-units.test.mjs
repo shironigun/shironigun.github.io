@@ -117,12 +117,46 @@ test('U-NOTE learnDone counts units only: a Learn step complete by `learned` or 
   assert.equal(steps(full, 'SF-01').learnDone, steps(full, 'SF-01').learnTotal, 'and a full count reads as full');
 });
 
-test('U-NEXT the next action is the first undone START, then PRACTISE, in Learn order, naming the section', () => {
-  const id = idx.competencies.find((c) => !c.leadership && !L.isLocked(idx, blank(), c.id) && c.learn.some((l) => l.position === 'PRACTISE' && l.section)).id;
-  const all = need(id); let p = blank();
-  all.forEach((u, i) => { const na = L.nextAction(idx, p, id); assert.equal(na.res, u.split('#')[0], `step ${i}`); p = tick(p, u); });
-  const first = all.findIndex((u) => u.includes('#')); const q = tickAll(blank(), all.slice(0, first));
-  assert.match(L.nextAction(idx, q, id).text, /Study .*\(.+\)/, 'a section is named');
+// SF-05 on the committed data, written out by hand (curriculum.json): START google-pair-guidebook#core-chapters, PRACTISE anthropic-academy-ai-fluency,
+// hax-design-library#guidelines-and-pattern-filters, hax-playbook; DEEPEN and REFERENCE never count.
+const SF05 = ['google-pair-guidebook#core-chapters', 'anthropic-academy-ai-fluency', 'hax-design-library#guidelines-and-pattern-filters', 'hax-playbook'];
+const shuffledCur = (seed) => { let s = seed; const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 2 ** 32; }; const c2 = clone(cur); for (const c of c2.competencies.filter((x) => !x.leadership)) c.learn = c.learn.map((l) => [rnd(), l]).sort((x, y) => x[0] - y[0]).map((x) => x[1]); return c2; };
+
+test('U-NEXT the next action walks a hand-written sequence: START, then each PRACTISE in order, naming the section', () => {
+  let p = blank(); const seen = [];
+  for (const unit of SF05) { const na = L.nextAction(idx, p, 'SF-05'); seen.push(na.res); assert.equal(na.res, unit.split('#')[0], unit); if (unit.includes('#')) assert.match(na.text, /\(.+\)$/); p = tick(p, unit); }
+  assert.deepEqual(seen, ['google-pair-guidebook', 'anthropic-academy-ai-fluency', 'hax-design-library', 'hax-playbook']);
+  assert.equal(L.nextAction(idx, p, 'SF-05').step, 1, 'then the exercise: the optional DEEPEN units are never asked for');
+  assert.equal(L.nextAction(idx, tick(blank(), SF05[3]), 'SF-05').res, 'google-pair-guidebook', 'a later PRACTISE tick does not skip the START');
+  // the same walk when the learn array is shuffled in the data: the order comes from position and order, not from the array
+  const idx2 = L.indexCurriculum(shuffledCur(5)); let q = blank();
+  for (const unit of SF05) { assert.equal(L.nextAction(idx2, q, 'SF-05').res, unit.split('#')[0], `shuffled: ${unit}`); q = tick(q, unit); }
+  assert.deepEqual(M.learnUnitsOf(idx.byId.get('SF-05')).map((u) => u.unit), SF05);
+});
+
+test('U-ORDER Learn units and Learn-tab groups follow position band then order, never the order of the learn array', () => {
+  const learn = [
+    { res: 'r-ref', position: 'REFERENCE', order: 8, tier: 'reference' }, { res: 'r-p2', position: 'PRACTISE', order: 3, tier: 'recommended' },
+    { res: 'r-deep', position: 'DEEPEN', order: 5, tier: 'optional', visual: true }, { res: 'r-start', position: 'START', order: 1, tier: 'core' },
+    { res: 'r-p1', position: 'PRACTISE', order: 2, tier: 'recommended', section: 'two' }, { res: 'r-p1', position: 'PRACTISE', order: 4, tier: 'recommended', section: 'one' },
+    { res: 'r-ref2', position: 'REFERENCE', order: 7, tier: 'reference' }, { res: 'r-deep2', position: 'DEEPEN', order: 6, tier: 'optional' },
+  ];
+  const c = { id: 'X-01', learn };
+  assert.deepEqual(M.learnUnitsOf(c).map((u) => u.unit), ['r-start', 'r-p1#two', 'r-p2', 'r-p1#one']);
+  assert.deepEqual(M.learnUnitsOf(c).map((u) => u.position), ['START', 'PRACTISE', 'PRACTISE', 'PRACTISE']);
+  assert.deepEqual(M.learnGroups(c).map((g) => [g.position, g.items.map((l) => l.res + (l.section ? '#' + l.section : ''))]), [
+    ['START', ['r-start']], ['PRACTISE', ['r-p1#two', 'r-p2', 'r-p1#one']], ['DEEPEN', ['r-deep', 'r-deep2']], ['REFERENCE', ['r-ref2', 'r-ref']]]);
+  assert.equal(M.learnGroups(c).some((g) => g.position === 'VISUAL'), false, 'a visual entry is a marker on its row, not a group');
+  assert.equal(M.learnGroups(c)[2].items[0].visual, true);
+  // an entry from before Batch 2 (no position) is placed by its tier and only core counts
+  const old = { learn: [{ res: 'o3', tier: 'reference' }, { res: 'o2', tier: 'recommended' }, { res: 'o1', tier: 'core' }] };
+  assert.deepEqual(M.learnUnitsOf(old).map((u) => u.unit), ['o1']); assert.deepEqual(M.learnGroups(old).map((g) => g.position), ['START', 'DEEPEN', 'REFERENCE']);
+  // the real data, with every competency's learn array shuffled: same units, same groups
+  const idx2 = L.indexCurriculum(shuffledCur(11));
+  // (the three leadership competencies have no `order`: for them the authored array order is the order, so they are not shuffled)
+  for (const c1 of idx.competencies.filter((x) => !x.leadership)) { const c2 = idx2.byId.get(c1.id); assert.deepEqual(M.learnUnitsOf(c2), M.learnUnitsOf(c1), c1.id); assert.deepEqual(M.learnGroups(c2), M.learnGroups(c1), c1.id); }
+  assert.deepEqual(M.learnUnitsOf(idx2.byId.get('SF-05')).map((u) => u.unit), SF05);
+  assert.equal(L.nextAction(idx2, blank(), 'SF-05').res, 'google-pair-guidebook');
 });
 
 // ------------------------------------------------------------ legacy ticks never spread

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { ExternalIcon } from '../components/Icons';
 import { blockReason, challengesAfter, isHeld, learnNote, lockReason, missingPrereqs, nextAction, stateOf, statusAfterEdit, stepsOf, STEP_NAMES, textKey, minutesOn, rank, tickUnit } from './logic';
-import { unitDoneFor, unitId } from './model';
+import { learnGroups, unitDoneFor, unitId } from './model';
 import { showToast, update } from './store';
-import { ChallengeChip, Chip, LEVEL_NAME, PRIORITY_NAME, TIER_NAME, pillarName } from './ui';
+import { ChallengeChip, Chip, LEVEL_NAME, PRIORITY_NAME, pillarName } from './ui';
 import { FullCourse, ResBox, ResRow } from './PanelKit';
 import pk from './Panel.module.css';
 import { Checkbox } from './controls';
@@ -14,7 +14,8 @@ import v from './Views.module.css';
 
 const now = () => new Date().toISOString();
 // Only Start here and Practise count for the Learn step; Deepen and Reference are shown and tickable but never block.
-const POSITION_TITLE = { core: 'Start here · counts for the Learn step', recommended: 'Practise · counts for the Learn step', optional: 'Deepen · optional', reference: 'Reference · docs to look things up in', visual: 'Visual · see it work and play with it' };
+const POSITION_TITLE = { START: 'Start here · counts for the Learn step', PRACTISE: 'Practise · counts for the Learn step', DEEPEN: 'Deepen · optional', REFERENCE: 'Reference · docs to look things up in' };
+const POSITION_LOOK = { START: ['free', '●'], PRACTISE: ['topics', '◐'], DEEPEN: ['paid', '○'], REFERENCE: ['ref', '▤'] };
 const TABS = [
   { id: 'overview', name: 'Overview' },
   { id: 'learn', name: 'Learn' },
@@ -105,7 +106,7 @@ export default function CompetencyDetail({ ctx, id, back }) {
       { toast: `Demonstrated: ${c.title}.${unlocks.length ? ` Unlocks ${unlocks.join(', ')}.` : ''}`, undo: true });
   };
 
-  const byTier = ['core', 'visual', 'recommended', 'optional', 'reference'].map((t) => ({ t, items: c.learn.filter((l) => l.tier === t) })).filter((g) => g.items.length);
+  const groups = learnGroups(c);
   const dependents = idx.dependents.get(id) || [];
   const projects = idx.projectsOf.get(id) || [];
   const practise = challengesAfter(idx, id); // empty while the practice content is switched off
@@ -227,9 +228,9 @@ export default function CompetencyDetail({ ctx, id, back }) {
                 })()}
               </details>
             )}
-            {byTier.map(({ t, items }) => (
-              <ResBox key={t} tone={t === 'core' ? 'free' : t === 'visual' ? 'visual' : t === 'recommended' ? 'topics' : t === 'optional' ? 'paid' : 'ref'} icon={t === 'core' ? '●' : t === 'visual' ? '◈' : t === 'recommended' ? '◐' : t === 'optional' ? '○' : '▤'}
-                title={POSITION_TITLE[t] || TIER_NAME[t]}>
+            {groups.map(({ position, items }) => (
+              <ResBox key={position} tone={POSITION_LOOK[position][0]} icon={POSITION_LOOK[position][1]}
+                title={POSITION_TITLE[position]}>
                 {items.map((l, i) => {
                   const r = idx.resById.get(l.res);
                   const alt = l.free && idx.resById.get(l.free);
@@ -237,7 +238,7 @@ export default function CompetencyDetail({ ctx, id, back }) {
                   const done = unitDoneFor(progress, unit, r);
                   const sec = l.section && r.sections?.find((x) => x.key === l.section);
                   return (
-                    <ResRow key={`${l.res}-${i}`} r={r} part={sec?.title} done={done} onDetails={() => openItem('r', r.id)}
+                    <ResRow key={`${l.res}-${i}`} r={r} part={[sec?.title, l.visual ? '◈ visual' : null].filter(Boolean).join(' · ') || undefined} done={done} onDetails={() => openItem('r', r.id)}
                       control={<Checkbox checked={done} label={`Mark ${r.title}${sec ? `, ${sec.title},` : ''} completed`} onChange={() => update((d) => { tickUnit(idx, d, unit, !done); })} />}
                       more={(
                         <>

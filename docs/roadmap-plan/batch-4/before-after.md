@@ -35,3 +35,8 @@ Unit ticks follow the same whole-state rule as every other key: a second tab or 
 ## Not done
 - No browser check (the coordinator does it). No reordering, Today or Next-up change (Batch 5). `recommendations()` untouched. The Resources "3 of 8" totals and first-encounter default sort wait for Batch 5.
 - Unverified: whether an older app overwriting a newer copy drops `units`.
+
+## Code-review correction (15 Dec 2026)
+- **Learn tab grouping:** was the legacy `tier` (core, visual, recommended, optional, reference); now position bands START, PRACTISE, DEEPEN, REFERENCE (`learnGroups` in `model.js`), each sorted by `order`. Headings come from the position only. An entry marked visual shows "◈ visual" on its row; there is no Visual group. Entries from before Batch 2 (the three leadership competencies, no `position`, no `order`) are placed by tier (core START, reference REFERENCE, the rest DEEPEN: shown, never counted) and keep their authored array order.
+- **Order is explicit:** `learnUnitsOf` and `learnGroups` both sort with `byBandOrder` (the one comparator and `POSITION_BAND` in `sequence.js`); `nextAction` follows `learnUnitsOf`.
+- **Tests:** `U-ORDER` (shuffled `learn` arrays, synthetic and the whole real curriculum, for units, groups and the visual marker) and `U-NEXT` (rewritten against SF-05's hand-written sequence, also on shuffled data). Both fail without the sorts (removed one at a time) and on the previous `model.js`, and pass now.
