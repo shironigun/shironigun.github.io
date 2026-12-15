@@ -149,3 +149,18 @@
   - the 14 purpose rewrites in Batch 7;
   - the 9 empty topics left empty;
   - the 31 START changes, with disclosure and tests.
+
+# r3 ruling (15 Dec 2026, after the source-page spot check)
+
+**Authority:** decided by the external reviewer under the owner's delegation, 15 Dec 2026. Not owner-approved.
+
+- **rpsychologist-confidence-intervals: MERGE.** This supersedes the r2 SPLIT. The page has only "Sample size" and "Speed" controls, with intervals fixed at 95%, so confidence level is not a separate learner activity. A competency mentioning a concept is not the resource teaching it (see `unit-spot-check-2026-12-15.md`).
+- **Other verdicts confirmed:**
+  - shape-of-ai: SPLIT.
+  - csa-ai-caiq: MERGE.
+  - mcp-security-best-practices: SPLIT.
+  - honeycomb-sandbox: SPLIT, conservatively.
+  - online-wardley-maps: MERGE on spec evidence only. Its source check is incomplete and is recorded as such.
+- **Final verdicts:** 14 MERGE, 2 PARTIAL, 15 SPLIT.
+- **Final targets:** 59 sectioned resources, 145 keys, 535 active units, 102 supplementary, 545 placements.
+- **Implementation authorized.** No further approval round for decided items. Merge approval needs the reviewer's review of the actual PR.
