@@ -312,6 +312,21 @@ test('S-RES first-encounter: one identity per resource, at its earliest placemen
   assert.ok(ro.list.every((x) => x.tie === false));
 });
 
+test('S-RES position band beats order: START, PRACTISE, DEEPEN, REFERENCE even when order says otherwise', () => {
+  const c = world([
+    mk('A', 1, 1, [], { learn: [L('ref', 1, undefined, 'REFERENCE'), L('deep', 2, undefined, 'DEEPEN'), L('prac', 3), L('start', 4, undefined, 'START'), L('both', 5, 'b', 'START'), L('both', 0, 'a', 'REFERENCE')] }),
+  ], [], [R('ref'), R('deep'), R('prac'), R('start'), R('both')]);
+  const ro = S.resourceOrder(c, S.competencyOrder(c));
+  assert.deepEqual(ro.list.map((x) => x.res), ['start', 'both', 'prac', 'deep', 'ref']);
+  const both = ro.list.find((x) => x.res === 'both');
+  assert.equal(both.first.section, 'b', 'first placement is the START one, not the lower order');
+  assert.deepEqual(both.usedAgain.map((u) => u.section), ['a']);
+});
+
+test('S-PROJECT the real project sequence is pinned', () => {
+  assert.deepEqual(S.projectOrder(cur, real).slots.map((s) => s.ids).flat(), ['P1', 'M1', 'P2', 'P3', 'P4', 'M3', 'P5']);
+});
+
 test('S-RES file order and A-Z never decide: shuffling competencies, learn entries and the catalogue gives the same list', () => {
   const c = world([
     mk('B', 1, 2, [], { learn: [L('zz', 1), L('aa', 2)] }),

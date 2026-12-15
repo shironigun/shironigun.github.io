@@ -98,6 +98,11 @@ export function projectOrder(cur, seq) {
 // Later placements are usedAgain (with their section). Resources used only by topics follow their first competency; only by a
 // project, at the project's unlock point; the rest are unattached (an unordered set). Classification uses the same use model as
 // model.js unitsOf/useIds: Learn placements, then topic trees, then project sources matched to the catalogue by URL.
+// Position bands in learning order; a placement with no position sorts after REFERENCE.
+export const POSITION_BAND = { START: 0, PRACTISE: 1, DEEPEN: 2, REFERENCE: 3 };
+const band = (p) => POSITION_BAND[p.position] ?? 4;
+const byPlace = (a, b) => a.slot - b.slot || band(a) - band(b) || a.order - b.order;
+
 export function resourceOrder(cur, seq) {
   const known = new Set(cur.resources.map((r) => r.id)); const byUrl = new Map(cur.resources.map((r) => [r.url, r.id]));
   const comps = cur.competencies.filter((c) => seq.indexOf(c.id) !== undefined).sort((a, b) => seq.indexOf(a.id) - seq.indexOf(b.id));
@@ -108,11 +113,11 @@ export function resourceOrder(cur, seq) {
   });
   const list = [];
   for (const [res, ps] of placements) {
-    ps.sort((a, b) => a.slot - b.slot || a.order - b.order);
+    ps.sort(byPlace);
     const [first, ...rest] = ps;
     list.push({ res, placement: 'competency', first, usedAgain: rest.map(({ comp, position, section, unit }) => ({ comp, position, section, unit })), tie: !seq.slots[first.slot].ordered }); // tie: first met in an unordered slot, so its place among that slot's resources is not meaningful
   }
-  list.sort((a, b) => a.first.slot - b.first.slot || a.first.order - b.first.order);
+  list.sort((a, b) => byPlace(a.first, b.first));
   const taken = new Set(placements.keys());
   const topicOnly = [];
   for (const c of comps) {
