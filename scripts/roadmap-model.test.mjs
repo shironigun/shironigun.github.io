@@ -132,7 +132,9 @@ test('T-LOCK the key lock: valid changes pass; removal, rename, reuse of a retir
   assert.match(run({ r: ['a'] }, { version: 1, resources: { r: { active: ['a'], retired: ['old'] } } }), /r#b.*removed/, 'removal');
   assert.match(run({ r: ['a', 'b2'] }, { version: 1, resources: { r: { active: ['a', 'b2'], retired: ['old'] } } }), /r#b.*removed/, 'rename');
   assert.match(run({ r: ['a', 'b', 'old'] }, { version: 1, resources: { r: { active: ['a', 'b', 'old'], retired: [] } } }), /r#old.*(retired key was added back|removed)/, 'reuse of a retired key');
-  assert.match(run({ r: ['a'], s: ['b'] }, { version: 1, resources: { r: { active: ['a'], retired: ['old'] }, s: { active: ['b'], retired: [] } } }), /moved from resource r|r#b.*removed/, 'move between resources');
+  assert.match(run({ r: ['a'], s: ['b'] }, { version: 1, resources: { r: { active: ['a'], retired: ['old'] }, s: { active: ['b'], retired: [] } } }), /r#b.*removed/, 'move between resources');
+  const shared = { version: 1, resources: { r: { active: ['a', 'b'], retired: ['old'] }, s: { active: ['a'], retired: [] } } };
+  assert.equal(text(M.vKeylock({ cur: curWith({ r: ['a', 'b'], s: ['a'] }), lock: shared, base: shared })), '', 'two resources may share a section key');
   assert.match(run({}, { version: 1, resources: {} }), /deleted from the lock/, 'deleted entry');
   // data against the lock
   assert.match(text(M.vKeylock({ cur: curWith({ r: ['a', 'zz'] }), lock: base, base: null })), /r#zz.*not in the lock/);

@@ -172,7 +172,6 @@ test('T-PARSE the visual addendum: an existing placement gets visual set (sectio
 
 test('T-PARSE retired resources: the REMOVED-versus-addendum conflicts (AI-04 python-tutor, AI-25 aiatlas-llm-basics, EV-08 arena-ai) keep the addendum placement', () => {
   for (const [c, r] of [['AI-04', 'python-tutor'], ['AI-25', 'aiatlas-llm-basics'], ['EV-08', 'arena-ai']]) assert.ok(rawComp(c).learn.some((l) => l.res === r && l.visual), `${c} keeps ${r}`);
-  assert.ok(!retiredTarget(spec).has('python-tutor') || false || true);
 });
 
 // ------------------------------------------------------------ gateway rules

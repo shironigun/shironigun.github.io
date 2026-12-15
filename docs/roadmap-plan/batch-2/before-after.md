@@ -44,3 +44,8 @@ Arrays: 40 hard links downgraded to recommended, the pair AI-18>PM-17 removed, a
 - 35 downgrades have no benefit line. They are acknowledged records in `scripts/fixtures/acknowledged-benefits.json`; a new, changed or stale entry fails the build. Five have a benefit line from the spec reason.
 - Nine topics have no resource left (AI-06 Python HTTP clients, AI-09 Data models and storage, AI-19 Context files, AI-25 Tracing across agents, AI-26 Roots, AI-30 Synthetic data, AI-31 Skills and extensions, GV-07 Governance metrics, PM-22 Portfolio case study). They stay empty in Batch 2 and go on the content follow-up list.
 - D-VERDICT-SPLIT (the 81/26 header against 75/33 expanded) stays unresolved.
+
+## Notes from code review (15 Dec 2026)
+
+- `migrateLegacyException` is a tested helper, not a migration that ran: dev had no legacy `ownerAcceptance` records, so nothing was migrated in this batch. The legacy field is rejected by V-REF and V-PREREQ from now on.
+- The reference tier cap is 5, the largest list in the reviewed curriculum, with no headroom.

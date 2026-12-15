@@ -184,8 +184,7 @@ export function vKeylock({ cur, lock, base }) {
     for (const k of [...(b.active || []), ...(b.retired || [])]) if (now && !(now.active || []).includes(k) && !(now.retired || []).includes(k)) bad(`${id}#${k}`, 'a locked key was removed (a rename shows as remove plus add)', 'restore it, or move it to retired');
     for (const k of b.retired || []) if ((now?.active || []).includes(k)) bad(`${id}#${k}`, 'a retired key was added back to active', 'retired keys are never reused');
   }
-  const owner = new Map(); for (const [id, b] of Object.entries(base.resources || {})) for (const k of [...(b.active || []), ...(b.retired || [])]) owner.set(k, id);
-  for (const [id, e] of Object.entries(L)) for (const k of [...(e.active || []), ...(e.retired || [])]) if (owner.has(k) && owner.get(k) !== id) bad(`${id}#${k}`, `key moved from resource ${owner.get(k)}`, 'a key keeps its resource');
+  // Section keys are scoped to their resource (unit id = resource#key), so two resources may share one; a move shows above as a removal.
   return out;
 }
 

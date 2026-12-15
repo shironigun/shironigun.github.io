@@ -113,7 +113,7 @@ for (const c of cur.competencies) {
   for (const id of c.recommended || []) if (c.prereqs.includes(id)) errors.push(`${c.id}: ${id} is both a prerequisite and recommended`);
   const tierCount = c.learn.reduce((a, l) => ({ ...a, [l.tier]: (a[l.tier] || 0) + 1 }), {});
   if (tierCount.core !== 1) errors.push(`${c.id}: Learn needs exactly one core resource, has ${tierCount.core || 0}`);
-  for (const [t, max] of Object.entries({ recommended: 5, optional: 4, visual: 3, reference: 6 })) if ((tierCount[t] || 0) > max) errors.push(`${c.id}: ${tierCount[t]} ${t} resources in Learn (max ${max})`);
+  for (const [t, max] of Object.entries({ recommended: 5, optional: 4, visual: 3, reference: 5 })) if ((tierCount[t] || 0) > max) errors.push(`${c.id}: ${tierCount[t]} ${t} resources in Learn (max ${max})`);
   // Batch 2: one resource may appear twice in a competency when the two entries are different sections of it; the same unit twice is the error.
   if (new Set(c.learn.map((l) => `${l.res}#${l.section || ''}`)).size < c.learn.length) errors.push(`${c.id}: a resource is listed twice in Learn`);
   const text = JSON.stringify({ ...c, id: undefined, prereqs: undefined, recommended: undefined, related: undefined, tree: undefined });
