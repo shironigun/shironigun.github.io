@@ -81,3 +81,16 @@ test('G-PENDING when MIGRATED says a batch is in, none of its pending entries ma
   for (const p of PENDING) assert.ok(!done.has(p.batch), `${p.batch} is marked migrated but ${p.file} still lists: ${p.what}`);
   if (done.has('5c')) assert.deepEqual(PENDING, []);
 });
+
+// 5b review fix: the unordered groups must reach the real map, not only the layout function the unit tests call directly.
+// The node tests have no DOM, so this checks the wiring in the source: ResourcesView passes memoised groups, ResourceMap
+// accepts them and hands them to buildResourceLayout (and its memo), and the ids stay memoised so the map does not re-centre.
+test('G-WIRING the Resources map receives the unordered groups and stable ids', () => {
+  const view = src('ResourcesView.jsx');
+  const map = src('canvas/ResourceMap.jsx');
+  assert.match(view, /<ResourceMap\b[^>]*\bgroups=\{mapGroups\}/, 'ResourcesView must pass groups to ResourceMap');
+  assert.match(view, /const mapGroups = useMemo\(/, 'the groups object must be memoised');
+  assert.match(view, /const mapIds = useMemo\(/, 'the ids must be memoised, or the map redraws and re-centres every render');
+  assert.match(map, /function Map\(\{[^}]*\bgroups\b[^}]*\}\)/, 'ResourceMap must accept groups');
+  assert.match(map, /buildResourceLayout\(idx, \{ ids, groups \}\), \[idx, ids, groups, fontsV\]/, 'groups must reach the layout and its memo');
+});

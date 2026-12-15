@@ -38,7 +38,9 @@ export default function ResourcesView({ ctx, states }) {
   const mapKey = mapped.map((x) => x.res).join(',');
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const mapList = useMemo(() => mapped, [mapKey]);
-  const mapIds = mapList.map((x) => x.res);
+  // Both memoised on mapList: a fresh array or object each render would redraw and re-centre the map.
+  const mapIds = useMemo(() => mapList.map((x) => x.res), [mapList]);
+  const mapGroups = useMemo(() => Object.fromEntries(mapList.filter((x) => x.group).map((x) => [x.res, x.group])), [mapList]);
   const omitted = unmappedCount(list);
   const shown = mode === 'map' ? mapIds.length : list.length;
 
@@ -91,7 +93,7 @@ export default function ResourcesView({ ctx, states }) {
           )}
           <div ref={setDockSlot} className={cs.dockSlot} />
         </aside>
-        <ResourceMap ctx={ctx} ids={mapIds} groups={Object.fromEntries(mapList.filter((x) => x.group).map((x) => [x.res, x.group]))} scope={scope} searching={finding} states={states} dockSlot={dockSlot} />
+        <ResourceMap ctx={ctx} ids={mapIds} groups={mapGroups} scope={scope} searching={finding} states={states} dockSlot={dockSlot} />
       </div>
     );
   }
