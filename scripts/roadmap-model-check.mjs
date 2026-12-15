@@ -18,7 +18,8 @@ export function readBaseLock(root, env = process.env) {
   const ref = env.ROADMAP_LOCK_BASE || 'origin/dev';
   const git = (...a) => execFileSync('git', a, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' });
   try { git('rev-parse', '--verify', '--quiet', `${ref}^{commit}`); } catch { return { base: null, note: `lock history not checked: base ref ${ref} is not available`, ref }; }
-  try { return { base: JSON.parse(git('show', `${ref}:${lockFile}`)), ref }; } catch { return { base: { version: 1, resources: {} }, ref }; } // the lock is new on this branch
+  let text; try { text = git('show', `${ref}:${lockFile}`); } catch { return { base: { version: 1, resources: {} }, ref, initial: true }; } // the lock is new on this branch: an empty baseline
+  try { return { base: JSON.parse(text), ref }; } catch { return { base: null, note: `lock history not checked: ${lockFile} on ${ref} is not valid JSON`, ref }; }
 }
 
 // The baseline is a regression guard, not an allowlist: every computed discrepancy must be listed with its source, counting
@@ -67,7 +68,7 @@ export function runModelChecks({ root = process.cwd(), cur, raw, env = process.e
   const lk = readBaseLock(root, env);
   if (lk.note) { if (env.CI === 'true' || env.CI === '1') errors.push(fmtProblem(E('V-KEYLOCK', lockFile, lk.ref, lk.note, 'fetch the base branch (fetch-depth: 0) or set ROADMAP_LOCK_BASE'))); else info.push(`model[V-KEYLOCK] warning: ${lk.note}`); }
   push(vKeylock({ ...ctx, base: lk.base }));
-  info.push(`model[V-KEYLOCK] ${Object.keys(lock.resources).length} resources with locked section keys; history ${lk.base ? `checked against ${lk.ref}` : 'not checked'}`);
+  info.push(`model[V-KEYLOCK] ${Object.keys(lock.resources).length} resources with locked section keys; history ${lk.base ? `checked against ${lk.ref}${lk.initial ? ' (lock new on this branch: empty baseline)' : ''}` : 'not checked'}`);
 
   // Spec: the committed data must equal what the spec text derives, and every known discrepancy must be listed.
   const spec = readSpec(root); const derived = deriveAll(spec, cur, raw);

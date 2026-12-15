@@ -395,7 +395,10 @@ export function inspectBackup(raw, curriculum) {
   add(asideProjects, 'project that this version of the roadmap does not list was kept aside and comes back when it does', 'projects that this version of the roadmap does not list were kept aside and come back when it does');
   add(asideSessionsTotal, 'session for such a project was kept aside', 'sessions for such projects were kept aside');
   add(rawProjects.filter(([id]) => !next.projects[id] && !next.archived.projects?.[id]).length, 'project that is not in the roadmap was ignored', 'projects that are not in the roadmap were ignored');
-  add(Object.entries(raw.resources || {}).filter(([id]) => !next.resources[id]).length + Object.entries(raw.topics || {}).filter(([id]) => !(id in next.topics)).length, 'resource or topic tick that is not in the roadmap was ignored', 'resource or topic ticks that are not in the roadmap were ignored');
+  // Ticks of resources the catalogue no longer lists are kept aside (schema 4); only malformed ones are still ignored.
+  const asideRes = next.archived.resources || {};
+  add(Object.keys(asideRes).filter((id) => !isObj(raw.archived?.resources) || !raw.archived.resources[id]).length, 'resource tick that this version of the roadmap does not list was kept aside and comes back when it does', 'resource ticks that this version of the roadmap does not list were kept aside and come back when it does');
+  add(Object.entries(raw.resources || {}).filter(([id]) => !next.resources[id] && !asideRes[id]).length + Object.entries(raw.topics || {}).filter(([id]) => !(id in next.topics)).length, 'resource or topic tick that is not in the roadmap was ignored', 'resource or topic ticks that are not in the roadmap were ignored');
   add((raw.sessions || []).length - next.sessions.length - Math.max(0, asideSessions), 'session that was incomplete or points to something not in the roadmap was ignored', 'sessions that were incomplete or point to something not in the roadmap were ignored');
   add(rawComps.filter(([, e]) => (typeof e.evidence === 'string' && e.evidence.length > 2000) || (typeof e.notes === 'string' && e.notes.length > 8000)).length, 'competency with very long evidence or notes was shortened', 'competencies with very long evidence or notes were shortened');
 

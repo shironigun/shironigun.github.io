@@ -13,6 +13,9 @@ import { fileURLToPath } from 'node:url';
 const { mergeLadder } = await import('../src/roadmap/ladder.js');
 const M = await import('../src/roadmap/model.js');
 const { readSpec, deriveAll, discrepancies, retiredTarget, placedIds } = await import('./lib/spec-parse.mjs');
+import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
 const { runModelChecks, baselineErrors, targetPartition, readBaseLock } = await import('./roadmap-model-check.mjs');
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -146,6 +149,12 @@ test('T-LOCK the base ref: a missing ref is a warning locally and an error in CI
   assert.ok(ci.errors.some((e) => /V-KEYLOCK.*lock history not checked/.test(e)));
   const head = readBaseLock(ROOT, { ROADMAP_LOCK_BASE: 'HEAD' });
   assert.ok(head.base && !head.note, 'HEAD exists; the file may not, which counts as a new lock');
+
+  // First introduction: a base commit that exists but has no lock file is an empty baseline, never an error, even in CI.
+  const root = execFileSync('git', ['rev-list', '--max-parents=0', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim().split(/\s+/)[0];
+  const first = readBaseLock(ROOT, { ROADMAP_LOCK_BASE: root });
+  assert.deepEqual([first.initial, first.note, first.base], [true, undefined, { version: 1, resources: {} }]);
+  assert.deepEqual(runModelChecks({ root: ROOT, cur, raw, env: { ROADMAP_LOCK_BASE: root, CI: 'true' } }).errors, []);
 });
 
 test('T-REC valid records pass; each malformed record fails with its own message', () => {
@@ -269,6 +278,13 @@ test('T-SCHEMA unknown keys and bad enums in the new data files are refused by t
   const c = clone(cur); c.resources[0].sections = [{ key: 'Bad Key', title: 'x' }]; c.competencies[0].learn[0].position = 'MIDDLE'; c.competencies[0].layer = 9;
   const t = text(M.optionalFieldErrors(c));
   assert.match(t, /invalid section key/); assert.match(t, /invalid position MIDDLE/); assert.match(t, /layer must be 1 to 4/);
+
+  // Only an internal source may lack a URL, and an internal one may not have one.
+  const Ajv = require('ajv/dist/2020').default;
+  const ok = new Ajv({ strict: true, allErrors: true }).compile(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/roadmap/evidence.schema.json'), 'utf8')));
+  const ext = clone(evidence); ext.sources.find((x) => x.verification !== 'internal').url = null;
+  const int = clone(evidence); int.sources.find((x) => x.verification === 'internal').url = 'https://example.test';
+  assert.deepEqual([ok(evidence), ok(ext), ok(int)], [true, false, false]);
 });
 
 test('T-LEARN and T-LAYER are silent on the current data (nothing is in the new model yet) and strict on a modelled competency', () => {
