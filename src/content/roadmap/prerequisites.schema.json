@@ -34,8 +34,8 @@
         "exception": {
           "type": ["object", "null"],
           "additionalProperties": false,
-          "required": ["rationale", "ownerAcceptance"],
-          "properties": { "rationale": { "$ref": "#/$defs/text" }, "ownerAcceptance": { "type": ["string", "null"], "pattern": "^DEC-[0-9]{3}$" } }
+          "required": ["rationale", "acceptedBy"],
+          "properties": { "rationale": { "$ref": "#/$defs/text" }, "acceptedBy": { "type": ["string", "null"], "pattern": "^DEC-[0-9]{3}$" } }
         },
         "decision": { "type": ["string", "null"], "pattern": "^DEC-[0-9]{3}$" },
         "notes": { "$ref": "#/$defs/nullableText" },

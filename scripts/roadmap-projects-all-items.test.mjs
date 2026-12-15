@@ -82,10 +82,9 @@ test('TL-03 (amended D6) P1-P5 keep relative order, phase membership and branch 
   assert.deepEqual(ids.map((id) => M.views.find((v) => v.id === id).phase), ids.map((id) => MO.views.find((v) => v.id === id).phase));
   assert.deepEqual(ids.map((id) => o.at[id].y), ids.map((id) => baseline.at[id].y));
   assert.deepEqual(ids.map((id) => o.at[id].branch), ids.map((id) => baseline.at[id].branch));
-  assert.equal(o.at.P4.x, o.at.P3.x, 'the branch station sits under P3');
-  assert.deepEqual(o.branches.map((b) => b.id), ['P4']);
-  assert.equal(o.branches[0].sx, o.at.P2.x + P.ST.w / 2, 'the branch leaves after P2');
-  assert.ok(o.branches[0].d.endsWith(`${o.at.P5.x - 70} ${P.Y}`), 'and rejoins before P5');
+  // Batch 2 moved P4 into phase 5 (with EV-13): no phase holds two parallel projects any more, so there is no branch.
+  assert.ok(o.at.P4.x > o.at.P3.x, 'P4 follows P3 on the main line');
+  assert.deepEqual(o.branches, []);
   // Each project is still in its own phase column: between its phase stop and the next stop.
   for (const id of ids) {
     const ph = M.views.find((v) => v.id === id).phase;
@@ -194,7 +193,7 @@ test('TL-10 the zoom clamps on restore, steps by ten and defaults to Fit', () =>
 test('TL-11 the keyboard order visits every item once, in the order a learner meets them', () => {
   assert.deepEqual(M.items.map((i) => i.order), M.items.map((_, i) => i));
   assert.equal(new Set(M.items.map((i) => i.id)).size, 13);
-  assert.deepEqual(M.items.map((i) => i.id), ['M1', 'P1', 'CH1', 'CH2', 'P2', 'CH3', 'P3', 'P4', 'CH4', 'M3', 'CH5', 'CH6', 'P5']);
+  assert.deepEqual(M.items.map((i) => i.id), ['M1', 'P1', 'CH1', 'CH2', 'P2', 'CH3', 'P3', 'CH4', 'M3', 'P4', 'CH5', 'CH6', 'P5']); // P4 follows M3 since Batch 2 moved it into phase 5
   // It agrees with the line: left to right, the branch station directly after the main-line station it sits under.
   const xs = M.items.map((i) => posOf(M, i.id));
   for (let i = 1; i < xs.length; i++) assert.ok(xs[i].x >= xs[i - 1].x, `${M.items[i].id} is not left of ${M.items[i - 1].id}`);
@@ -353,16 +352,8 @@ test('TL-17 with each station next, its "You are here" bubble clears every other
     for (const q of m.out.branches.flatMap((b) => P.branchBoxes(b))) assert.ok(!hit(here, q), `${id}'s bubble meets the branch`);
     assert.ok(here.y1 <= m.out.height && here.x0 >= 0 && here.x1 <= m.out.width, `${id}'s bubble is inside the line`);
   });
-  // P4 next: the bubble is beside the station on the branch row, at least 4 px clear of the station and of the real
-  // (two-line: state, then "branch from P2") label, whose height comes from the CSS metrics.
+  // P4 next: since Batch 2 it is a main-line station, so its bubble follows the generic loop above; its note lines still fit the label box.
   const p4 = M.out.at.P4;
-  const bub = P.hereBox(p4);
-  const lab = P.stationLabelBox(p4);
-  assert.equal(lab.y1 - lab.y0, P.LABEL.name + 2 * (P.LABEL.gap + P.LABEL.line));
-  assert.ok(bub.x0 >= P.stationBox(p4).x1 + 4, 'right of the station');
-  assert.ok(bub.y0 >= lab.y1 + 4 || bub.y1 <= lab.y0 - 4 || bub.x0 >= lab.x1 + 4 || bub.x1 <= lab.x0 - 4, 'clear of the label by 4 px');
-  assert.ok(bub.y1 <= P.stationBox(p4).y1 && bub.y0 >= P.stationBox(p4).y0, 'on the branch row');
-  // The longest P4 note line fits its label box (about 6.4 px a character at the CSS size), so nothing wraps.
-  for (const line of ['ready to start', 'locked', 'in progress · 5/5', 'held · needs GV-08, EV-04 +2', 'branch from P2']) assert.ok(line.length * 6.4 <= P.labelWidth(p4), line);
+  for (const line of ['ready to start', 'locked', 'in progress · 5/5', 'held · needs GV-08, EV-04 +2']) assert.ok(line.length * 6.4 <= P.labelWidth(p4), line);
   assert.equal(P.hereTop(M.out.at.P1), P.Y - P.ST.h / 2 - 34, 'main-line bubbles are where they were');
 });

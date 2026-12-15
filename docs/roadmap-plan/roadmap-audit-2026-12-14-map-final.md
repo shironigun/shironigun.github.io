@@ -15,7 +15,7 @@ ChatGPT's final recommendations (chat "Career Direction Audit (16)"), built on a
 | Exception | Decision | Why |
 |---|---|---|
 | SF-03 Security needs AI-06 HTTP and APIs | Stays in Foundations, shown after AI-06 | Understanding HTTP and APIs is genuinely needed for the security outcomes |
-| SF-01 Statistics needs AI-10 Python data | Stays in Foundations, shown after AI-10 | It requires computing tests in Python |
+| SF-01 Statistics needs AI-01 Python | Stays in Foundations, shown after AI-01 (owner decision 2, spec README.md:40) | It requires computing tests in Python |
 | PM-08 Requirements needs EV-03 Evaluation design | Stays in Product, shown after EV-03 | An AI requirements document needs evaluation thresholds and test cases |
 
 **No competency moves to another layer or phase for these, and no link is weakened** just to make the picture tidy.
@@ -24,7 +24,7 @@ ChatGPT's final recommendations (chat "Career Direction Audit (16)"), built on a
 | Phase | Order |
 |---|---|
 | **1 Foundations** | *Foundations:* SF-04 → SF-08 → SF-05 · *Product ∥ Technical:* PM-01 → PM-05 → PM-10 → AI-01 → AI-03 → AI-06 · *Foundations (needs AI-06):* SF-03 · *Technical:* AI-08 · *Evaluation ∥ Governance:* EV-01 → GV-01 |
-| **2 Data, ML literacy, first LLM apps** | *Foundations:* SF-02 · *Product ∥ Technical:* PM-06 → PM-07 → PM-18 → AI-02 → AI-04 → AI-07 → AI-10 · *Foundations (needs AI-10):* SF-01 · *Product ∥ Technical:* PM-12 → AI-12 → AI-13 → AI-17 → AI-31 → PM-22 · *Applied:* AI-19 → AI-20 → SF-07 · *Evaluation ∥ Governance:* EV-14 → EV-07 → GV-03 → GV-05 |
+| **2 Data, ML literacy, first LLM apps** | *Foundations:* SF-02 · *Product ∥ Technical:* PM-06 → PM-07 → PM-18 → AI-02 → AI-04 → AI-07 → AI-10 · *Foundations (needs AI-01):* SF-01 · *Product ∥ Technical:* PM-12 → AI-12 → AI-13 → AI-17 → AI-31 → PM-22 · *Applied:* AI-19 → AI-20 → SF-07 · *Evaluation ∥ Governance:* EV-14 → EV-07 → GV-03 → GV-05 |
 | **3 Deep learning, retrieval, RAG** | *Product ∥ Technical:* PM-02 → PM-09 → PM-13 → PM-14 → AI-09 → AI-11 → AI-14 → AI-16 · *Applied:* AI-21 → AI-22 → AI-18 · *Evaluation:* EV-03 · *Product (needs EV-03):* PM-08 · *Evaluation ∥ Governance:* EV-04 → EV-02 → EV-05 → EV-09 → GV-02 → GV-07 → GV-09 → GV-10 |
 | **4 Agents and evaluation depth** | *Product:* PM-11 → PM-21 · *Applied:* AI-24 → AI-23 → AI-25 → AI-26 · *Evaluation ∥ Governance:* EV-08 → EV-10 → EV-11 → EV-17 → GV-06 → GV-11 → GV-12 → GV-15 |
 | **5 Production and governance** | *Product:* PM-16 → PM-17 · *Applied:* AI-27 → AI-28 → AI-29 · *Evaluation ∥ Governance:* **GV-08** → EV-13 → EV-15 → EV-16 → GV-13 → GV-14 |

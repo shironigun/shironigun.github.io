@@ -105,6 +105,7 @@ AI-31>GV-07 | DOWNGRADE | An acceptable-use policy can govern coding-agent use w
 EV-03>GV-12 | DOWNGRADE | A system card can cite completed evaluation results without the separate evaluation-strategy competency.
 
 ## REC (existing recommended links)
+EV-13>GV-08 | REC | EV-13 helps only if you pick the automated evaluation gate.
 SF-08>EV-01 | REC | Adds LLM context when defining and measuring AI quality.
 EV-14>EV-03 | REC | Grounds evaluation dimensions in observed production failure patterns.
 AI-22>EV-03 | REC | Adds practical RAG scenarios to evaluation-plan design.

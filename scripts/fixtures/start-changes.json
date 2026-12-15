@@ -1,0 +1,192 @@
+{
+ "version": 1,
+ "note": "The competencies whose START (the resource the app treats as core, which drives the automatic Learn tick) changes in Batch 2: the core resource before, and the START now. Recorded from the Batch 1 curriculum.json and the Batch 2 generator output; decision-register.md ruling 11 requires this disclosure.",
+ "changes": {
+  "SF-02": {
+   "oldCore": [
+    "paper-datasheets"
+   ],
+   "newStart": "google-data-cards-playbook"
+  },
+  "SF-07": {
+   "oldCore": [
+    "langfuse-get-started"
+   ],
+   "newStart": "opentelemetry-docs"
+  },
+  "PM-01": {
+   "oldCore": [
+    "dlai-ai-for-everyone"
+   ],
+   "newStart": "svpg-product-management-introduction"
+  },
+  "PM-07": {
+   "oldCore": [
+    "dlai-generative-ai-for-everyone"
+   ],
+   "newStart": "google-ml-problem-framing"
+  },
+  "PM-08": {
+   "oldCore": [
+    "google-pair-guidebook"
+   ],
+   "newStart": "anthropic-success-criteria"
+  },
+  "PM-10": {
+   "oldCore": [
+    "shape-up"
+   ],
+   "newStart": "intercom-rice"
+  },
+  "PM-16": {
+   "oldCore": [
+    "enterpriseready"
+   ],
+   "newStart": "csa-ai-caiq"
+  },
+  "PM-17": {
+   "oldCore": [
+    "anthropic-model-deprecations"
+   ],
+   "newStart": "anthropic-academy-intro-evals"
+  },
+  "PM-18": {
+   "oldCore": [
+    "amazon-2017-shareholder-letter"
+   ],
+   "newStart": "working-backwards-prfaq"
+  },
+  "PM-20": {
+   "oldCore": [
+    "a16z-enterprise-ai-2026"
+   ],
+   "newStart": "litellm-fallbacks"
+  },
+  "AI-03": {
+   "oldCore": [
+    "missing-semester"
+   ],
+   "newStart": "pro-git"
+  },
+  "AI-11": {
+   "oldCore": [
+    "google-mlcc"
+   ],
+   "newStart": "madewithml"
+  },
+  "AI-18": {
+   "oldCore": [
+    "ant-choose-model"
+   ],
+   "newStart": "dlai-generative-ai-with-llms"
+  },
+  "AI-19": {
+   "oldCore": [
+    "anthropic-academy-claude-api"
+   ],
+   "newStart": "oai-prompt-engineering"
+  },
+  "AI-20": {
+   "oldCore": [
+    "anthropic-academy-claude-api"
+   ],
+   "newStart": "dlai-pydantic-for-llm-workflows"
+  },
+  "AI-21": {
+   "oldCore": [
+    "dlai-rag"
+   ],
+   "newStart": "sbert"
+  },
+  "AI-25": {
+   "oldCore": [
+    "dlai-agentic-ai"
+   ],
+   "newStart": "langchain-academy-intro-langgraph"
+  },
+  "AI-27": {
+   "oldCore": [
+    "azure-mt"
+   ],
+   "newStart": "huyen-genai-platform"
+  },
+  "AI-28": {
+   "oldCore": [
+    "sre-workbook-canary"
+   ],
+   "newStart": "docker-get-started"
+  },
+  "AI-30": {
+   "oldCore": [
+    "claude-vision"
+   ],
+   "newStart": "dlai-open-source-models-hugging-face"
+  },
+  "AI-31": {
+   "oldCore": [
+    "anthropic-academy-claude-code-in-action"
+   ],
+   "newStart": "dlai-spec-driven-development"
+  },
+  "EV-02": {
+   "oldCore": [
+    "anthropic-stat-evals"
+   ],
+   "newStart": "paper-error-bars-evals"
+  },
+  "EV-03": {
+   "oldCore": [
+    "hamel-evals-faq"
+   ],
+   "newStart": "openai-evaluation-best-practices"
+  },
+  "EV-11": {
+   "oldCore": [
+    "owasp-genai-red-teaming-guide"
+   ],
+   "newStart": "owasp-genai-red-teaming-manual-v1"
+  },
+  "EV-13": {
+   "oldCore": [
+    "promptfoo-docs"
+   ],
+   "newStart": "inspect-docs"
+  },
+  "EV-17": {
+   "oldCore": [
+    "paper-metr-dev-productivity"
+   ],
+   "newStart": "paper-brynjolfsson-genai-at-work"
+  },
+  "GV-07": {
+   "oldCore": [
+    "nist-ai-rmf-playbook"
+   ],
+   "newStart": "uk-public-sector-ai-governance-operating-model"
+  },
+  "GV-08": {
+   "oldCore": [
+    "csa-ai-controls-matrix"
+   ],
+   "newStart": "owasp-ai-testing-guide"
+  },
+  "GV-10": {
+   "oldCore": [
+    "edpb-spe-llm-privacy"
+   ],
+   "newStart": "nist-privacy-framework-11"
+  },
+  "GV-15": {
+   "oldCore": [
+    "owasp-agentic-top10-2026"
+   ],
+   "newStart": "imda-agentic-framework"
+  },
+  "SF-08": {
+   "oldCore": [
+    "karpathy-deep-dive-llms"
+   ],
+   "newStart": "dlai-generative-ai-for-everyone"
+  }
+ }
+}

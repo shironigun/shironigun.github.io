@@ -13,22 +13,29 @@ const { mergeLadder } = await import('../src/roadmap/ladder.js');
 const S = await import('../src/roadmap/store.js');
 const M = await import('../src/roadmap/model.js');
 const { syncDecision } = await import('../src/roadmap/sync.js');
-const { readSpec, verdictRemoved } = await import('./lib/spec-parse.mjs');
+const { readSpec, retiredTarget } = await import('./lib/spec-parse.mjs');
 
 const content = (f) => JSON.parse(fs.readFileSync(new URL(`../src/content/roadmap/${f}`, import.meta.url), 'utf8'));
 const fixture = (f) => JSON.parse(fs.readFileSync(new URL(`./fixtures/${f}`, import.meta.url), 'utf8'));
 const cur = mergeLadder(content('curriculum.json'), content('ladder.json'), content('overrides.json'), content('practice.json')).curriculum;
 const clone = (x) => structuredClone(x);
 const json = (x) => JSON.stringify(x);
-// The 12 resources the topic verdicts remove from the catalogue after the owner's decisions 4 and 5 (Batch 2 acts on them, not Batch 1).
-const absent = [...verdictRemoved(readSpec(fileURLToPath(new URL('..', import.meta.url))))].filter((id) => cur.resources.some((r) => r.id === id)).sort();
-// A catalogue without those resources: a FIXTURE for the mechanism, not a catalogue change shipped by Batch 1.
-const reduced = { ...cur, resources: cur.resources.filter((r) => !absent.includes(r.id)) };
+// The 17 resources Batch 2 retires (12 topic verdicts after the owner's decisions 4 and 5, and 5 global removals). The schema-3 fixtures tick
+// every resource of the pre-Batch-2 catalogue, so `full` rebuilds that catalogue (the retired ids as bare records, the 10 NEW ones left out)
+// and `reduced` is the real catalogue: loading a pre-Batch-2 tick file against it is the real retirement path.
+const spec = readSpec(fileURLToPath(new URL('..', import.meta.url)));
+const absent = [...retiredTarget(spec)].sort();
+const fresh = new Set(spec.newDefs.map((n) => n.id));
+const full = { ...cur, resources: [...cur.resources.filter((r) => !fresh.has(r.id)), ...absent.map((id) => ({ id }))] };
+const reduced = cur;
 const SCHEMA3_KEYS = ['comps', 'topics', 'projects', 'focus', 'sessions', 'prefs', 'meta', 'ladder', 'challenges', 'challengeReset', 'pillarBaseline', 'updated', 'curriculum'];
 const sameKeys = (a, b, keys = SCHEMA3_KEYS) => { for (const k of keys) assert.equal(json(a[k]), json(b[k]), `${k} differs`); };
 
-test('MIG-0 the fixture below removes the 12 topic-verdict resources, all of which are in the catalogue today', () => {
-  assert.equal(absent.length, 12);
+test('MIG-0 Batch 2 retires 17 resources: none is in the catalogue now, all were in the schema-3 all-ticked fixture', () => {
+  assert.equal(absent.length, 17);
+  assert.ok(absent.every((id) => !cur.resources.some((r) => r.id === id)));
+  assert.ok(absent.every((id) => id in fixture('schema3-all-ticked.json').resources));
+  assert.equal(full.resources.length, 558);
 });
 
 test('T-M2 a schema-2 file loads as schema 4: units empty, every schema-3 key as today, idempotent', () => {
@@ -54,10 +61,10 @@ test('T-M3a a meaningful schema-3 state: every schema-3 key identical, only sche
   assert.equal(Object.keys(out.resources).length + Object.keys(out.archived.resources || {}).length, ticks, 'I3 no silent loss');
 });
 
-test('T-M3b-1 current catalogue, every resource ticked: all 558 stay live, nothing archived, only schema and units differ', () => {
+test('T-M3b-1 the pre-Batch-2 catalogue, every resource ticked: all 558 stay live, nothing archived, only schema and units differ', () => {
   const s3 = fixture('schema3-all-ticked.json');
-  assert.equal(Object.keys(s3.resources).length, 558); assert.equal(cur.resources.length, 558);
-  const out = S.sanitize(s3, cur);
+  assert.equal(Object.keys(s3.resources).length, 558); assert.equal(full.resources.length, 558);
+  const out = S.sanitize(s3, full);
   assert.equal(Object.keys(out.resources).length, 558);
   assert.equal(out.archived.resources, undefined);
   sameKeys(out, s3, [...SCHEMA3_KEYS, 'resources']);
@@ -66,7 +73,7 @@ test('T-M3b-1 current catalogue, every resource ticked: all 558 stay live, nothi
   assert.deepEqual(diff.sort(), ['schema', 'units']);
 });
 
-test('T-M3b-2 reduced-catalogue FIXTURE (mechanism test, not a catalogue change): the absent ids move to archived.resources, the rest stay live, and nothing else changes (I2 with its one exception)', () => {
+test('T-M3b-2 the real Batch 2 catalogue against a pre-Batch-2 file: the 17 retired ids move to archived.resources, the rest stay live, and nothing else changes (I2 with its one exception)', () => {
   const s3 = fixture('schema3-all-ticked.json');
   const out = S.sanitize(s3, reduced);
   assert.equal(Object.keys(out.resources).length, 558 - absent.length);
@@ -87,13 +94,13 @@ test('T-M3b-2 reduced-catalogue FIXTURE (mechanism test, not a catalogue change)
 test('T-RESTORE a removed resource that returns to the catalogue gets its tick back once, and the archive empties (I6)', () => {
   const s3 = fixture('schema3-all-ticked.json');
   const away = S.sanitize(s3, reduced);
-  const back = S.sanitize(away, cur);
+  const back = S.sanitize(away, full);
   assert.deepEqual(back.resources, s3.resources, 'every tick is back');
   assert.equal(back.archived.resources, undefined, 'the archive entry is gone, not duplicated');
   assert.equal(Object.keys(back.resources).length, 558);
-  assert.deepEqual(S.sanitize(back, cur), back);
+  assert.deepEqual(S.sanitize(back, full), back);
   // and through a JSON round trip, as an export and import would do
-  assert.deepEqual(S.sanitize(JSON.parse(json(away)), cur).resources, s3.resources);
+  assert.deepEqual(S.sanitize(JSON.parse(json(away)), full).resources, s3.resources);
 });
 
 test('T-COLLISION an id in both resources and archived.resources ends up in one place, chosen by the catalogue (I7)', () => {
@@ -104,7 +111,7 @@ test('T-COLLISION an id in both resources and archived.resources ends up in one 
   assert.deepEqual(Object.keys(out.archived.resources), [gone], 'the catalogue-absent id is archived only');
   assert.ok(!Object.keys(out.resources).some((k) => k in out.archived.resources));
   assert.deepEqual(S.sanitize(out, reduced), out, 'a second sanitize changes nothing');
-  const live = S.sanitize(raw, cur);
+  const live = S.sanitize(raw, full);
   assert.deepEqual(Object.keys(live.resources).sort(), [gone, present].sort(), 'with both ids in the catalogue both are live');
   assert.equal(live.archived.resources, undefined);
 });

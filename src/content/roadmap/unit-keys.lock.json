@@ -1,4 +1,445 @@
 {
   "version": 1,
-  "resources": {}
+  "resources": {
+    "3b1b-probability-lessons": {
+      "active": [
+        "medical-test-paradox",
+        "bayes-theorem"
+      ],
+      "retired": []
+    },
+    "aiatlas-llm-basics": {
+      "active": [
+        "four-agent-modules",
+        "multi-agent-systems"
+      ],
+      "retired": []
+    },
+    "anthropic-academy-claude-api": {
+      "active": [
+        "accessing-the-api",
+        "prompt-evaluation-and-engineering",
+        "tool-use-and-features"
+      ],
+      "retired": []
+    },
+    "anthropic-academy-intro-evals": {
+      "active": [
+        "whole-course",
+        "lessons-1-and-3"
+      ],
+      "retired": []
+    },
+    "anthropic-building-effective-agents": {
+      "active": [
+        "whole-article",
+        "workflow-patterns"
+      ],
+      "retired": []
+    },
+    "anthropic-demystifying-agent-evals": {
+      "active": [
+        "trials-and-pass-at-k",
+        "whole-article"
+      ],
+      "retired": []
+    },
+    "anthropic-model-deprecations": {
+      "active": [
+        "deprecation-table",
+        "lifecycle-and-policy"
+      ],
+      "retired": []
+    },
+    "anthropic-pricing": {
+      "active": [
+        "rates-caching-batch",
+        "prices-and-cost-features",
+        "residency-batch-tool-costs"
+      ],
+      "retired": []
+    },
+    "anthropic-prompt-caching": {
+      "active": [
+        "strategies-breakpoints-pricing",
+        "how-caching-works-invalidation"
+      ],
+      "retired": []
+    },
+    "anthropic-success-criteria": {
+      "active": [
+        "success-criteria-and-design",
+        "example-evals",
+        "quality-targets-to-criteria"
+      ],
+      "retired": []
+    },
+    "arena-ai": {
+      "active": [
+        "compare-and-leaderboard",
+        "side-by-side-comparison"
+      ],
+      "retired": []
+    },
+    "artificial-analysis": {
+      "active": [
+        "intelligence-cost-time-tokens",
+        "quality-speed-open-weight"
+      ],
+      "retired": []
+    },
+    "bvp-ai-pricing-playbook": {
+      "active": [
+        "business-models-and-metrics",
+        "core-lessons-and-pricing"
+      ],
+      "retired": []
+    },
+    "csa-ai-controls-matrix": {
+      "active": [
+        "governance-domain",
+        "control-objectives-and-mappings",
+        "supply-chain-controls"
+      ],
+      "retired": []
+    },
+    "dlai-agentic-ai": {
+      "active": [
+        "modules-1-to-4",
+        "module-5-planning-and-multi-agent"
+      ],
+      "retired": []
+    },
+    "dlai-context-engineering": {
+      "active": [
+        "agentic-search-module",
+        "context-management-modules"
+      ],
+      "retired": []
+    },
+    "dlai-deep-learning-specialization": {
+      "active": [
+        "courses-1-to-3-selected",
+        "rnns-and-embeddings"
+      ],
+      "retired": []
+    },
+    "dlai-generative-ai-for-everyone": {
+      "active": [
+        "weeks-2-and-3",
+        "week-1"
+      ],
+      "retired": []
+    },
+    "dlai-math-for-ml": {
+      "active": [
+        "linear-algebra-and-gradients",
+        "probability-and-statistics"
+      ],
+      "retired": []
+    },
+    "dlai-rag": {
+      "active": [
+        "retrieval-modules",
+        "rag-overview-and-production"
+      ],
+      "retired": []
+    },
+    "eu-ai-act-service-desk": {
+      "active": [
+        "timeline-and-core-articles",
+        "deployer-duties",
+        "transparency-article-50"
+      ],
+      "retired": []
+    },
+    "gdpr": {
+      "active": [
+        "dpia-articles-35-36",
+        "data-subject-and-transfer-articles",
+        "article-5-principles"
+      ],
+      "retired": []
+    },
+    "github-actions-python": {
+      "active": [
+        "build-test-python",
+        "image-build-and-eval-gate"
+      ],
+      "retired": []
+    },
+    "gitlab-pm-competencies": {
+      "active": [
+        "competency-table",
+        "leadership-cdf"
+      ],
+      "retired": []
+    },
+    "google-mlcc": {
+      "active": [
+        "production-ml-systems",
+        "classification-and-thresholds",
+        "overfitting-loss-curves"
+      ],
+      "retired": []
+    },
+    "google-pair-guidebook": {
+      "active": [
+        "data-and-model-evolution",
+        "feedback-controls-and-patterns",
+        "core-chapters"
+      ],
+      "retired": []
+    },
+    "hamel-evals-faq": {
+      "active": [
+        "binary-versus-ratings",
+        "fundamentals-and-design",
+        "error-analysis-data-collection",
+        "human-annotation",
+        "rag-evaluation",
+        "multi-turn-and-agents",
+        "tools-and-infrastructure",
+        "error-analysis-coding-cadence"
+      ],
+      "retired": []
+    },
+    "hamel-field-guide": {
+      "active": [
+        "error-analysis-and-viewer",
+        "maintaining-trust"
+      ],
+      "retired": []
+    },
+    "hax-design-library": {
+      "active": [
+        "pattern-filters",
+        "guidelines-and-pattern-filters"
+      ],
+      "retired": []
+    },
+    "honeycomb-sandbox": {
+      "active": [
+        "traces-service-map-bubbleup",
+        "tours-and-slow-checkout"
+      ],
+      "retired": []
+    },
+    "identiflows": {
+      "active": [
+        "oauth-oidc-saml-and-more-flows",
+        "oauth-oidc-saml-diagrams"
+      ],
+      "retired": []
+    },
+    "karpathy-deep-dive-llms": {
+      "active": [
+        "tokens-inference-hallucination",
+        "full-lecture"
+      ],
+      "retired": []
+    },
+    "langchain-academy-improving-agents-evals": {
+      "active": [
+        "eval-fundamentals-and-sandboxes",
+        "online-evaluators"
+      ],
+      "retired": []
+    },
+    "langchain-academy-intro-langsmith": {
+      "active": [
+        "datasets-and-experiments",
+        "tracing"
+      ],
+      "retired": []
+    },
+    "langfuse-eval-overview": {
+      "active": [
+        "methods-datasets-workflows",
+        "online-offline-production-judges"
+      ],
+      "retired": []
+    },
+    "litellm-fallbacks": {
+      "active": [
+        "retries-fallbacks-cooldowns",
+        "fallback-concepts"
+      ],
+      "retired": []
+    },
+    "mcp-security-best-practices": {
+      "active": [
+        "whole-page",
+        "confused-deputy-and-passthrough"
+      ],
+      "retired": []
+    },
+    "microsoft-rai-standard": {
+      "active": [
+        "standard-goals",
+        "accountability-goals"
+      ],
+      "retired": []
+    },
+    "missing-semester": {
+      "active": [
+        "packaging-and-code-quality",
+        "shell-and-git",
+        "debugging-and-reviewing",
+        "agentic-coding"
+      ],
+      "retired": []
+    },
+    "mit-ai-risk-repository": {
+      "active": [
+        "missing-risk-check",
+        "incident-gap-browse"
+      ],
+      "retired": []
+    },
+    "ms-obo": {
+      "active": [
+        "protocol-diagram",
+        "full-flow"
+      ],
+      "retired": []
+    },
+    "nist-ai-600-1": {
+      "active": [
+        "pre-deployment-testing-limits",
+        "twelve-genai-risks",
+        "post-deployment-monitoring"
+      ],
+      "retired": []
+    },
+    "nist-ai-rmf": {
+      "active": [
+        "trustworthy-characteristics",
+        "core-functions",
+        "risk-management-challenges",
+        "lifecycle-figure",
+        "lifecycle-and-actors"
+      ],
+      "retired": []
+    },
+    "nist-ai-rmf-playbook": {
+      "active": [
+        "measure-and-manage-actions",
+        "map-and-measure-actions",
+        "govern-actions",
+        "testing-and-assurance"
+      ],
+      "retired": []
+    },
+    "openai-pricing": {
+      "active": [
+        "input-cached-output-rates",
+        "rates-batch-tools-regional",
+        "tiers-regional-comparison"
+      ],
+      "retired": []
+    },
+    "owasp-agentic-top10-2026": {
+      "active": [
+        "goal-hijack-and-misuse",
+        "all-entries-and-mitigations"
+      ],
+      "retired": []
+    },
+    "owasp-llm-top10-2026": {
+      "active": [
+        "attack-catalogue",
+        "secondary-risk-catalogue",
+        "all-ten-entries"
+      ],
+      "retired": []
+    },
+    "owasp-threat-modeling-cheatsheet": {
+      "active": [
+        "method-dfd-stride-cloud",
+        "method-applied-to-ai-system"
+      ],
+      "retired": []
+    },
+    "paper-passi-overreliance": {
+      "active": [
+        "measuring-and-mitigating",
+        "full-review"
+      ],
+      "retired": []
+    },
+    "promptfoo-docs": {
+      "active": [
+        "assertions-and-metrics",
+        "red-team-quickstart",
+        "ci-integration"
+      ],
+      "retired": []
+    },
+    "py-tut": {
+      "active": [
+        "chapters-3-to-9",
+        "chapter-12-and-json"
+      ],
+      "retired": []
+    },
+    "python-tutor": {
+      "active": [
+        "step-through-scripts",
+        "buggy-function"
+      ],
+      "retired": []
+    },
+    "rfc8693": {
+      "active": [
+        "delegation-and-exchange-request",
+        "request-response-and-claims"
+      ],
+      "retired": []
+    },
+    "seeing-theory": {
+      "active": [
+        "probability-and-large-numbers",
+        "sampling-and-clt",
+        "confidence-intervals",
+        "three-chapters"
+      ],
+      "retired": []
+    },
+    "shape-of-ai": {
+      "active": [
+        "browse-57-patterns",
+        "six-pattern-groups"
+      ],
+      "retired": []
+    },
+    "sre-slo": {
+      "active": [
+        "whole-chapter",
+        "terminology-and-targets"
+      ],
+      "retired": []
+    },
+    "system-design-primer": {
+      "active": [
+        "database-and-caching",
+        "asynchronism"
+      ],
+      "retired": []
+    },
+    "transformer-explainer": {
+      "active": [
+        "one-prompt-walkthrough",
+        "text-and-sampling-settings"
+      ],
+      "retired": []
+    },
+    "zp-agent-tool-call": {
+      "active": [
+        "full-tool-call",
+        "permissions-and-execution"
+      ],
+      "retired": []
+    }
+  }
 }

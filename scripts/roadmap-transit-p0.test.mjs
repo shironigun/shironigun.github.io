@@ -143,7 +143,7 @@ test('TL-19 no text box, marker, phase label, "You are here" or branch overlaps 
   // At 100% the counter-scale is 1 everywhere: the layout is exactly the unscaled one, and with practice off it is the baseline.
   const live1 = model(ON, empty(), 1).out;
   assert.deepEqual(live1, model(ON).out);
-  assert.equal(live1.width, 1778);
+  assert.equal(live1.width, 1816); // P4 moved into phase 5 in Batch 2 (it was 1778)
   assert.equal(live1.height, 332);
   const off1 = model(OFF, empty(), 1).out;
   assert.deepEqual(off1.at, baseline.at);
@@ -154,8 +154,8 @@ test('TL-19 no text box, marker, phase label, "You are here" or branch overlaps 
   for (const z of [0.7, 0.77]) {
     const o = model(ON, empty(), z).out;
     assert.deepEqual(['P1', 'P2', 'P3', 'P4', 'P5'].map((id) => o.at[id].y), ['P1', 'P2', 'P3', 'P4', 'P5'].map((id) => live1.at[id].y));
-    assert.equal(o.at.P4.x, o.at.P3.x);
-    assert.deepEqual(o.branches.map((b) => b.id), ['P4']);
+    assert.ok(o.at.P4.x > o.at.P3.x); // since Batch 2 P4 is a main-line station in phase 5, not a branch under P3
+    assert.deepEqual(o.branches, []);
     assert.ok(o.width >= live1.width);
     assert.deepEqual(Object.keys(model(OFF, empty(), z).out.at), Object.keys(baseline.at));
   }

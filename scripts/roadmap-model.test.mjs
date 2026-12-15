@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const { mergeLadder } = await import('../src/roadmap/ladder.js');
 const M = await import('../src/roadmap/model.js');
-const { readSpec, deriveAll, discrepancies, retiredTarget, placedIds } = await import('./lib/spec-parse.mjs');
+const { readSpec, deriveAll, discrepancies, retiredTarget, placedIds, readPre } = await import('./lib/spec-parse.mjs');
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -30,6 +30,7 @@ const fixture = rd('scripts/fixtures/spec-target-partition.json');
 const clone = (x) => structuredClone(x);
 const text = (errs) => errs.map(M.fmtProblem).join('\n');
 const spec = readSpec(ROOT);
+const pre = readPre(ROOT);
 
 // A small curriculum: resource d has two sections; e is used nowhere.
 const mini = () => ({
@@ -87,12 +88,13 @@ test('T-PART both partitions on the real data are disjoint and exhaustive; curre
   assert.equal(Object.values(now).flat().length, ids.length);
   assert.equal(new Set(Object.values(now).flat()).size, ids.length);
   assert.equal(now.ACTIVE.length, new Set(cur.competencies.flatMap((c) => c.learn.map((l) => l.res))).size, 'ACTIVE equals the distinct resources in Learn lists');
-  assert.equal(now.RETIRED.length, 0, 'Batch 1 retires nothing');
+  assert.equal(now.RETIRED.length, 0, 'retired resources are no longer in the catalogue, so the current partition holds none');
   assert.equal(now.UNREFERENCED.length, 0);
   const t = targetPartition(spec, cur);
   const newIds = spec.newDefs.map((n) => n.id);
-  assert.equal(t.ids.size, ids.length + newIds.length);
-  for (const n of newIds) { assert.ok(!ids.includes(n), `${n} is not in the catalogue`); assert.ok(t.partition.ACTIVE.includes(n), `${n} is ACTIVE in the target`); }
+  assert.equal(t.ids.size, ids.length + retiredTarget(spec).size, 'the target ids are the catalogue plus the 17 retired ones');
+  for (const n of newIds) { assert.ok(ids.includes(n), `${n} is in the catalogue (Batch 2 added it)`); assert.ok(t.partition.ACTIVE.includes(n), `${n} is ACTIVE in the target`); }
+  for (const r of retiredTarget(spec)) assert.ok(!ids.includes(r), `${r} left the catalogue`);
   assert.equal(Object.values(t.partition).flat().length, t.ids.size);
   assert.equal(new Set(Object.values(t.partition).flat()).size, t.ids.size);
   for (const k of ['ACTIVE', 'SUPPLEMENTARY', 'RETIRED', 'UNREFERENCED']) assert.deepEqual(t.partition[k], fixture[k], `${k} equals the committed fixture`);
@@ -103,7 +105,7 @@ test('T-PART the target retires the verdict REMOVEs (after the StatQuest overrid
   assert.deepEqual(spec.globalRemovals.sort(), ['ab-test-simulator-cuth', 'aced-ai-pm-interview-questions', 'aced-product-sense-interview', 'learnui-portfolio-case-study', 'prepfully-meta-product-sense-with-ai']);
   assert.equal(retiredTarget(spec).size, 17);
   assert.ok([...retiredTarget(spec)].every((id) => !id.startsWith('sq-')));
-  assert.ok(placedIds(spec).has('book-ddia'), 'a placement of a retired resource exists in the spec and is still RETIRED');
+  for (const id of ['book-ddia', 'microsoft-rai-transparency-report-2026']) assert.ok(!placedIds(spec).has(id), `${id}: the placement line is commented out in the spec (owner decision 4), so no retired resource is placed`);
   assert.ok(fixture.RETIRED.includes('book-ddia'));
 });
 
@@ -191,12 +193,12 @@ test('T-REC valid records pass; each malformed record fails with its own message
   assert.match(mutate(prereq.records.find((r) => r.population === 'ladder-legacy').id, (r) => { r.legacyReason = 'something else'; }), /legacyReason differs/);
   const dup = clone(prereq); dup.records.push(clone(dup.records[0]));
   assert.match(text(M.vDup({ cur, prereq: dup, evidence })), /duplicate prerequisite record id/);
-  const kind = clone(prereq); kind.records.find((r) => r.id === hard.id).kind = 'recommended';
-  assert.match(text(M.vEq({ cur, prereq: kind })), new RegExp(`${hard.id}.*record kind recommended but the competency arrays say hard`));
+  const kind = clone(prereq); kind.records.find((r) => r.id === hard.id).target = 'recommended'; // once applied, the target is the effective kind
+  assert.match(text(M.vEq({ cur, prereq: kind, evidence })), new RegExp(`${hard.id}.*record kind recommended but the competency arrays say hard`));
   const gone = clone(prereq); gone.records = gone.records.filter((r) => r.id !== hard.id);
-  assert.match(text(M.vEq({ cur, prereq: gone })), new RegExp(`${hard.id}.*has no record`));
+  assert.match(text(M.vEq({ cur, prereq: gone, evidence })), new RegExp(`${hard.id}.*has no record`));
   const cyc = clone(prereq); cyc.records.push({ ...hard, id: `${hard.to}>${hard.from}`, from: hard.to, to: hard.from });
-  assert.match(text(M.vPrereq({ prereq: cyc })), /prerequisite cycle/);
+  assert.match(text(M.vPrereq({ prereq: cyc, evidence })), /prerequisite cycle/);
 });
 
 test('T-REC population contract: spec records typed, ladder records legacy with the approved wording on all 11, no project records', () => {
@@ -204,29 +206,31 @@ test('T-REC population contract: spec records typed, ladder records legacy with 
   assert.equal(by('ladder-legacy').length, 11);
   assert.ok(by('ladder-legacy').every((r) => r.target === null && r.legacyReason === 'ladder competency outside spec scope; no spec decision exists'));
   assert.equal(by('project').length, 0);
-  assert.equal(by('spec').length, 330);
-  assert.equal(by('spec').filter((r) => r.benefitStatus === 'unresolved').length, 40, 'no benefit is invented for the 40 downgrades');
+  assert.equal(by('spec').length, 331);
+  assert.equal(by('spec').filter((r) => r.benefitStatus === 'unresolved').length, 35, 'no benefit is invented: 35 of the 40 downgrades stay unresolved, 5 have an accepted REC line');
   assert.ok(by('spec').filter((r) => r.downgradeReason).every((r) => r.benefit !== r.downgradeReason));
 });
 
-test('T-COUNTS the real data closes: 328 present pairs = 174 + 40 + 1 + 113, plus 2 decision-only pairs', () => {
-  const { out, info } = M.vCounts({ cur, prereq });
+test('T-COUNTS the real data closes: 328 present pairs = 175 hard + 153 recommended after Batch 2 (174 + 40 + 1 + 113 before it)', () => {
+  const { out, info } = M.vCounts({ cur, prereq, evidence });
   assert.deepEqual(out, []);
   const all = info.join('\n');
-  assert.match(all, /P-SPEC pairs in the arrays: 328 \(215 hard, 113 recommended\)/);
-  assert.match(all, /330 = 328 present pairs \(174 hard to hard \+ 40 downgraded \+ 1 removed \+ 113 recommended\) \+ 2 decision-only pairs/);
+  assert.match(all, /P-SPEC pairs in the arrays: 328 \(175 hard, 153 recommended\)/);
+  assert.match(all, /331 = 328 present pairs \(174 hard to hard \+ 40 downgraded \+ 1 removed \+ 113 recommended\) \+ 3 decision-only pairs/);
+  assert.match(all, /175 hard \+ 153 recommended = 328 target pairs, 3 records with no pair/);
   assert.match(all, /P-LD pairs: 11 in the arrays, 11 legacy records; P-PROJ pairs: 59/);
-  const dropped = clone(prereq); dropped.records = dropped.records.filter((r) => r.id !== 'AI-18>PM-17');
-  assert.match(text(M.vCounts({ cur, prereq: dropped }).out), /records account for 327 of 328/);
+  const dropped = clone(prereq); dropped.records = dropped.records.filter((r) => r.id !== 'AI-01>AI-02'); // a hard record: dropping the removed pair AI-18>PM-17 changes no array pair
+  assert.match(text(M.vCounts({ cur, prereq: dropped }).out), /records account for 327 of 328/, 'before Batch 2 is applied');
+  assert.match(text(M.vCounts({ cur, prereq: dropped, evidence }).out), /records give 327 target pairs but the arrays hold 328/, 'after it');
 });
 
 test('T-REF one actionable error per broken reference', () => {
   const c = mini(); c.competencies[0].learn.push({ res: 'nope' }, { res: 'd' }, { res: 'a', free: 'ghost' }); c.competencies[1].learn.push({ res: 'a', section: 'zzz' });
   c.competencies[1].tree[0].res.push({ id: 'phantom' }); c.competencies[0].visualDecision = 'DEC-001'; c.competencies[0].layer = 3;
   const ev = { decisions: [{ id: 'DEC-001', kind: 'owner-decision', subject: 'unknown-thing', decision: 'x', evidence: ['SRC-99'] }], sources: [], phases: [{ id: 7, evidence: ['SRC-98'] }], layers: [{ id: 1, evidence: ['SRC-97'] }] };
-  const pr = { records: [{ id: 'A-1', decision: 'DEC-404', exception: { rationale: 'r', ownerAcceptance: 'DEC-001' } }] };
+  const pr = { records: [{ id: 'A-1', decision: 'DEC-404', exception: { rationale: 'r', acceptedBy: 'DEC-001' } }] };
   const t = text(M.vRef({ cur: c, prereq: pr, evidence: ev }));
-  for (const re of [/resource nope does not exist/, /free alternative ghost does not exist/, /section zzz is not a section/, /sectioned resource has a whole-resource learn entry/, /topic resource phantom does not exist/, /visualDecision DEC-001 is not a visual-not-applicable/, /layer 3 has no record/, /decision DEC-404 does not exist/, /ownerAcceptance DEC-001 is not an owner-decision/, /evidence SRC-99 is not a source/, /subject unknown-thing does not resolve/, /phase 7.*not a phase/, /evidence SRC-98/, /evidence SRC-97/]) assert.match(t, re);
+  for (const re of [/resource nope does not exist/, /free alternative ghost does not exist/, /section zzz is not a section/, /sectioned resource has a whole-resource learn entry/, /topic resource phantom does not exist/, /visualDecision DEC-001 is not a visual-not-applicable/, /layer 3 has no record/, /decision DEC-404 does not exist/, /acceptedBy DEC-001 is neither an owner-decision nor a delegated link-decision/, /evidence SRC-99 is not a source/, /subject unknown-thing does not resolve/, /phase 7.*not a phase/, /evidence SRC-98/, /evidence SRC-97/]) assert.match(t, re);
   assert.equal(text(M.vRef({ cur, prereq, evidence })), '', 'the real data has no broken references');
 });
 
@@ -245,32 +249,36 @@ test('T-SRC SRC-05 and SRC-10 are never verified; an unverified source cannot ca
 test('T-DEC an invented date or a missing sourceRef fails; every decision is traceable', () => {
   assert.equal(text(M.vDec({ cur, prereq, evidence })), '');
   const e = clone(evidence); e.decisions.find((d) => d.basis === 'design-decision').date = '2026-12-14';
-  assert.match(text(M.vDec({ cur, prereq, evidence: e })), /only an owner decision carries a date/);
+  assert.match(text(M.vDec({ cur, prereq, evidence: e })), /only an owner or a delegated decision carries a date/);
   const e2 = clone(evidence); e2.decisions.find((d) => d.basis === 'owner-decision').sourceRef = '';
   assert.match(text(M.vDec({ cur, prereq, evidence: e2 })), /sourceRef are required/);
   const e3 = clone(evidence); e3.decisions.find((d) => d.basis === 'derived-fact').status = 'documented-confirmed';
   assert.match(text(M.vDec({ cur, prereq, evidence: e3 })), /goes with status documented-not-confirmed/);
   assert.equal(evidence.decisions.filter((d) => d.basis === 'owner-decision').length, 6);
   assert.equal(evidence.decisions.filter((d) => d.kind === 'visual-not-applicable').length, 10);
-  assert.equal(evidence.decisions.filter((d) => d.kind === 'awaiting-owner').length, 6);
-  assert.ok(evidence.decisions.every((d) => d.basis === 'owner-decision' || d.date === null), 'no date is invented');
+  assert.equal(evidence.decisions.filter((d) => d.kind === 'awaiting-owner').length, 0, 'Batch 2 closed the six awaiting-owner records; DEC-024 to DEC-029 stay retired');
+  assert.equal(evidence.decisions.filter((d) => d.basis === 'delegated-decision').length, 21);
+  assert.ok(evidence.decisions.every((d) => ['owner-decision', 'delegated-decision'].includes(d.basis) || d.date === null), 'no date is invented');
+  assert.ok(evidence.decisions.filter((d) => d.basis === 'delegated-decision').every((d) => d.date === '2026-12-15'));
 });
 
-test('T-DERIVE the committed records and evidence equal what the spec text derives, and the six cross-layer links each have an open owner decision', () => {
-  const d = deriveAll(spec, cur, raw);
+test('T-DERIVE the committed records and evidence equal what the spec text derives, and the six cross-layer links each cite an accepting decision', () => {
+  const d = deriveAll(spec, cur, raw, pre);
+  assert.deepEqual(d.problems, []);
   assert.deepEqual(d.prerequisites, prereq);
   assert.deepEqual(d.evidence, evidence);
   assert.deepEqual(d.facts.cross, ['AI-01>SF-01', 'AI-06>SF-03', 'EV-03>PM-08', 'GV-07>PM-19', 'GV-09>AI-27', 'GV-10>PM-16']);
   for (const k of d.facts.cross) {
     const r = prereq.records.find((x) => x.id === k); const dec = evidence.decisions.find((x) => x.id === r.decision);
-    assert.equal(r.exception, null, `${k} has no accepted exception yet`);
-    assert.equal(dec.kind, 'awaiting-owner');
-    assert.equal(dec.status, 'open');
+    const by = evidence.decisions.find((x) => x.id === r.exception.acceptedBy);
+    assert.equal(dec.id, by.id, `${k}: the record's decision is its accepting decision`);
+    assert.equal(by.basis, k === 'AI-01>SF-01' ? 'owner-decision' : 'delegated-decision');
+    assert.equal(by.kind, k === 'AI-01>SF-01' ? 'owner-decision' : 'link-decision');
   }
 });
 
 test('T-BASELINE the baseline is a guard, not an allowlist: a new discrepancy, a missing entry and a stale entry each fail; the 81/26 split stays UNRESOLVED', () => {
-  const found = discrepancies(spec, cur, deriveAll(spec, cur, raw).facts);
+  const found = discrepancies(spec, cur, deriveAll(spec, cur, raw, pre).facts);
   assert.deepEqual(baselineErrors(found, baseline.entries), []);
   assert.match(text(baselineErrors([...found, { id: 'D-NEW', source: 's', countingMethod: 'm', subject: 'x' }], baseline.entries)), /D-NEW.*new or changed spec discrepancy/);
   assert.match(text(baselineErrors(found, baseline.entries.slice(1))), /new or changed spec discrepancy/);
@@ -305,22 +313,22 @@ test('T-SCHEMA unknown keys and bad enums in the new data files are refused by t
   assert.deepEqual([ok(evidence), ok(ext), ok(int)], [true, false, false]);
 });
 
-test('T-LEARN and T-LAYER are silent on the current data (nothing is in the new model yet) and strict on a modelled competency', () => {
+test('T-LEARN and T-LAYER are silent on the real data (all 86 spec competencies are modelled) and strict on a bad competency', () => {
   assert.equal(text(M.vLearn({ cur })), '');
-  assert.match(M.vLayer({ cur, prereq, evidence }).info.join('\n'), /with a layer: 0/);
+  assert.match(M.vLayer({ cur, prereq, evidence }).info.join('\n'), /with a layer: 86/);
   const c = mini(); const fine = 'a purpose with exactly enough words to pass the word count rule here';
   c.competencies[0].learn = [{ res: 'a', position: 'PRACTISE', order: 1, purpose: 'too short' }, { res: 'b', position: 'PRACTISE', order: 1, purpose: fine }];
   c.competencies[1].learn = [{ res: 'a', position: 'DEEPEN', order: 1, purpose: fine, visual: true }, { res: 'b', position: 'START', order: 2, purpose: fine }];
   const t = text(M.vLearn({ cur: c }));
-  assert.match(t, /needs exactly one START/); assert.match(t, /positions must not go backwards/); assert.match(t, /words \(10 to 20\)/); assert.match(t, /needs a visual entry or a visualDecision/);
+  assert.match(t, /needs exactly one START/); assert.match(t, /positions must not go backwards/); assert.match(t, /words \(6 to 20\)/); assert.match(t, /needs a visual entry or a visualDecision/);
 });
 
 test('T-BUILD roadmap-check runs the model checks: the real data exits 0 and prints the counts, a bad records file exits 1', () => {
   const env = { ...process.env, CI: '', ROADMAP_LOCK_BASE: 'HEAD' };
   const good = spawnSync(process.execPath, ['scripts/roadmap-check.mjs'], { cwd: ROOT, env, encoding: 'utf8' });
   assert.equal(good.status, 0, good.stderr + good.stdout);
-  assert.match(good.stdout, /model\[V-COUNTS\] P-SPEC pairs in the arrays: 328/);
-  assert.match(good.stdout, /model\[V-INV\] spec target partition over 568 ids.*ACTIVE 449, SUPPLEMENTARY 102, RETIRED 17, UNREFERENCED 0/);
+  assert.match(good.stdout, /model\[V-COUNTS\] P-SPEC pairs in the arrays: 328 \(175 hard, 153 recommended\)/);
+  assert.match(good.stdout, /model\[V-INV\] spec target partition over 568 ids \(551 catalogue \+ 17 retired\).*ACTIVE 449, SUPPLEMENTARY 102, RETIRED 17, UNREFERENCED 0/);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'roadmap-model-'));
   const bad = clone(prereq); delete bad.records.find((r) => r.target === 'hard').type;
   const f = path.join(tmp, 'p.json'); fs.writeFileSync(f, JSON.stringify(bad));
@@ -330,11 +338,17 @@ test('T-BUILD roadmap-check runs the model checks: the real data exits 0 and pri
   assert.match(res.stderr, /model\[V-PREREQ\].*target hard needs a type\. Fix:/);
 });
 
-test('T-NOCHANGE Batch 1 left the curriculum, ladder, practice and overrides files, the prereq/recommended arrays and the 584 learn entries as they were', () => {
-  const was = rd('scripts/fixtures/batch1-protected-hashes.json');
+test('T-NOCHANGE the data Batch 2 did not touch is byte-identical to Batch 1, and the generated data is pinned to the Batch 2 hashes', () => {
+  const was = rd('scripts/fixtures/batch1-protected-hashes.json'), now = rd('scripts/fixtures/batch2-protected-hashes.json');
   const sha = (s) => createHash('sha256').update(s).digest('hex');
-  for (const [f, h] of Object.entries(was.files)) assert.equal(sha(fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n')), h, `${f} changed`);
-  assert.equal(sha(JSON.stringify(cur.competencies.map((c) => [c.id, c.prereqs, c.recommended]))), was.prereqRecommendedArrays);
-  assert.equal(cur.competencies.reduce((n, c) => n + c.learn.length, 0), was.learnEntries.count);
-  assert.equal(sha(JSON.stringify(cur.competencies.map((c) => [c.id, c.learn]))), was.learnEntries.sha256);
+  const lf = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
+  for (const [f, h] of Object.entries(now.unchangedFiles)) { assert.equal(h, was.files[f], `${f} was not changed by Batch 2`); assert.equal(sha(lf(f)), h, `${f} changed`); }
+  assert.equal(now.curriculumJson.before, was.files['src/content/roadmap/curriculum.json']);
+  assert.equal(sha(lf('src/content/roadmap/curriculum.json')), now.curriculumJson.after, 'curriculum.json differs from the pinned Batch 2 output');
+  assert.equal(sha(lf('src/content/roadmap/unit-keys.lock.json')), now.unitKeysLock.after);
+  assert.notEqual(now.curriculumJson.after, now.curriculumJson.before, 'Batch 2 changed curriculum.json on purpose');
+  const arrays = sha(JSON.stringify(cur.competencies.map((c) => [c.id, c.prereqs, c.recommended])));
+  assert.equal(arrays, now.prereqRecommendedArrays.after); assert.equal(now.prereqRecommendedArrays.before, was.prereqRecommendedArrays);
+  assert.equal(cur.competencies.reduce((n, c) => n + c.learn.length, 0), now.learnEntries.after.count); assert.equal(now.learnEntries.before.count, 584);
+  assert.equal(sha(JSON.stringify(cur.competencies.map((c) => [c.id, c.learn]))), now.learnEntries.after.sha256);
 });

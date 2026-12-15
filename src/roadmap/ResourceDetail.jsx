@@ -58,8 +58,8 @@ export default function ResourceDetail({ ctx, id, back }) {
         })()}
         <h3 className={v.h3}>Used for</h3>
         <ul className={v.useList}>
-          {uses.map((u) => (
-            <li key={`${u.id}-${u.tier}`}>
+          {uses.map((u, i) => (
+            <li key={`${u.id}-${u.tier}-${i}`}>
               <button type="button" className={v.idChipBtn} onClick={() => openItem('c', u.id)}>{u.id}</button>
               <span><strong>{idx.byId.get(u.id).title}</strong> <span className={v.muted}>· {TIER_NAME[u.tier]}: {u.use}</span></span>
             </li>

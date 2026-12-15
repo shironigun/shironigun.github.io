@@ -140,7 +140,7 @@ test('H-2b an existing major project (P4) gets -2 h', () => {
   const { cur, t } = assertReconciles(ov, {}, 'H-2b');
   assert.equal(t.overrideDeltaHours, -2);
   assert.equal(appHours(cur), appHours(base) - 2);
-  assert.equal(phaseOf(cur, 4), phaseOf(base, 4) - 2);
+  assert.equal(phaseOf(cur, 5), phaseOf(base, 5) - 2); // P4 sits in phase 5 since Batch 2
 });
 
 test('H-2c a competency added through newCompetencies, and one merged away', () => {
@@ -172,7 +172,7 @@ test('H-2e a competency +3 h and a project -4 h together', () => {
   assert.equal(t.overrideDeltaHours, -1);
   assert.equal(appHours(cur), appHours(base) - 1);
   assert.equal(phaseOf(cur, 2), phaseOf(base, 2) + 3);
-  assert.equal(phaseOf(cur, 4), phaseOf(base, 4) - 4);
+  assert.equal(phaseOf(cur, 5), phaseOf(base, 5) - 4); // P4 sits in phase 5 since Batch 2
 });
 
 test('H-2g a competency moved from phase 2 to phase 3 changes no total', () => {
@@ -484,7 +484,8 @@ test('H-2i valid dynamic keys are accepted: a real topic title, EV-10, a real re
   const punctuated = topicTitlesOf('EV-10').find((t) => /[ ,:()'/-]/.test(t) && t.includes(' ')) || realTopic;
   const resId = ev10.learn[0].res;
   const target = topicTitlesOf('AI-10')[0];
-  const synthetic = (id, topic) => ({ ...structuredClone(raw.competencies.find((c) => c.id === 'AI-12')), id, hours: 5, phase: 2, tree: [{ t: topic, type: 'concept', id: `${id}/topic` }], topics: [topic] });
+  // The overrides schema takes the Batch 1 competency shape: the Batch 2 fields (layer, rank, visualDecision, learn position, order, scope, purpose, visual) are not allowed in an override.
+  const synthetic = (id, topic) => { const { layer: _l, rank: _r, visualDecision: _v, ...c } = structuredClone(raw.competencies.find((x) => x.id === 'AI-12')); return { ...c, learn: c.learn.map(({ res, tier, use, free }) => ({ res, tier, use, ...(free ? { free } : {}) })), id, hours: 5, phase: 2, tree: [{ t: topic, type: 'concept', id: `${id}/topic` }], topics: [topic] }; };
   const ov = {
     newCompetencies: [synthetic('ZZ-98', 'Synthetic topic A'), synthetic('ZZ-99', 'Synthetic topic B')],
     mergeInto: { 'ZZ-98': 'AI-10', 'ZZ-99': { to: 'AI-10', fold: { 'Synthetic topic B': target } } },

@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "note": "SHA-256 pins for Batch 2 (line endings normalised to LF). `before` is what Batch 1 pinned in batch1-protected-hashes.json; `after` is what the Batch 2 generator (scripts/roadmap-apply-spec.mjs) produces. ladder.json, practice.json and overrides.json are unchanged since Batch 1. A later batch that edits this content updates this file on purpose.",
+ "unchangedFiles": {
+  "src/content/roadmap/ladder.json": "7f10e830003e6bb9f3488dc7b241d2ef1f514a999d09004dcba0059f2fe6caac",
+  "src/content/roadmap/practice.json": "5659e1dd7bc7c07947b935b43970772b6f542c6d37a1f7acd82215656b0e21a1",
+  "src/content/roadmap/overrides.json": "b98f9e6c92c592f1a4f3edf4fea7f9923c46b822e2717bbe495f7d330a26cc04"
+ },
+ "curriculumJson": {
+  "before": "9a5a7afb6f4c6369b331c609569b31df74a634dbb84fc09c8b3641b57359d12e",
+  "after": "98872b692de496d1720926b842f84bd63fbf4059b34a1077e7894f258db71a60"
+ },
+ "unitKeysLock": {
+  "after": "a8a0226dd76119b2dabca9204ed6f9fa6740a1e60babace55e42c977156af092"
+ },
+ "prereqRecommendedArrays": {
+  "before": "d7230af80e617034040e5ce3c0c3ffd57f736853f43ae6e84d2ceccf052846c8",
+  "after": "7ed470e26d7d4d17f96184328f54281286612ac486ab0e194654f2da740145a5"
+ },
+ "learnEntries": {
+  "before": {
+   "count": 584,
+   "sha256": "48bd5c165fd1a3d55184878b9a7dc676b8bd737357f1cf91364fe1ca8476595b"
+  },
+  "after": {
+   "count": 560,
+   "sha256": "0bd82100ab4accc1e91f193dd98dc5f830391b97e48ca6176fc01ce333b39f8e"
+  }
+ }
+}
