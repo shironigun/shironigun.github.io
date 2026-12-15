@@ -29,4 +29,4 @@ A prerequisite is met when `satisfied()` says so (exercise done or more, the who
 | `canvas/layout.js` | `pathCompetencies`, pillar sections, file order | `pathItems` + `mapSpine` runs |
 
 ## Tests
-`scripts/roadmap-tabs.test.mjs` (20) and `scripts/roadmap-tabs-guard.test.mjs` (6) are new; `npm test` runs 474 tests (448 before). Mutation proofs are in the PR body draft.
+`scripts/roadmap-tabs.test.mjs` (22, including TAB-SPINE-Y and the unordered-first-slot regression added after review) and `scripts/roadmap-tabs-guard.test.mjs` (6) are new; `npm test` runs 476 tests (448 before). Mutation proofs are in the PR body draft.
