@@ -192,6 +192,16 @@ test('TAB-NEXT with every ordered item done, the next ready slot is the unordere
     assert.deepEqual([...T.nextMarker(w, emptyProgress())], ['A']);
   }
 });
+test('TAB-NEXT an unordered group that is first ready is shown as Any order even when a later ordered item is in progress (Q3)', () => {
+  const done = Object.fromEntries(['A', 'B', 'C', 'D', 'E', 'F'].map((id) => [id, 'demonstrated']));
+  for (const w of worlds()) {
+    const p = wprog({ ...done, U2: 'in-progress', G: 'in-progress' });
+    const a = NU(p, w);
+    assert.equal(a.primary, null); assert.equal(a.anyOrder, true);
+    assert.deepEqual(sorted(ids(a.group)), ['U1', 'U2', 'U3']);
+    assert.deepEqual(sorted([...T.nextMarker(w, p)]), ['U1', 'U2', 'U3']);
+  }
+});
 test('TAB-NEXT nothing ready (everything done) is an empty result; focus is a label and never changes the choice; filters and shuffles do not either', () => {
   const all = Object.fromEntries(WORLD.map((c) => [c.id, 'validated']));
   const n = NU(wprog(all)); assert.deepEqual([n.primary, n.group, n.then, n.waiting, n.ready, n.anyOrder], [null, [], [], [], [], false]);

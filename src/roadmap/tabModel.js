@@ -30,7 +30,8 @@ export function nextUp(idx, progress, only = null) {
   let slots = readyInOrder(idx.seq, done, (id) => satisfied(idx, progress, id));
   if (only) slots = slots.map((s) => ({ ...s, ids: s.ids.filter((id) => only.has(id)) })).filter((s) => s.ids.length);
   const pick = (id, reason) => ({ id, reason, inFocus: progress.focus.includes(id), inProgress: inProgress(id), action: nextAction(idx, progress, id) });
-  const lead = slots.find((s) => s.ordered && inProgress(s.ids[0])) || slots[0] || null;
+  // An unordered first slot always leads; the resume rule applies only when the first ready slot is ordered.
+  const lead = (slots[0] && !slots[0].ordered ? slots[0] : slots.find((s) => s.ordered && inProgress(s.ids[0]))) || slots[0] || null;
   const out = { primary: null, group: [], anyOrder: false, then: [], waiting: [], ready: slots.map(({ ids, ordered }) => ({ ids, ordered })) };
   if (lead) {
     if (lead.ordered) out.primary = pick(lead.ids[0], inProgress(lead.ids[0]) ? 'You started it and it is still ready.' : 'The next ready item in the Map order.');

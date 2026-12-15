@@ -22,7 +22,11 @@ Q1 `nextReady(seq, isDone, isMet = isDone)` with `isMet` wired to `satisfied`; Q
 - Cards sit on the spine by sequence-index parity (so a filter cannot move one across), which can leave a filtered map lopsided.
 
 ## Verification
-`npm test`: 474 pass (448 before; 20 + 6 new). `npm run build` exit 0. New tests run 3 times, 26 pass each time. Browser checks: to be run by the reviewer (desktop and phone, light and dark; spine and grid; Next up with and without progress; the leadership group).
+**Checked by the implementer:** `npm test` 476 pass, 0 fail (448 before; the rest are new 5a tests, including the spine y-order test and the Q3 unordered-first regression). `npm run build` exit 0. The new test files were run 3 times, 28 pass each time. Mutation proofs are in the table below. The implementer opened the Map, the Today matrix and a phone-width view in the browser, in one theme only.
+
+**Checked by the reviewer (Claude) in the browser:** desktop light and dark, and phone dark. Next up is SF-04, then SF-08 and SF-05, matching idx.seq, with the Map flag on SF-04. The in-progress, locked SF-01 shows under waiting. EV-02's Needs list is in sequence order. Spine y is strictly sequence-ordered after the fix. The matrix rows total 89. No gauge, no overflow, and 0 console errors on a fresh load.
+
+**Not independently verified:** phone light mode, the Map after the y-stagger fix on every filter combination (the test covers six option sets, not by eye), the Ladder bar wording after the last change, and any run by the external reviewer.
 Mutation proofs (each change made temporarily, tests run, change reverted):
 | Rule removed | Tests that fail |
 |---|---|

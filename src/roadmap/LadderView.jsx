@@ -128,8 +128,8 @@ function RungNode({ ctx, ladder, rung, onSelect, here, next, reached, picked, no
       <span className={l.nodeTitle}>{rung.title}</span>
       <span className={l.nodeAlso}>{rung.also.join(' · ')}</span>
       <span className={l.nodeOwns}>{rung.owns}</span>
-      <span className={l.meter} aria-hidden="true"><span style={{ width: `${Math.round(r.pct * 100)}%` }} /></span>
-      <span className={l.nodeStat}>{rung.yoe.split(',')[0]} · Learn {r.met}/{r.reqs.length} · Show {r.shown}/{rung.show.length}</span>
+      <span className={l.meter} role="img" aria-label={`Demonstrated coverage: ${r.met} of ${r.reqs.length} competencies demonstrated. This is not a measure of career readiness.`} title="Demonstrated coverage, not career readiness"><span style={{ width: `${Math.round(r.pct * 100)}%` }} /></span>
+      <span className={l.nodeStat}>{rung.yoe.split(',')[0]} · Demonstrated {r.met}/{r.reqs.length} · Show {r.shown}/{rung.show.length}</span>
     </button>
   );
 }
