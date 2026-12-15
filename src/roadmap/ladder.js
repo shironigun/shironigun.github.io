@@ -275,10 +275,13 @@ function fieldProblem(kind, v) {
 
 export function practiceErrors(cur, base) {
   const errors = [];
-  const minis = (cur.projects || []).filter((p) => p.kind === 'mini');
-  const challenges = cur.challenges || [];
+  // A hand-edited null or non-object entry is reported and skipped, never read.
+  const objects = (list, label) => (list || []).filter((x, i) => (x && typeof x === 'object' && !Array.isArray(x)) || (errors.push(`practice: ${label} entry ${i} is not an object`), false));
+  const projects = objects(cur.projects, 'project');
+  const challenges = objects(cur.challenges, 'challenge');
+  const minis = projects.filter((p) => p.kind === 'mini');
   const comp = new Map(cur.competencies.map((c) => [c.id, c]));
-  const proj = new Map((cur.projects || []).map((p) => [p.id, p]));
+  const proj = new Map(projects.map((p) => [p.id, p]));
   const node = (id) => comp.get(id) || proj.get(id);
   const phaseIds = new Set((cur.phases || []).map((p) => String(p.id)));
   const resIds = new Set((cur.resources || []).map((r) => r.id));
@@ -304,7 +307,7 @@ export function practiceErrors(cur, base) {
     const mini = x.kind === 'mini';
     const dup = seen.has(x.id) ? 'duplicate id within practice'
       : comp.has(x.id) ? 'duplicates a competency id'
-        : (cur.projects || []).some((p) => p.id === x.id && p.kind !== 'mini') ? 'duplicates a project id'
+        : projects.some((p) => p.id === x.id && p.kind !== 'mini') ? 'duplicates a project id'
           : phaseIds.has(String(x.id)) ? 'duplicates a phase id'
             : resIds.has(x.id) ? 'duplicates a resource id' : null;
     if (dup) { errors.push(`practice ${x.id}: ${dup}`); duplicated.add(x.id); }
@@ -347,7 +350,7 @@ export function practiceErrors(cur, base) {
   }
 
   // No practice id is a prerequisite of anything (PV-5).
-  for (const x of [...cur.competencies, ...(cur.projects || [])]) {
+  for (const x of [...cur.competencies, ...projects]) {
     for (const p of x.prereqs || []) if (practiceIds.has(p) && !duplicated.has(p)) errors.push(`practice ${p} is a prerequisite of ${x.id}; practice items are never prerequisites`);
   }
 
@@ -365,7 +368,7 @@ export function practiceErrors(cur, base) {
       const expected = [...was, ...minis.filter((m) => Array.isArray(m.competencies) && m.competencies.includes(c.id) && !was.includes(m.id)).map((m) => m.id)];
       if (JSON.stringify(projects || []) !== JSON.stringify(expected)) errors.push(`practice merge: ${c.id} projects ${JSON.stringify(projects || [])} are not its previous list plus the mini-projects that credit it`);
     }
-    const majors = (cur.projects || []).filter((p) => p.kind !== 'mini');
+    const majors = projects.filter((p) => p.kind !== 'mini');
     if (JSON.stringify(majors) !== JSON.stringify(base.projects)) errors.push('practice merge: the major projects differ from the merge without practice');
   }
   return errors;
@@ -378,7 +381,8 @@ export function practiceFileErrors(practice) {
   for (const k of Object.keys(practice)) if (!['live', 'miniProjects', 'challenges'].includes(k)) errors.push(`practice.json: unknown key ${k}`);
   if (typeof practice.live !== 'boolean') errors.push('practice.json: live is required and must be true or false');
   for (const k of ['miniProjects', 'challenges']) if (!Array.isArray(practice[k])) errors.push(`practice.json: ${k} must be a list`);
-  for (const m of Array.isArray(practice.miniProjects) ? practice.miniProjects : []) if (m && 'kind' in m) errors.push(`practice ${m.id}: kind is set by the merge, remove it from practice.json`);
+  for (const k of ['miniProjects', 'challenges']) (Array.isArray(practice[k]) ? practice[k] : []).forEach((m, i) => { if (!m || typeof m !== 'object' || Array.isArray(m)) errors.push(`practice.json: ${k} entry ${i} is not an object`); });
+  for (const m of Array.isArray(practice.miniProjects) ? practice.miniProjects : []) if (m && typeof m === 'object' && 'kind' in m) errors.push(`practice ${m.id}: kind is set by the merge, remove it from practice.json`);
   return errors;
 }
 
