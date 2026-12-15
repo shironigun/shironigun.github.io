@@ -4,7 +4,7 @@
 import { MAX_ATTEMPTS, canonical, entryKey, mutOf, reviewPart } from './challengeMerge';
 import { isSafeKey } from './safeKey';
 import { learnUnitsOf, setUnitTick, unitDoneFor, unitId } from './model';
-import { competencyOrder, prereqsInOrder, projectOrder, resourceOrder } from './sequence';
+import { byBandOrder, competencyOrder, prereqsInOrder, projectOrder, resourceOrder } from './sequence';
 
 export const STATUS_ORDER = ['not-started', 'in-progress', 'resources-done', 'exercise-done', 'demonstrated', 'validated'];
 export const rank = (status) => Math.max(0, STATUS_ORDER.indexOf(status));
@@ -37,10 +37,12 @@ export function indexCurriculum(cur, layers = []) {
   const dependents = new Map(cur.competencies.map((c) => [c.id, []]));
   const inSeq = [...seq.list.map((i) => byId.get(i.id)), ...seq.unplaced.map((id) => byId.get(id))]; // unplaced: only a cycle, which the build forbids
   for (const c of inSeq) for (const p of c.prereqs) dependents.get(p)?.push(c.id);
-  const usedBy = new Map(cur.resources.map((r) => [r.id, []]));
-  for (const c of cur.competencies) for (const l of c.learn) {
-    usedBy.get(l.res)?.push({ id: c.id, tier: l.tier, use: l.use, position: l.position ?? null, section: l.section || null });
-    if (l.free) usedBy.get(l.free)?.push({ id: c.id, tier: 'alternative', use: `Free alternative for ${l.res}` });
+  // altFor: a free alternative -> the resources it stands in for, with the competency, built from the sequence (competencies in
+  // the Map order, each one's Learn list by position then order). Placements themselves come from resSeq.
+  const altFor = new Map(cur.resources.map((r) => [r.id, []]));
+  for (const c of inSeq) {
+    const learn = c.learn.map((l, i) => ({ l, position: l.position ?? null, order: l.order ?? i + 1 })).sort(byBandOrder);
+    for (const { l } of learn) if (l.free) altFor.get(l.free)?.push({ comp: c.id, res: l.res });
   }
   const projectsOf = new Map(cur.competencies.map((c) => [c.id, []]));
   for (const p of cur.projects) for (const id of p.competencies) projectsOf.get(id)?.push(p.id);
@@ -73,7 +75,7 @@ export function indexCurriculum(cur, layers = []) {
   // projSeq and resSeq are built on first use: nothing reads them until Batches 5b and 5c.
   let projSeq; let resSeq;
   return {
-    ...cur, challenges, byId, resById, projById, chById, majors, dependents, usedBy, projectsOf, topicById, resTopics, seq, layers,
+    ...cur, challenges, byId, resById, projById, chById, majors, dependents, altFor, projectsOf, topicById, resTopics, seq, layers,
     get projSeq() { return (projSeq ||= projectOrder(cur, seq)); },
     get resSeq() { return (resSeq ||= resourceOrder(cur, seq)); },
   };

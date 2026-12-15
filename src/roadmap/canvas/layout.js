@@ -245,14 +245,16 @@ export function dependencyEdges(idx, focus) {
   return out.map((e) => ({ ...e, type: 'default', focusable: false, selectable: false, zIndex: -1 }));
 }
 
-// Resources map: each resource is a hub on the spine, ordered by the phase it is first used in.
-// It fans out into one row per competency it serves: a label, then a box of the topics it teaches.
+// Resources map: each resource is a hub on the spine, in the table's first-encounter order (the caller's `ids`).
+// It fans out into one row per competency it serves, in the Map order (a filter over idx.seq.list, never Map insertion order): a label, then a box of the topics it teaches.
 // `ids` is the filtered, ordered list from the Resources tab, so the map and the table always show the same set.
 // Resources that teach no mapped topic have nothing to fan out into and are left off the map.
-export function buildResourceLayout(idx, { ids = [] }) {
+// groups: { resourceId: groupKey } for resources in an unordered block; members are not chained by a spine edge and carry a flag.
+export function buildResourceLayout(idx, { ids = [], groups = {} }) {
   const nodes = [];
   const edges = [];
-  const list = ids.map((id) => idx.resById.get(id)).filter((r) => r && (idx.resTopics.get(r.id) || []).length);
+  const seen = new Set();
+  const list = ids.map((id) => idx.resById.get(id)).filter((r) => r && (idx.resTopics.get(r.id) || []).length && !seen.has(r.id) && seen.add(r.id));
   let y = 0;
   let prev = null;
   list.forEach((r, i) => {
@@ -261,14 +263,14 @@ export function buildResourceLayout(idx, { ids = [] }) {
     const byComp = new Map();
     for (const tp of topics) { if (!byComp.has(tp.comp)) byComp.set(tp.comp, []); byComp.get(tp.comp).push(tp); }
     const w = 400;
-    const rows = [...byComp.entries()].map(([comp, ts]) => {
+    const rows = idx.seq.list.filter((i) => byComp.has(i.id)).map((i) => [i.id, byComp.get(i.id)]).map(([comp, ts]) => {
       const box = packChips(ts.map((tp) => ({ id: tp.id, t: tp.t, type: tp.type, depth: 2 })));
       return { comp, label: comp + ' · ' + idx.byId.get(comp).title, box, h: Math.max(NODE_H, box.h) };
     });
-    const rh = 28 + 2 + 16 + 6 + lineCount(r.title, w - 38, 17, 700) * 21 + 6 + lineCount(r.provider + ' · teaches ' + topics.length + ' topics', w - 38, 13, 400) * 18 + SLACK;
+    const rh = 28 + 2 + 16 + 6 + lineCount(r.title, w - 38, 17, 700) * 21 + 6 + lineCount(r.provider + ' · teaches ' + topics.length + ' topics · 99 of 99 done', w - 38, 13, 400) * 18 + (groups[r.id] ? 18 : 0) + SLACK;
     const h = Math.max(rh, rows.reduce((a, rw) => a + rw.h + TOPIC_GAP, -TOPIC_GAP));
-    nodes.push({ id: 'res-' + r.id, type: 'resource', position: { x: -w / 2, y: y + Math.max(0, (h - rh) / 2) }, data: { res: r.id, w, count: topics.length }, width: w, height: rh });
-    if (prev) edges.push({ id: 'rs-' + i, source: prev, target: 'res-' + r.id, sourceHandle: 'b', targetHandle: 't', type: 'straight', className: 'rm-spine', focusable: false, selectable: false });
+    nodes.push({ id: 'res-' + r.id, type: 'resource', position: { x: -w / 2, y: y + Math.max(0, (h - rh) / 2) }, data: { res: r.id, w, count: topics.length, group: groups[r.id] || null }, width: w, height: rh });
+    if (prev && !(groups[r.id] && groups[r.id] === groups[list[i - 1].id])) edges.push({ id: 'rs-' + i, source: prev, target: 'res-' + r.id, sourceHandle: 'b', targetHandle: 't', type: 'straight', className: 'rm-spine', focusable: false, selectable: false });
     prev = 'res-' + r.id;
     const gx = dir > 0 ? w / 2 + 72 : -w / 2 - 72;
     let gy = y;

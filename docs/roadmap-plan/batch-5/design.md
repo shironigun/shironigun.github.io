@@ -250,3 +250,16 @@ Scope: Resources (map and table), Resource detail, Topic detail, on the ONE firs
 3. **`usedBy` removal** also drops "Free alternative" lines unless `idx.altFor` is added (plan above). Confirm that is acceptable as an addition.
 4. **Topic detail resource order.** One-order rule says `resSeq` order; the tree order inside a topic is the author's teaching order. I follow `resSeq`; say if tree order must win inside a topic.
 5. **Not verified:** the `projectOnly` slot shape (`unlock`) was not read; 0 rows today, built from `resourceOrder`'s output only.
+
+### 5b amendments (15 Dec 2026)
+
+**Authority:** decided by the external reviewer under the owner's delegation, 15 Dec 2026; not owner-approved; subject to the owner's consolidated veto. Source: `scratchpad/batch5/rulings-5b.md`. They replace the plan text where they differ.
+
+- **R1 (status boundary).** `tickUnit` and `statusAfterEdit` stay. A unit tick may advance a competency to resources-done; never to exercise-done, criteria, demonstrated or validated; never writes `progress.topics`; never completes sibling units; never bypasses prerequisite write enforcement. Tests: a SHARED unit and a competency with other incomplete units, asserting the resulting competency STATUS.
+- **R2 (positions).** No position is ever derived from legacy `tier`, in any view. The first-placement label is empty when `first.position` is null. `fitsBands(row)` reads the real position of the first AND every used-again placement, so a null-first resource with a later PRACTISE placement matches Practise. Only a resource with no positioned placement anywhere matches no band (shown under Any only).
+- **R3 (`idx.altFor`).** Built from the competency sequence; keeps the resource-to-alternative relationship and the competency. Resource detail lists them under their own heading "Also offered as a free alternative". Test: every alternative relationship the old `usedBy` held exists in `altFor`.
+- **R4.** Topic detail follows `resSeq`; free/paid/visual groups stay, ordered by resource sequence index inside each; one resource in several sections keeps its distinct placements.
+- **R5.** Topic-only resources join their competency's focus and phase scopes; the PR discloses that they had no phase before and were excluded.
+- **R6 (fixture only).** Project-only resources are covered by a fixture, never claimed as real-data validated: project unlock slot placement; several projects sharing an unordered unlock slot; each project-only resource exactly once; no order invented among unordered placements; unlock order never inferred from ids or array order.
+- **Unordered resource slots.** Tied first placements stay a visible GROUP in the table (a labelled "No order among these" block, no ranking cue) and on the map (no spine edge between members, a flag on each). Topic-only resources of that slot follow the COMPLETE slot and are never inserted among its members. Rows carry `group` (the slot index, or null). Filters keep membership and add no order. Tests compare group membership as sets.
+- **Topic-only boundary.** A topic-only resource is inserted after the last row whose first slot is at or before its slot, so in an unordered slot it follows the whole slot. Table and map read the same resulting list.

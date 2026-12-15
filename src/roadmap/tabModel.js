@@ -4,10 +4,11 @@
 import { filterSequence, readyInOrder } from './sequence';
 import { effectivelyDemonstrated, needsFirst, nextAction, rank, satisfied, statusOf, stepsOf, textKey } from './logic';
 import { rungRequirements } from './ladder';
+import { FORMATS, POSITION_NAME, hasSections, platformOf, resourceDone, resourceProgress, unitDoneFor, unitsOfResource } from './model';
 
 // Which parts of the tab migration are merged. The guard test (roadmap-tabs-guard) reads this: once '5c' is listed, no legacy
 // ordering site may remain pending. 5b and 5c add their entry in their own PR.
-export const MIGRATED = ['5a'];
+export const MIGRATED = ['5a', '5b'];
 
 export { needsFirst };
 
@@ -148,4 +149,146 @@ export function ladderList(idx, rung, prev = null, { onlyNew = false } = {}) {
   const before = new Map(prev ? rungRequirements(idx.competencies, prev).map((x) => [x.c.id, x.level]) : []);
   return filterSequence(idx.seq, (i) => level.has(i.id) && (!onlyNew || (before.get(i.id) || 0) < level.get(i.id)))
     .map((i) => ({ c: idx.byId.get(i.id), level: level.get(i.id), from: before.get(i.id) || 0, layer: i.layer, stage: i.stage }));
+}
+
+// ---------------------------------------------------------------- Batch 5b: resources (map, table, detail) and topic detail
+// One first-encounter order (idx.resSeq) feeds the table, the map, Resource detail and Topic detail. Nothing here sorts: rows are
+// merged by slot, filters only hide. A row in an unordered slot carries `group` (the same string for every member): the screens
+// show those as one "no order among these" block, never as a ranked list, and compare membership as a set.
+export const BANDS = ['START', 'PRACTISE', 'DEEPEN', 'REFERENCE'];
+const KIND_RANK = { competency: 0, topic: 1, project: 2 };
+
+// -> [{ res, r, kind: 'competency'|'topic'|'project'|'unattached', slot, first, after, usedAgain, comps, phase, group, mapped }]
+//   first: { comp, position, section, unit } of the first placement (position may be null: no label, never derived from tier).
+//   after: the competency (topic rows) or project (project rows) the resource follows. comps: competencies it belongs to, first then used again.
+//   Merge key is (slot, kind): competency placements, then topic-only, then project-only, so a topic-only resource in an unordered
+//   slot follows the COMPLETE slot. Project-only rows use their project's unlock slot (-1: before every competency).
+const rowsCache = new WeakMap();
+export function resourceRows(idx) {
+  if (!rowsCache.has(idx)) rowsCache.set(idx, buildRows(idx));
+  return rowsCache.get(idx);
+}
+function buildRows(idx) {
+  const rs = idx.resSeq; const mapped = (id) => (idx.resTopics.get(id) || []).length > 0;
+  const slotGroup = (slot) => (idx.seq.slots[slot] && !idx.seq.slots[slot].ordered ? `s${slot}` : null);
+  const projSlots = idx.projSeq.slots;
+  const comp = rs.list.map((x) => ({ res: x.res, kind: 'competency', slot: x.first.slot, first: { comp: x.first.comp, position: x.first.position, section: x.first.section, unit: x.first.unit }, after: null, usedAgain: x.usedAgain,
+    comps: [...new Set([x.first.comp, ...x.usedAgain.map((u) => u.comp)])], phase: idx.byId.get(x.first.comp)?.phase ?? null, group: x.tie ? `s${x.first.slot}` : null }));
+  const topic = rs.topicOnly.map((x) => ({ res: x.res, kind: 'topic', slot: x.slot, first: null, after: x.after, usedAgain: [], comps: [x.after], phase: idx.byId.get(x.after)?.phase ?? null, group: slotGroup(x.slot) }));
+  const project = rs.projectOnly.map((x) => {
+    const si = projSlots.findIndex((p) => p.ids.includes(x.after));
+    return { res: x.res, kind: 'project', slot: x.unlock, first: null, after: x.after, usedAgain: [], comps: [], phase: idx.projById.get(x.after)?.phase ?? null, group: si >= 0 && !projSlots[si].ordered ? `p${si}` : null };
+  });
+  const loose = rs.unattached.ids.map((res) => ({ res, kind: 'unattached', slot: Infinity, first: null, after: null, usedAgain: [], comps: [], phase: null, group: 'u' }));
+  const lists = [comp, topic, project]; const at = [0, 0, 0]; const out = [];
+  for (;;) {
+    let pick = -1;
+    for (let k = 0; k < 3; k++) {
+      const h = lists[k][at[k]]; if (!h) continue;
+      const g = pick < 0 ? null : lists[pick][at[pick]];
+      if (pick < 0 || h.slot < g.slot || (h.slot === g.slot && KIND_RANK[h.kind] < KIND_RANK[g.kind])) pick = k;
+    }
+    if (pick < 0) break;
+    out.push(lists[pick][at[pick]++]);
+  }
+  return [...out, ...loose].map((row) => ({ ...row, r: idx.resById.get(row.res), mapped: mapped(row.res) }));
+}
+
+// The positions a resource fits, read from the REAL position of its first and every used-again placement (never from tier).
+export const fitsBands = (row) => new Set([row.first?.position, ...row.usedAgain.map((u) => u.position)].filter((p) => BANDS.includes(p)));
+// The Resources filters, in one place. Filters only HIDE: the result is rows.filter(...), so it is always a subsequence of `rows`, with
+// every row keeping its `group`. f = { scope: 'focus'|'phase'|'all', q, platform, format, cost, fits, done }; ctx = { focus, phase, progress }.
+// Typing a name or picking a platform means "find these": both look across every phase and ignore the scope.
+export function filterResourceRows(rows, f, ctx) {
+  const q = (f.q || '').trim().toLowerCase(); const finding = Boolean(q || f.platform);
+  return rows.filter((row) => {
+    const { r } = row;
+    if (!finding && f.scope === 'focus' && !row.comps.some((id) => ctx.focus.includes(id))) return false;
+    if (!finding && f.scope === 'phase' && row.phase !== ctx.phase) return false;
+    if (f.cost === 'free' && r.cost !== 'free') return false;
+    if (f.cost === 'extras' && !(r.cost === 'free' && r.extras)) return false;
+    if (f.cost === 'paid' && r.cost !== 'paid') return false;
+    if (f.platform && platformOf(r) !== f.platform) return false;
+    if (f.format && !FORMATS.find((x) => x.value === f.format).types.includes(r.type)) return false;
+    if (f.fits && !fitsBands(row).has(f.fits)) return false;
+    if (f.done === 'yes' && !resourceDone(ctx.progress, r)) return false;
+    if (f.done === 'no' && resourceDone(ctx.progress, r)) return false;
+    if (q && !`${r.title} ${r.provider} ${r.type}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+// The rows the map can draw (they teach a mapped topic), in the same order; and how many the map leaves out.
+export const mapRows = (rows) => rows.filter((x) => x.mapped);
+export const unmappedCount = (rows) => rows.filter((x) => !x.mapped).length;
+
+// The text for an unordered block in the table and on the map: a title and the members that make the slot.
+export function groupNote(idx, group) {
+  if (!group) return null;
+  if (group[0] === 's') return { title: 'No order among these', note: 'They are first met in competencies that have no order, so none comes before another.', comps: idx.seq.slots[Number(group.slice(1))]?.ids || [] };
+  if (group[0] === 'p') return { title: 'No order among these', note: 'They come from projects that unlock together.', comps: [] };
+  return { title: 'No order among these', note: 'They are not attached to any competency, topic or project.', comps: [] };
+}
+
+// One resource's placements in the Map order: first encounter first, then every other placement in resSeq order.
+// -> { kind, after, placements: [{ comp, position, section, unit, first }] }
+export function resourcePlacements(idx, id) {
+  const e = idx.resSeq.list.find((x) => x.res === id);
+  if (e) return { kind: 'competency', after: null, placements: [{ comp: e.first.comp, position: e.first.position, section: e.first.section, unit: e.first.unit, first: true }, ...e.usedAgain.map((u) => ({ ...u, first: false }))] };
+  const t = idx.resSeq.topicOnly.find((x) => x.res === id); if (t) return { kind: 'topic', after: t.after, placements: [] };
+  const p = idx.resSeq.projectOnly.find((x) => x.res === id); if (p) return { kind: 'project', after: p.after, placements: [] };
+  return { kind: 'unattached', after: null, placements: [] };
+}
+// The Learn line a competency wrote for a placement ("why this resource, here").
+export const placementUse = (idx, comp, res, section) => idx.byId.get(comp)?.learn.find((l) => l.res === res && (l.section || null) === (section || null))?.use || null;
+
+// A resource's sections in first-encounter order: by the first placement that names each section (resourcePlacements is already in
+// the Map order), then the sections no competency places, in their authored order. A filter over the placements, never a sort.
+export function orderedSections(idx, r) {
+  if (!hasSections(r)) return [];
+  const seen = []; for (const p of resourcePlacements(idx, r.id).placements) if (p.section && !seen.includes(p.section)) seen.push(p.section);
+  return [...seen.map((k) => r.sections.find((s) => s.key === k)).filter(Boolean), ...r.sections.filter((s) => !seen.includes(s.key))];
+}
+
+// How a placement is described to a learner: a position label and a section TITLE (never the raw key), and the competency's own
+// note unless it only repeats the section title. -> { position, section, note }
+export function describePlacement(idx, resId, p) {
+  const r = idx.resById.get(resId); const section = p.section ? (r?.sections?.find((s) => s.key === p.section)?.title || null) : null;
+  const use = placementUse(idx, p.comp, resId, p.section);
+  // Said once: a note that is the title, or part of it, is dropped; a note that already contains the title carries it, so the title is dropped.
+  const norm = (x) => x.trim().toLowerCase();
+  const inTitle = Boolean(use && section && norm(section).includes(norm(use)));
+  const inNote = Boolean(use && section && !inTitle && norm(use).includes(norm(section)));
+  return { position: p.position ? POSITION_NAME[p.position] : null, section: inNote ? null : section, note: inTitle ? null : use || null };
+}
+// The one-line form used by the table's "Used again in ..." text.
+export const placementLine = (idx, resId, p) => { const d = describePlacement(idx, resId, p); return [p.comp, d.position, d.section].filter(Boolean).join(' · '); };
+
+// "3 of 8": the one reader for table, map and detail. units: one per section (in first-encounter order), or the resource itself.
+export function resourceUnits(idx, progress, r) {
+  const p = resourceProgress(progress, r);
+  const titled = hasSections(r) ? orderedSections(idx, r).map((s) => ({ unit: `${r.id}#${s.key}`, title: s.title })) : unitsOfResource(r).map((unit) => ({ unit, title: r.title }));
+  const units = titled.map((x) => ({ ...x, done: unitDoneFor(progress, x.unit, r) }));
+  return { done: p.done, total: p.total, units };
+}
+
+// Topic detail: same-title topics in other competencies, in the Map order. The cap never cuts inside an unordered slot.
+export function elsewhereTopics(idx, topicId, cap = 8) {
+  const t = idx.topicById.get(topicId); const same = [...idx.topicById.values()].filter((x) => x.id !== topicId && x.t.toLowerCase() === t.t.toLowerCase());
+  const out = []; let shown = 0;
+  for (const slot of idx.seq.slots) {
+    const here = same.filter((x) => slot.ids.includes(x.comp));
+    if (!here.length) continue;
+    if (shown >= cap) break;
+    out.push(...here); shown += here.length;
+  }
+  return { shown: out, more: same.length - out.length };
+}
+
+// Topic detail: a topic's resources (with the section that covers it), ordered by the resource sequence index; the same resource in
+// several sections keeps each placement, in the order the topic lists them.
+export function topicResources(idx, topic) {
+  const res = (topic.resolvedRes || []).filter((x) => idx.resById.has(x.id));
+  const out = [];
+  for (const row of resourceRows(idx)) for (const x of res) if (x.id === row.res) out.push({ ...x, r: row.r });
+  return out;
 }

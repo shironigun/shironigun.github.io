@@ -3,6 +3,7 @@ import { Handle, Position } from '@xyflow/react';
 import { costLabel, LEVEL_NAME, pillarName, PRIORITY_NAME, STATE_NAME } from '../ui';
 import { missingPrereqs, projectState, projectStatusOf, stepsOf, STEP_NAMES } from '../logic';
 import { resourceDone } from '../model';
+import { resourceUnits } from '../tabModel';
 import s from './Canvas.module.css';
 
 export const CanvasContext = createContext(null);
@@ -172,6 +173,7 @@ const ResourceNode = memo(({ data }) => {
   const { idx, progress, openItem } = useContext(CanvasContext);
   const r = idx.resById.get(data.res);
   const done = resourceDone(progress, r);
+  const units = resourceUnits(idx, progress, r); // read-only here; ticking is in the table and the detail
   const cost = costLabel(r);
   return (
     <div className={s.resWrap} style={{ width: data.w }}>
@@ -179,7 +181,8 @@ const ResourceNode = memo(({ data }) => {
       <button type="button" className={[s.resNode, done ? s.resNodeDone : ''].join(' ')} onClick={() => openItem('r', r.id)}>
         <span className={s.resKind}>{r.type} · {cost}{done ? ' · completed' : ''}</span>
         <span className={s.resTitle}>{r.title}</span>
-        <span className={s.resMeta}>{r.provider} · teaches {data.count} topic{data.count === 1 ? '' : 's'}</span>
+        <span className={s.resMeta}>{r.provider} · teaches {data.count} topic{data.count === 1 ? '' : 's'} · {units.done} of {units.total} done</span>
+        {data.group && <span className={s.resMeta}>No order among these</span>}
       </button>
     </div>
   );
