@@ -15,11 +15,11 @@ const T = await import('../src/roadmap/tabModel.js');
 const L = await import('../src/roadmap/logic.js');
 
 const src = (f) => fs.readFileSync(new URL(`../src/roadmap/${f}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
-const GUARDED = ['MapView.jsx', 'TodayView.jsx', 'CompetencyDetail.jsx', 'LadderView.jsx', 'Onboarding.jsx', 'canvas/CanvasView.jsx', 'canvas/RungMap.jsx', 'canvas/layout.js', 'canvas/nodes.jsx', 'canvas/Sidebar.jsx', 'canvas/MiniMapNav.jsx', 'tabModel.js'];
+const GUARDED = ['MapView.jsx', 'TodayView.jsx', 'CompetencyDetail.jsx', 'LadderView.jsx', 'Onboarding.jsx', 'canvas/CanvasView.jsx', 'canvas/RungMap.jsx', 'canvas/layout.js', 'canvas/nodes.jsx', 'canvas/Sidebar.jsx', 'canvas/MiniMapNav.jsx', 'tabModel.js', 'ResourcesView.jsx', 'ResourceDetail.jsx', 'TopicDetail.jsx', 'canvas/ResourceMap.jsx'];
 // Pinned: the only order-ok markers allowed, and what each is for (none of them orders competencies).
-const ORDER_OK = { 'TodayView.jsx': 1 /* activity chronology */, 'LadderView.jsx': 2 /* rungs by number */ };
+const ORDER_OK = { 'TodayView.jsx': 1 /* activity chronology */, 'LadderView.jsx': 2 /* rungs by number */, 'ResourcesView.jsx': 1 /* platform chips: a filter control */ };
 const BANNED = [[/\.sort\(/, '.sort('], [/\.toSorted\(/, '.toSorted('], [/localeCompare/, 'localeCompare'], [/\.reverse\(/, '.reverse('], [/\brecommendations\(/, 'recommendations('],
-  [/\bGauge\b/, 'Gauge'], [/dependents\.get\([^)]*\)\??\.length/, 'a dependents count'], [/progress\.focus\.map\(/, 'focus in insertion order (use focusInOrder)'], [/\bpathCompetencies\b/, 'pathCompetencies (file order)']];
+  [/\bGauge\b/, 'Gauge'], [/dependents\.get\([^)]*\)\??\.length/, 'a dependents count'], [/progress\.focus\.map\(/, 'focus in insertion order (use focusInOrder)'], [/\bpathCompetencies\b/, 'pathCompetencies (file order)'], [/\busedBy\b/, 'idx.usedBy (file order, legacy tier)'], [/\bTIER_RANK\b/, 'the legacy tier ranking'], [/\.tier\b/, 'a read of the legacy tier']];
 const TODAY_ONLY = [[/\breadiness\(/, 'readiness('], [/\.pct\b/, 'a readiness percentage']];
 
 export function violations(text, extra = []) {
@@ -57,11 +57,6 @@ test('G-ORDER the removed recommender stays removed; the views use the shared mo
 
 // ---------------------------------------------------------------- legacy sites still to migrate
 export const PENDING = [
-  { file: 'ResourcesView.jsx', needle: 'a.r.title.localeCompare(b.r.title)', batch: '5b', what: 'Resources default order: first phase, legacy tier, then A-Z', remove: 'replaced by first-encounter order (resSeq); no sort in the file' },
-  { file: 'ResourcesView.jsx', needle: 'const TIER_RANK =', batch: '5b', what: 'legacy tier ranking behind the Importance filter', remove: 'Importance becomes "Where it fits" (position); no tier read' },
-  { file: 'ResourceDetail.jsx', needle: 'const uses = idx.usedBy.get(id) || [];', batch: '5b', what: 'a resource\'s placements in file order, legacy tier label', remove: 'placements read from resSeq in the Map order' },
-  { file: 'logic.js', needle: 'usedBy.get(l.res)?.push({ id: c.id, tier: l.tier', batch: '5b', what: 'idx.usedBy is built in file order with the legacy tier', remove: 'idx.usedBy is built from the sequence or dropped for resSeq' },
-  { file: 'TopicDetail.jsx', needle: 'const elsewhere = [...idx.topicById.values()]', batch: '5b', what: '"elsewhere" topics in file order', remove: 'ordered by the sequence index of the topic\'s competency' },
   { file: 'logic.js', needle: 'items.sort((a, b) => (a.phase - b.phase) || (KIND_RANK[a.kind]', batch: '5c', what: 'practicalItems orders projects and challenges by phase, kind, array order (feeds the line, the board and keyboard order)', remove: 'projectOrder and challengeOrder; no sort here' },
   { file: 'logic.js', needle: 'for (const list of projectsOf.values()) list.sort();', batch: '5c', what: 'a competency\'s "Applied in projects" in project id A-Z', remove: 'projects in projSeq order' },
   { file: 'logic.js', needle: "a project's prerequisites stay in array order until Batch 5c", batch: '5c', what: 'project prerequisites in "Needs X first" stay in array order', remove: 'ordered by projSeq.unlockOf and seq.indexOf, in needsFirst' },
@@ -85,4 +80,17 @@ test('G-PENDING when MIGRATED says a batch is in, none of its pending entries ma
   assert.ok(done.has('5a'));
   for (const p of PENDING) assert.ok(!done.has(p.batch), `${p.batch} is marked migrated but ${p.file} still lists: ${p.what}`);
   if (done.has('5c')) assert.deepEqual(PENDING, []);
+});
+
+// 5b review fix: the unordered groups must reach the real map, not only the layout function the unit tests call directly.
+// The node tests have no DOM, so this checks the wiring in the source: ResourcesView passes memoised groups, ResourceMap
+// accepts them and hands them to buildResourceLayout (and its memo), and the ids stay memoised so the map does not re-centre.
+test('G-WIRING the Resources map receives the unordered groups and stable ids', () => {
+  const view = src('ResourcesView.jsx');
+  const map = src('canvas/ResourceMap.jsx');
+  assert.match(view, /<ResourceMap\b[^>]*\bgroups=\{mapGroups\}/, 'ResourcesView must pass groups to ResourceMap');
+  assert.match(view, /const mapGroups = useMemo\(/, 'the groups object must be memoised');
+  assert.match(view, /const mapIds = useMemo\(/, 'the ids must be memoised, or the map redraws and re-centres every render');
+  assert.match(map, /function Map\(\{[^}]*\bgroups\b[^}]*\}\)/, 'ResourceMap must accept groups');
+  assert.match(map, /buildResourceLayout\(idx, \{ ids, groups \}\), \[idx, ids, groups, fontsV\]/, 'groups must reach the layout and its memo');
 });

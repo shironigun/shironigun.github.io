@@ -30,3 +30,31 @@ A prerequisite is met when `satisfied()` says so (exercise done or more, the who
 
 ## Tests
 `scripts/roadmap-tabs.test.mjs` (22, including TAB-SPINE-Y and the unordered-first-slot regression added after review) and `scripts/roadmap-tabs-guard.test.mjs` (6) are new; `npm test` runs 476 tests (448 before). Mutation proofs are in the PR body draft.
+
+---
+
+# Batch 5b: Resources, Resource detail and Topic detail
+
+## What changes for a learner
+- **Resources, default order:** first-encounter order (where you first meet each resource in the Map order), not first phase then tier then A-Z. Topic-only resources sit right after their competency; resources first met in the leadership group are one labelled "No order among these" block.
+- **Resources, columns:** "Importance" and the tier label are gone. "First used" shows the competency and position of the first placement (no label when none is recorded). "Used again in ..." shows later placements (two, then "+N more").
+- **Resources, filter:** "Importance" is now "Where it fits": Start here, Practise, Deepen, Reference; a resource matches every band it is placed in. Filters only hide.
+- **Resources, ticks:** each row opens to its sections with a checkbox each (one tick for an unsectioned resource); the "done" count is "3/8". The map shows "3 of 8 done", read-only.
+- **Resources, map:** one node per resource, in the table's order; members of an unordered block are not joined by a spine line. The side panel says how many resources teach no mapped topic and are only in the table.
+- **Resource detail:** "Used for" lists first encounter then every other placement in the Map order; free alternatives are listed separately.
+- **Resources, filters:** all filters are one pure function (`filterResourceRows`) and only hide.
+- **Section names:** a placement says "Part title", never the internal key; a note that repeats the title is shown once. A resource's sections are listed in the order you first meet them.
+- **Resources, map:** each resource's competency rows run in the Map order, top to bottom.
+- **Topic detail:** "Also appears in" in the Map order; resources in the resource sequence inside the free/paid/visual groups; "N of M supporting units done" (display only).
+
+## Code that changed
+| Where | Before | Now |
+|---|---|---|
+| `logic.js` | `idx.usedBy` (file order, legacy tier) | `idx.altFor` (free alternatives, sequence order); placements come from `idx.resSeq` |
+| `tabModel.js` | n/a | `resourceRows`, `fitsBands`, `mapRows`, `unmappedCount`, `groupNote`, `resourcePlacements`, `placementUse`, `resourceUnits`, `elsewhereTopics`, `topicResources`; `MIGRATED = ['5a', '5b']` |
+| `ResourcesView.jsx` | sort by phase, tier, A-Z | `filterResourceRows(resourceRows)`, no sort; unit ticks; group banners |
+| `canvas/layout.js` `buildResourceLayout` | one node per id | de-duplicates ids, takes `groups`, no spine edge inside a group, room for the progress and group lines |
+| `ResourceDetail.jsx`, `TopicDetail.jsx` | file-order usedBy / elsewhere / tree-order resources | read the shared view-model |
+
+## Tests
+`scripts/roadmap-resources.test.mjs` (15) and the extended guard. See `pr-5b.md`.

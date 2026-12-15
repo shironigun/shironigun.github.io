@@ -454,3 +454,7 @@
 /* Project drawer: deliverables progress (11 Dec 2026) */
 .projBar { display: block; height: 6px; border-radius: 3px; background: var(--sunken); overflow: hidden; }
 .projBar > span { display: block; height: 100%; background: var(--cobalt); }
+
+/* Resources table: an unordered block gets a plain banner (no rank), and a row's sections open under it. */
+.dataTable .groupRow th { position: static; background: color-mix(in srgb, var(--cobalt) 8%, var(--sunken)); color: var(--ink); font-size: 12.5px; font-weight: 500; letter-spacing: 0; text-transform: none; padding: 8px 12px; border-top: 1px solid var(--hairline); }
+.dataTable .unitRow td { background: color-mix(in srgb, var(--sunken) 60%, transparent); padding-block: 6px; }

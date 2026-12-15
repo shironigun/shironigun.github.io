@@ -433,3 +433,20 @@ export function inventoryErrors({ targetIds, target, fixture, verdicts, placed, 
 
 // ---------- V-TESTS ----------
 export const testWiringErrors = (testScript, files) => files.filter((f) => !testScript.includes(f)).map((f) => E('V-TESTS', 'package.json', f, 'test file is not in the "test" script, so CI never runs it', 'add it to the test script'));
+
+// The platform a resource comes from: its provider without the partner or author in brackets
+// ("DeepLearning.AI (with Arize AI)" and "DeepLearning.AI and Stanford Online" are both DeepLearning.AI).
+export const platformOf = (r) => r.provider.replace(/\s*\(.*?\)/g, '').replace(/\s+(with|and)\s.*$/, '').trim();
+
+// Resource formats, grouped so the filter stays short.
+export const FORMATS = [
+  { value: 'course', label: 'Courses', types: ['course', 'specialization', 'lecture-series'] },
+  { value: 'video', label: 'Videos', types: ['video'] },
+  { value: 'interactive', label: 'Interactive', types: ['interactive', 'explorable', 'simulation', 'game'] },
+  { value: 'doc', label: 'Docs and tools', types: ['doc', 'tool', 'pattern-library'] },
+  { value: 'article', label: 'Articles and papers', types: ['article', 'paper'] },
+  { value: 'book', label: 'Books', types: ['book'] },
+  { value: 'standard', label: 'Standards and law', types: ['standard', 'law'] },
+];
+
+export const POSITION_NAME = { START: 'Start here', PRACTISE: 'Practise', DEEPEN: 'Deepen', REFERENCE: 'Reference' };
