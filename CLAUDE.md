@@ -27,7 +27,7 @@ If `docs/private/memory-full.md` exists on this machine, read it too. It is the 
   5. Only if the reviewer approves: a PR into `dev`. It doesn't deploy, and you approve it (a PR comment, since GitHub blocks self-approval) and merge it.
   6. Only a finished big feature goes `dev` → `main`, which deploys. Then verify the live site.
 
-  Outside this flow, commit or push only when he asks. The roadmap plans and their status are in [docs/roadmap-plans/](docs/roadmap-plans/README.md).
+  Outside this flow, commit or push only when he asks. **The current roadmap work** is the 13–14 Dec 2026 audit and build spec in [docs/roadmap-plan/](docs/roadmap-plan/AUDIT-INDEX.md) (start with its index, then [spec/README.md](docs/roadmap-plan/spec/README.md)). The earlier practice-tiers plans (Plan A, released as v1.4.0; Plan B, the simulator kit) are in [docs/roadmap-plans/](docs/roadmap-plans/README.md).
 
 ## Commands
 

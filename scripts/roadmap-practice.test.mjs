@@ -637,3 +637,15 @@ test('Content rules: no personal detail, no product name, no em or en dashes, no
   assert.doesNotMatch(text, /dealer|dealership|rooftop|\bVINs?\b|\bBDC\b|\bDMS\b|service advisor|TargetCRM|Notify360|SaaS|Perseus|Constellation|Mahmood|Shironigun/i);
   assert.doesNotMatch(text, /\bI\b|\bmy\b/i, 'product voice, not first person');
 });
+
+test('PV-null a null entry in challenges or projects is an error, not a crash', () => {
+  const cur = mergeLadder(raw, lad, {}, basePractice()).curriculum;
+  for (const [key, label] of [['challenges', 'challenge'], ['projects', 'project']]) {
+    const bad = { ...cur, [key]: [null, ...cur[key]] };
+    const e = Ladder.practiceErrors(bad, baseMerge);
+    assert.ok(e.includes(`practice: ${label} entry 0 is not an object`), e.join(' | '));
+  }
+  assert.ok(Ladder.practiceFileErrors({ ...basePractice(), miniProjects: [null] }).includes('practice.json: miniProjects entry 0 is not an object'));
+  assert.ok(Ladder.practiceFileErrors({ ...basePractice(), challenges: [null, 5] }).includes('practice.json: challenges entry 1 is not an object'));
+  assert.equal(runPractice(mut((p) => { p.miniProjects.push(null); p.challenges.push(null); })).length > 0, true, 'merge with null entries does not throw');
+});

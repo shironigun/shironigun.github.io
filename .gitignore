@@ -10,3 +10,4 @@ docs/private/
 
 # Claude Code worktrees are local working copies, never part of the repository.
 .claude/worktrees/
+.claude/settings.local.json

@@ -15,7 +15,7 @@ const KEY = 'roadmap-progress';
 // Schema 3 (v1.4) adds practice-challenge attempts and their conflict archives. A schema-2 file loads unchanged.
 let SCHEMA = 3;
 export const __setSchemaForTest = (n) => { SCHEMA = n; }; // tests only: act as an older app
-export const __clearTombstoneForTest = () => { state.challengeReset = emptyReset(); }; // tests only: a browser that never cleared its progress
+export const __clearTombstoneForTest = () => { state.challengeReset = emptyReset(); state.updated = null; }; // tests only: a browser that never cleared its progress
 const PILLARS = ['SF', 'PM', 'AI', 'EV', 'GV'];
 
 const empty = () => ({
@@ -456,7 +456,7 @@ export function resetProgress() {
   // here, so a sync can never bring the cleared attempts back from GitHub's copy. Undo lifts it.
   const was = resetCutoff({ resets: state.challengeReset?.resets || [], undone: [] });
   const at = new Date(Math.max(Date.now(), was + 1, latestStart(state) + 1)).toISOString();
-  state = { ...empty(), curriculum: cur.meta.version, challengeReset: mergeReset(state.challengeReset, { resets: [at], undone: [] }), meta: { ...empty().meta, onboarded: true } };
+  state = { ...empty(), curriculum: cur.meta.version, updated: new Date().toISOString(), challengeReset: mergeReset(state.challengeReset, { resets: [at], undone: [] }), meta: { ...empty().meta, onboarded: true } };
   markChanged();
   save();
   saved();
