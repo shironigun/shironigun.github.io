@@ -23,7 +23,7 @@ const PIDS = ['P1', 'P2', 'P3', 'P4', 'P5'];
 
 // Approved differences (Plan A, Task 0). Everything else must equal the baseline.
 const ALLOWED_APPENDS = { 'AI-20': ['M1'], 'EV-07': ['M1'], 'EV-14': ['M1'], 'EV-15': ['M3'], 'GV-14': ['M3'], 'AI-28': ['M3'] };
-const NEW_PROGRESS_KEYS = ['challenges'];
+const NEW_PROGRESS_KEYS = ['challenges', 'units'];
 const NEW_ARCHIVE_KEYS = ['challengeConflicts', 'challengeOverflow'];
 const bytes = (x) => JSON.stringify(x);
 
@@ -58,10 +58,10 @@ test('G-2 prereqs, recommended, related and projects of all 89 competencies equa
   }
 });
 
-// The current progress structures with the approved schema-3 additions taken out.
+// The current progress structures with the approved schema-3 and schema-4 additions taken out.
 const withoutApproved = (p) => {
   const q = structuredClone(p);
-  assert.ok(q.schema === 2 || q.schema === 3, `schema is ${q.schema}`);
+  assert.ok(q.schema === 2 || q.schema === 3 || q.schema === 4, `schema is ${q.schema}`);
   q.schema = 2;
   for (const k of NEW_PROGRESS_KEYS) { if (k in q) assert.deepEqual(q[k], {}, `${k} must be empty for a fixture without challenges`); delete q[k]; }
   if ('challengeReset' in q) { assert.deepEqual(q.challengeReset, { resets: [], undone: [] }, 'challengeReset (Task 10) must be empty for a fixture without a reset'); delete q.challengeReset; }

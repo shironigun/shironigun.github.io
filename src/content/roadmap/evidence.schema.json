@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence: sources, layers, phases, decisions (evidence.json)",
+  "description": "Validated by scripts/roadmap-model-check.mjs (V-SCHEMA) with Ajv, draft 2020-12, strict. Text is copied from the build spec, never written here. Phase names and hours stay in curriculum.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "meta", "sources", "layers", "phases", "decisions"],
+  "properties": {
+    "version": { "const": 1 },
+    "meta": { "type": "object", "additionalProperties": false, "required": ["specApplied"], "properties": { "specApplied": { "type": "boolean" } } },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "url", "level", "verification", "checkedOn", "scope", "evidenceConfidence"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^SRC-[0-9]{2}$" },
+          "title": { "$ref": "#/$defs/text" },
+          "url": { "type": ["string", "null"], "pattern": "^https://" },
+          "level": { "enum": ["E1", "E2", "E3", "E4"] },
+          "verification": { "enum": ["verified-live", "doi-verified", "verified-earlier", "not-reverified", "blocked", "internal"] },
+          "checkedOn": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "scope": { "$ref": "#/$defs/text" },
+          "evidenceConfidence": { "enum": ["high", "medium", "low", null] }
+        }
+      }
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "key", "name", "parallelGroup", "why", "doesNotClaim", "evidence"],
+        "properties": {
+          "id": { "type": "integer", "minimum": 1, "maximum": 4 },
+          "key": { "enum": ["foundations", "product-technical", "applied", "evaluation-governance"] },
+          "name": { "$ref": "#/$defs/text" },
+          "parallelGroup": { "enum": ["product-technical", "evaluation-governance", null] },
+          "why": { "$ref": "#/$defs/text" },
+          "doesNotClaim": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+          "evidence": { "$ref": "#/$defs/srcList" }
+        }
+      }
+    },
+    "phases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "objective", "exitCapabilities", "whyHere", "decisionType", "decisionConfidence", "wouldChangeIf", "evidence"],
+        "properties": {
+          "id": { "type": "integer", "minimum": 1, "maximum": 6 },
+          "objective": { "$ref": "#/$defs/text" },
+          "exitCapabilities": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+          "whyHere": { "$ref": "#/$defs/text" },
+          "decisionType": { "enum": ["evidence-supported", "judgement", "mixed"] },
+          "decisionConfidence": { "enum": ["high", "medium-high", "medium", "low"] },
+          "wouldChangeIf": { "$ref": "#/$defs/text" },
+          "evidence": { "$ref": "#/$defs/srcList" }
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "basis", "status", "subject", "decision", "date", "rationale", "sourceRef"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^DEC-[0-9]{3}$" },
+          "kind": { "enum": ["owner-decision", "design-decision", "derived-fact", "visual-not-applicable", "link-decision", "awaiting-owner"] },
+          "basis": { "enum": ["owner-decision", "design-decision", "derived-fact", "awaiting-owner"] },
+          "status": { "enum": ["documented-confirmed", "documented-not-confirmed", "open"] },
+          "subject": { "$ref": "#/$defs/text" },
+          "decision": { "$ref": "#/$defs/text" },
+          "date": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "rationale": { "type": ["string", "null"], "minLength": 1 },
+          "evidence": { "$ref": "#/$defs/srcList" },
+          "decisionConfidence": { "enum": ["high", "medium", "low", null] },
+          "decisionType": { "enum": ["evidence-supported", "judgement", "mixed", null] },
+          "sourceRef": { "$ref": "#/$defs/text" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "srcList": { "type": "array", "items": { "type": "string", "pattern": "^SRC-[0-9]{2}$" } }
+  }
+}
