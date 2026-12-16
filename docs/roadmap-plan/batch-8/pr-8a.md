@@ -1,7 +1,7 @@
 # Batch 8a: RG-1 fix, unit ticks survive an older app's save
 
 ## Status
-Committed on `feat/roadmap-batch-8a-rg1` (off `dev` at 1364448). Code review pending, no PR yet. Claude reran it: `rm -rf dist; npm run build` 569 of 569, the new file 17 of 17, and the original RG-1 probe now keeps the tick on all three paths (A, B, and C with `fromOlder` passed as `sync.js` passes it).
+Committed on `feat/roadmap-batch-8a-rg1` (off `dev` at 1364448; dev with 7b, c7841b9, merged in, the only conflict the `npm test` file list). Re-review pending, no PR yet. On the merged head: `rm -rf dist; npm run build` 586 of 586 (dev's 567 plus 19 RG-1 tests). Claude reran it: `rm -rf dist; npm run build` 569 of 569, the new file 17 of 17, and the original RG-1 probe now keeps the tick on all three paths (A, B, and C with `fromOlder` passed as `sync.js` passes it).
 - `npm run build` (roadmap-check, all tests, vite, prerender, SEO check): `ℹ tests 569`, `ℹ pass 569`, `ℹ fail 0`, `ℹ cancelled 0`, `ℹ skipped 0`. SEO check: 39 pages, 2 title warnings (normal).
 - New file `scripts/roadmap-rg1.test.mjs`: 17 tests at the implementer's build, run three times, 17 of 17 each time; 18 after the review fix (below).
 
