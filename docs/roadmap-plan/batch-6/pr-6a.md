@@ -1,0 +1,41 @@
+# Batch 6a: the evidence surfaces (PR draft)
+
+Status: implemented in the working tree on `feat/roadmap-batch-6-evidence`, uncommitted. Plan: `design.md` (confirmed at 8785e8a). No PR yet.
+
+## What it does
+- **Why required?** (competency Connections tab, project "Related work"): the recorded type (knowledge, capability, artifact), what breaks without it, confidence. Native `details` widgets, so they work from the keyboard and at phone width, with existing tokens.
+- **Why recommended?**: the recorded benefit, or "No benefit recorded." (35 links).
+- **Project prerequisites:** "No recorded reason." for all 37 (29 on the five main projects, 8 on the two mini-projects; the data has no project records), drawn apart from a documented row (dashed edge, grey text).
+- **Why this phase and layer?** (competency Overview): phase objective, why here, the recorded decision type (evidence-supported, judgement or mixed), confidence, "would change if", sources with level; layer why and sources. Ladder competencies have no layer, so only the phase shows.
+- **Why it is here** (resource detail): the recorded reason, source, verified date or "Not verified.", status. Resource level only; placement "Why here?" is 6b.
+- **How this roadmap is ordered** (`/roadmap?view=method`, not a toolbar tab; linked from Overview and from the phase "Why?" panel): what is recorded (counts computed), layers, phases, the source registry in id order with level, verification state and scope exactly as recorded, the "verifying a source does not prove every claim" note, and "Where the record stops".
+- Model: `src/roadmap/evidenceModel.js` (pure). Every string is a field from the data, a label from the closed `LABELS` list, or a count computed from the data. Lists inherit the shared sequence models; ids are bucketed, never sorted, and never read from key order.
+
+## Disclosures
+- Not built, as ruled: the decision log, placement "Why here?", per-rank explanations, inclusion tests, ratings and scores, any new evidence data. The method page links to none of them and says the record stops there.
+- 7 required and 4 recommended rows belong to the ladder competencies (no spec records). They show "No recorded reason." or "No benefit recorded." The method page counts only spec records.
+- The method page counts the 89 competencies in the curriculum (86 spec plus 3 ladder).
+- The map's phase milestone cards got no "Why?" (canvas nodes have fixed heights; Batch 7 owns panels). Phase reasons are on the Overview panel and the method page.
+- The Help (first-run) dialog has no link; Overview and the phase panel link to the method page.
+- The "Why?" rows state the data's own words; a recorded text that says "complete" (a phase reason) is shown as recorded.
+
+## Tests
+`scripts/roadmap-evidence.test.mjs` (12, in the `npm test` list) and one guard test: coverage on real data (expected numbers read from the JSON files, never the model), stripped-fields fixture (only labels come back), verification honesty, limits counted from data (and following an edited file), order on 12 shuffles, real renders (a row shows its own record, not a neighbour's), wiring of every view and the route, the method page content, scope (no decision log, no em dash). Guard: three new files guarded; `Object.keys/entries/values`, `.concat(` and `.flatMap(` banned there; no decision-log text.
+
+## Mutation proofs (each applied, tests run, file restored; all caught)
+Default reason (no record, and no whatBreaks); blocked shown as verified; not re-verified shown as current; limits count hard-coded; order from the source array; order from `Object.keys`; a "Why?" reading the wrong record (from and to swapped); a panel wired to the wrong list; a decision-log link on the method page.
+
+## Bundle (vite build, RoadmapRoute chunk, lazy: loaded only for /roadmap)
+| | raw | gzip |
+|---|---|---|
+| before (43afadb + plan) | 2,243,185 | 589,156 |
+| after | 2,401,388 | 616,343 |
+| change | +158,203 (+7.1%) | +27,187 (+4.6%) |
+The main site chunk (index) is unchanged (568,068 raw, 178,819 to 178,818 gzip). No other lazy chunk changed. Most of the increase is `prerequisites.json` (118,384 bytes, 16,404 gzip), which now ships with the roadmap. I kept it static: the roadmap route is already lazy, the panels would need loading states, and the cost is under 5%. If you want it smaller, the records can be loaded on first "Why?" open (about 16 KB gzip saved at load, one async state in four panels).
+
+## Verification
+- Implementer: `npm run build` 527 of 527 (dist removed first); the 5a/5b/5c/6a files run 3 times; mutation proofs; real renders through esbuild.
+- Claude (browser): NOT RUN. To do: each "Why?" at phone width and in dark mode, the method page at both, keyboard open and close of the disclosures, the Overview link.
+- Unverified: visual spacing of the new rows inside the panels; contrast of the dashed "no reason" rows in dark mode (existing tokens only).
+
+Decided by the external reviewer under the owner's delegation, 15 Dec 2026; not owner-approved; subject to the owner's consolidated veto.

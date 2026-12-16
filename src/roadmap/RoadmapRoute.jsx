@@ -11,6 +11,7 @@ import TodayView from './TodayView';
 import ProjectsView from './ProjectsView';
 import ResourcesView from './ResourcesView';
 import LadderView from './LadderView';
+import MethodView from './MethodView';
 import Drawer, { ToastHost } from './Drawer';
 import SearchPalette from './SearchPalette';
 import Onboarding from './Onboarding';
@@ -32,11 +33,13 @@ const VIEWS = [
   { id: 'projects', name: 'Projects' },
   { id: 'resources', name: 'Resources' },
 ];
+// The method page is a view you reach by link, not a toolbar tab.
+const ROUTES = [...VIEWS, { id: 'method', name: 'How this roadmap is ordered' }];
 const INSPECTOR = 520;
 
 function readUrl() {
   const q = new URLSearchParams(window.location.search);
-  const view = VIEWS.some((x) => x.id === q.get('view')) ? q.get('view') : q.get('c') ? 'map' : 'today';
+  const view = ROUTES.some((x) => x.id === q.get('view')) ? q.get('view') : q.get('c') ? 'map' : 'today';
   const open = q.get('c') ? { kind: 'c', id: curriculum.merged?.[q.get('c')] || q.get('c') } : q.get('p') ? { kind: 'p', id: q.get('p') } : q.get('r') ? { kind: 'r', id: q.get('r') } : q.get('t') ? { kind: 't', id: q.get('t') } : q.get('h') ? { kind: 'h', id: q.get('h') } : null;
   const valid = open && ((open.kind === 'c' && idx.byId.has(open.id)) || (open.kind === 'p' && idx.projById.has(open.id)) || (open.kind === 'r' && idx.resById.has(open.id)) || (open.kind === 't' && idx.topicById.has(open.id)) || (open.kind === 'h' && idx.chById.has(open.id)));
   const rung = ladder.rungs.some((r) => r.id === q.get('rung')) ? q.get('rung') : null;
@@ -148,6 +151,7 @@ export default function RoadmapRoute() {
             {loc.view === 'ladder' && <LadderView ctx={ctx} rungId={loc.rung} atId={loc.at} states={states} currentPhase={phase} selected={selected} />}
             {loc.view === 'projects' && <ProjectsView ctx={ctx} selectedProject={loc.open?.kind === 'p' ? loc.open.id : null} selectedChallenge={loc.open?.kind === 'h' ? loc.open.id : null} />}
             {loc.view === 'resources' && <ResourcesView ctx={ctx} states={states} />}
+            {loc.view === 'method' && <MethodView ctx={ctx} />}
           </main>
           <Drawer ctx={ctx} open={loc.open} onClose={close} docked={docked} back={back} />
         </div>

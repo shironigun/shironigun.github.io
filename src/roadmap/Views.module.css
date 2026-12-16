@@ -458,3 +458,16 @@
 /* Resources table: an unordered block gets a plain banner (no rank), and a row's sections open under it. */
 .dataTable .groupRow th { position: static; background: color-mix(in srgb, var(--cobalt) 8%, var(--sunken)); color: var(--ink); font-size: 12.5px; font-weight: 500; letter-spacing: 0; text-transform: none; padding: 8px 12px; border-top: 1px solid var(--hairline); }
 .dataTable .unitRow td { background: color-mix(in srgb, var(--sunken) 60%, transparent); padding-block: 6px; }
+
+/* Batch 6a: "Why?" panels. Existing tokens only. */
+.why { margin-top: 8px; font-size: 14px; line-height: 1.5; }
+.why > summary { cursor: pointer; color: var(--cobalt-text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--cobalt-line); min-height: 24px; }
+.whyList { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.whyRow, .whyBody { background: var(--sunken); border-left: 3px solid var(--cobalt-line); border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
+.whyRow p, .whyBody p { margin: 2px 0; overflow-wrap: anywhere; }
+.whyNone { border-left-style: dashed; border-left-color: var(--hairline-strong); color: var(--graphite); }
+.whyHead { font-size: 13px; }
+.whyFacts { margin: 8px 0 0; display: grid; gap: 4px; font-size: 13px; }
+.whyFacts div { display: flex; gap: 8px; flex-wrap: wrap; }
+.whyFacts dt { font-weight: 600; min-width: 64px; }
+.whyFacts dd { margin: 0; overflow-wrap: anywhere; }

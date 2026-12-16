@@ -15,12 +15,15 @@ const T = await import('../src/roadmap/tabModel.js');
 const L = await import('../src/roadmap/logic.js');
 
 const src = (f) => fs.readFileSync(new URL(`../src/roadmap/${f}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
-const GUARDED = ['MapView.jsx', 'TodayView.jsx', 'CompetencyDetail.jsx', 'LadderView.jsx', 'Onboarding.jsx', 'canvas/CanvasView.jsx', 'canvas/RungMap.jsx', 'canvas/layout.js', 'canvas/nodes.jsx', 'canvas/Sidebar.jsx', 'canvas/MiniMapNav.jsx', 'tabModel.js', 'ResourcesView.jsx', 'ResourceDetail.jsx', 'TopicDetail.jsx', 'canvas/ResourceMap.jsx', 'ProjectsBoard.jsx', 'ProjectDetail.jsx', 'ProjectsView.jsx', 'ProjectsLine.jsx', 'projectsLayout.js', 'lineModel.js'];
+const GUARDED = ['MapView.jsx', 'TodayView.jsx', 'CompetencyDetail.jsx', 'LadderView.jsx', 'Onboarding.jsx', 'canvas/CanvasView.jsx', 'canvas/RungMap.jsx', 'canvas/layout.js', 'canvas/nodes.jsx', 'canvas/Sidebar.jsx', 'canvas/MiniMapNav.jsx', 'tabModel.js', 'ResourcesView.jsx', 'ResourceDetail.jsx', 'TopicDetail.jsx', 'canvas/ResourceMap.jsx', 'ProjectsBoard.jsx', 'ProjectDetail.jsx', 'ProjectsView.jsx', 'ProjectsLine.jsx', 'projectsLayout.js', 'lineModel.js', 'evidenceModel.js', 'EvidencePanel.jsx', 'MethodView.jsx'];
 // Pinned: the only order-ok markers allowed, and what each is for (none of them orders competencies).
 const ORDER_OK = { 'TodayView.jsx': 1 /* activity chronology */, 'LadderView.jsx': 2 /* rungs by number */, 'ResourcesView.jsx': 1 /* platform chips: a filter control */ };
 const BANNED = [[/\.sort\(/, '.sort('], [/\.toSorted\(/, '.toSorted('], [/localeCompare/, 'localeCompare'], [/\.reverse\(/, '.reverse('], [/\brecommendations\(/, 'recommendations('],
   [/KIND_RANK\s*=\s*\{\s*mini/, 'the kind-first order (use practicalOrder)'], [/\bGauge\b/, 'Gauge'], [/dependents\.get\([^)]*\)\??\.length/, 'a dependents count'], [/progress\.focus\.map\(/, 'focus in insertion order (use focusInOrder)'], [/\bpathCompetencies\b/, 'pathCompetencies (file order)'], [/\busedBy\b/, 'idx.usedBy (file order, legacy tier)'], [/\bTIER_RANK\b/, 'the legacy tier ranking'], [/\.tier\b/, 'a read of the legacy tier'],
   [/\bmissing(Projects|Competencies)\b/, 'a kind-split prerequisite list (projects first); use v.missing, the needsFirst order']];
+// Batch 6a: the evidence files take every order from the shared models. Object key order, per-kind concatenation and a default-reason literal are hidden orders or invented text.
+const EVIDENCE_ONLY = [[/Object\.(keys|entries|values)\(/, 'Object.keys/entries/values (key order is not an order)'], [/\.concat\(/, '.concat( (per-kind concatenation)'], [/\.flatMap\(/, '.flatMap( (per-kind lists)']];
+const EVIDENCE_FILES = ['evidenceModel.js', 'EvidencePanel.jsx', 'MethodView.jsx'];
 const TODAY_ONLY = [[/\breadiness\(/, 'readiness('], [/\.pct\b/, 'a readiness percentage']];
 
 export function violations(text, extra = []) {
@@ -33,7 +36,7 @@ export function violations(text, extra = []) {
 }
 
 test('G-ORDER no guarded view sorts, ranks by dependents, uses the old recommender or the gauge, or shows focus in insertion order', () => {
-  for (const f of GUARDED) assert.deepEqual(violations(src(f), f === 'TodayView.jsx' ? TODAY_ONLY : []), [], f);
+  for (const f of GUARDED) assert.deepEqual(violations(src(f), f === 'TodayView.jsx' ? TODAY_ONLY : EVIDENCE_FILES.includes(f) ? EVIDENCE_ONLY : []), [], f);
 });
 
 test('G-ORDER the order-ok markers are pinned: each carries a reason, and none was added', () => {
@@ -89,4 +92,11 @@ test('G-WIRING the Resources map receives the unordered groups and stable ids', 
   assert.match(view, /const mapIds = useMemo\(/, 'the ids must be memoised, or the map redraws and re-centres every render');
   assert.match(map, /function Map\(\{[^}]*\bgroups\b[^}]*\}\)/, 'ResourceMap must accept groups');
   assert.match(map, /buildResourceLayout\(idx, \{ ids, groups \}\), \[idx, ids, groups, fontsV\]/, 'groups must reach the layout and its memo');
+});
+
+test('G-ORDER (6a) the evidence files read no decision log, and show no reason that is not in the data', () => {
+  for (const f of EVIDENCE_FILES) {
+    assert.doesNotMatch(src(f), /\bdecisions\b|DEC-\d|decision log|view=decisions/i, f);
+  }
+  assert.ok(violations('const k = Object.keys(x);', EVIDENCE_ONLY).length === 1 && violations('a.concat(b)', EVIDENCE_ONLY).length === 1, 'the extra bans catch what they are for');
 });

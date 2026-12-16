@@ -12,6 +12,9 @@ import SessionLog from './SessionLog';
 import { rungsFor } from './ladder';
 import { inOrder, layerLabel } from './tabModel';
 import { prereqsInOrder } from './sequence';
+import { evidenceData } from './data';
+import { competencyWhy, layerWhy, phaseWhy } from './evidenceModel';
+import { PhaseWhy, PrereqWhy } from './EvidencePanel';
 import v from './Views.module.css';
 
 const now = () => new Date().toISOString();
@@ -171,6 +174,7 @@ export default function CompetencyDetail({ ctx, id, back }) {
           <>
             {c.forYou && <div className={v.calloutYou}><p className={v.calloutLabel}>For you</p><p>{c.forYou}</p></div>}
             {c.industry && <div className={v.calloutIndustry}><p className={v.calloutLabel}>Industry bar</p><p>{c.industry}</p></div>}
+            <PhaseWhy phase={phaseWhy(evidenceData, c.phase)} layer={layerWhy(evidenceData, c.layer)} go={go} />
             <dl className={v.facts}>
               <div><dt>Target</dt><dd>L{c.target} {LEVEL_NAME[c.target]}</dd></div>
               <div><dt>Priority</dt><dd>{PRIORITY_NAME[c.priority]}</dd></div>
@@ -299,8 +303,8 @@ export default function CompetencyDetail({ ctx, id, back }) {
 
         {tab === 'links' && (
           <>
-            {c.prereqs.length > 0 && (<><h3 className={v.h3}>Required first</h3><div className={v.chips}>{prereqsInOrder(idx.seq, id).map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}
-            {c.recommended.length > 0 && (<><h3 className={v.h3}>Helps to know first</h3><div className={v.chips}>{inOrder(idx, c.recommended).map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}
+            {c.prereqs.length > 0 && (<><h3 className={v.h3}>Required first</h3><div className={v.chips}>{prereqsInOrder(idx.seq, id).map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div><PrereqWhy rows={competencyWhy(evidenceData, idx, c).required} title="Why required?" kind="required" titleOf={(x) => idx.byId.get(x)?.title || x} /></>)}
+            {c.recommended.length > 0 && (<><h3 className={v.h3}>Helps to know first</h3><div className={v.chips}>{inOrder(idx, c.recommended).map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div><PrereqWhy rows={competencyWhy(evidenceData, idx, c).recommended} title="Why recommended?" kind="recommended" titleOf={(x) => idx.byId.get(x)?.title || x} /></>)}
             {dependents.length > 0 && (<><h3 className={v.h3}>Unlocks</h3><div className={v.chips}>{dependents.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}
             {c.related?.length > 0 && (<><h3 className={v.h3}>Related</h3><div className={v.chips}>{inOrder(idx, c.related).map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}
             {projects.length > 0 && (<><h3 className={v.h3}>Applied in projects</h3><div className={v.chips}>{projects.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} />)}</div></>)}
