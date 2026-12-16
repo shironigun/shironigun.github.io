@@ -195,3 +195,6 @@
 .root:not(.full) .graph .gNow { background: var(--cobalt) !important; color: #fff !important; }
 .root:not(.full) .graph .gNow .gDot { background: #fff; }
 .root:not(.full) .graph .gDot { width: 7px; height: 7px; }
+
+/* Batch 7b: the project tabs wrap on a phone instead of scrolling sideways. */
+@media (max-width: 640px) { .tabs { overflow-x: visible; flex-wrap: wrap; } .tab { min-height: 44px; } }

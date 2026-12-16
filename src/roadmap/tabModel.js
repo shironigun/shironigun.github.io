@@ -211,6 +211,7 @@ export function filterResourceRows(rows, f, ctx) {
     if (f.platform && platformOf(r) !== f.platform) return false;
     if (f.format && !FORMATS.find((x) => x.value === f.format).types.includes(r.type)) return false;
     if (f.fits && !fitsBands(row).has(f.fits)) return false;
+    if (f.visual && !ctx.visual?.has(row.res)) return false; // at least one visual PLACEMENT (visualResources); the row order is untouched
     if (f.done === 'yes' && !resourceDone(ctx.progress, r)) return false;
     if (f.done === 'no' && resourceDone(ctx.progress, r)) return false;
     if (q && !`${r.title} ${r.provider} ${r.type}`.toLowerCase().includes(q)) return false;
@@ -306,4 +307,17 @@ export function projectLists(idx, p) {
 // -> [{ id, unlock }] (unlock is the project's unlock slot, -1 when it needs no competency).
 export function mapProjects(idx, phaseId, keep = () => true) {
   return idx.projSeq.slots.flatMap((s) => s.ids).map((id) => idx.projById.get(id)).filter((p) => p.kind !== 'mini' && p.phase === phaseId && keep(p)).map((p) => ({ id: p.id, unlock: idx.projSeq.unlockOf.get(p.id) }));
+}
+
+// ---------------------------------------------------------------- Batch 7b: visual placements
+// The visual flag belongs to a PLACEMENT (a competency's learn entry), not to a resource. A resource is "visual" for the Resources
+// filter when at least one of its placements is flagged. Nothing is added to the data; the set is derived and cached per index.
+const visualCache = new WeakMap();
+export function visualResources(idx) {
+  if (!visualCache.has(idx)) {
+    const s = new Set();
+    for (const c of idx.competencies) for (const l of c.learn) if (l.visual) s.add(l.res);
+    visualCache.set(idx, s);
+  }
+  return visualCache.get(idx);
 }

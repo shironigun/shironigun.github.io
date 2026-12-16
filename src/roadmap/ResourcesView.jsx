@@ -1,7 +1,7 @@
 import { Fragment, useMemo, useState } from 'react';
 import { update } from './store';
 import { currentPhase, tickUnit } from './logic';
-import { filterResourceRows, groupNote, placementLine, mapRows, resourceRows, resourceUnits, unmappedCount } from './tabModel';
+import { filterResourceRows, groupNote, placementLine, mapRows, resourceRows, resourceUnits, unmappedCount, visualResources } from './tabModel';
 import { costLabel, FORMATS, platformOf, POSITION_NAME } from './ui';
 import { Select, Segmented, Checkbox } from './controls';
 import ResourceMap from './canvas/ResourceMap';
@@ -20,6 +20,7 @@ export default function ResourcesView({ ctx, states }) {
   const [platform, setPlatform] = useState('');
   const [format, setFormat] = useState('');
   const [done, setDone] = useState('');
+  const [visual, setVisual] = useState('');
   const mode = progress.prefs.resView === 'table' ? 'table' : 'map';
   const setMode = (m) => update((d) => { d.prefs.resView = m; });
   const [collapsed, setCollapsed] = useState(() => window.matchMedia('(max-width: 900px)').matches);
@@ -29,8 +30,8 @@ export default function ResourcesView({ ctx, states }) {
   const rows = useMemo(() => resourceRows(idx), [idx]);
 
   const finding = Boolean(q.trim() || platform);
-  const list = useMemo(() => filterResourceRows(rows, { scope, q, platform, format, cost, fits, done }, { focus: progress.focus, phase, progress }),
-    [rows, scope, progress, phase, cost, platform, format, fits, done, q]);
+  const list = useMemo(() => filterResourceRows(rows, { scope, q, platform, format, cost, fits, done, visual }, { focus: progress.focus, phase, progress, visual: visualResources(idx) }),
+    [rows, scope, progress, phase, cost, platform, format, fits, done, q, visual, idx]);
 
   // The map draws only resources that teach a mapped topic; the count follows whichever view is open.
   // Keyed on the ids themselves, so the map only redraws (and re-centres) when the set of resources changes.
@@ -65,6 +66,7 @@ export default function ResourcesView({ ctx, states }) {
       <Select compact={compact} hideLabel={compact} label="Format" value={format} onChange={setFormat} options={[{ value: '', label: 'Any format' }, ...FORMATS.map((f) => ({ value: f.value, label: f.label }))]} />
       <Select compact={compact} hideLabel={compact} label="Cost" value={cost} onChange={setCost} options={[{ value: '', label: 'Any cost' }, { value: 'free', label: 'Free' }, { value: 'extras', label: 'Free, with paid extras' }, { value: 'paid', label: 'Paid' }]} />
       <Select compact={compact} hideLabel={compact} label="Where it fits" value={fits} onChange={setFits} options={[{ value: '', label: 'Anywhere' }, ...Object.entries(POSITION_NAME).map(([value, label]) => ({ value, label }))]} />
+      <Select compact={compact} hideLabel={compact} label="Visual" value={visual} onChange={setVisual} options={[{ value: '', label: 'Any' }, { value: 'yes', label: 'Has a visual placement (free)' }]} />
       <Select compact={compact} hideLabel={compact} label="Completed" value={done} onChange={setDone} options={[{ value: '', label: 'Done or not' }, { value: 'no', label: 'Not completed' }, { value: 'yes', label: 'Completed' }]} />
       <span className={v.toolbarCount} role="status">{shown} shown{finding && scope !== 'all' ? ', across all phases' : ''}</span>
     </>
@@ -112,7 +114,7 @@ export default function ResourcesView({ ctx, states }) {
         <div className={v.emptyBox}>
           <p className={v.emptyTitle}>No resources match</p>
           <p>{finding ? 'Nothing matches with these filters.' : scope === 'focus' && !progress.focus.length ? 'Nothing is in your focus yet.' : 'Try fewer filters.'}</p>
-          <button type="button" className={v.btnSecondary} onClick={() => { setScope('all'); setCost(''); setPlatform(''); setFormat(''); setFits(''); setDone(''); setQ(''); }}>Show all resources</button>
+          <button type="button" className={v.btnSecondary} onClick={() => { setScope('all'); setCost(''); setPlatform(''); setFormat(''); setFits(''); setDone(''); setVisual(''); setQ(''); }}>Show all resources</button>
         </div>
       ) : (
         <div className={v.tableWrap}>

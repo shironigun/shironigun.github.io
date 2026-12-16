@@ -83,3 +83,9 @@
 /* A completion step that is locked until its prerequisites are done. */
 .checkDisabled { opacity: 0.55; cursor: not-allowed; }
 .checkDisabled * { cursor: not-allowed; }
+
+/* Batch 7b: on a phone a tick box is a 44 px target with 16 px text. */
+@media (max-width: 640px) {
+  .check { min-height: 44px; min-width: 44px; align-items: center; }
+  .checkText { font-size: 16px; }
+}
