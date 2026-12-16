@@ -23,18 +23,21 @@ globalThis.localStorage = {
   removeItem: (k) => storage.delete(k),
 };
 const listeners = [];
+let mainHear = null; // the storage listener of the store instance sync.js uses (set up in RG1-C)
 globalThis.window = { addEventListener: (t, fn) => { if (t === 'storage') listeners.push(fn); }, removeEventListener() {} };
 globalThis.document = { createElement: () => ({ click() {} }), addEventListener() {}, visibilityState: 'visible' };
 mock.timers.enable({ apis: ['setTimeout'] });
 
-const gh = { content: null, patches: [] };
+const gh = { content: null, patches: [], posts: 0, reads: 0, onRead: null };
 globalThis.fetch = async (url, opts = {}) => {
   const p = String(url).replace('https://api.github.com', '');
   const method = opts.method || 'GET';
+  if (method === 'POST') gh.posts += 1;
   const reply = (status, body) => ({ status, ok: status >= 200 && status < 300, json: async () => body, text: async () => JSON.stringify(body) });
   const file = () => ({ 'roadmap-progress.json': { content: gh.content } });
   if (p === '/user') return reply(200, { login: 'tester' });
   if (p.startsWith('/gists?')) return reply(200, gh.content === null ? [] : [{ id: 'g1', html_url: 'https://gist/g1', files: file() }]);
+  if (p === '/gists/g1' && method === 'GET') { gh.reads += 1; const f = gh.onRead; gh.onRead = null; f?.(); }
   if (p === '/gists/g1' && method === 'GET') return reply(200, { id: 'g1', html_url: 'https://gist/g1', files: file() });
   if (p === '/gists/g1' && method === 'PATCH') { gh.content = JSON.parse(opts.body).files['roadmap-progress.json'].content; gh.patches.push(JSON.parse(gh.content)); return reply(200, { id: 'g1', html_url: 'https://gist/g1' }); }
   return reply(404, {});
@@ -128,7 +131,7 @@ test('RG1-C a sync pull of an older copy keeps the ticks held here and marks the
 test('RG1-C through the real sync.js: pull an older gist copy, then the next sync PATCHes the ticks back', async () => {
   fresh(); gh.patches.length = 0;
   const S = await import('../src/roadmap/store.js');
-  S.initStore(cur);
+  const at = listeners.length; S.initStore(cur); mainHear = listeners[at];
   const Y = await import('../src/roadmap/sync.js');
   tickIn(S, U1);
   const copy = older(S); copy.updated = '2026-01-01T00:00:00.000Z';
@@ -314,4 +317,41 @@ test('RG1-RESTORE no line for a schema-4 backup with empty units, nor when this 
   const p3 = await t.X.readBackup({ text: async () => json(older(t.X)) });
   t.X.update((d) => { d.units = {}; });
   assert.equal(t.X.backupUnitsWarning(p3.summary), null, 'nothing here to clear');
+});
+
+// Last in the file: it leaves the shared store instance (the one sync.js uses) marked stale.
+test('RG1-NEWER-SYNC a tab that saw a newer app\'s copy sends nothing to GitHub: not when it turns stale mid-sync, not after a later change; it stays unsaved', async () => {
+  fresh();
+  const S = await import('../src/roadmap/store.js');
+  const Y = await import('../src/roadmap/sync.js');
+  assert.ok(mainHear, 'runs after RG1-C, which set up the store sync.js uses');
+  const flush = async () => { for (let i = 0; i < 20; i += 1) await new Promise((r) => setImmediate(r)); };
+  const toggle = () => { const on = !S.getProgress().units[U2]; S.update((d) => L.tickUnit(idx, d, U2, on)); };
+  Y.startSync(); // as the app does: every save schedules a sync
+  gh.content = json(S.getProgress());
+  Y.setConflictResolver(async () => 'local');
+  await Y.connect('tok');
+  const patches = gh.patches.length; const posts = gh.posts;
+  // 1. A change here schedules a push; while that sync reads GitHub, the newer app saves here (it has not synced yet).
+  let stored = null;
+  gh.onRead = () => { put({ ...structuredClone(S.getProgress()), schema: 99, updated: '2031-01-01T00:00:00.000Z' }); stored = storage.get(KEY); mainHear({ key: KEY }); };
+  toggle();
+  assert.equal(S.isStaleTab(), false);
+  mock.timers.tick(3000); await flush();
+  assert.equal(S.isStaleTab(), true, 'the newer copy arrived during the sync');
+  assert.equal(gh.patches.length, patches, 'the sync that was already reading does not PATCH');
+  // 2. A later change in the stale tab: save() refuses, saved() schedules a sync, which sends no request at all.
+  const reads = gh.reads; const seq = S.getChangeSeq();
+  toggle();
+  assert.ok(S.getChangeSeq() > seq, 'the change happened in memory');
+  mock.timers.tick(3000); await flush();
+  await Y.syncNow({ quiet: false }); // and an explicit one, as on tab hide or coming back online
+  assert.equal(gh.reads, reads, 'no request to GitHub from a stale tab');
+  assert.equal(gh.patches.length, patches, 'no PATCH of the stale snapshot');
+  assert.equal(gh.posts, posts, 'no new gist');
+  assert.equal(storage.get(KEY), stored, 'the newer local copy is untouched');
+  assert.equal(S.getDurability().unsaved, true, 'the stale tab stays visibly unsaved');
+  assert.notEqual(S.getDurability().remote, 'synced');
+  assert.match(S.getToast()?.text || '', /A newer version of the roadmap is open in another tab\. Reload this page to sync\./);
+  Y.disconnect();
 });

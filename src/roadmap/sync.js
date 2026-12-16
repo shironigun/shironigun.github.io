@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { getChangeSeq, getDurability, getProgress, inspectSynced, mergeRemoteChallenges, noteRemote, onSaved, replaceFromSync, showToast } from './store';
+import { getChangeSeq, getDurability, getProgress, inspectSynced, isStaleTab, mergeRemoteChallenges, noteRemote, onSaved, replaceFromSync, showToast } from './store';
 
 // Sync with a secret gist on his own GitHub account (his decision, 12 Dec 2026: "just me, go with gist sync").
 // A fine-grained token with only the Gists permission is pasted once per browser and kept in this browser alone,
@@ -108,7 +108,10 @@ export async function syncNow({ quiet = true } = {}) {
   busy = true;
   lastRun = Date.now();
   setStatus({ state: 'saving', message: '' });
+  // A tab that has seen a newer app's copy (8a review) sends nothing to GitHub and takes nothing from it: checked before any request and again before any write.
+  const stale = () => { if (isStaleTab()) throw new SyncError('A newer version of the roadmap is open in another tab. Reload this page to sync.'); };
   try {
+    stale();
     let remoteRaw;
     if (cfg.gistId) {
       const r = await readGist(cfg.gistId);
@@ -124,6 +127,7 @@ export async function syncNow({ quiet = true } = {}) {
       choice = resolver ? await resolver({ local, remote: remoteChecked.next, remoteSummary: remoteChecked.summary }) : null;
       if (!choice) { busy = false; return; } // decide later: nothing is overwritten
     }
+    stale();
     const wasFailed = getDurability().local === 'failed';
     let covered = true; // does GitHub now hold everything this browser holds?
     let seq = getChangeSeq();

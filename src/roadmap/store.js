@@ -20,6 +20,7 @@ const RECOVERED_TOAST = 'An older version of the roadmap saved your progress in 
 const NEWER_TOAST = 'A newer version of the roadmap saved your progress in another tab. Reload this page to use it. Changes made here are no longer saved.';
 // Set when another tab saved a copy from a newer app: from then on this tab never writes over it (8a review, the reverse of RG-1).
 let newerSeen = false;
+export const isStaleTab = () => newerSeen;
 // Schema 3 (v1.4) adds practice-challenge attempts and their conflict archives. Schema 4 (Batch 1) adds units (empty until Batch 4)
 // and archived.resources (ticks of resources the catalogue no longer lists). Schema 2 and 3 files load unchanged.
 let SCHEMA = 4;
