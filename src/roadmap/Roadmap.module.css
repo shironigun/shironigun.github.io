@@ -195,7 +195,7 @@
   border: 1px solid var(--hairline-strong); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--text-sm); cursor: pointer; text-align: left;
 }
 .chip:hover { border-color: var(--ink); }
-.chipId { font-weight: 600; color: var(--quiet); font-size: 12px; }
+.chipId { font-weight: 600; color: var(--quiet); font-size: 12px; white-space: nowrap; }
 .secondaryBtn {
   min-height: 36px; padding: 0 var(--s-3); border-radius: var(--radius-sm); border: 1px solid var(--hairline-strong);
   background: var(--surface); color: var(--ink); font: inherit; font-size: var(--text-md); font-weight: 500; cursor: pointer; justify-self: start;
