@@ -321,3 +321,13 @@ export function visualResources(idx) {
   }
   return visualCache.get(idx);
 }
+
+// The Topic panel's "Visual" group (G-7B-VISUAL, Rule A, ruled 16 Dec 2026). For a topic and a resource: if the topic's competency has a
+// learn line for the resource, that line's own visual flag decides (false means not visual, whatever other competencies say). Only when
+// the competency has no line for it (a resource a topic names that its competency does not place) does the resource count as visual
+// when any placement anywhere is. The resource-level `visual` flag is no longer read. This keeps the panel row badge placement-specific
+// and the Resources filter (visualResources) global; no curriculum flag is touched.
+export function topicShowsVisual(idx, topic, resId) {
+  const lines = (idx.byId.get(topic.comp)?.learn || []).filter((l) => l.res === resId);
+  return lines.length ? lines.some((l) => l.visual) : visualResources(idx).has(resId);
+}
