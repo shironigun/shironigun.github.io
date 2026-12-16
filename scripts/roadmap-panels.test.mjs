@@ -216,6 +216,9 @@ test('PN-FILTER the Visual filter returns each resource with at least one visual
   assert.deepEqual(ids, rows.map((r) => r.res).filter((id) => expected.has(id)), 'first-encounter order unchanged');
   const flagOnly = raw.resources.filter((r) => r.visual && !expected.has(r.id));
   assert.ok(flagOnly.length > 0 && flagOnly.every((r) => !ids.includes(r.id)), 'a resource-level flag without a visual placement does not count');
+  // The option label says "(free)": that is a claim, so it is checked here, not left to the data hash.
+  assert.deepEqual(ids.filter((id) => idx.resById.get(id).cost !== 'free'), [], 'every resource the Visual filter returns is free, as its label says');
+  assert.match(text('../src/roadmap/ResourcesView.jsx'), /Has a visual placement \(free\)/);
   const src = text('../src/roadmap/ResourcesView.jsx');
   assert.match(src, /label="Visual"/); assert.match(src, /visual: visualResources\(idx\)/);
 });
