@@ -65,3 +65,5 @@ Not built in 6a: placement "Why here?" (6b, not approved), the decision log (6b 
 Q1 log deferred. Q2 label if it ever ships. Q3 "No recorded reason" for 29 project prerequisites. Q4 one limit line on the method page, no per-rank surface. Q5 recorded decisionType, no invented E4. Q6 verification states exactly as recorded, with the "verifying a source does not prove every claim" paragraph.
 
 No source files were changed.
+
+Decided by the external reviewer under the owner's delegation, 15 Dec 2026; not owner-approved; subject to the owner's consolidated veto.
