@@ -15,8 +15,7 @@ Status: committed on `feat/roadmap-batch-6-evidence` (08ae9df; first review fixe
 - Not built, as ruled: the decision log, placement "Why here?", per-rank explanations, inclusion tests, ratings and scores, any new evidence data. The method page links to none of them and says the record stops there.
 - 7 required and 4 recommended rows belong to the ladder competencies (no spec records). They show "No recorded reason." or "No benefit recorded." The method page counts only spec records.
 - The method page counts the 89 competencies in the curriculum (86 spec plus 3 ladder).
-- The map's phase milestone cards got no "Why?" (canvas nodes have fixed heights; Batch 7 owns panels). Phase reasons are on the Overview panel and the method page.
-- The Help (first-run) dialog has no link; Overview and the phase panel link to the method page.
+- Each Map phase card has a "Why this phase?" control in its existing badge row (node height unchanged), and the Help dialog links to the method page. Both were missing from the first build and were added in review (see "Changes from the approved plan").
 - The "Why?" rows state the data's own words; a recorded text that says "complete" (a phase reason) is shown as recorded.
 
 ## Tests
