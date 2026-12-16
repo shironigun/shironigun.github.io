@@ -28,6 +28,10 @@ export const LABELS = {
 export const TYPE_LABEL = { knowledge: 'Knowledge', capability: 'Capability', artifact: 'Artifact' };
 const DECISION_LABEL = { 'evidence-supported': LABELS.evidenceSupported, judgement: LABELS.judgement, mixed: LABELS.mixed };
 
+// The id of a phase's section on the method page; the Map phase control and the page both read it.
+export const phaseAnchor = (id) => `phase-${id}`;
+export const EXIT_TITLE = 'By the end of this phase';
+
 const idOf = (x) => (typeof x === 'string' ? x : x?.id);
 // A lookup by id: nothing here reads a position in a file.
 const byId = (list) => new Map((list || []).map((x) => [idOf(x), x]));

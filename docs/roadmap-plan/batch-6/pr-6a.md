@@ -1,6 +1,6 @@
 # Batch 6a: the evidence surfaces (PR draft)
 
-Status: implemented in the working tree on `feat/roadmap-batch-6-evidence`, uncommitted. Plan: `design.md` (confirmed at 8785e8a). No PR yet.
+Status: committed on `feat/roadmap-batch-6-evidence` (08ae9df, plus a fix commit to come), code review in progress, no PR yet. Plan: `design.md` (confirmed at 8785e8a).
 
 ## What it does
 - **Why required?** (competency Connections tab, project "Related work"): the recorded type (knowledge, capability, artifact), what breaks without it, confidence. Native `details` widgets, so they work from the keyboard and at phone width, with existing tokens.
@@ -35,7 +35,22 @@ The main site chunk (index) is unchanged (568,068 raw, 178,819 to 178,818 gzip).
 
 ## Verification
 - Implementer: `npm run build` 527 of 527 (dist removed first); the 5a/5b/5c/6a files run 3 times; mutation proofs; real renders through esbuild.
-- Claude (browser): NOT RUN. To do: each "Why?" at phone width and in dark mode, the method page at both, keyboard open and close of the disclosures, the Overview link.
+- Claude (browser): partly run by the coordinator: EV-02, P1, P5, the NIST resource and the method page. **Not verified by Claude:** keyboard open and close of the disclosures, every other resource panel, the Map phase control and its scroll to the phase, the Help link, phone width and dark mode of the review changes.
 - Unverified: visual spacing of the new rows inside the panels; contrast of the dashed "no reason" rows in dark mode (existing tokens only).
+
+## Review changes (ChatGPT, 08ae9df)
+- The phase panel and the method page now show each phase's recorded exit capabilities under "By the end of this phase" (all 6 phases tested for the actual text).
+- The competency Overview disclosure now shows the layer's recorded "Does not claim" boundaries (all 4 layers tested).
+- Map phase entry point: the phase milestone card has a "Why this phase?" button in its badge row. It opens `/roadmap?view=method#phase-N`; the page scrolls to that phase and focuses it. The button sits in the existing badge row, so the node height is unchanged and no layout test moved.
+- The Help dialog (first step) links to the method page. Following the link ends the dialog the same way "Skip setup" does (setup choices are not saved).
+
+## Changes from the approved plan
+- **Map "Needs X first" has no reason text.** On the Map that surface is a relation highlight and a card label ("Required first" in the key and the card's accessible name), not a list. I did not put reasons into it. The reason is in the panel the card opens (Connections tab, "Why required?").
+- The first plan row put "Why this phase?" on the phase node; the first 6a build omitted it. It is now built (above).
+- The first 6a build omitted the Help link; now built.
+- Ladder competencies (no spec records) show the empty labels; the method page counts spec records only.
+- Project prerequisites: 37 in total (29 on P1 to P5, 8 on M1 and M3); the page's 37 is right.
+
+Tests now: 15 in `roadmap-evidence.test.mjs` (3 added: EV-EXIT x2, EV-PHASE). Mutation proofs added, each caught: exit capabilities removed (panel, method page); doesNotClaim removed; the Map control pointing at the wrong anchor; the page anchoring the wrong phase.
 
 Decided by the external reviewer under the owner's delegation, 15 Dec 2026; not owner-approved; subject to the owner's consolidated veto.

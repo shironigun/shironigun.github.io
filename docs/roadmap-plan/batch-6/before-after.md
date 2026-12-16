@@ -7,3 +7,5 @@
 - **Resource panel:** the recorded reason, source, verified date and status.
 - **New page:** "How this roadmap is ordered", with the sources, how each was verified, and where the record stops. Reached from the Overview.
 - Nothing is scored, and nothing is generated.
+- **Phase panel and method page:** each phase also lists what you can do by the end of it, in the recorded words; the layer disclosure lists what the layer does not claim.
+- **Map:** each phase card has a "Why this phase?" button that opens the method page at that phase. The Help dialog links to the page too.

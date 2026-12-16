@@ -57,6 +57,7 @@ export default function Onboarding({ ctx, onDone }) {
       body: (
         <>
           <p>Six phases and {idx.competencies.length} competencies across four pillars, product, applied AI, evaluation and governance, plus shared foundations.</p>
+          <p><button type="button" className={v.linkBtn} onClick={() => { finish(false); ctx.go({ view: 'method', open: null }, true); }}>How this roadmap is ordered</button></p>
           <ul className={v.list}>
             <li>You progress by <strong>demonstrating</strong>: learn, do the exercise, meet every criterion, record evidence.</li>
             <li>Finishing a course never counts on its own.</li>

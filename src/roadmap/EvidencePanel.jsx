@@ -1,4 +1,4 @@
-import { LABELS } from './evidenceModel';
+import { EXIT_TITLE, LABELS, phaseAnchor } from './evidenceModel';
 import v from './Views.module.css';
 
 // "Why?" panels (Batch 6a): native disclosure widgets, so they work from the keyboard and at phone width with no state. They draw
@@ -24,8 +24,15 @@ export function PrereqWhy({ rows, title, titleOf, kind }) {
 
 const Sources = ({ list }) => (list.length ? <p className={v.muted}>Sources: {list.map((s, i) => <span key={s.id}>{i ? ', ' : ''}{s.id} ({s.level || LABELS.notRecorded})</span>)}.</p> : null);
 
-export function MethodLink({ go }) {
-  return <p><button type="button" className={v.linkBtn} onClick={() => go({ view: 'method', open: null }, true)}>How this roadmap is ordered</button></p>;
+// Recorded wording, shown as recorded: what a phase leaves you able to do, and what a layer does not claim.
+export function ExitList({ list }) {
+  if (!list?.length) return null;
+  return (<><p className={v.whyHead}><strong>{EXIT_TITLE}</strong></p><ul className={v.whyItems}>{list.map((x) => <li key={x}>{x}</li>)}</ul></>);
+}
+export const DoesNotClaim = ({ list }) => (list?.length ? <p className={v.muted}>Does not claim: {list.join('; ')}.</p> : null);
+
+export function MethodLink({ go, anchor }) {
+  return <p><button type="button" className={v.linkBtn} onClick={() => go({ view: 'method', open: null, anchor: anchor || null }, true)}>How this roadmap is ordered</button></p>;
 }
 
 export function PhaseWhy({ phase, layer, go }) {
@@ -38,6 +45,7 @@ export function PhaseWhy({ phase, layer, go }) {
           <p className={v.whyHead}><strong>Phase {phase.id}</strong> · {phase.decisionLabel}{phase.confidence ? ` · confidence ${phase.confidence}` : ''}</p>
           {phase.objective && <p>{phase.objective}</p>}
           {phase.whyHere && <p>{phase.whyHere}</p>}
+          <ExitList list={phase.exitCapabilities} />
           {phase.wouldChangeIf && <p className={v.muted}>Would change if: {phase.wouldChangeIf}</p>}
           <Sources list={phase.sources} />
         </div>
@@ -46,10 +54,11 @@ export function PhaseWhy({ phase, layer, go }) {
         <div className={v.whyBody} data-why={`layer-${layer.id}`}>
           <p className={v.whyHead}><strong>Layer {layer.id}: {layer.name}</strong></p>
           {layer.why && <p>{layer.why}</p>}
+          <DoesNotClaim list={layer.doesNotClaim} />
           <Sources list={layer.sources} />
         </div>
       )}
-      <MethodLink go={go} />
+      <MethodLink go={go} anchor={phase ? phaseAnchor(phase.id) : null} />
     </details>
   );
 }

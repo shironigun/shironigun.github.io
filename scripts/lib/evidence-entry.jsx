@@ -3,3 +3,4 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { PhaseWhy, PrereqWhy, ResourceWhy } from '../../src/roadmap/EvidencePanel';
 import MethodView from '../../src/roadmap/MethodView';
 export { renderToStaticMarkup, PhaseWhy, PrereqWhy, ResourceWhy, MethodView };
+export const renderMethod = (props) => renderToStaticMarkup(<MethodView {...props} />);

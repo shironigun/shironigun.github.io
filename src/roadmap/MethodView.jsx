@@ -1,13 +1,17 @@
 import { evidenceData } from './data';
-import { methodPage } from './evidenceModel';
+import { useEffect } from 'react';
+import { methodPage, phaseAnchor } from './evidenceModel';
+import { DoesNotClaim, ExitList } from './EvidencePanel';
 import v from './Views.module.css';
 
 const Sources = ({ list }) => (list.length ? <p className={v.muted}>Sources: {list.map((s, i) => <span key={s.id}>{i ? ', ' : ''}{s.id} ({s.level})</span>)}.</p> : null);
 
 // "How this roadmap is ordered" (Batch 6a): a static, read-only page built only from what the data records. It says where the
 // records stop, and it links to nothing else in the evidence work.
-export default function MethodView({ ctx }) {
+export default function MethodView({ ctx, anchor = null }) {
   const { idx, go } = ctx;
+  // Arriving from a phase's "Why this phase?": bring that phase into view and give it focus.
+  useEffect(() => { const el = anchor && document.getElementById(anchor); if (el) { el.scrollIntoView?.({ block: 'start' }); el.focus?.({ preventScroll: true }); } }, [anchor]);
   const m = methodPage(evidenceData, idx);
   return (
     <div className={v.page}>
@@ -29,7 +33,7 @@ export default function MethodView({ ctx }) {
           <div key={l.id} className={v.whyBody} data-why={`layer-${l.id}`}>
             <p className={v.whyHead}><strong>Layer {l.id}: {l.name}</strong>{l.parallelGroup ? ' · runs in parallel with its pair' : ''}</p>
             {l.why && <p>{l.why}</p>}
-            {l.doesNotClaim.length > 0 && <p className={v.muted}>Does not claim: {l.doesNotClaim.join('; ')}.</p>}
+            <DoesNotClaim list={l.doesNotClaim} />
             <Sources list={l.sources} />
           </div>
         ))}
@@ -37,10 +41,11 @@ export default function MethodView({ ctx }) {
       <section aria-labelledby="m-phases">
         <h2 id="m-phases" className={v.h3}>Phases</h2>
         {m.phases.map((p) => (
-          <div key={p.id} className={v.whyBody} data-why={`phase-${p.id}`}>
+          <div key={p.id} id={phaseAnchor(p.id)} tabIndex={-1} className={v.whyBody} data-why={`phase-${p.id}`}>
             <p className={v.whyHead}><strong>Phase {p.id}</strong> · {p.decisionLabel}{p.confidence ? ` · confidence ${p.confidence}` : ''}</p>
             {p.objective && <p>{p.objective}</p>}
             {p.whyHere && <p>{p.whyHere}</p>}
+            <ExitList list={p.exitCapabilities} />
             {p.wouldChangeIf && <p className={v.muted}>Would change if: {p.wouldChangeIf}</p>}
             <Sources list={p.sources} />
           </div>

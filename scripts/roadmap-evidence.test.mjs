@@ -193,13 +193,13 @@ test('EV-WIRING each view hands the model its data: panels, the method route and
   const route = read('../src/roadmap/RoadmapRoute.jsx');
   assert.match(route, /const ROUTES = \[\.\.\.VIEWS, \{ id: 'method'/);
   assert.match(route, /ROUTES\.some\(\(x\) => x\.id === q\.get\('view'\)\)/);
-  assert.match(route, /loc\.view === 'method' && <MethodView ctx=\{ctx\} \/>/);
+  assert.match(route, /loc\.view === 'method' && <MethodView ctx=\{ctx\} anchor=\{loc\.anchor\} \/>/);
   assert.match(read('../src/roadmap/MethodView.jsx'), /methodPage\(evidenceData, idx\)/);
   assert.match(read('../src/roadmap/data.js'), /evidenceData = \{ evidence, records: prerequisites\.records \}/);
 });
 
 test('EV-METHOD the real page lists layers, phases and every source in order, the exact rank line, and never calls the record complete', () => {
-  const html = decode(bundle.renderToStaticMarkup(bundle.MethodView({ ctx: { idx, go() {} } })));
+  const html = decode(bundle.renderMethod({ ctx: { idx, go() {} } }));
   assert.ok(html.includes('Individual competency ranks have no recorded explanation in the data. The overall layer and phase ordering is documented separately.'));
   const at = (s) => html.indexOf(s);
   const srcOrder = evidence.sources.map((s) => s.id).sort().map((id) => at(`data-why="${id}"`));
@@ -218,6 +218,50 @@ test('EV-SCOPE nothing in 6a links or mentions the decision log, and no copy use
     assert.doesNotMatch(t, /\bdecisions\b|DEC-\d|decision log|view=decisions/i, f);
     assert.ok(!t.includes('—'), `${f}: no em dash`);
   }
-  const html = bundle.renderToStaticMarkup(bundle.MethodView({ ctx: { idx, go() {} } }));
+  const html = bundle.renderMethod({ ctx: { idx, go() {} } });
   assert.doesNotMatch(html, /decision log|DEC-\d/i);
+});
+
+// ---------------------------------------------------------------- 6a review changes
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
+test('EV-EXIT the recorded exit capabilities of all 6 phases appear on the phase panel and on the method page', () => {
+  const page = bundle.renderMethod({ ctx: { idx, go() {} } });
+  for (const p of evidence.phases) {
+    const panel = bundle.renderToStaticMarkup(bundle.PhaseWhy({ phase: E.phaseWhy(ev, p.id), layer: null, go() {} }));
+    assert.ok(p.exitCapabilities.length > 0);
+    for (const cap of p.exitCapabilities) {
+      assert.ok(panel.includes(esc(cap)), `phase ${p.id} panel shows "${cap}"`);
+      assert.ok(page.includes(esc(cap)), `phase ${p.id} page shows "${cap}"`);
+    }
+    assert.ok(panel.includes(E.EXIT_TITLE));
+  }
+  assert.ok(page.includes(E.EXIT_TITLE));
+});
+
+test('EV-EXIT the layer boundaries ("does not claim") appear in the competency disclosure and on the page, in the recorded wording', () => {
+  const page = bundle.renderMethod({ ctx: { idx, go() {} } });
+  for (const l of evidence.layers) {
+    const panel = bundle.renderToStaticMarkup(bundle.PhaseWhy({ phase: null, layer: E.layerWhy(ev, l.id), go() {} }));
+    assert.ok(l.doesNotClaim.length > 0);
+    for (const t of l.doesNotClaim) { assert.ok(panel.includes(esc(t)), `layer ${l.id} panel: ${t}`); assert.ok(page.includes(esc(t)), `layer ${l.id} page: ${t}`); }
+  }
+});
+
+test('EV-PHASE the Map phase control, the route and the page agree on the phase anchor; Help links to the page', () => {
+  for (const p of evidence.phases) assert.equal(E.phaseAnchor(p.id), `phase-${p.id}`);
+  const page = bundle.renderMethod({ ctx: { idx, go() {} } });
+  for (const p of evidence.phases) {
+    const m = page.match(new RegExp(`<div id="phase-${p.id}"[^>]*data-why="phase-${p.id}"[^>]*>(.*?)</div>`));
+    assert.ok(m, `phase ${p.id} has its anchor`);
+    assert.ok(m[1].includes(esc(p.whyHere)), `the anchor phase-${p.id} holds phase ${p.id}'s record`);
+  }
+  const nodes = read('../src/roadmap/canvas/nodes.jsx');
+  assert.match(nodes, /go\(\{ view: 'method', open: null, anchor: phaseAnchor\(ph\.id\) \}, true\)\}>Why this phase\?/);
+  const route = read('../src/roadmap/RoadmapRoute.jsx');
+  assert.match(route, /<MethodView ctx=\{ctx\} anchor=\{loc\.anchor\} \/>/);
+  assert.match(route, /\/\^phase-\[1-9\]\$\/\.test\(window\.location\.hash\.slice\(1\)\)/);
+  assert.match(route, /view === 'method' && anchor \? `#\$\{anchor\}`/);
+  assert.match(read('../src/roadmap/canvas/CanvasView.jsx'), /onFocusNode, go \}\)/);
+  assert.match(read('../src/roadmap/Onboarding.jsx'), /finish\(false\); ctx\.go\(\{ view: 'method', open: null \}, true\); \}\}>How this roadmap is ordered/);
+  assert.match(read('../src/roadmap/EvidencePanel.jsx'), /anchor=\{phase \? phaseAnchor\(phase\.id\) : null\}/);
 });

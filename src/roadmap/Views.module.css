@@ -471,3 +471,4 @@
 .whyFacts div { display: flex; gap: 8px; flex-wrap: wrap; }
 .whyFacts dt { font-weight: 600; min-width: 64px; }
 .whyFacts dd { margin: 0; overflow-wrap: anywhere; }
+.whyItems { margin: 4px 0 4px 18px; padding: 0; display: grid; gap: 2px; }
