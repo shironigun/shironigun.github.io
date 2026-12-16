@@ -1,6 +1,6 @@
 # Batch 6a: the evidence surfaces (PR draft)
 
-Status: committed on `feat/roadmap-batch-6-evidence` (08ae9df, plus a fix commit to come), code review in progress, no PR yet. Plan: `design.md` (confirmed at 8785e8a).
+Status: committed on `feat/roadmap-batch-6-evidence` (08ae9df, review fixes 9cc1472), code review in progress, no PR yet. Plan: `design.md` (confirmed at 8785e8a).
 
 ## What it does
 - **Why required?** (competency Connections tab, project "Related work"): the recorded type (knowledge, capability, artifact), what breaks without it, confidence. Native `details` widgets, so they work from the keyboard and at phone width, with existing tokens.
@@ -35,7 +35,7 @@ The main site chunk (index) is unchanged (568,068 raw, 178,819 to 178,818 gzip).
 
 ## Verification
 - Implementer: `npm run build` 527 of 527 (dist removed first); the 5a/5b/5c/6a files run 3 times; mutation proofs; real renders through esbuild.
-- Claude (browser): partly run by the coordinator: EV-02, P1, P5, the NIST resource and the method page. **Not verified by Claude:** keyboard open and close of the disclosures, every other resource panel, the Map phase control and its scroll to the phase, the Help link, phone width and dark mode of the review changes.
+- Claude (browser, 16 Dec 2026): EV-02 (Overview disclosure with phase, exit capabilities, layer and its "Does not claim"; Connections "Why required?"), P1 and P5 project rows, the NIST resource panel, the method page. Keyboard: Enter opens and closes the Overview disclosure with focus kept on its summary. The Map "Why this phase?" control is on all 6 phase cards; phase 4 opens `?view=method#phase-4` with focus on that section at the top, phase 1 likewise at phone width. The Help dialog's link closes the dialog and opens the method page. Phone width, dark mode: P1 panel, NIST panel and method page have nothing past 375 px; the no-reason rows read rgb(236,237,239) on near-black. At the phone fit zoom the canvas scales the phase badge row, so the control renders about 28 by 6 px until the learner zooms in, like all card content. **Not verified by Claude:** every other resource panel; keyboard on the other disclosures (all native `details`).
 - Unverified: visual spacing of the new rows inside the panels; contrast of the dashed "no reason" rows in dark mode (existing tokens only).
 
 ## Review changes (ChatGPT, 08ae9df)
