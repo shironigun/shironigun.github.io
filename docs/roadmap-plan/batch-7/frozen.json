@@ -1,0 +1,813 @@
+{
+ "note": "Frozen before-text for Batch 7a (HEAD of dev at 7d3ef49 plus plan). sha = first 16 hex of SHA-256 of the purpose text.",
+ "rewritten": [
+  {
+   "key": "PM-07|dlai-generative-ai-for-everyone|PRACTISE",
+   "reasons": [
+    "resolution"
+   ],
+   "before": "Builds the business-level understanding needed to assess where generative AI can create product value.",
+   "beforeSha": "8bcb18120b057b90",
+   "facts": [
+    "business-level understanding",
+    "assess",
+    "generative ai",
+    "product value"
+   ],
+   "addedWords": [
+    "practise",
+    "drawing"
+   ]
+  },
+  {
+   "key": "PM-08|anthropic-success-criteria|START",
+   "reasons": [
+    "resolution",
+    "start-consult"
+   ],
+   "before": "Consult when translating evaluation thresholds into testable acceptance criteria.",
+   "beforeSha": "663814911f5b51f5",
+   "facts": [
+    "evaluation thresholds",
+    "testable acceptance criteria"
+   ],
+   "addedWords": [
+    "learn",
+    "how",
+    "product",
+    "requirements"
+   ]
+  },
+  {
+   "key": "PM-08|google-pair-guidebook|REFERENCE",
+   "reasons": [
+    "resolution"
+   ],
+   "before": "Connects AI product requirements to data, model behaviour, evaluation and ongoing change.",
+   "beforeSha": "6dbcf501877f1733",
+   "facts": [
+    "ai product requirements",
+    "data",
+    "model behaviour",
+    "evaluation",
+    "ongoing change"
+   ],
+   "addedWords": [
+    "use",
+    "reference",
+    "connecting"
+   ]
+  },
+  {
+   "key": "PM-10|intercom-rice|START",
+   "reasons": [
+    "resolution",
+    "start-consult"
+   ],
+   "before": "Consult when using RICE as one prioritisation input rather than an automatic decision rule.",
+   "beforeSha": "db9a0c2d7ebc42e3",
+   "facts": [
+    "rice",
+    "one prioritisation input",
+    "automatic decision rule"
+   ],
+   "addedWords": [
+    "learn",
+    "use"
+   ]
+  },
+  {
+   "key": "PM-10|shape-up|REFERENCE",
+   "reasons": [
+    "resolution"
+   ],
+   "before": "Establishes a practical delivery method for shaping bounded work under uncertainty and fixed time constraints.",
+   "beforeSha": "d5895468633d32d0",
+   "facts": [
+    "practical delivery method",
+    "shaping bounded work",
+    "uncertainty",
+    "fixed time constraints"
+   ],
+   "addedWords": [
+    "use",
+    "reference"
+   ]
+  },
+  {
+   "key": "PM-16|enterpriseready|PRACTISE",
+   "reasons": [
+    "resolution"
+   ],
+   "before": "Establishes the enterprise-readiness capabilities product teams must account for in enterprise requirements.",
+   "beforeSha": "0434f478f98e6010",
+   "facts": [
+    "enterprise-readiness capabilities",
+    "product teams",
+    "enterprise requirements",
+    "account"
+   ],
+   "addedWords": [
+    "practise",
+    "accounting",
+    "that",
+    "cover"
+   ]
+  },
+  {
+   "key": "PM-17|anthropic-model-deprecations|REFERENCE",
+   "reasons": [
+    "resolution"
+   ],
+   "before": "Establishes model lifecycle management through a concrete provider's deprecation and migration policies.",
+   "beforeSha": "3bd71a3d224cf081",
+   "facts": [
+    "model lifecycle management",
+    "concrete provider's",
+    "deprecation and migration policies"
+   ],
+   "addedWords": [
+    "use",
+    "reference"
+   ]
+  },
+  {
+   "key": "PM-18|amazon-2017-shareholder-letter|PRACTISE",
+   "reasons": [
+    "resolution"
+   ],
+   "before": "Establishes narrative writing as a tool for communicating decisions, reasoning and standards.",
+   "beforeSha": "c5e0fa0772cf6767",
+   "facts": [
+    "narrative writing",
+    "tool for communicating decisions, reasoning and standards"
+   ],
+   "addedWords": [
+    "practise"
+   ]
+  },
+  {
+   "key": "PM-20|litellm-fallbacks|START",
+   "reasons": [
+    "resolution",
+    "start-consult"
+   ],
+   "before": "Consult for provider-resilience terminology while leaving configuration and implementation to engineering.",
+   "beforeSha": "2c138ddfd2448aee",
+   "facts": [
+    "provider-resilience terminology",
+    "configuration and implementation",
+    "engineering",
+    "leaving"
+   ],
+   "addedWords": [
+    "learn"
+   ]
+  },
+  {
+   "key": "PM-20|a16z-enterprise-ai-2026|REFERENCE",
+   "reasons": [
+    "resolution"
+   ],
+   "before": "Provides current enterprise buying evidence for comparing model providers and commercial dependencies.",
+   "beforeSha": "a2a49c7019bbc319",
+   "facts": [
+    "current enterprise buying evidence",
+    "comparing model providers",
+    "commercial dependencies"
+   ],
+   "addedWords": [
+    "use",
+    "reference",
+    "when"
+   ]
+  }
+ ],
+ "unchangedStarts": [
+  {
+   "key": "PM-07|google-ml-problem-framing|START",
+   "purpose": "Evaluate whether an AI approach is justified against simpler alternatives and the actual product objective.",
+   "sha": "9e8af518817075e8",
+   "why": "Already reads as a START purpose; rewriting would add risk and no fact."
+  },
+  {
+   "key": "PM-16|csa-ai-caiq|START",
+   "purpose": "Work through a real AI security questionnaire and identify evidence an enterprise buyer may request.",
+   "sha": "042789369e45d89e",
+   "why": "Already reads as a START purpose; rewriting would add risk and no fact."
+  },
+  {
+   "key": "PM-17|anthropic-academy-intro-evals|START",
+   "purpose": "Reuse relevant EV-03 learning when deciding whether a model upgrade is actually necessary.",
+   "sha": "65d22b3e89e9091f",
+   "why": "Already reads as a START purpose; rewriting would add risk and no fact."
+  },
+  {
+   "key": "PM-18|working-backwards-prfaq|START",
+   "purpose": "Practise writing a decision-oriented narrative that makes customer value and objections explicit.",
+   "sha": "9b27ec25080fbe44",
+   "why": "Already reads as a START purpose; rewriting would add risk and no fact."
+  }
+ ],
+ "consultBefore": [
+  {
+   "key": "SF-02|gdpr|REFERENCE",
+   "whenFor": false,
+   "sha": "ce9eb62c95ddc585"
+  },
+  {
+   "key": "SF-03|owasp-authorization-cheatsheet|REFERENCE",
+   "whenFor": false,
+   "sha": "fe80aade9eada82a"
+  },
+  {
+   "key": "SF-04|gcp-mlops-cd-pipelines|REFERENCE",
+   "whenFor": false,
+   "sha": "f14ff1df06c073d7"
+  },
+  {
+   "key": "SF-07|langfuse-cost|REFERENCE",
+   "whenFor": false,
+   "sha": "f3480c1c886961ca"
+  },
+  {
+   "key": "PM-02|hbs-five-forces|REFERENCE",
+   "whenFor": true,
+   "sha": "bcc8472369c10d98"
+  },
+  {
+   "key": "PM-04|nordicapis-api-as-product|REFERENCE",
+   "whenFor": true,
+   "sha": "bb5685f2a1270ab7"
+  },
+  {
+   "key": "PM-05|nng-user-interviews|REFERENCE",
+   "whenFor": true,
+   "sha": "ee928aa98c23d5a5"
+  },
+  {
+   "key": "PM-05|nng-contextual-inquiry|REFERENCE",
+   "whenFor": false,
+   "sha": "d01df637221e0802"
+  },
+  {
+   "key": "PM-06|anthropic-pm-ai-exponential|REFERENCE",
+   "whenFor": true,
+   "sha": "0a3796ae165deacf"
+  },
+  {
+   "key": "PM-08|anthropic-success-criteria|START",
+   "whenFor": true,
+   "sha": "663814911f5b51f5"
+  },
+  {
+   "key": "PM-08|braintrust-evals-are-the-new-prd|REFERENCE",
+   "whenFor": true,
+   "sha": "3c7aaa8a17e6ff2d"
+  },
+  {
+   "key": "PM-08|sre-slo|REFERENCE",
+   "whenFor": true,
+   "sha": "5a7a6e4bad6c53f1"
+  },
+  {
+   "key": "PM-09|nng-usability-testing-101|REFERENCE",
+   "whenFor": true,
+   "sha": "ae161226afc37d2c"
+  },
+  {
+   "key": "PM-09|nng-paced|REFERENCE",
+   "whenFor": true,
+   "sha": "be4d0b2d26f368d5"
+  },
+  {
+   "key": "PM-10|intercom-rice|START",
+   "whenFor": true,
+   "sha": "db9a0c2d7ebc42e3"
+  },
+  {
+   "key": "PM-11|gitlab-development-stages|REFERENCE",
+   "whenFor": true,
+   "sha": "ba05ff36ca0cae06"
+  },
+  {
+   "key": "PM-12|google-heart-paper|REFERENCE",
+   "whenFor": true,
+   "sha": "480d0a49291e010d"
+  },
+  {
+   "key": "PM-13|statsig-perspectives|REFERENCE",
+   "whenFor": false,
+   "sha": "f70f467d62d07a7a"
+  },
+  {
+   "key": "PM-14|fin-pricing|REFERENCE",
+   "whenFor": false,
+   "sha": "3dd5f8ca58c50561"
+  },
+  {
+   "key": "PM-14|anthropic-prompt-caching|REFERENCE",
+   "whenFor": true,
+   "sha": "d72f3f397500d96c"
+  },
+  {
+   "key": "PM-16|azure-mt-tenant-lifecycle|REFERENCE",
+   "whenFor": true,
+   "sha": "5fc7de25784fb367"
+  },
+  {
+   "key": "PM-16|workos-sso-and-scim-guides|REFERENCE",
+   "whenFor": true,
+   "sha": "3a7787ce43e53a94"
+  },
+  {
+   "key": "PM-18|working-backwards-resources|REFERENCE",
+   "whenFor": true,
+   "sha": "2d0de2f45af57147"
+  },
+  {
+   "key": "PM-19|github-copilot-measure-success|REFERENCE",
+   "whenFor": false,
+   "sha": "a57721de3f0b89f3"
+  },
+  {
+   "key": "PM-20|litellm-fallbacks|START",
+   "whenFor": true,
+   "sha": "2c138ddfd2448aee"
+  },
+  {
+   "key": "PM-20|osi-open-source-ai-definition|REFERENCE",
+   "whenFor": true,
+   "sha": "d8479b99e4f7b303"
+  },
+  {
+   "key": "PM-21|team-topologies-key-concepts|REFERENCE",
+   "whenFor": true,
+   "sha": "186d762e34c3aa0c"
+  },
+  {
+   "key": "AI-01|python-unicode-howto|REFERENCE",
+   "whenFor": true,
+   "sha": "c496d58412789b3c"
+  },
+  {
+   "key": "AI-02|uv-projects|REFERENCE",
+   "whenFor": true,
+   "sha": "6c9f30fccd40ef81"
+  },
+  {
+   "key": "AI-02|github-actions-python|REFERENCE",
+   "whenFor": true,
+   "sha": "d1b7104dcefe4942"
+  },
+  {
+   "key": "AI-04|cs50x|REFERENCE",
+   "whenFor": true,
+   "sha": "56988c1676d6ea95"
+  },
+  {
+   "key": "AI-06|gh-pagination|REFERENCE",
+   "whenFor": true,
+   "sha": "dd9dce9b930b88aa"
+  },
+  {
+   "key": "AI-06|gh-ratelimits|REFERENCE",
+   "whenFor": true,
+   "sha": "c6741168688e54c3"
+  },
+  {
+   "key": "AI-07|rfc9457|REFERENCE",
+   "whenFor": true,
+   "sha": "93b05638872a7900"
+  },
+  {
+   "key": "AI-08|pg-window-functions|REFERENCE",
+   "whenFor": true,
+   "sha": "17a878aa80e8cc01"
+  },
+  {
+   "key": "AI-08|pg-with-queries|REFERENCE",
+   "whenFor": true,
+   "sha": "37ad7382e6dd421f"
+  },
+  {
+   "key": "AI-13|sklearn-ug|REFERENCE",
+   "whenFor": true,
+   "sha": "94ca6ec1f12b13a9"
+  },
+  {
+   "key": "AI-16|dlai-deep-learning-specialization|REFERENCE",
+   "whenFor": true,
+   "sha": "6056436994bfd686"
+  },
+  {
+   "key": "AI-17|ant-api-versioning|REFERENCE",
+   "whenFor": true,
+   "sha": "65dd3104c328a0b6"
+  },
+  {
+   "key": "AI-17|anthropic-model-deprecations|REFERENCE",
+   "whenFor": false,
+   "sha": "f360fbd8f84688b7"
+  },
+  {
+   "key": "AI-17|ant-thinking-effort|REFERENCE",
+   "whenFor": true,
+   "sha": "df7b760db0958cd0"
+  },
+  {
+   "key": "AI-19|ant-prompt-eng|REFERENCE",
+   "whenFor": true,
+   "sha": "f690e8d3ea4d4744"
+  },
+  {
+   "key": "AI-20|anthropic-tool-use|REFERENCE",
+   "whenFor": true,
+   "sha": "ba609f68a43d4370"
+  },
+  {
+   "key": "AI-20|streamlit-llm-chat|REFERENCE",
+   "whenFor": true,
+   "sha": "724e889c454b2e88"
+  },
+  {
+   "key": "AI-20|streamlit-community-cloud|REFERENCE",
+   "whenFor": true,
+   "sha": "b60bf0f06ad01059"
+  },
+  {
+   "key": "AI-21|pgvector|REFERENCE",
+   "whenFor": true,
+   "sha": "d8abbc357583db19"
+  },
+  {
+   "key": "AI-22|azure-doc-level-access|REFERENCE",
+   "whenFor": true,
+   "sha": "7bab9869c9a34c2c"
+  },
+  {
+   "key": "AI-24|ant-tools-for-agents|REFERENCE",
+   "whenFor": true,
+   "sha": "fc7bb4961d913ed0"
+  },
+  {
+   "key": "AI-26|mcp-authorization|REFERENCE",
+   "whenFor": true,
+   "sha": "da0bb02be6a50e02"
+  },
+  {
+   "key": "AI-26|mcp-security-best-practices|REFERENCE",
+   "whenFor": true,
+   "sha": "88eb5d87d50188cd"
+  },
+  {
+   "key": "AI-26|rfc8693|REFERENCE",
+   "whenFor": true,
+   "sha": "7c73025a9b936d84"
+  },
+  {
+   "key": "AI-27|ms-obo|REFERENCE",
+   "whenFor": true,
+   "sha": "ed3fc9b5fa5ba43b"
+  },
+  {
+   "key": "AI-27|rfc8693|REFERENCE",
+   "whenFor": true,
+   "sha": "e824267de0504ecb"
+  },
+  {
+   "key": "AI-27|ms-client-credentials|REFERENCE",
+   "whenFor": true,
+   "sha": "9124d4a7e047aee6"
+  },
+  {
+   "key": "AI-28|github-actions-python|REFERENCE",
+   "whenFor": true,
+   "sha": "bd628ea890bb5f4a"
+  },
+  {
+   "key": "AI-28|aws-budgets|REFERENCE",
+   "whenFor": true,
+   "sha": "f5436596670e8d2b"
+  },
+  {
+   "key": "AI-28|langchain-academy-agent-server|REFERENCE",
+   "whenFor": true,
+   "sha": "a1f81022bb1c2c6f"
+  },
+  {
+   "key": "AI-28|honeycomb-sandbox|REFERENCE",
+   "whenFor": true,
+   "sha": "69fe80dbb6091dd7"
+  },
+  {
+   "key": "AI-29|anthropic-prompt-caching|REFERENCE",
+   "whenFor": true,
+   "sha": "ea82a40704fae60e"
+  },
+  {
+   "key": "AI-29|nvidia-llm-metrics|REFERENCE",
+   "whenFor": true,
+   "sha": "ef854946250dd264"
+  },
+  {
+   "key": "AI-30|anthropic-academy-ai-capabilities-limitations|REFERENCE",
+   "whenFor": true,
+   "sha": "95aefe58f8091f08"
+  },
+  {
+   "key": "AI-31|claude-code-best-practices|REFERENCE",
+   "whenFor": true,
+   "sha": "c745a943cb6224d6"
+  },
+  {
+   "key": "AI-31|cc-workflows|REFERENCE",
+   "whenFor": true,
+   "sha": "b7a54912dfdbea83"
+  },
+  {
+   "key": "PM-22|shreyas-product-sense-ai-age|REFERENCE",
+   "whenFor": true,
+   "sha": "8ce6b1659c2a7b0c"
+  }
+ ],
+ "short": [
+  {
+   "key": "PM-07|anthropic-building-effective-agents|REFERENCE",
+   "sha": "f84bc81bc445409e"
+  },
+  {
+   "key": "PM-08|anthropic-success-criteria|START",
+   "sha": "663814911f5b51f5",
+   "afterSha": "730d4675a90e91ce",
+   "note": "also a resolution rewrite; kept under 10 words, nothing added"
+  },
+  {
+   "key": "PM-08|braintrust-evals-are-the-new-prd|REFERENCE",
+   "sha": "3c7aaa8a17e6ff2d"
+  },
+  {
+   "key": "PM-08|sre-slo|REFERENCE",
+   "sha": "5a7a6e4bad6c53f1"
+  },
+  {
+   "key": "PM-09|smashing-agentic-ai-ux-patterns|DEEPEN",
+   "sha": "91d24b7a93f5206b"
+  },
+  {
+   "key": "PM-16|workos-sso-and-scim-guides|REFERENCE",
+   "sha": "3a7787ce43e53a94"
+  },
+  {
+   "key": "PM-19|kotter-8-steps|START",
+   "sha": "88f7134efc007a8a"
+  },
+  {
+   "key": "PM-21|rework-great-managers|DEEPEN",
+   "sha": "bf72ecc95c4e1ae4"
+  },
+  {
+   "key": "PM-21|rework-team-effectiveness|DEEPEN",
+   "sha": "a2d4fc2769dea603"
+  },
+  {
+   "key": "PM-21|team-topologies-key-concepts|REFERENCE",
+   "sha": "186d762e34c3aa0c"
+  },
+  {
+   "key": "AI-02|pre-commit|REFERENCE",
+   "sha": "5d4d55ecadd00eb2"
+  },
+  {
+   "key": "AI-02|python-logging-howto|REFERENCE",
+   "sha": "2a90cde6416d1dd9"
+  },
+  {
+   "key": "AI-03|explainshell|PRACTISE",
+   "sha": "d3d1def403d0cc94"
+  },
+  {
+   "key": "AI-06|gh-ratelimits|REFERENCE",
+   "sha": "c6741168688e54c3"
+  },
+  {
+   "key": "AI-07|rfc9457|REFERENCE",
+   "sha": "93b05638872a7900"
+  },
+  {
+   "key": "AI-10|mckinney-pda3|REFERENCE",
+   "sha": "89014ef9f5d6e7c9"
+  },
+  {
+   "key": "AI-13|sq-roc-auc|PRACTISE",
+   "sha": "57692d05baeb1e93"
+  },
+  {
+   "key": "AI-13|mlu-bias-variance|PRACTISE",
+   "sha": "f592e63cbf14101a"
+  },
+  {
+   "key": "AI-13|sklearn-ug|REFERENCE",
+   "sha": "94ca6ec1f12b13a9"
+  },
+  {
+   "key": "AI-16|cs224n-2024|DEEPEN",
+   "sha": "19351b512443c613"
+  },
+  {
+   "key": "AI-17|dlai-transformers-in-practice|PRACTISE",
+   "sha": "e0b3ca61b8d7f50f"
+  },
+  {
+   "key": "AI-17|ud-lost-in-the-middle|PRACTISE",
+   "sha": "f3d847308c7b240b"
+  },
+  {
+   "key": "AI-17|ant-api-versioning|REFERENCE",
+   "sha": "65dd3104c328a0b6"
+  },
+  {
+   "key": "AI-17|ant-thinking-effort|REFERENCE",
+   "sha": "df7b760db0958cd0"
+  },
+  {
+   "key": "AI-17|p-lost-middle|REFERENCE",
+   "sha": "dfe819b5a026fded"
+  },
+  {
+   "key": "AI-19|ant-prompt-eng|REFERENCE",
+   "sha": "f690e8d3ea4d4744"
+  },
+  {
+   "key": "AI-21|hnsw-viz|PRACTISE",
+   "sha": "32ea4fce12348416"
+  },
+  {
+   "key": "AI-21|pgvector|REFERENCE",
+   "sha": "d8abbc357583db19"
+  },
+  {
+   "key": "AI-21|pg-textsearch-intro|REFERENCE",
+   "sha": "b3a16f223fc57f9d"
+  },
+  {
+   "key": "AI-22|azure-doc-level-access|REFERENCE",
+   "sha": "7bab9869c9a34c2c"
+  },
+  {
+   "key": "AI-22|pinecone-multitenancy|REFERENCE",
+   "sha": "b76875198e04bdf8"
+  },
+  {
+   "key": "AI-24|stanford-cs329z-2026|DEEPEN",
+   "sha": "13193bb15ffb2c5d"
+  },
+  {
+   "key": "AI-25|langchain-academy-deep-agents|DEEPEN",
+   "sha": "0d8bb19f367bccf0"
+  },
+  {
+   "key": "AI-26|dlai-a2a|DEEPEN",
+   "sha": "bcfe554b1bc6a2e3"
+  },
+  {
+   "key": "AI-26|mcp-authorization|REFERENCE",
+   "sha": "da0bb02be6a50e02"
+  },
+  {
+   "key": "AI-26|mcp-security-best-practices|REFERENCE",
+   "sha": "88eb5d87d50188cd"
+  },
+  {
+   "key": "AI-27|azure-mt|PRACTISE",
+   "sha": "0fe0315aadd49ae5"
+  },
+  {
+   "key": "AI-27|pg-row-security|DEEPEN",
+   "sha": "620e9960645bfff4"
+  },
+  {
+   "key": "AI-27|ms-obo|REFERENCE",
+   "sha": "ed3fc9b5fa5ba43b"
+  },
+  {
+   "key": "AI-28|aws-budgets|REFERENCE",
+   "sha": "f5436596670e8d2b"
+  },
+  {
+   "key": "AI-28|langchain-academy-agent-server|REFERENCE",
+   "sha": "a1f81022bb1c2c6f"
+  },
+  {
+   "key": "AI-29|samwho-load-balancing|PRACTISE",
+   "sha": "01715420b8258214"
+  },
+  {
+   "key": "AI-29|nvidia-llm-metrics|REFERENCE",
+   "sha": "ef854946250dd264"
+  },
+  {
+   "key": "AI-30|cnn-explainer|PRACTISE",
+   "sha": "220f6358e71302c8"
+  },
+  {
+   "key": "AI-31|cc-workflows|REFERENCE",
+   "sha": "b7a54912dfdbea83"
+  },
+  {
+   "key": "EV-01|paper-wallach-measurement|START",
+   "sha": "981b0701e3079e70"
+  },
+  {
+   "key": "EV-02|anthropic-stat-evals|PRACTISE",
+   "sha": "0bc8c0981758fc5a"
+  },
+  {
+   "key": "EV-02|anthropic-demystifying-agent-evals|DEEPEN",
+   "sha": "5713bf55b785dfd3"
+  },
+  {
+   "key": "EV-04|paper-contamination-cheng|REFERENCE",
+   "sha": "4dbbdbcc97a6ffe0"
+  },
+  {
+   "key": "EV-05|ey-labeling|START",
+   "sha": "42e5ead2b36d928d"
+  },
+  {
+   "key": "EV-08|paper-mt-bench|REFERENCE",
+   "sha": "34ec2c8ecbcfccbd"
+  },
+  {
+   "key": "EV-10|hamel-evals-faq|REFERENCE",
+   "sha": "3fb57053a079ed91"
+  },
+  {
+   "key": "EV-11|owasp-agentic-top10-2026|REFERENCE",
+   "sha": "c520cba8044f5edb"
+  },
+  {
+   "key": "EV-13|langchain-academy-intro-langsmith|DEEPEN",
+   "sha": "386fc9c554ceb4c8"
+  },
+  {
+   "key": "EV-13|hamel-evals-faq|REFERENCE",
+   "sha": "18488b46d8291f64"
+  },
+  {
+   "key": "EV-14|hamel-field-guide|PRACTISE",
+   "sha": "b1c91865508900ad"
+  },
+  {
+   "key": "EV-15|mlu-roc-auc|DEEPEN",
+   "sha": "20f8c204aeafea39"
+  },
+  {
+   "key": "EV-15|mlflow-prompt-drift|REFERENCE",
+   "sha": "50405c4371c07d54"
+  },
+  {
+   "key": "EV-16|hamel-field-guide|PRACTISE",
+   "sha": "e05c63492de6429b"
+  },
+  {
+   "key": "GV-01|nist-ai-rmf|PRACTISE",
+   "sha": "3bbcfcb3b0484a04"
+  },
+  {
+   "key": "GV-03|nist-ai-rmf|START",
+   "sha": "bdb44126dafb7b63"
+  },
+  {
+   "key": "GV-05|owasp-llm-top10-2026|PRACTISE",
+   "sha": "b1526c61b2a89205"
+  },
+  {
+   "key": "GV-07|csa-ai-controls-matrix|REFERENCE",
+   "sha": "8bd36085ecdd5267"
+  },
+  {
+   "key": "GV-07|eu-digital-omnibus-ai|REFERENCE",
+   "sha": "7f79daed3df33975"
+  },
+  {
+   "key": "GV-08|nist-ai-rmf|DEEPEN",
+   "sha": "85e9247a0ee899cb"
+  },
+  {
+   "key": "GV-09|willison-injection-design-patterns|DEEPEN",
+   "sha": "7a8b9409ccd223ae"
+  },
+  {
+   "key": "GV-09|lakera-agent-breaker|DEEPEN",
+   "sha": "21f4be1abb50f158"
+  }
+ ],
+ "fieldHashes": {
+  "note": "sha256 (first 16 hex) of the placement order fields, the proof-model fields and the structure fields at dev 7d3ef49. 7a must not change them.",
+  "placements": "3b627e500e7cee25",
+  "proofModel": "c49772837cdb1776",
+  "structure": "7053bf2b5abb8537",
+  "resources": "53c6c41fdd5fa0b5"
+ }
+}

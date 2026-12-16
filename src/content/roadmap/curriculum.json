@@ -6462,7 +6462,7 @@
      "position": "PRACTISE",
      "order": 2,
      "scope": "Week 2: Software applications and Advanced technologies; Week 3: Generative AI and business, Generative AI and society",
-     "purpose": "Builds the business-level understanding needed to assess where generative AI can create product value.",
+     "purpose": "Practise assessing where generative AI can create product value, drawing on business-level understanding.",
      "visual": false,
      "tier": "recommended",
      "use": "Week 2: Software applications and Advanced technologies; Week 3: Generative AI and business, Generative AI and society"
@@ -6894,7 +6894,7 @@
      "position": "START",
      "order": 1,
      "scope": "Turning quality targets into success criteria and evaluations",
-     "purpose": "Consult when translating evaluation thresholds into testable acceptance criteria.",
+     "purpose": "Learn to translate evaluation thresholds into testable acceptance criteria.",
      "visual": false,
      "tier": "core",
      "use": "Turning quality targets into success criteria and evaluations"
@@ -6925,7 +6925,7 @@
      "position": "REFERENCE",
      "order": 4,
      "scope": "Data + Model Evolution: all three sections, including Define your AI and data requirements and Evolve AI with evaluation",
-     "purpose": "Connects AI product requirements to data, model behaviour, evaluation and ongoing change.",
+     "purpose": "Use as a reference connecting AI product requirements to data, model behaviour, evaluation and ongoing change.",
      "visual": false,
      "tier": "reference",
      "use": "Data + Model Evolution: all three sections, including Define your AI and data requirements and Evolve AI with evaluation"
@@ -8257,7 +8257,7 @@
      "position": "START",
      "order": 1,
      "scope": "Reach, Impact, Confidence, Effort; calculation and cautions",
-     "purpose": "Consult when using RICE as one prioritisation input rather than an automatic decision rule.",
+     "purpose": "Learn to use RICE as one prioritisation input rather than an automatic decision rule.",
      "visual": false,
      "tier": "core",
      "use": "Reach, Impact, Confidence, Effort; calculation and cautions"
@@ -8277,7 +8277,7 @@
      "position": "REFERENCE",
      "order": 3,
      "scope": "Chapter 1; Part 1 Shaping; Part 2 Betting; Chapter 14 Decide When to Stop",
-     "purpose": "Establishes a practical delivery method for shaping bounded work under uncertainty and fixed time constraints.",
+     "purpose": "Use as a reference: a practical delivery method for shaping bounded work under uncertainty and fixed time constraints.",
      "visual": false,
      "tier": "reference",
      "use": "Chapter 1; Part 1 Shaping; Part 2 Betting; Chapter 14 Decide When to Stop"
@@ -11434,7 +11434,7 @@
      "position": "PRACTISE",
      "order": 2,
      "scope": "SSO, role-based access control, audit logs, change management and SLA feature pages",
-     "purpose": "Establishes the enterprise-readiness capabilities product teams must account for in enterprise requirements.",
+     "purpose": "Practise accounting for the enterprise-readiness capabilities that product teams must cover in enterprise requirements.",
      "visual": false,
      "tier": "recommended",
      "use": "SSO, role-based access control, audit logs, change management and SLA feature pages"
@@ -12007,7 +12007,7 @@
      "position": "REFERENCE",
      "order": 4,
      "scope": "Lifecycle terms; migration; notifications; usage audits; best practices and deprecation history",
-     "purpose": "Establishes model lifecycle management through a concrete provider's deprecation and migration policies.",
+     "purpose": "Use as a reference for model lifecycle management through a concrete provider's deprecation and migration policies.",
      "visual": false,
      "tier": "reference",
      "use": "Lifecycle terms; migration; notifications; usage audits; best practices and deprecation history"
@@ -12373,7 +12373,7 @@
      "position": "PRACTISE",
      "order": 2,
      "scope": "Six-Page Narratives and high standards sections",
-     "purpose": "Establishes narrative writing as a tool for communicating decisions, reasoning and standards.",
+     "purpose": "Practise narrative writing as a tool for communicating decisions, reasoning and standards.",
      "visual": false,
      "tier": "recommended",
      "use": "Six-Page Narratives and high standards sections"
@@ -13227,7 +13227,7 @@
      "position": "START",
      "order": 1,
      "scope": "Fallback concepts",
-     "purpose": "Consult for provider-resilience terminology while leaving configuration and implementation to engineering.",
+     "purpose": "Learn the provider-resilience terminology while leaving configuration and implementation to engineering.",
      "visual": false,
      "tier": "core",
      "use": "Fallback concepts"
@@ -13269,7 +13269,7 @@
      "position": "REFERENCE",
      "order": 5,
      "scope": "Enterprise provider choices, multi-model use, routing, build versus buy, trust and switching costs",
-     "purpose": "Provides current enterprise buying evidence for comparing model providers and commercial dependencies.",
+     "purpose": "Use as a reference for current enterprise buying evidence when comparing model providers and commercial dependencies.",
      "visual": false,
      "tier": "reference",
      "use": "Enterprise provider choices, multi-model use, routing, build versus buy, trust and switching costs"
