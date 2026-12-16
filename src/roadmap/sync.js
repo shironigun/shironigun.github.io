@@ -128,13 +128,14 @@ export async function syncNow({ quiet = true } = {}) {
     let covered = true; // does GitHub now hold everything this browser holds?
     let seq = getChangeSeq();
     if (choice === 'pull' || choice === 'remote') {
-      const { next } = inspectSynced(remoteRaw);
+      const { next, fromOlder } = inspectSynced(remoteRaw);
       next.updated = remoteRaw.updated || next.updated;
-      const differs = replaceFromSync(next); // keeps this browser's challenge attempts that GitHub lacks (P7)
+      // Said first, so the recovery toast that replaceFromSync may show (RG-1) is not replaced by this one.
+      if (!quiet || choice === 'remote') showToast('Loaded your progress from GitHub. You can undo straight after.', true);
+      const differs = replaceFromSync(next, { fromOlder }); // keeps this browser's challenge attempts that GitHub lacks (P7), and its unit ticks when GitHub's copy is from an older app
       covered = !differs;
       seq = getChangeSeq();
       writeCfg({ ...cfg, synced: next.updated || null });
-      if (!quiet || choice === 'remote') showToast('Loaded your progress from GitHub. You can undo straight after.', true);
     } else if (choice === 'push' || choice === 'local') {
       // Never write over a newer app's data, and fold GitHub's challenge attempts in before writing (P8).
       if (remoteRaw !== undefined) mergeRemoteChallenges(remoteRaw);
