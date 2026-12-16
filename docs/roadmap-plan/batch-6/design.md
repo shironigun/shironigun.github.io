@@ -1,6 +1,6 @@
 # Batch 6 design: the evidence surfaces (plan only, no source changes)
 
-Branch `feat/roadmap-batch-6-evidence`, off 43afadb. Sources read: `roadmap-audit-2026-12-14-evidence.md` (the spec), `batch-2/decision-register.md`, `AUDIT-INDEX.md`, the tabs-final audit, `batch-2/decision-packet.md` (ambiguity 2), the Batch 5 design notes, and the real data (counts below were measured from `src/content/roadmap/*.json`, not assumed).
+Branch `feat/roadmap-batch-6-evidence`, off 43afadb. **Scope: 6a only, as ruled (see section 8).** Sources read: `roadmap-audit-2026-12-14-evidence.md` (the spec), `batch-2/decision-register.md`, `AUDIT-INDEX.md`, the tabs-final audit, `batch-2/decision-packet.md` (ambiguity 2), the Batch 5 design notes, and the real data (counts below were measured from `src/content/roadmap/*.json`, not assumed).
 
 ## 1. Biggest gap
 The spec's data model is mostly NOT in the data. Its own rule ("data before the interface") was only half met by Batches 1 and 2. [Certain] Building every surface in the spec would mean showing empty or invented fields. Batch 6 should build the surfaces the data supports and show an honest "no recorded reason" for the rest. It must not add data.
@@ -24,49 +24,44 @@ The spec's data model is mostly NOT in the data. Its own rule ("data before the 
 
 Decision-log risk: all 44 carry an internal `sourceRef` (a repo path), and text names "ChatGPT" or "the owner". The repo is public, so this is not a secret, but it is not learner-facing prose. 21 are "delegated-recorded" decisions that are not owner-approved and must say so.
 
-## 3. Surfaces
-Each one is a pure model function (section 5) feeding a small component. Every one has an explicit empty state; no state ever generates text.
+## 3. Surfaces (6a)
+Each is a pure model function (section 5) feeding a small component, with an explicit empty state. No state generates text.
 | Surface | Where | Shows | Empty state |
 |---|---|---|---|
-| **Why required?** | CompetencyDetail Connections tab and Map "Needs X first": each "Required first" chip; ProjectDetail "Required first" | type (knowledge, capability, artifact), the exact `whatBreaks`, confidence. Recommended chips show `benefit` and look different | Recommended, unresolved: "No benefit recorded." Project prerequisite: "No recorded reason." Never a guess |
-| **Why here?** (position) | Resource row/detail placement, competency Learn tab | position, scope, purpose (the recorded `purpose`), "first met here" or "used again", tier. No ratings, no score | none needed (all 545 have purpose); an unknown id shows "No recorded reason" |
-| **Why in this order?** (rank) | competency Overview, beside layer and stage | layer name and why, "teaching choice, no written reason" for the 86 ranks (decision-packet ambiguity 2, map-final line 39) | this IS the empty state for all 86; it says "teaching choice" and nothing else |
-| **Why this phase?** | phase node (Map), Overview phase header | objective, exit capabilities, whyHere, decision type (evidence-supported / judgement / mixed), confidence, wouldChangeIf, sources with level | none; all 6 recorded |
-| **Why this resource?** | Resource detail | `why`, source link, verified date, status (the honest minimum "Resource" row). No inclusion tests | "Not re-verified" when verified is empty |
-| **Layer** | layer chip | why, doesNotClaim, sources | none |
+| **Why required?** (hard prerequisite) | CompetencyDetail Connections tab "Required first" chips; Map "Needs X first" | type (knowledge, capability, artifact), the recorded `whatBreaks`, confidence | none needed (175 of 175 recorded) |
+| **Recommended link** | same places, visibly different from "Required first" | the recorded `benefit` | "No benefit recorded." (35 unresolved) |
+| **Project prerequisite** | ProjectDetail "Required first" | nothing but the label | "No recorded reason." Visibly distinct from a documented hard prerequisite (29 of 29) |
+| **Why this phase?** | phase node (Map), Overview phase header | objective, exit capabilities, whyHere, the recorded decisionType (evidence-supported, judgement or mixed; a judgement label is not a citation), confidence, wouldChangeIf, sources with level | none (6 of 6 recorded) |
+| **Layer** | layer chip | why, doesNotClaim, sources | none (4 of 4) |
+| **Why included?** (resource level) | Resource detail | the recorded `why`, source link, verified date, status | missing verified date: "Not verified." Resource-level only: this is not the placement "Why here?" |
 
-Not built (data absent, spec says do not fake): inclusion tests, the six placement ratings, a score, per-claim E-level on prerequisites, "what would change this" on prerequisites. Listed on the ordering page as "not yet recorded", not hidden.
+Not built in 6a: placement "Why here?" (6b, not approved), the decision log (6b plus an owner audit), any per-competency rank surface, inclusion tests, six ratings, scores, per-claim E-levels on prerequisites.
 
-## 4. "How this roadmap is ordered" page and the decision log
-- **Route:** `/roadmap?view=method`. Not a toolbar tab (the five stay); linked from Help, the Overview, every "Why?" panel footer, and the Map layer chips. `readUrl` gains one allowed view id. It is a static, read-only page: no progress, no filters.
-- **Content source:** only `evidence.json` and the prerequisite records. Sections in this real order: method summary (counts computed, not typed), layers in layer order (why, doesNotClaim, sources), phases 1 to 6 (whyHere, decisionType), sources registry in id order with level, verification and "what it does not prove" (`scope`), the limits list (judgement parts, 35 unresolved benefits, no project-prerequisite records, 0 rank reasons), then the decision log.
-- **Decision log view:** a section of the same page, in the log's own order (DEC id). Each row: id, date or "undated", the decision, rationale or "No rationale recorded", authority label ("Owner decision", "Delegated, not owner-approved", "Design decision", "Derived fact"). The internal `sourceRef` path is NOT shown. Filter by kind only (a hide, never a reorder). Entries are shown as recorded; none are edited or rewritten.
-- Honest-state rules: confidence and change trigger are absent on all 44, so the columns say "not recorded", never a default.
+## 4. "How this roadmap is ordered" page
+- **Route:** `/roadmap?view=method`, not a toolbar tab. Linked from Help, the Overview, and the footer of the 6a "Why?" panels. `readUrl` gains one allowed view id. Static and read-only.
+- **Self-contained:** it links to nothing unbuilt (no log, no placement Why). It holds only what 6a implements.
+- **Content (only `evidence.json` and the prerequisite records), in a real order:** method summary (counts computed from data); layers in layer order; phases 1 to 6; the source registry in id order with level, verification state and `scope` exactly as recorded; the limits section.
+- **Source verification:** states shown verbatim (internal, doi-verified, verified-live, verified-earlier, not-reverified, blocked). Never blocked shown as verified, not re-verified as current, or a date inferred. One fixed paragraph explains that verifying a source does not prove every claim that uses it.
+- **Limits section (honest scope, never "complete"):** 35 recommended links with no recorded benefit; no recorded reasons for the 29 project prerequisites; the exact line "Individual competency ranks have no recorded explanation in the data. The overall layer and phase ordering is documented separately."; no resource inclusion tests; no placement ratings; sources not re-verified or blocked, counted from data. Phase reasons from `map-final.md` are not imported.
 
 ## 5. Files and functions
-- New `src/roadmap/evidenceModel.js` (pure, no React): `prereqWhy(idx, from, to)`, `projectPrereqWhy` (always the empty state today), `placementWhy`, `rankWhy`, `phaseWhy`, `layerWhy`, `sourceList`, `methodPage(idx)`, `decisionLog(evidence, filter)`. Reads records through lookups by id, never by position. Lists inherit order from `seq`/`prereqsInOrder`/`projSeq`, the layer and phase ids, or the log's own order.
-- `data.js`: expose `evidence` and the prerequisite records (already bundled; `evidence.json` is 31 KB, prerequisites record file is the larger one, **[Unverified]** bundle effect, measure in the build).
-- New `EvidencePanel.jsx` (drawer body), `MethodView.jsx`; small edits to `CompetencyDetail.jsx`, `ProjectDetail.jsx`, `ResourceDetail.jsx`, `canvas/nodes.jsx` (phase "Why this phase?"), `RoadmapRoute.jsx` (view id, one `Why?` open kind `e`), `Toolbar`/Help (link).
-- Batch 7 owns word budgets and the panel redesign: panels get a single "Why?" link each; no layout rework.
+- New `src/roadmap/evidenceModel.js` (pure, no React): `prereqWhy(idx, from, to)`, `projectPrereqWhy` (empty state today), `phaseWhy`, `layerWhy`, `resourceWhy`, `sourceList`, `limits(idx)`, `methodPage(idx)`. Records are found by id lookup; lists inherit order from `seq`, `prereqsInOrder`, `projectPrereqsInOrder`, layer and phase ids, or the source id order. No `Object.keys/entries` order, no per-kind concatenation, no source-array order.
+- `data.js`: expose `evidence` and the prerequisite records (already bundled; bundle effect **[Unverified]**, measure in the build).
+- New `EvidencePanel.jsx`, `MethodView.jsx`; small edits to `CompetencyDetail.jsx`, `ProjectDetail.jsx`, `ResourceDetail.jsx`, `canvas/nodes.jsx`, `RoadmapRoute.jsx`, Help. Batch 7 owns word budgets and panel redesign: one "Why?" link per panel, no layout rework.
 
 ## 6. Tests
-- **Real-data coverage:** every hard prerequisite renders type and whatBreaks (175); every recommended link renders benefit or the unresolved state (118 + 35); every project prerequisite renders the empty state (29); every phase and layer renders its record; the log has 44 rows in id order.
-- **No invented text:** every string the model returns is one of: a field copied from the data, a fixed label from a closed list, or a count computed from the data. Test: rebuild the model on a fixture with every optional field removed and assert only fixed labels remain; mutation: a default string for a missing reason fails.
-- **Empty states**, **order** (shuffled fixtures, sets for unordered groups), and **PO-WIRING style** checks that each view hands the data to its panel (the Batch 5c lesson). A "Why?" opens the matching record (acceptance item in tabs-final).
-- **Guard:** add `EvidencePanel.jsx`, `MethodView.jsx`, `evidenceModel.js` to GUARDED. Per the 5c lesson, ban the inputs that create hidden order: `Object.keys(`/`Object.entries(` on records and `.filter(...).concat` per-kind lists in those files, not just `.sort`. Ban any "default reason" literal.
+- **Real-data coverage:** 175 hard prerequisites render type and whatBreaks; 118 benefits render, 35 render "No benefit recorded."; 29 project prerequisites render "No recorded reason."; 6 phases and 4 layers render their records; every resource renders why, source, verified; all 11 sources render with their recorded verification state.
+- **No invented text (kept):** a stripped-fields fixture (every optional field removed) must return only fixed labels from a closed list; mutation: a default explanation for a missing reason must fail.
+- **Verification honesty:** blocked, not-reverified and internal sources never render as verified or current; the limit line is exact; the limits counts equal counts computed from the data.
+- **Order:** shuffled fixtures for each list, sets for unordered groups; real-data order equals the sequence models.
+- **Wiring (5c lesson):** each view hands the data to its panel; each "Why?" opens the record of the item it was clicked on.
+- **Guard:** add `EvidencePanel.jsx`, `MethodView.jsx`, `evidenceModel.js` to GUARDED. Ban the inputs that create hidden order there (`Object.keys(`, `Object.entries(`, per-kind `.concat`/spreads of separate lists, `.sort(`), and any default-reason string literal. Test that nothing in 6a mentions or links the decision log.
 
-## 7. Honest minimum, and what I would cut
-Full spec is too big for one reviewable batch and half of it has no data. Recommendation, Batch 6a then 6b:
-- **6a (do now):** prerequisite "Why required?" and recommended "Benefit", "Why this phase?", layer "Why?", the "How this roadmap is ordered" page with the source registry and the limits list, resource "Why included" (existing `why`/source/verified).
-- **6b (after 6a review):** the decision log and "Why here?" for placements.
-- **Cut:** inclusion tests, six ratings, numeric scores, rank reasons, per-claim E-levels on prerequisites, learner-facing re-check dates. They need data first.
+## 7. Deferred, with owner
+- **6b, not approved:** the decision log (deferred entirely, not even a filtered subset, never rewritten; needs an owner audit before any public release; if it ships, delegated entries read "Delegated, not owner-approved") and placement-level "Why here?".
+- **Needs data first:** inclusion tests, placement ratings, rank reasons, project-prerequisite records.
 
-## 8. Open questions (recommendation each)
-1. **Decision log text is internal** (mentions ChatGPT, the owner, repo paths). Show verbatim minus `sourceRef`, filter to learner-relevant kinds, or hold the log until the text is curated? **Recommend:** hold the log to 6b; show only kinds `link-decision` and `design-decision` with rationale, labelled by authority, `sourceRef` hidden. The owner should see this before it ships.
-2. **Delegated decisions** (21) are not owner-approved. Label them on screen? **Recommend:** yes, "Delegated, not owner-approved".
-3. **Project prerequisites have no records.** Ship the empty state, or add records first (data batch)? **Recommend:** ship the empty state; a data batch can fill it later, the UI needs no change.
-4. **Rank reasons:** show "teaching choice, no written reason" on all 86? **Recommend:** yes, plus the four written phase reasons from `map-final.md` only if moved into data first (not read from docs).
-5. **E4 judgement:** no source is E4; phase `decisionType` carries the judgement label instead. **Recommend:** use decisionType, do not invent E4 sources.
-6. **Unverified source freshness** (SRC-05 not re-verified, SRC-10 blocked): show verification state as recorded. **Recommend:** yes, verbatim, with the page limit line.
+## 8. Rulings recorded (reviewer, delegated; subject to the owner's veto)
+Q1 log deferred. Q2 label if it ever ships. Q3 "No recorded reason" for 29 project prerequisites. Q4 one limit line on the method page, no per-rank surface. Q5 recorded decisionType, no invented E4. Q6 verification states exactly as recorded, with the "verifying a source does not prove every claim" paragraph.
 
-Stop here for review. No source files were changed.
+No source files were changed.
