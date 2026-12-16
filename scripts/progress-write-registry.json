@@ -8,9 +8,10 @@
   "entries": [
     { "file": "src/roadmap/store.js", "mechanism": "progress-key", "context": "const KEY = 'roadmap-progress'", "path": "P1" },
     { "file": "src/roadmap/store.js", "mechanism": "storage", "context": "localStorage.setItem(KEY, JSON.stringify(state))", "path": "P3", "note": "the one save, used by every path that changes state" },
+    { "file": "src/roadmap/store.js", "mechanism": "storage", "context": "localStorage.setItem(SHADOW, JSON.stringify(", "path": "P3", "note": "RG-1: the units shadow, written by the same save right after the main key; its own key, never read as progress" },
 
     { "file": "src/roadmap/store.js", "mechanism": "state-assign", "context": "let state = empty();", "path": "P1" },
-    { "file": "src/roadmap/store.js", "mechanism": "state-assign", "context": "state = sanitize(load(), cur);", "path": "P1", "note": "initial load: sanitize only" },
+    { "file": "src/roadmap/store.js", "mechanism": "state-assign", "context": "state = sanitize(first, cur);", "path": "P1", "note": "initial load: sanitize, then RG-1 puts back the units from the shadow when the copy is from an older app" },
     { "file": "src/roadmap/store.js", "mechanism": "state-assign", "context": "state = merged;", "path": "P2", "note": "another tab saved: merge challenges, save back" },
     { "file": "src/roadmap/store.js", "mechanism": "state-assign", "context": "state = next;", "path": "P3", "note": "update(): the edit, through enforceWrite" },
     { "file": "src/roadmap/store.js", "mechanism": "state-assign", "context": "state = { ...withChallengeMerge(prev,", "path": "P4", "note": "undo: everything back except challenges and archives, which merge" },
@@ -35,7 +36,7 @@
     { "file": "src/roadmap/Toolbar.jsx", "mechanism": "state-call", "context": "resetProgress();", "path": "P10" },
     { "file": "src/roadmap/DurabilityBanner.jsx", "mechanism": "state-call", "context": "retrySave()", "path": "P3" },
 
-    { "file": "src/roadmap/sync.js", "mechanism": "state-call", "context": "replaceFromSync(next)", "path": "P7" },
+    { "file": "src/roadmap/sync.js", "mechanism": "state-call", "context": "replaceFromSync(next,", "path": "P7" },
     { "file": "src/roadmap/sync.js", "mechanism": "state-call", "context": "mergeRemoteChallenges(remoteRaw)", "path": "P8" },
     { "file": "src/roadmap/sync.js", "mechanism": "sync-write", "context": "async function writeGist(", "path": "P8" },
     { "file": "src/roadmap/sync.js", "mechanism": "sync-write", "context": "await writeGist(snapshot)", "path": "P8" },

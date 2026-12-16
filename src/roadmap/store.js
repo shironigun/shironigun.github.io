@@ -4,7 +4,7 @@ import { cleanEvidenceRun } from './simulatorReport';
 import { restoreZoom } from './projectsLayout';
 import { safeEntries } from './safeKey';
 import { UNIT_ID } from './model';
-import { attemptCount, countUnusableAttempts, emptyReset, latestStart, mergeChallengeState, mergeForRestore, mergeReset, resetCutoff, sameChallengeState, sanitizeChallenges, withChallengeMerge } from './challengeMerge';
+import { attemptCount, cleanReset, countUnusableAttempts, emptyReset, latestStart, mergeChallengeState, mergeForRestore, mergeReset, resetCutoff, sameChallengeState, sanitizeChallenges, withChallengeMerge } from './challengeMerge';
 
 export { mergeChallengeState };
 
@@ -13,6 +13,14 @@ export { mergeChallengeState };
 // secret gist on his own GitHub account (sync.js); the token for that never enters this progress.
 
 const KEY = 'roadmap-progress';
+// RG-1 (Batch 8a): a copy of this key written by an older app (schema missing or below 4) cannot carry unit ticks. This shadow
+// key holds them (with the reset snapshot they were saved under), so a fresh load can put them back. The older app never touches it.
+const SHADOW = 'roadmap-progress:units';
+const RECOVERED_TOAST = 'An older version of the roadmap saved your progress in another tab or device. Your learning-unit ticks were kept here. Reload any other open roadmap tabs.';
+const NEWER_TOAST = 'A newer version of the roadmap saved your progress in another tab. Reload this page to use it. Changes made here are no longer saved.';
+// Set when another tab saved a copy from a newer app: from then on this tab never writes over it (8a review, the reverse of RG-1).
+let newerSeen = false;
+export const isStaleTab = () => newerSeen;
 // Schema 3 (v1.4) adds practice-challenge attempts and their conflict archives. Schema 4 (Batch 1) adds units (empty until Batch 4)
 // and archived.resources (ticks of resources the catalogue no longer lists). Schema 2 and 3 files load unchanged.
 let SCHEMA = 4;
@@ -206,6 +214,34 @@ export const getProgress = () => state;
 function load() {
   try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; }
 }
+// An older copy (schema missing or below 4) has no opinion on units. Decided by the raw schema, never by an empty `units`:
+// a schema-4 copy with `units: {}` is a real "no ticks". A future schema is not older (it keeps its existing rejection).
+const isOlderCopy = (raw) => isObj(raw) && !(Number.isFinite(raw.schema) && raw.schema >= 4);
+// Does the older copy hold an active reset (in resets, not undone) that `known`, the reset snapshot this side already has, lacks?
+// Then he cleared everything in the older tab and the units must go too. Sets are compared, never timestamps (B8-1).
+const hasNewReset = (theirs, known) => {
+  const seen = new Set(cleanReset(known).resets);
+  const { resets, undone } = cleanReset(theirs);
+  return resets.some((x) => !undone.includes(x) && !seen.has(x));
+};
+// The units to keep when an older copy comes in, or null (nothing held, not older, or he reset in the older tab).
+const keptUnits = (raw, held, known) => (isOlderCopy(raw) && Object.keys(held || {}).length && !hasNewReset(raw.challengeReset, known) ? { ...held } : null);
+// The shadow, cleaned the way sanitize cleans units (malformed ids dropped); null when absent or corrupt.
+function loadShadow() {
+  try {
+    const s = JSON.parse(localStorage.getItem(SHADOW) || 'null');
+    return isObj(s) ? { units: sanitize({ units: s.units }, cur).units, reset: cleanReset(s.reset) } : null;
+  } catch { return null; }
+}
+// One recovery event: the repaired state is a real change (saved, shadow written, sync told) with one toast. The new stamp
+// makes sync push the units back. The save writes schema 4, so a tab reacting to it is not an older copy: no loop.
+function repaired() {
+  state.updated = new Date().toISOString();
+  markChanged();
+  save();
+  saved();
+  showToast(RECOVERED_TOAST);
+}
 // ── Durability: is the latest change saved anywhere? (Plan A, U7) ──
 // Counts as saved only when a local save succeeds, a sync write succeeds, or a backup export completes. Keeping the
 // session working in memory never counts. changeSeq numbers the changes; durableSeq is the last one made durable.
@@ -245,8 +281,11 @@ function noteExported() {
 }
 
 function save() {
+  if (newerSeen) { setDurability({ local: 'failed' }); return false; } // writing would put this older schema over the newer copy
   let ok = true;
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { ok = false; }
+  // Written after the main key. If only this write fails the save is not fully durable (B8-2), so it is reported as failed.
+  if (ok) try { localStorage.setItem(SHADOW, JSON.stringify({ units: state.units, reset: cleanReset(state.challengeReset), savedAt: new Date().toISOString() })); } catch { ok = false; }
   if (ok) { durableSeq = changeSeq; setDurability({ local: 'saved', lastDurableAt: new Date().toISOString() }); } else setDurability({ local: 'failed' });
   return ok;
 }
@@ -265,15 +304,24 @@ export function initStore(curriculum) {
   if (cur) return;
   cur = curriculum;
   idx = indexCurriculum(cur);
-  state = sanitize(load(), cur);
+  const first = load();
+  state = sanitize(first, cur);
+  const shadow = isOlderCopy(first) ? loadShadow() : null;
+  const back = shadow && keptUnits(first, shadow.units, shadow.reset);
+  if (back) { state.units = back; repaired(); }
   window.addEventListener('storage', (e) => {
     if (e.key !== KEY) return;
     // Another tab saved. Take its copy, but keep any challenge attempts this tab holds that it lacks, and save the
-    // merged state back so both tabs converge (Plan A, path P2).
-    const incoming = sanitize(load(), cur);
+    // merged state back so both tabs converge (Plan A, path P2). An older copy keeps this tab's unit ticks (RG-1).
+    const raw = load();
+    // A newer app's copy is neither older nor safe to take: keep this tab's state, write nothing back, say so once.
+    if (isObj(raw) && Number.isFinite(raw.schema) && raw.schema > SCHEMA) { if (!newerSeen) showToast(NEWER_TOAST); newerSeen = true; emit(); return; }
+    const incoming = sanitize(raw, cur);
+    const kept = keptUnits(raw, state.units, state.challengeReset);
+    if (kept) incoming.units = kept;
     const merged = withChallengeMerge(incoming, mergeChallengeState(state, incoming));
     state = merged;
-    if (!sameChallengeState(merged, incoming)) save();
+    if (kept) repaired(); else if (!sameChallengeState(merged, incoming)) save();
     emit();
   });
 }
@@ -415,7 +463,8 @@ export function inspectBackup(raw, curriculum) {
   const newlyArchived = [...merge.archived.challengeConflicts, ...merge.archived.challengeOverflow].filter((e) => !archivedNow.has(e.key)).length;
   if (newlyArchived > 0) challengeNotes.push(`${newlyArchived} conflicting challenge ${newlyArchived === 1 ? 'version was' : 'versions were'} kept in the archive`);
 
-  return { next, summary: { exported: iso(raw.exported) || iso(raw.updated), ...counts, sessions: next.sessions.length, items: comps.length, notes, challengeNotes, challengeAttempts: attemptCount(merge) } };
+  // fromOlder: a sync pull keeps this browser's unit ticks from an older copy. noUnits: for the restore line (B8-6); it holds no count.
+  return { next, fromOlder: isOlderCopy(raw), summary: { noUnits: raw.units === undefined || raw.units === null, exported: iso(raw.exported) || iso(raw.updated), ...counts, sessions: next.sessions.length, items: comps.length, notes, challengeNotes, challengeAttempts: attemptCount(merge) } };
 }
 
 // Read a backup without applying it, so the learner can see what it holds first.
@@ -424,6 +473,12 @@ export async function readBackup(file) {
   let raw;
   try { raw = JSON.parse(text); } catch { throw new Error('That file is not valid JSON.'); }
   return inspectBackup(raw, cur);
+}
+// The restore line (B8-6): only for a backup with no `units` field, and only while this browser has ticks. The count is read from the
+// live state each time it is asked, so the confirmation shows what Restore will clear now, not what the preview saw.
+export function backupUnitsWarning(summary) {
+  const n = Object.keys(state.units).length;
+  return summary?.noUnits && n > 0 ? `This backup has no learning-unit ticks; restoring clears the ${n} here. Undo brings them back.` : null;
 }
 export function applyBackup(next) {
   undoStack = [state, ...undoStack].slice(0, 20);
@@ -441,14 +496,17 @@ export const inspectSynced = (raw) => inspectBackup(raw, cur);
 // does not count as a change to save back. Undo can still bring back what was here.
 // Challenge attempts here that GitHub lacks are kept (path P7). When that makes the result differ from GitHub's copy, it
 // is marked changed so the next sync pushes it. Returns whether it differs.
-export function replaceFromSync(next) {
+export function replaceFromSync(next, { fromOlder = false } = {}) {
   undoStack = [state, ...undoStack].slice(0, 20);
-  const merged = withChallengeMerge(next, mergeChallengeState(state, next));
-  const differs = !sameChallengeState(merged, next);
+  // An older copy keeps the units held here (RG-1), unless it holds a reset this browser has not seen.
+  const back = fromOlder && Object.keys(state.units).length && !hasNewReset(next.challengeReset, state.challengeReset) ? { ...state.units } : null;
+  const merged = withChallengeMerge(back ? { ...next, units: back } : next, mergeChallengeState(state, next));
+  const differs = Boolean(back) || !sameChallengeState(merged, next);
   state = differs ? { ...merged, updated: new Date().toISOString() } : merged;
   if (differs) markChanged();
   save();
   if (differs) saved();
+  if (back) showToast(RECOVERED_TOAST);
   emit();
   return differs;
 }

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTheme } from '../lib/theme';
 import { SunIcon, MoonIcon } from '../components/Icons';
 import { backupState, pillarProgress } from './logic';
-import { SIZE_WARN_BYTES, applyBackup, exportProgress, readBackup, resetProgress, showToast, storedSize } from './store';
+import { SIZE_WARN_BYTES, applyBackup, backupUnitsWarning, exportProgress, readBackup, resetProgress, showToast, storedSize, useProgress } from './store';
 import { useConfirm } from './controls';
 import { setConflictResolver, useSync } from './sync';
 import SyncDialog, { SYNC_TEXT } from './SyncDialog';
@@ -19,6 +19,14 @@ const ICONS = {
 
 export function ViewIcon({ id }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{ICONS[id]}</svg>;
+}
+
+// The restore line for a backup with no unit ticks. It reads the count from the live state while the dialog is open, so it is
+// what Restore will clear at the moment he confirms (B8-6).
+function UnitsNote({ s }) {
+  useProgress();
+  const t = backupUnitsWarning(s);
+  return t ? <><br />{t}</> : null;
 }
 
 export default function Toolbar({ ctx, views, view, onView, onSearch, onHelp }) {
@@ -85,6 +93,7 @@ export default function Toolbar({ ctx, views, view, onView, onSearch, onHelp }) 
           {s.projectsRecorded > 0 && <><br />Projects delivered: {s.projectsRecorded} recorded, {s.projectsCounting} counting now{s.projectsWaiting ? `; ${s.projectsWaiting} waiting on prerequisites` : ''}.</>}
           {s.challengeNotes.length > 0 && <><br />Practice challenges: {s.challengeNotes.join('; ')}.</>}
           {s.notes.length > 0 && <><br />Not restored as they were: {s.notes.join('; ')}.</>}
+          <UnitsNote s={s} />
           <br />It replaces what is saved in this browser now. You can undo straight after.
         </>
       );

@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { getChangeSeq, getDurability, getProgress, inspectSynced, mergeRemoteChallenges, noteRemote, onSaved, replaceFromSync, showToast } from './store';
+import { getChangeSeq, getDurability, getProgress, inspectSynced, isStaleTab, mergeRemoteChallenges, noteRemote, onSaved, replaceFromSync, showToast } from './store';
 
 // Sync with a secret gist on his own GitHub account (his decision, 12 Dec 2026: "just me, go with gist sync").
 // A fine-grained token with only the Gists permission is pasted once per browser and kept in this browser alone,
@@ -108,7 +108,10 @@ export async function syncNow({ quiet = true } = {}) {
   busy = true;
   lastRun = Date.now();
   setStatus({ state: 'saving', message: '' });
+  // A tab that has seen a newer app's copy (8a review) sends nothing to GitHub and takes nothing from it: checked before any request and again before any write.
+  const stale = () => { if (isStaleTab()) throw new SyncError('A newer version of the roadmap is open in another tab. Reload this page to sync.'); };
   try {
+    stale();
     let remoteRaw;
     if (cfg.gistId) {
       const r = await readGist(cfg.gistId);
@@ -124,17 +127,19 @@ export async function syncNow({ quiet = true } = {}) {
       choice = resolver ? await resolver({ local, remote: remoteChecked.next, remoteSummary: remoteChecked.summary }) : null;
       if (!choice) { busy = false; return; } // decide later: nothing is overwritten
     }
+    stale();
     const wasFailed = getDurability().local === 'failed';
     let covered = true; // does GitHub now hold everything this browser holds?
     let seq = getChangeSeq();
     if (choice === 'pull' || choice === 'remote') {
-      const { next } = inspectSynced(remoteRaw);
+      const { next, fromOlder } = inspectSynced(remoteRaw);
       next.updated = remoteRaw.updated || next.updated;
-      const differs = replaceFromSync(next); // keeps this browser's challenge attempts that GitHub lacks (P7)
+      // Said first, so the recovery toast that replaceFromSync may show (RG-1) is not replaced by this one.
+      if (!quiet || choice === 'remote') showToast('Loaded your progress from GitHub. You can undo straight after.', true);
+      const differs = replaceFromSync(next, { fromOlder }); // keeps this browser's challenge attempts that GitHub lacks (P7), and its unit ticks when GitHub's copy is from an older app
       covered = !differs;
       seq = getChangeSeq();
       writeCfg({ ...cfg, synced: next.updated || null });
-      if (!quiet || choice === 'remote') showToast('Loaded your progress from GitHub. You can undo straight after.', true);
     } else if (choice === 'push' || choice === 'local') {
       // Never write over a newer app's data, and fold GitHub's challenge attempts in before writing (P8).
       if (remoteRaw !== undefined) mergeRemoteChallenges(remoteRaw);
