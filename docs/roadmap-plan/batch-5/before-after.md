@@ -75,4 +75,4 @@ A prerequisite is met when `satisfied()` says so (exercise done or more, the who
 `sequence.js` (`challengeOrder`, `practicalOrder`, `projectPrereqsInOrder`), `logic.js` (`practSeq`, rank on views and challenge items, `missingPrereqs`, `nextProject`, no sort), `projectsLayout.js` (one rank loop), `canvas/layout.js` and `MapView.jsx` (`mapProjects`, spine stations), `ProjectsBoard.jsx`, `ProjectDetail.jsx`, `ProjectsLine.jsx`, `lineModel.js`, `tabModel.js` (`projectLists`, `mapProjects`, `MIGRATED` includes 5c, PENDING empty).
 
 ## Tests
-`scripts/roadmap-projects-order.test.mjs` (17) and the extended guard. See `pr-5c.md`.
+`scripts/roadmap-projects-order.test.mjs` (22) and the extended guard. See `pr-5c.md`.

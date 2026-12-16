@@ -39,7 +39,7 @@ export function competencyOrder(cur, layers = []) {
       id, slot: s.index, phase: c.phase, layer: Number.isInteger(c.layer) ? c.layer : null, rank: ranked(c) ? c.rank : null,
       stage: { phase: c.phase, layer: Number.isInteger(c.layer) ? c.layer : null, parallelGroup: pg.get(c.layer) ?? null },
       rankReason: isStr(c.rankReason) ? c.rankReason : null, // never invented: null where none is written
-      hardPrereqs: hard.get(id).slice().sort((a, b) => slotOf.get(a) - slotOf.get(b)),
+      hardPrereqs: hard.get(id).slice().sort((a, b) => slotOf.get(a) - slotOf.get(b)), // by slot only; same-slot ties are barred by PO-NEEDS-TIES
       group: s.ordered ? null : `g${s.index}`,
     };
     byId.set(id, item); list.push(item);
@@ -156,10 +156,10 @@ export function practicalOrder(cur, seq, projSeq) {
 // A project's prerequisites in the order a learner meets them: competencies by their place in the sequence, projects by their unlock
 // slot, a project after a competency at the same slot. An unknown id (a data error) stays, last. The ONE list behind needsFirst.
 export function projectPrereqsInOrder(seq, projSeq, project) {
-  const at = new Map(seq.list.map((i, k) => [i.id, k]));
-  const slotOfProject = new Map(); projSeq.slots.forEach((sl, i) => sl.ids.forEach((id) => slotOfProject.set(id, i)));
-  const key = (id) => (at.has(id) ? [seq.indexOf(id), 0, at.get(id)] : projSeq.unlockOf.has(id) ? [projSeq.unlockOf.get(id), 1, slotOfProject.get(id)] : [Infinity, 2, 0]);
-  const cmp = (a, b) => { const x = key(a); const y = key(b); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; };
+  // Slot, then kind (competency before project), and nothing else. Two prerequisites of the same kind in one slot have NO order; real data
+  // must not contain that (PO-NEEDS-TIES blocks it until a grouped Needs display exists).
+  const key = (id) => (seq.indexOf(id) !== undefined ? [seq.indexOf(id), 0] : projSeq.unlockOf.has(id) ? [projSeq.unlockOf.get(id), 1] : [Infinity, 2]);
+  const cmp = (a, b) => { const x = key(a); const y = key(b); return x[0] - y[0] || x[1] - y[1]; };
   return (project.prereqs || []).slice().sort(cmp);
 }
 

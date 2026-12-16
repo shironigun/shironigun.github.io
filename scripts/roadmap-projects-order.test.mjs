@@ -363,3 +363,109 @@ test('PO-HUBS a filter that hides the station draws the run unsplit; a filter th
   assert.ok(hubCount(all) >= 29);
   assert.deepEqual(crossings(spineOf(idx, { only: new Set(idx.competencies.slice(0, 40).map((c) => c.id)) })), []);
 });
+
+// A synthetic run: A and B tie (rank 1: an unordered first slot), then C, D, E, F in order, all one layer. P1 and P2 unlock at C
+// (the same slot), P3 at E. Run through the real buildLayout.
+test('PO-HUBS synthetic: an unordered-first run is split by stations; flags and disclosure carry, each card has one hub, nothing crosses, nothing new is created', () => {
+  const real = rd('curriculum.json');
+  const c = (id, rank) => ({ ...mk(id, 1, rank, 1, 'SF'), summary: 's', projects: [] });
+  const comps = [c('A', 1), c('B', 1), c('C', 2), c('D', 3), c('E', 4), c('F', 5)];
+  const projects = [proj('P1', 'major', 1, ['C']), proj('P2', 'major', 1, ['C']), proj('P3', 'major', 1, ['E'])];
+  const w = L.indexCurriculum({ competencies: comps, projects, resources: [], phases: [real.phases[0]], challenges: [] }, [{ id: 1, name: 'Foundations', parallelGroup: null }]);
+  const snap = () => JSON.stringify([w.seq.slots, w.projSeq.slots, [...w.projSeq.unlockOf], comps.map((x) => x.prereqs), projects.map((p) => p.prereqs)]);
+  const before = snap();
+  const out = spineOf(w);
+  assert.equal(snap(), before, 'the layout creates no layer, slot or prerequisite');
+  const hubs = out.nodes.filter((n) => n.type === 'topic');
+  assert.equal(hubs.length, 3, 'two distinct unlock points: N+1 hubs');
+  assert.ok(hubs.every((h) => h.data.ordered === false), 'ordered is false on the original and on every continuation');
+  assert.ok(hubs.every((h) => h.data.label.includes('no order among these')), 'the disclosure is kept');
+  const [h0, h1, h2] = hubs;
+  assert.equal(h0.data.label.includes('continued'), false);
+  // two projects at the same unlock slot: ONE continuation, labelled with both ids (an unordered pair: compare as a set)
+  const both = h1.data.label.split('continued after ')[1].split(', ');
+  assert.deepEqual(sorted(both), ['P1', 'P2']);
+  assert.equal(h2.data.label.split('continued after ')[1], 'P3');
+  // every competency belongs to exactly one hub, in sequence order
+  assert.deepEqual(hubs.map((h) => h.data.ids), [['A', 'B', 'C'], ['D', 'E'], ['F']]);
+  assert.deepEqual(crossings(out), []);
+  const by = new Map(out.nodes.map((n) => [n.id, n]));
+  const bottom = (id) => by.get(id).position.y + by.get(id).height;
+  for (const [hub, st, ids] of [[h1, ['P1', 'P2'], ['D', 'E']], [h2, ['P3'], ['F']]]) {
+    for (const p of st) assert.ok(hub.position.y >= bottom(p), `${hub.id} is below ${p}`);
+    for (const id of ids) assert.ok(by.get(id).position.y >= hub.position.y, `${id} is not above its hub`);
+  }
+  assert.ok(by.get('P3').position.y >= by.get('E').position.y, 'P3 follows E');
+});
+
+// ---------------------------------------------------------------- PO-NEEDS-TIES
+// Two prerequisites of the same kind in one slot have no order, and the Needs display has no way to say so. Until a grouped display
+// exists, real data may not contain one. One competency and one project at the same slot is fine (S2: competency first).
+const tieErrors = (i) => {
+  const out = [];
+  const check = (dep, ids) => {
+    const seen = new Map();
+    for (const id of ids) {
+      const slot = i.seq.indexOf(id) !== undefined ? i.seq.indexOf(id) : i.projSeq.unlockOf.get(id);
+      const kind = i.seq.indexOf(id) !== undefined ? 'c' : 'p';
+      if (slot === undefined) continue;
+      const k = `${kind}${slot}`;
+      if (seen.has(k)) out.push(`${dep} needs ${seen.get(k)} and ${id}, which share slot ${slot} with no order; a grouped Needs display is required before this data can ship.`);
+      else seen.set(k, id);
+    }
+  };
+  for (const c of i.competencies) check(c.id, c.prereqs || []);
+  for (const p of i.projects) check(p.id, p.prereqs || []);
+  return out;
+};
+// hardPrereqs is the hard subset the engine sequences on; check both the engine list and the raw lists.
+test('PO-NEEDS-TIES real data: no item has two prerequisites of the same kind in one slot (a competency and a project at one slot is allowed)', () => {
+  assert.deepEqual(tieErrors(idx), []);
+  for (const c of idx.competencies) {
+    const slots = idx.seq.byId.get(c.id)?.hardPrereqs.map((p) => idx.seq.indexOf(p)) || [];
+    assert.equal(new Set(slots).size, slots.length, `${c.id}: hard prerequisites share a slot`);
+  }
+});
+
+test('PO-NEEDS-TIES an added same-slot competency pair or project pair fails with the exact message; a competency plus a project at one slot passes', () => {
+  const [A, B, C] = [COMPS[0], COMPS[1], COMPS[2]];
+  const tied = [mk('T1', 1, 5, 1, 'SF', []), mk('T2', 1, 5, 1, 'SF', [])]; // rank 5 twice: one slot
+  const base = (extra, projects) => world([...COMPS, ...tied], projects, extra ? [] : []);
+  // two competencies in one slot
+  const w1 = base(false, [proj('Q', 'major', 1, ['T1', 'T2'])]);
+  assert.deepEqual(tieErrors(w1), [`Q needs T1 and T2, which share slot ${w1.seq.indexOf('T1')} with no order; a grouped Needs display is required before this data can ship.`]);
+  // two projects with the same unlock slot (both need A: same level, same slot)
+  const w2 = base(false, [proj('R1', 'major', 1, ['A']), proj('R2', 'major', 1, ['A']), proj('Q', 'major', 1, ['R1', 'R2'])]);
+  assert.equal(w2.projSeq.unlockOf.get('R1'), w2.projSeq.unlockOf.get('R2'));
+  assert.deepEqual(tieErrors(w2), [`Q needs R1 and R2, which share slot ${w2.projSeq.unlockOf.get('R1')} with no order; a grouped Needs display is required before this data can ship.`]);
+  // one competency and one project at the same slot: allowed, competency first (S2)
+  const w3 = base(false, [proj('R1', 'major', 1, ['B']), proj('Q', 'major', 1, ['R1', 'B'])]);
+  assert.equal(w3.projSeq.unlockOf.get('R1'), w3.seq.indexOf('B'));
+  assert.deepEqual(tieErrors(w3), []);
+  assert.deepEqual(S.projectPrereqsInOrder(w3.seq, w3.projSeq, w3.projById.get('Q')), ['B', 'R1']);
+  assert.deepEqual(S.projectPrereqsInOrder(w3.seq, w3.projSeq, { ...w3.projById.get('Q'), prereqs: ['R1', 'B'] }), ['B', 'R1']);
+  void A; void C;
+});
+
+test('PO-NEEDS-TIES with distinct slots the prerequisite order never depends on the authored array order', () => {
+  const r = rng(31);
+  const projects = [proj('Z1', 'major', 1, ['A']), proj('Q', 'major', 1, ['E', 'Z1', 'B', 'D', 'C'])];
+  const w = world(COMPS, projects, []);
+  assert.deepEqual(tieErrors(w), []);
+  const want = S.projectPrereqsInOrder(w.seq, w.projSeq, w.projById.get('Q'));
+  for (let k = 0; k < 30; k++) {
+    const sh = { ...w.projById.get('Q'), prereqs: shuffled(['E', 'Z1', 'B', 'D', 'C'], r) };
+    assert.deepEqual(S.projectPrereqsInOrder(w.seq, w.projSeq, sh), want);
+    const comp = { ...w.byId.get('H'), prereqs: shuffled(w.byId.get('H').prereqs, r) };
+    const w2 = world(COMPS.map((c) => (c.id === 'H' ? comp : c)), projects, []);
+    assert.deepEqual(w2.seq.byId.get('H').hardPrereqs, w.seq.byId.get('H').hardPrereqs);
+  }
+});
+
+test('PO-NEEDS-TIES a real item given two competencies from one real tie slot fails the invariant', () => {
+  const slot = idx.seq.slots.find((sl) => sl.ids.length >= 2);
+  assert.ok(slot, 'real data has an unordered slot to borrow');
+  const [a, b] = slot.ids;
+  const changed = L.indexCurriculum({ ...cur, projects: cur.projects.map((p) => (p.id === 'P1' ? { ...p, prereqs: [...p.prereqs, a, b] } : p)) }, layers);
+  assert.deepEqual(tieErrors(changed), [`P1 needs ${a} and ${b}, which share slot ${changed.seq.indexOf(a)} with no order; a grouped Needs display is required before this data can ship.`]);
+});
