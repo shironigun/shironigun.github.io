@@ -44,4 +44,11 @@ Invented number in a purpose; dropped entity (RICE); dropped fact; 9-word purpos
 ## Review fix
 - **Learn complete tile.** The subtitle read "Reading and units done. Not yet shown.", but Learn complete also counts a Learn recorded by the `learned` flag or a stored status with units still unticked. It now reads "Learn recorded complete. On its own, this is not Demonstrated." The reviewer proposed "Not yet demonstrated"; it was not used because the tile counts every Learn-complete competency, including Demonstrated ones (the funnel is cumulative), so that sentence would misdescribe them. New test TX-TODAY-LEARN-TILE renders a learner with Learn recorded and units unticked: counted, no claim that units are done, no claim that the counted ones are undemonstrated. Mutation: restoring the old sentence fails 2 tests. Build 552 of 552.
 
+## Review rulings (7a code review, external reviewer, 16 Dec 2026)
+Recorded in 8b; they were given in the review but not written here at the time.
+- **Ladder wording:** "Competencies demonstrated: N of M" approved, as a correction to the earlier "Learn units completed" ruling.
+- **Topic empty state:** approved. The nine topics with no resource of their own show their competency's resources, not "No resources currently mapped".
+- **Funnel:** counting a stored Demonstrated status at the earlier stages approved.
+- **Learn tile:** the reviewer required a change and proposed "Not yet demonstrated". The re-review accepted "Learn recorded complete. On its own, this is not Demonstrated." instead, because the Learn stage is cumulative and includes competencies already Demonstrated.
+
 Decided by the external reviewer under the owner's delegation, 15 Dec 2026; not owner-approved; subject to the owner's consolidated veto.

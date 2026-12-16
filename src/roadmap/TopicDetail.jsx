@@ -1,6 +1,6 @@
 import { update } from './store';
 import { resourceDone } from './model';
-import { elsewhereTopics, resourceUnits, topicResources } from './tabModel';
+import { elsewhereTopics, resourceUnits, topicResources, topicShowsVisual } from './tabModel';
 import { pillarName } from './ui';
 import { Chips, Lead, ResBox, ResRow, StatusSwitch, TopicChip, splitByCost, useDescription } from './PanelKit';
 import v from './Views.module.css';
@@ -30,8 +30,9 @@ export default function TopicDetail({ ctx, id, back }) {
   const elsewhere = elsewhereTopics(idx, id); // the Map order of the competencies; the cap never cuts inside an unordered slot
   const res = topicResources(idx, t); // the resource sequence order; free, paid and visual stay grouped below
   const supporting = [...new Set(res.map((x) => x.id))].map((rid) => resourceUnits(idx, progress, idx.resById.get(rid))).reduce((n, u) => ({ done: n.done + u.done, total: n.total + u.total }), { done: 0, total: 0 }); // display only: never sets the topic status
-  const visual = res.filter((x) => x.r.visual);
-  const { free, paid } = splitByCost(res.filter((x) => !x.r.visual), (x) => x.r);
+  const isVisual = (x) => topicShowsVisual(idx, t, x.id); // the competency's own placement flag, not the resource-level flag (G-7B-VISUAL)
+  const visual = res.filter(isVisual);
+  const { free, paid } = splitByCost(res.filter((x) => !isVisual(x)), (x) => x.r);
   const inherited = !t.own ? `Taught as part of ${trail.length ? `“${trail[trail.length - 1].t}”` : 'the competency'}: the same sections cover it.` : null;
   const setStatus = (val) => update((d) => {
     d.topics = { ...(d.topics || {}) };
@@ -63,7 +64,7 @@ export default function TopicDetail({ ctx, id, back }) {
             <p className={v.muted}>{supporting.done} of {supporting.total} supporting units done. Your status above is yours to set; ticking units never changes it.</p>
             {free.length > 0 && <ResBox title="Free resources" icon="♥" tone="free" note={inherited}>{free.map(row)}</ResBox>}
             {paid.length > 0 && <ResBox title="Paid and Pro resources" icon="★" tone="paid" note={free.length ? null : inherited}>{paid.map(row)}</ResBox>}
-            {visual.length > 0 && <ResBox title="Visual · see it work and play with it" icon="◈" tone="visual">{visual.map(row)}</ResBox>}
+            {visual.length > 0 && <ResBox title="Visual · see it work and play with it" icon="◈" tone="visual" note={free.length || paid.length ? null : inherited}>{visual.map(row)}</ResBox>}
           </>
         )}
         {kids.length > 0 && (

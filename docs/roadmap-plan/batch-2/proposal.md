@@ -101,7 +101,7 @@ A later change to the curriculum then fails until the generator output, the new 
 
 ## 7. Dry-run summary (scratchpad, not in the repo)
 
-Scripts and outputs in `C:\Users\ahmadmah\AppData\Local\Temp\claude\s\251874111195\scratchpad\batch2\`: `generate.mjs`, `parse.mjs`, `keys.mjs` (109 keys), `layers.json`, `curriculum.generated.json`, `curriculum.generated-p4.json`, `runA.txt`, `runA-p4.txt`, `runB.txt`; the real repo was not changed.
+Scripts and outputs in a local session scratchpad (outside the repo, not kept): `generate.mjs`, `parse.mjs`, `keys.mjs` (109 keys), `layers.json`, `curriculum.generated.json`, `curriculum.generated-p4.json`, `runA.txt`, `runA-p4.txt`, `runB.txt`; the real repo was not changed.
 
 | Measure | Before | After |
 |---|---|---|
