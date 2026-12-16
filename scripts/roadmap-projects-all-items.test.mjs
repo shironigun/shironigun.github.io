@@ -52,7 +52,7 @@ test('TL-01 all 13 items (5 major, 2 mini, 6 challenges) appear exactly once on 
   // The board: four columns hold every project and mini once; the challenge section holds every challenge once.
   const inColumns = L.PROJECT_COLUMNS.flatMap((c) => M.views.filter((v) => v.column === c).map((v) => v.id));
   assert.deepEqual(inColumns.sort(), ['M1', 'M3', 'P1', 'P2', 'P3', 'P4', 'P5']);
-  assert.deepEqual(M.chs.map((c) => c.id), ['CH1', 'CH2', 'CH3', 'CH4', 'CH5', 'CH6']);
+  assert.deepEqual(M.chs.map((c) => c.id), ['CH2', 'CH1', 'CH3', 'CH4', 'CH6', 'CH5']); // rank order (5c): each after its latest best-after anchor; CH6 follows P4
 });
 
 test('TL-02 every item is in its phase; a challenge phase is the explicit phase in practice.json', () => {
@@ -193,7 +193,7 @@ test('TL-10 the zoom clamps on restore, steps by ten and defaults to Fit', () =>
 test('TL-11 the keyboard order visits every item once, in the order a learner meets them', () => {
   assert.deepEqual(M.items.map((i) => i.order), M.items.map((_, i) => i));
   assert.equal(new Set(M.items.map((i) => i.id)).size, 13);
-  assert.deepEqual(M.items.map((i) => i.id), ['M1', 'P1', 'CH1', 'CH2', 'P2', 'CH3', 'P3', 'CH4', 'M3', 'P4', 'CH5', 'CH6', 'P5']); // P4 follows M3 since Batch 2 moved it into phase 5
+  assert.deepEqual(M.items.map((i) => i.id), ['CH2', 'P1', 'CH1', 'M1', 'P2', 'CH3', 'P3', 'CH4', 'P4', 'CH6', 'CH5', 'M3', 'P5']); // the one practical order (5c): phase, then anchor slot, a project before a challenge
   // It agrees with the line: left to right, the branch station directly after the main-line station it sits under.
   const xs = M.items.map((i) => posOf(M, i.id));
   for (let i = 1; i < xs.length; i++) assert.ok(xs[i].x >= xs[i - 1].x, `${M.items[i].id} is not left of ${M.items[i - 1].id}`);

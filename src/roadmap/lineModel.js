@@ -16,7 +16,7 @@ export const CHALLENGE_GLYPH = { new: 'available', later: 'available', draft: 'a
 
 // Short station labels come from the item (practicalItems); the full name is in the preview and the panel.
 export const stationNote = (v) => {
-  const blockers = [...v.missingProjects, ...v.missingCompetencies];
+  const blockers = v.missing;
   if (v.state === 'held') return `held · needs ${blockers.slice(0, 2).join(', ')}${blockers.length > 2 ? ` +${blockers.length - 2}` : ''}`;
   if (v.state === 'locked') return 'locked';
   if (v.state === 'active') return `in progress · ${v.deliverablesDone}/${v.deliverablesTotal}`;
@@ -40,7 +40,8 @@ export const progressWords = (v) => { const b = progressBar(v); return b ? `${b.
 
 // The accessible name of an item's one control (marker and caption together). It carries what the caption shows
 // and what the preview adds, so nothing hidden at low zoom is lost.
-export function itemLabel(it) {
+export const itemLabel = (it) => `${itemLabelBase(it)}${it.group ? ' No order among these.' : ''}`; // tied items mean no order among themselves
+function itemLabelBase(it) {
   if (it.kind === 'challenge') {
     return `${it.id} ${it.title}, practice challenge, ${it.type}, ${it.minutes} minutes, phase ${it.phase}. ${challengeStatus(it)}${it.draft && it.submitted > 0 ? ', draft in progress' : ''}. Best after ${it.bestAfter.map((b) => b.id).join(', ')}. Open the challenge.`;
   }

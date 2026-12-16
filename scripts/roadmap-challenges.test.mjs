@@ -342,9 +342,10 @@ test('T8-2 with a live curriculum, nextChallenge gives a challenge and the card 
 
 test('T8-3 the map and the Next project tile show majors only', () => {
   const read2 = (f) => fs.readFileSync(new URL(`../src/roadmap/${f}`, import.meta.url), 'utf8');
-  assert.match(read2('MapView.jsx'), /idx\.majors\.filter/);
-  assert.match(read2('canvas/layout.js'), /idx\.majors\.filter/);
+  assert.match(read2('MapView.jsx'), /mapProjects\(/);
+  assert.match(read2('canvas/layout.js'), /mapProjects\(/);
   assert.doesNotMatch(read2('canvas/layout.js'), /idx\.projects\.filter/);
+  assert.match(read2('tabModel.js'), /p\.kind !== 'mini' && p\.phase === phaseId/); // mapProjects: majors only
   assert.deepEqual(idx.majors.map((p) => p.id), ['P1', 'P2', 'P3', 'P4', 'P5']);
   assert.ok(L.nextProject(idx, empty()).id.startsWith('P'));
 });

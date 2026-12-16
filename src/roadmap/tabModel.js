@@ -1,14 +1,14 @@
 // The tab view-models (Batch 5a): every list a screen shows for competencies is built here from the ONE sequence (idx.seq), so no
 // tab can invent its own order. Pure: no React, no storage. Lists are filters over seq.list (filterSequence), never sorts; the only
 // ordering decisions in this file are "which slot is first" and they read the engine's slots, never ids, titles or file order.
-import { filterSequence, readyInOrder } from './sequence';
+import { filterSequence, projectPrereqsInOrder, readyInOrder } from './sequence';
 import { effectivelyDemonstrated, needsFirst, nextAction, rank, satisfied, statusOf, stepsOf, textKey } from './logic';
 import { rungRequirements } from './ladder';
 import { FORMATS, POSITION_NAME, hasSections, platformOf, resourceDone, resourceProgress, unitDoneFor, unitsOfResource } from './model';
 
 // Which parts of the tab migration are merged. The guard test (roadmap-tabs-guard) reads this: once '5c' is listed, no legacy
 // ordering site may remain pending. 5b and 5c add their entry in their own PR.
-export const MIGRATED = ['5a', '5b'];
+export const MIGRATED = ['5a', '5b', '5c'];
 
 export { needsFirst };
 
@@ -291,4 +291,19 @@ export function topicResources(idx, topic) {
   const out = [];
   for (const row of resourceRows(idx)) for (const x of res) if (x.id === row.res) out.push({ ...x, r: row.r });
   return out;
+}
+
+// ---------------------------------------------------------------- Batch 5c: projects and challenges
+// The project panel's lists, each in the order a learner meets them. required = the prerequisites (the same list needsFirst reads),
+// competency lists follow the Map order (ids the sequence does not know stay at the end), unlocks follow the project order.
+const inSeqThenRest = (idx, ids) => { const known = inOrder(idx, ids); return [...known, ...ids.filter((x) => !known.includes(x))]; };
+export function projectLists(idx, p) {
+  const unlocks = idx.projSeq.slots.flatMap((s) => s.ids).filter((x) => idx.projById.get(x).prereqs.includes(p.id));
+  return { required: projectPrereqsInOrder(idx.seq, idx.projSeq, p), preparation: inSeqThenRest(idx, p.recommended || []), demonstrates: inSeqThenRest(idx, p.competencies || []), unlocks };
+}
+
+// Major projects of a phase on the Map spine, in the project order, each with the competency slot it follows.
+// -> [{ id, unlock }] (unlock is the project's unlock slot, -1 when it needs no competency).
+export function mapProjects(idx, phaseId, keep = () => true) {
+  return idx.projSeq.slots.flatMap((s) => s.ids).map((id) => idx.projById.get(id)).filter((p) => p.kind !== 'mini' && p.phase === phaseId && keep(p)).map((p) => ({ id: p.id, unlock: idx.projSeq.unlockOf.get(p.id) }));
 }

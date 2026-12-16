@@ -143,7 +143,7 @@ test('TL-19 no text box, marker, phase label, "You are here" or branch overlaps 
   // At 100% the counter-scale is 1 everywhere: the layout is exactly the unscaled one, and with practice off it is the baseline.
   const live1 = model(ON, empty(), 1).out;
   assert.deepEqual(live1, model(ON).out);
-  assert.equal(live1.width, 1816); // P4 moved into phase 5 in Batch 2 (it was 1778)
+  assert.equal(live1.width, 1888); // 5c: the practical order changes which marker kinds neighbour each other (was 1816; every overlap check still passes)
   assert.equal(live1.height, 332);
   const off1 = model(OFF, empty(), 1).out;
   assert.deepEqual(off1.at, baseline.at);
@@ -325,14 +325,14 @@ test('TL-22 the in-progress bar: none when not started, at least 10% once starte
 // ---------- P0-5 keyboard and ARIA ----------
 test('TL-23 Home and End focus the first and last item, the arrows step as before', () => {
   const order = model(ON).items.map((i) => i.id);
-  assert.deepEqual([order[0], order[order.length - 1]], ['M1', 'P5']);
+  assert.deepEqual([order[0], order[order.length - 1]], ['CH2', 'P5']);
   for (const id of order) {
-    assert.equal(M.focusTarget(order, id, 'Home'), 'M1');
+    assert.equal(M.focusTarget(order, id, 'Home'), 'CH2');
     assert.equal(M.focusTarget(order, id, 'End'), 'P5');
   }
   assert.equal(M.focusTarget(order, 'P1', 'ArrowRight'), 'CH1');
-  assert.equal(M.focusTarget(order, 'P1', 'ArrowLeft'), 'M1');
-  assert.equal(M.focusTarget(order, 'M1', 'ArrowLeft'), null);
+  assert.equal(M.focusTarget(order, 'P1', 'ArrowLeft'), 'CH2');
+  assert.equal(M.focusTarget(order, 'CH2', 'ArrowLeft'), null);
   assert.equal(M.focusTarget(order, 'P5', 'ArrowRight'), null);
   assert.equal(M.focusTarget(order, 'nope', 'Home'), null);
   assert.equal(M.focusTarget(order, 'P1', 'Tab'), null);

@@ -46,7 +46,7 @@ function PreviewPortal({ id, scrollerRef, dep, onClose, children }) {
 }
 
 function PreviewBody({ v }) {
-  const needs = [...v.missingProjects, ...v.missingCompetencies];
+  const needs = v.missing;
   return (
     <>
       <p className={s.pvTitle}>{v.id} · {v.project.name}</p>
@@ -90,7 +90,7 @@ export function Halt({ it, p, hit, z, selected, openItem, onKey, pv, shown }) {
   const v = it.v;
   const cap = haltCaptionBoxes(p, z);
   return (
-    <button type="button" data-station={v.id} className={`${s.item} ${selected ? s.isSelected : ''}`} style={hitBox(hit)}
+    <button type="button" data-station={v.id} data-group={it.group || undefined} className={`${s.item} ${selected ? s.isSelected : ''}`} style={hitBox(hit)}
       onClick={() => openItem('p', v.id)} onKeyDown={(e) => onKey(e, v.id)} onMouseEnter={() => pv('enter', v.id)} onMouseLeave={() => pv('leave', v.id)} onFocus={() => pv('focus', v.id)} onBlur={() => pv('blur', v.id)}
       aria-current={selected ? 'true' : undefined} aria-describedby={describedBy(shown, v.id)} aria-label={itemLabel(it)}>
       <span className={`${s.station} ${s.halt} ${s[`st_${v.state}`]} ${selected ? s.isSelected : ''}`} style={inBox(haltBox(p, z), hit)}>{v.id}<Bar v={v} small /></span>
@@ -104,7 +104,7 @@ export function Halt({ it, p, hit, z, selected, openItem, onKey, pv, shown }) {
 export function Mark({ it, p, hit, z, selected, openItem, onKey, pv, shown }) {
   const cap = challengeCaptionBoxes(p, z);
   return (
-    <button type="button" data-station={it.id} className={`${s.item} ${selected ? s.isSelected : ''}`} style={hitBox(hit)}
+    <button type="button" data-station={it.id} data-group={it.group || undefined} className={`${s.item} ${selected ? s.isSelected : ''}`} style={hitBox(hit)}
       onClick={() => openItem(it.destination.kind, it.destination.id)} onKeyDown={(e) => onKey(e, it.id)} onMouseEnter={() => pv('enter', it.id)} onMouseLeave={() => pv('leave', it.id)} onFocus={() => pv('focus', it.id)} onBlur={() => pv('blur', it.id)}
       aria-current={selected ? 'true' : undefined} aria-describedby={describedBy(shown, it.id)} aria-label={itemLabel(it)}>
       <span className={`${s.station} ${s.chDia} ${s[`ch_${it.state}`]} ${selected ? s.isSelected : ''}`} style={inBox(diamondSquare(p, z), hit)}>
@@ -122,7 +122,7 @@ export function Station({ it, p, z, deps, selected, openItem, onKey, pv, shown }
   const hit = stationBox(p);
   const lab = stationLabelBox(p, z);
   return (
-    <button type="button" data-station={v.id} className={`${s.item} ${selected ? s.isSelected : ''}`} style={hitBox(hit)}
+    <button type="button" data-station={v.id} data-group={it.group || undefined} className={`${s.item} ${selected ? s.isSelected : ''}`} style={hitBox(hit)}
       onClick={() => openItem('p', v.id)} onKeyDown={(e) => onKey(e, v.id)} onMouseEnter={() => pv('enter', v.id)} onMouseLeave={() => pv('leave', v.id)} onFocus={() => pv('focus', v.id)} onBlur={() => pv('blur', v.id)}
       aria-current={selected ? 'true' : undefined} aria-describedby={describedBy(shown, v.id)} aria-label={itemLabel(it)}>
       <span className={`${s.station} ${s[`st_${v.state}`]} ${v.isNext ? s.isNext : ''} ${selected ? s.isSelected : ''}`} style={inBox(hit, hit)}>{v.id}<Bar v={v} /></span>
@@ -296,7 +296,7 @@ function Focus({ ctx, views, stateOf }) {
   const { idx, progress, openItem } = ctx;
   const v = views.find((x) => x.isNext);
   if (!v) return <section className={s.panel} aria-labelledby="pf-h"><h2 id="pf-h" className={s.panelH}>My focus</h2><p className={s.muted}>Every project counts. Your portfolio is complete.</p></section>;
-  const blockers = [...v.missingProjects, ...v.missingCompetencies];
+  const blockers = v.missing;
   const open = v.openDeliverables;
   return (
     <section className={s.panel} aria-labelledby="pf-h">

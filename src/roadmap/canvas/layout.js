@@ -4,7 +4,7 @@
 // Every node is sized to its text: nothing is truncated. Subtrees are laid out as tidy trees
 // that grow outward from the spine, each parent centred on its children.
 
-import { mapSpine, pathItems, spineSide } from '../tabModel';
+import { mapProjects, mapSpine, pathItems, spineSide } from '../tabModel';
 import { textWidth, tagWidth, lineCount } from './measure';
 
 export const SIZES = { comp: 320, milestone: 680, project: 600 };
@@ -18,6 +18,7 @@ const BLOCK = 96;          // between sections
 const PHASE_GAP = 180;
 const MILESTONE_H = 150;
 const HUB_H = 48;
+const HUB_AFTER = 40;     // station bottom to its continuation hub
 const PROJECT_H = 92;
 const TOPIC_GAP = 14;      // between main topics
 const CHIP_LINK = 40;      // main topic to its sub-topic box
@@ -153,9 +154,20 @@ export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narro
     return cy - yTop - TOPIC_GAP;
   };
 
+  // A project station: a full-width node on the spine. Its height follows its name.
+  const stationH = (pr) => Math.max(PROJECT_H, Math.ceil(4 + 32 + 16 + 2 + lineCount(pr.name, W.project - 92, 18, 700) * 23 + 2 + lineCount('Unlocks when 12 prerequisites are met', W.project - 92, 13, 400) * 18 + SLACK));
+  const putStation = (pr, ph, sy) => {
+    const h = stationH(pr);
+    place({ id: pr.id, type: 'project', position: { x: -W.project / 2, y: sy }, data: { id: pr.id, w: W.project }, width: W.project, height: h });
+    spine.push(pr.id); spinePhase.push(ph.id);
+    return h;
+  };
+
   for (const ph of idx.phases) {
     const inPhase = spineOf.has(ph.id) ? comps.filter((c) => c.phase === ph.id) : [];
-    const projects = only ? [] : idx.majors.filter((p) => p.phase === ph.id && (path === 'all' ? !pillars.length : p.competencies.some((x) => idx.byId.get(x)?.pillar === path)));
+    // Major projects of this phase in the project order (projSeq), each with its unlock slot; a filter hides, never reorders.
+    const pending = only ? [] : mapProjects(idx, ph.id, (p) => path === 'all' ? !pillars.length : p.competencies.some((x) => idx.byId.get(x)?.pillar === path));
+    const projects = pending.slice();
     if (!inPhase.length && !projects.length) continue;
     const top = y;
     const msH = milestoneHeight(ph, W.milestone);
@@ -170,10 +182,13 @@ export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narro
       key: run.key, label: run.ordered ? run.label : `${run.label} · no order among these`, layer: run.layer, parallel: run.parallel, ordered: run.ordered, list: run.ids.map((id) => idx.byId.get(id)),
     }));
 
+    // Projects whose unlock slot is before `slot` come first: placed on the spine between hubs (a filter never moves them).
+    const flushBefore = (slot) => { while (pending.length && pending[0].unlock < slot) { const h = putStation(idx.projById.get(pending.shift().id), ph, y); y += h + BLOCK; } };
     for (const sec of sections) {
-      const hubId = `hub-${ph.id}-${sec.key}`;
-      const hw = hubWidth(sec.label);
-      place({ id: hubId, type: 'topic', position: { x: -hw / 2, y }, data: { layer: sec.layer, parallel: sec.parallel, ordered: sec.ordered, label: sec.label, ids: sec.list.map((c) => c.id), w: hw }, width: hw, height: HUB_H });
+      flushBefore(idx.seq.indexOf(sec.list[0].id));
+      let hubId = `hub-${ph.id}-${sec.key}`;
+      let hw = hubWidth(sec.label);
+      let hubNode = place({ id: hubId, type: 'topic', position: { x: -hw / 2, y }, data: { layer: sec.layer, parallel: sec.parallel, ordered: sec.ordered, label: sec.label, ids: sec.list.map((c) => c.id), w: hw }, width: hw, height: HUB_H });
       spine.push(hubId); spinePhase.push(ph.id);
 
       // Cards are placed in sequence order, each on its side. Each side stacks from the hub, but a card is never placed level with
@@ -181,7 +196,28 @@ export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narro
       let bottom = y + HUB_H;
       const cursor = { left: y, right: y };
       let prevY = null;
-      for (const c of sec.list) {
+      for (const [ci, c] of sec.list.entries()) {
+        // A project that unlocks inside this run sits on the spine right after the card at its unlock slot (S1): a full-width band, so
+        // both sides continue below it.
+        const here = [];
+        while (prevY !== null && pending.length && pending[0].unlock < idx.seq.indexOf(c.id)) {
+          const sy = Math.max(cursor.left, cursor.right, prevY + STAGGER);
+          const id = pending.shift().id; here.push(id);
+          const h = putStation(idx.projById.get(id), ph, sy);
+          cursor.left = sy + h + STACK; cursor.right = cursor.left; prevY = sy; bottom = Math.max(bottom, sy + h);
+        }
+        if (here.length) {
+          // A continuation hub (layout only: no new layer, slot or prerequisite) right below the station(s): the cards after it hang
+          // from it, so no connector from the hub above runs behind a station. The hub above keeps the cards before the station.
+          const upTo = new Set(sec.list.slice(0, ci).map((q) => q.id));
+          hubNode.data.ids = hubNode.data.ids.filter((q) => upTo.has(q));
+          const cy2 = cursor.left - STACK + HUB_AFTER;
+          const label = `${sec.label} · continued after ${here.join(', ')}`;
+          hw = hubWidth(label); hubId = `hub-${ph.id}-${sec.key}-after-${here[here.length - 1]}`;
+          hubNode = place({ id: hubId, type: 'topic', position: { x: -hw / 2, y: cy2 }, data: { layer: sec.layer, parallel: sec.parallel, ordered: sec.ordered, label, ids: sec.list.slice(ci).map((q) => q.id), w: hw }, width: hw, height: HUB_H });
+          spine.push(hubId); spinePhase.push(ph.id);
+          cursor.left = cy2; cursor.right = cy2; bottom = Math.max(bottom, cy2 + HUB_H);
+        }
         const dirName = spineSide(idx, c.id);
         {
           const dir = dirName === 'right' ? 1 : -1;
@@ -210,12 +246,7 @@ export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narro
       y = bottom + BLOCK;
     }
 
-    for (const pr of projects) {
-      const prH = Math.max(PROJECT_H, Math.ceil(4 + 32 + 16 + 2 + lineCount(pr.name, W.project - 92, 18, 700) * 23 + 2 + lineCount('Unlocks when 12 prerequisites are met', W.project - 92, 13, 400) * 18 + SLACK));
-      place({ id: pr.id, type: 'project', position: { x: -W.project / 2, y }, data: { id: pr.id, w: W.project }, width: W.project, height: prH });
-      spine.push(pr.id); spinePhase.push(ph.id);
-      y += prH + BLOCK;
-    }
+    flushBefore(Infinity); // the rest follow the last card of the phase
     phaseBounds[ph.id] = { top, bottom: y };
     y += PHASE_GAP - BLOCK;
   }

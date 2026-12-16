@@ -4,7 +4,7 @@ import { update } from './store';
 import { pillarProgress, projectStatusOf, missingPrereqs } from './logic';
 import Filters, { isFiltering } from './Filters';
 import { PILLAR_ORDER, PILLAR_SHORT, StateIcon, STATE_NAME, Bar, pillarName, LEVEL_NAME } from './ui';
-import { layerLabel, mapGrid } from './tabModel';
+import { layerLabel, mapGrid, mapProjects } from './tabModel';
 import s from './Roadmap.module.css';
 
 export default function MapView({ ctx, selected }) {
@@ -92,7 +92,7 @@ export default function MapView({ ctx, selected }) {
           {columns.map((p) => <span key={p} className={`${s.colHead} ${s[`p_${p}`]}`}>{PILLAR_SHORT[p]}</span>)}
         </div>
         {idx.phases.map((ph) => {
-          const projects = idx.majors.filter((p) => p.phase === ph.id);
+          const projects = mapProjects(idx, ph.id).map((x) => idx.projById.get(x.id)); // the project order (projSeq), not the file order
           const any = idx.competencies.some((c) => c.phase === ph.id && visible.has(c.id));
           if (filtering && !any) return null;
           return (

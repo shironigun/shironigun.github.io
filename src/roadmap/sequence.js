@@ -39,7 +39,7 @@ export function competencyOrder(cur, layers = []) {
       id, slot: s.index, phase: c.phase, layer: Number.isInteger(c.layer) ? c.layer : null, rank: ranked(c) ? c.rank : null,
       stage: { phase: c.phase, layer: Number.isInteger(c.layer) ? c.layer : null, parallelGroup: pg.get(c.layer) ?? null },
       rankReason: isStr(c.rankReason) ? c.rankReason : null, // never invented: null where none is written
-      hardPrereqs: hard.get(id).slice().sort((a, b) => slotOf.get(a) - slotOf.get(b)),
+      hardPrereqs: hard.get(id).slice().sort((a, b) => slotOf.get(a) - slotOf.get(b)), // by slot only; same-slot ties are barred by PO-NEEDS-TIES
       group: s.ordered ? null : `g${s.index}`,
     };
     byId.set(id, item); list.push(item);
@@ -101,6 +101,66 @@ export function projectOrder(cur, seq) {
   for (const p of cur.projects) { const k = `${unlockOf.get(p.id)}|${levelOf.get(p.id)}|${p.phase}`; (groups.get(k) || groups.set(k, { unlock: unlockOf.get(p.id), level: levelOf.get(p.id), phase: p.phase, ids: [] }).get(k)).ids.push(p.id); }
   const slots = [...groups.values()].sort((a, b) => a.unlock - b.unlock || a.level - b.level || a.phase - b.phase).map((g) => ({ ids: g.ids, unlock: g.unlock, ordered: g.ids.length === 1 }));
   return { unlockOf, slots };
+}
+
+// ---------- challenges, and the one order for projects and challenges (Batch 5c) ----------
+// A challenge is anchored at the LATEST of its bestAfter anchors: a competency at its slot, or a project at its unlock slot (and
+// after that project). Challenges never gate or count; this only says where a learner meets them.
+// -> { slots: [{ ids, anchor, ordered }], anchorOf: Map(id -> { slot, project } | null) }. Challenges with the same anchor are one
+// unordered slot (compare them as a set); a challenge with no resolvable anchor goes in a trailing unordered slot.
+export function challengeOrder(cur, seq, projSeq) {
+  const anchorOf = new Map();
+  for (const c of cur.challenges || []) {
+    let best = null;
+    for (const id of c.bestAfter || []) {
+      const s = seq.indexOf(id);
+      const a = s !== undefined ? { slot: s, project: false } : projSeq.unlockOf.has(id) ? { slot: projSeq.unlockOf.get(id), project: true } : null;
+      if (a && (!best || a.slot > best.slot || (a.slot === best.slot && a.project && !best.project))) best = a;
+    }
+    anchorOf.set(c.id, best);
+  }
+  const groups = new Map();
+  for (const c of cur.challenges || []) {
+    const a = anchorOf.get(c.id); const k = a ? `${a.slot}|${a.project ? 1 : 0}` : 'none';
+    (groups.get(k) || groups.set(k, { anchor: a, ids: [] }).get(k)).ids.push(c.id);
+  }
+  const key = (g) => (g.anchor ? [g.anchor.slot, g.anchor.project ? 1 : 0] : [Infinity, 0]);
+  const slots = [...groups.values()].sort((a, b) => key(a)[0] - key(b)[0] || key(a)[1] - key(b)[1]).map((g) => ({ ids: g.ids, anchor: g.anchor, ordered: g.ids.length === 1 }));
+  return { slots, anchorOf };
+}
+
+// The ONE order for projects, mini-projects and challenges (the Projects line, board and keyboard all read it). Key: the item's
+// phase, then its anchor slot (a project's unlock slot, a challenge's anchor), then project before a competency-anchored challenge
+// before a project-anchored one. Items with the same key tie: they share a `group` and mean no order among themselves.
+// -> { list: [{ id, kind: 'major'|'mini'|'challenge', phase, group }], rankOf(id) }. Never reads ids or array order as meaning.
+export function practicalOrder(cur, seq, projSeq) {
+  const co = challengeOrder(cur, seq, projSeq);
+  const slotOfProject = new Map(); projSeq.slots.forEach((sl, i) => sl.ids.forEach((id) => slotOfProject.set(id, i)));
+  const items = [
+    ...cur.projects.map((p) => ({ id: p.id, kind: p.kind === 'mini' ? 'mini' : 'major', phase: p.phase, key: [p.phase, projSeq.unlockOf.get(p.id) ?? -1, 0, slotOfProject.get(p.id) ?? 0] })),
+    ...(cur.challenges || []).map((c) => { const a = co.anchorOf.get(c.id); return { id: c.id, kind: 'challenge', phase: c.phase, key: [c.phase, a ? a.slot : Infinity, a?.project ? 2 : 1, 0] }; }),
+  ];
+  const cmp = (a, b) => { for (let i = 0; i < 4; i++) if (a.key[i] !== b.key[i]) return a.key[i] < b.key[i] ? -1 : 1; return 0; };
+  const sorted = items.slice().sort(cmp);
+  let g = 0; const list = [];
+  for (let i = 0; i < sorted.length;) {
+    let j = i + 1; while (j < sorted.length && cmp(sorted[i], sorted[j]) === 0) j++;
+    const group = j - i > 1 ? `t${g++}` : null;
+    for (let k = i; k < j; k++) list.push({ id: sorted[k].id, kind: sorted[k].kind, phase: sorted[k].phase, group });
+    i = j;
+  }
+  const rank = new Map(list.map((x, i) => [x.id, i]));
+  return { list, rankOf: (id) => rank.get(id) };
+}
+
+// A project's prerequisites in the order a learner meets them: competencies by their place in the sequence, projects by their unlock
+// slot, a project after a competency at the same slot. An unknown id (a data error) stays, last. The ONE list behind needsFirst.
+export function projectPrereqsInOrder(seq, projSeq, project) {
+  // Slot, then kind (competency before project), and nothing else. Two prerequisites of the same kind in one slot have NO order; real data
+  // must not contain that (PO-NEEDS-TIES blocks it until a grouped Needs display exists).
+  const key = (id) => (seq.indexOf(id) !== undefined ? [seq.indexOf(id), 0] : projSeq.unlockOf.has(id) ? [projSeq.unlockOf.get(id), 1] : [Infinity, 2]);
+  const cmp = (a, b) => { const x = key(a); const y = key(b); return x[0] - y[0] || x[1] - y[1]; };
+  return (project.prereqs || []).slice().sort(cmp);
 }
 
 // ---------- resources ----------
