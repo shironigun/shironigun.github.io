@@ -1,6 +1,6 @@
 # Batch 7a: calmer wording (PR draft)
 
-Status: committed on `feat/roadmap-batch-7-calmer-panels`, code review pending, no PR yet. Plan: `design.md` (rulings and amendments). Before/after: `purposes-7a.md`, `before-after.md`. Frozen before-text and pins: `frozen.json`. 7b (the panel) is a separate PR.
+Status: committed on `feat/roadmap-batch-7-calmer-panels` (af486c3; review fix f9b0a03). PR #43 open into dev; approved for PR creation at f9b0a03; merge review pending. Plan: `design.md` (rulings and amendments). Before/after: `purposes-7a.md`, `before-after.md`. Frozen before-text and pins: `frozen.json`. 7b (the panel) is a separate PR.
 
 ## What it does
 - **START and resolution purposes.** The 14 resolution placements (7 new STARTs and 7 displaced resources) form one unique list. 10 purposes are rewritten for the position they now sit in; 4 already read as START purposes and are untouched. The three START purposes that began "Consult" (PM-08, PM-10, PM-20) are in the 14 and were rewritten once. Every identified fact is kept; no fact, number or entity was added; nothing was lengthened to reach a word count. The change is made in `docs/roadmap-plan/spec/seq-PM.txt` (the PURPOSE column) and `curriculum.json` is regenerated with `scripts/roadmap-apply-spec.mjs --write`; `--check` reports unchanged.
