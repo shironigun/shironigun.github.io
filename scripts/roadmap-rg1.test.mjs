@@ -161,11 +161,27 @@ test('RG1-SCHEMA a missing schema and schema 3 both recover; schema 4 with empty
   const s4 = t.X.inspectSynced(four); assert.equal(s4.fromOlder, false);
   // B as well: a schema-4 main key never reads the shadow
   const b = await open({ init: false }); tickIn(t.X, U1); put(four); b.init(); assert.deepEqual(units(b.X), []);
-  // a future schema is not "older": rejected where it is checked, and its units (none) are taken as they are
+  // a future schema is not "older": rejected where it is checked (sync) and never taken from another tab (below)
   const future = { ...older(t.X, { schema: 99 }), units: {} };
   assert.throws(() => t.X.inspectSynced(future), /newer version/);
-  tickIn(t.X, U1); put(future); t.X.dismissToast(); t.fire();
-  assert.deepEqual(units(t.X), [], 'no recovery for a future schema'); assert.equal(t.X.getToast(), null);
+});
+
+test('RG1-NEWER a newer app\'s copy from another tab is not taken, not recovered and never written over: this tab keeps its state and says so once', async () => {
+  fresh();
+  const t = await open(); tickIn(t.X, U1);
+  const before = structuredClone(t.X.getProgress());
+  const future = { ...older(t.X, { schema: 99 }), units: {}, extraFromTheFuture: { kept: true } };
+  put(future); const stored = storage.get(KEY); t.X.dismissToast(); const saves = t.saves;
+  t.fire();
+  assert.deepEqual(t.X.getProgress(), before, 'the in-memory state is unchanged: no sanitised future copy, no recovery');
+  assert.equal(storage.get(KEY), stored, 'nothing was written over the newer copy');
+  assert.match(t.X.getToast()?.text || '', /A newer version of the roadmap saved your progress in another tab\. Reload this page/);
+  assert.equal(t.saves, saves, 'no saved() notification: nothing was saved');
+  t.X.dismissToast(); t.fire(); assert.equal(t.X.getToast(), null, 'said once');
+  // a later change in this older tab is not written over the newer copy either, and the tab says it is not saved
+  tickIn(t.X, U2);
+  assert.equal(storage.get(KEY), stored, 'a later change does not overwrite the newer copy');
+  assert.equal(t.X.getDurability().local, 'failed'); assert.equal(t.X.getDurability().unsaved, true);
 });
 
 // ------------------------------------------------------------ the shadow

@@ -3,7 +3,7 @@
 ## Status
 Committed on `feat/roadmap-batch-8a-rg1` (off `dev` at 1364448). Code review pending, no PR yet. Claude reran it: `rm -rf dist; npm run build` 569 of 569, the new file 17 of 17, and the original RG-1 probe now keeps the tick on all three paths (A, B, and C with `fromOlder` passed as `sync.js` passes it).
 - `npm run build` (roadmap-check, all tests, vite, prerender, SEO check): `ℹ tests 569`, `ℹ pass 569`, `ℹ fail 0`, `ℹ cancelled 0`, `ℹ skipped 0`. SEO check: 39 pages, 2 title warnings (normal).
-- New file `scripts/roadmap-rg1.test.mjs`: 17 tests, run three times, 17 of 17 each time.
+- New file `scripts/roadmap-rg1.test.mjs`: 17 tests at the implementer's build, run three times, 17 of 17 each time; 18 after the review fix (below).
 
 ## What changed
 - `src/roadmap/store.js`
@@ -53,5 +53,11 @@ Not checked:
 - Real browsers: two real tabs, a real `storage` event, a real older build. The storage event, the toast and the Toolbar line were exercised only through the stand-in harness and a source read; the React `UnitsNote` was not rendered. The built-app check belongs to 8b (B8-9).
 - A real older tab that keeps writing. Each of its writes is repaired by the new tab on the next read; whether the two tabs could trade writes in a loop was reasoned from the code (the repaired copy is schema 4, so the new tab never repairs it again), not run against a real older build.
 - A browser with no shadow yet (first load after deploy): nothing to restore, as no new-app ticks exist there. Reasoned, not run.
+
+## Review fix (8a code review, 16 Dec 2026): a newer app's copy
+- **Finding (reviewer):** the storage listener took a copy written by a newer app (a schema above 4): it sanitised it to this version's shape, which drops fields it does not know, and could later save that over the newer data. The sync path already refused it; the storage path did not. This behaviour predates 8a, but 8a's own test encoded it.
+- **Fix (Claude):** on a storage event whose raw schema is above this app's, the tab keeps its in-memory state, runs no recovery, writes nothing back and shows one toast: "A newer version of the roadmap saved your progress in another tab. Reload this page to use it. Changes made here are no longer saved." From then on `save()` in that tab writes nothing (each write would put the older schema over the newer copy) and reports `local: 'failed'`, so the unsaved state is shown honestly.
+- **Test:** RG1-NEWER (state unchanged, the stored newer copy byte-identical, one toast, no `saved()` notification, a later change not written and reported unsaved). The old "no recovery for a future schema" lines in RG1-SCHEMA now only check the sync rejection. Mutations: removing the listener guard fails 1 test; removing the `save()` guard fails 1 test. `rm -rf dist; npm run build` 570 of 570; the file 18 of 18.
+- **Not covered:** a fresh load of this app after a newer app wrote (a stale cached page opened later) still sanitises the newer copy. That needs an older build to be opened after a newer one, which this release cannot cause; recorded as residual risk.
 
 Decided by the external reviewer under the owner's delegation, 15 Dec 2026; not owner-approved; subject to the owner's consolidated veto.

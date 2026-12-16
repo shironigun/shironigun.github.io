@@ -17,6 +17,9 @@ const KEY = 'roadmap-progress';
 // key holds them (with the reset snapshot they were saved under), so a fresh load can put them back. The older app never touches it.
 const SHADOW = 'roadmap-progress:units';
 const RECOVERED_TOAST = 'An older version of the roadmap saved your progress in another tab or device. Your learning-unit ticks were kept here. Reload any other open roadmap tabs.';
+const NEWER_TOAST = 'A newer version of the roadmap saved your progress in another tab. Reload this page to use it. Changes made here are no longer saved.';
+// Set when another tab saved a copy from a newer app: from then on this tab never writes over it (8a review, the reverse of RG-1).
+let newerSeen = false;
 // Schema 3 (v1.4) adds practice-challenge attempts and their conflict archives. Schema 4 (Batch 1) adds units (empty until Batch 4)
 // and archived.resources (ticks of resources the catalogue no longer lists). Schema 2 and 3 files load unchanged.
 let SCHEMA = 4;
@@ -277,6 +280,7 @@ function noteExported() {
 }
 
 function save() {
+  if (newerSeen) { setDurability({ local: 'failed' }); return false; } // writing would put this older schema over the newer copy
   let ok = true;
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { ok = false; }
   // Written after the main key. If only this write fails the save is not fully durable (B8-2), so it is reported as failed.
@@ -309,6 +313,8 @@ export function initStore(curriculum) {
     // Another tab saved. Take its copy, but keep any challenge attempts this tab holds that it lacks, and save the
     // merged state back so both tabs converge (Plan A, path P2). An older copy keeps this tab's unit ticks (RG-1).
     const raw = load();
+    // A newer app's copy is neither older nor safe to take: keep this tab's state, write nothing back, say so once.
+    if (isObj(raw) && Number.isFinite(raw.schema) && raw.schema > SCHEMA) { if (!newerSeen) showToast(NEWER_TOAST); newerSeen = true; emit(); return; }
     const incoming = sanitize(raw, cur);
     const kept = keptUnits(raw, state.units, state.challengeReset);
     if (kept) incoming.units = kept;

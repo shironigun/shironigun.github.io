@@ -22,6 +22,7 @@ Items the external reviewer ruled must be real acceptance gates before `dev` goe
   - An older tab that is never reloaded keeps writing copies without units. Each is repaired on the next read by a new tab, but while it stays open and writing, the repair repeats.
   - Backups exported by older apps have no units. Restoring one clears the ticks here (with the warning and Undo).
   - A browser that has never run the new app has no shadow, so a fresh load there has nothing to restore. It cannot hold ticks either, as only the new app makes them.
+  - The reverse direction is guarded in an open tab: a copy saved by a newer app in another tab is not taken, and that tab stops writing until it is reloaded (8a review fix). A fresh load of an older build after a newer one wrote is not guarded; this release cannot cause it.
   - Release instruction for the owner: after the deploy, reload every open roadmap tab on every device.
 - **Not the same as same-version last-writer-wins.** The Batch 4 finding (U-STORE) is two copies of the same version overwriting each other, key by key. It was ruled documented and accepted and stays out of scope; per-key merging across devices is a sync redesign. RG-1 is an older version erasing a field it cannot see, even when that tab never touched units. The first is a limit of the design, the second was a defect, and only the second is fixed here.
 - **Status:** mitigated and tested; open until older tabs are reloaded after deploy.
