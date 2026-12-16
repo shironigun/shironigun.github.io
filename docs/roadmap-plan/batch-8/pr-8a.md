@@ -53,6 +53,7 @@ Not checked:
 - Real browsers: two real tabs, a real `storage` event, a real older build. The storage event, the toast and the Toolbar line were exercised only through the stand-in harness and a source read; the React `UnitsNote` was not rendered. The built-app check belongs to 8b (B8-9).
 - A real older tab that keeps writing. Each of its writes is repaired by the new tab on the next read; whether the two tabs could trade writes in a loop was reasoned from the code (the repaired copy is schema 4, so the new tab never repairs it again), not run against a real older build.
 - A browser with no shadow yet (first load after deploy): nothing to restore, as no new-app ticks exist there. Reasoned, not run.
+- Closed in 8b (Claude, 16 Dec 2026): two real tabs with a real `storage` event, in both directions, and the rendered restore line, on the built app (`batch-8/gates.md`). Still not run: a real older build; the older copy was written by hand in its shape.
 
 ## Review fix (8a code review, 16 Dec 2026): a newer app's copy
 - **Finding (reviewer):** the storage listener took a copy written by a newer app (a schema above 4): it sanitised it to this version's shape, which drops fields it does not know, and could later save that over the newer data. The sync path already refused it; the storage path did not. This behaviour predates 8a, but 8a's own test encoded it.

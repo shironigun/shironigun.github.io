@@ -58,6 +58,7 @@ On `feat/roadmap-batch-8b-gates` (off `dev` at 5c71ca9, after 8a merged). Built 
   - S1 read the Resources row with a pattern the table does not use, and a check it could not read counted as a pass. It now reads the Done button's label and fails when it cannot. It also records Today before and after.
   - S4 counted only PM-xx as Product, but LD-01 to LD-03 carry pillar PM (23 in all, as the sidebar says).
   - S5 compared 1 canvas node. It now sweeps the canvas and compares all 89, then returns through Display, "the list layout" (Show navigator first on a phone).
+- **Two real tabs (RG-1's storage path, both directions) and the rendered restore line:** both pass; details in `gates.md` (RG-1 row and the run record). These were the two browser items 8a left to 8b.
 - **Guard self-test:** its "emptied built-app cell" mutation matched the literal `pending (Claude runs it)`, so it went inert once the results were filled. It now blanks whatever the cell holds and asserts the mutation changed the text.
 - **Privacy:** `docs/roadmap-plan/batch-2/proposal.md` named a local scratchpad path with the user name; replaced with a neutral description.
 
@@ -65,5 +66,6 @@ On `feat/roadmap-batch-8b-gates` (off `dev` at 5c71ca9, after 8a merged). Built 
 - The Toolbar and Sidebar were not rendered in Node; their source is checked instead.
 - The `NaN` height warning React prints when the Ladder renders under `renderToStaticMarkup` appears in the new tests' output. It also appears in existing renders; it was not investigated.
 - The "each Why? opens the right decision record" click is not in the browser script.
+- A real older build: the older and newer copies were written by hand in their shapes, not by a running older or newer app.
 
 Decided by the external reviewer under the owner's delegation, 15 Dec 2026; not owner-approved; subject to the owner's consolidated veto.

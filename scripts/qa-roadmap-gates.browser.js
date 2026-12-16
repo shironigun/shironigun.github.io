@@ -20,13 +20,14 @@
 // `rg1Step('B')` (toast and storage after the first reload; the toast may already have expired, storage is the proof),
 // reload, paste again and run `rg1Step('C')` (the ticks persist, no second toast).
 //
-// Selectors came from reading the JSX; S1 (Resources row), S4 (Product = PM plus LD) and S5 (canvas sweep, list-layout link) were then
-// corrected against the live built app by Claude (16 Dec 2026). The rest were read from the JSX and passed on the live DOM. They use roles, aria-labels, data attributes and text; class
-// names are matched only by their unhashed part ([class*="fCount"]) because CSS Modules hash them. Unverified against a
-// live DOM: the canvas (spine) node buttons (React Flow draws only the visible ones, so the layout check compares the
-// ones present), the Resources table "N of M" text, the Layout toggle and the sidebar "list layout" link at 375 px, and
-// the exact Next up row markup. A selector that finds nothing makes that scenario report pass false with the reason in
-// `observed.problems`; it never throws out of runAll.
+// Selectors were written from the JSX, then run on the live built app by Claude (16 Dec 2026; 1280 and 375 px, light and
+// dark). Corrected there: S1 reads the Resources row's Done button label; S4 counts Product as PM plus LD-01 to LD-03
+// (pillar PM); S5 sweeps the whole canvas (React Flow draws only the nodes in view) and returns through Display, "the list
+// layout" (Show navigator first at phone width). Every other selector passed on the live DOM as written. They use roles,
+// aria-labels, data attributes and text; class names are matched only by their unhashed part ([class*="fCount"]) because
+// CSS Modules hash them. Not exercised live: the rg1Step('A' to 'C') separate-paste route (rg1() was used). A selector
+// that finds nothing makes that scenario report pass false with the reason in `observed.problems`; it never throws out
+// of runAll.
 (() => {
   const SS = 'qa-roadmap-gates';
   const store = JSON.parse(sessionStorage.getItem(SS) || '{}');
