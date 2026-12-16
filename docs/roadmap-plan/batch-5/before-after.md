@@ -68,10 +68,11 @@ A prerequisite is met when `satisfied()` says so (exercise done or more, the who
 - **"Needs first" and "Required first":** one list in the order you meet the prerequisites (competencies by Map position, projects at the point they unlock). The lock message, the board card, the project panel and Next up all read it.
 - **Project panel:** Required first, Helpful preparation, Demonstrates and Unlocks are all in sequence order.
 - **Map spine:** each project station sits right after the competency card that unlocks it, as a full-width band; cards on both sides continue below it. Filters hide stations, never move them. Rung maps still show no projects.
+- **Map spine, continued runs:** a layer run interrupted by a project station restarts below the station with a hub saying "continued after P1"; no connector runs behind a station. A filter that hides the station draws the run in one piece.
 - **Layout width:** the live Projects line is 1888 px wide at 100% (was 1816) because different marker kinds now sit next to each other. No overlap check changed.
 
 ## Code that changed
 `sequence.js` (`challengeOrder`, `practicalOrder`, `projectPrereqsInOrder`), `logic.js` (`practSeq`, rank on views and challenge items, `missingPrereqs`, `nextProject`, no sort), `projectsLayout.js` (one rank loop), `canvas/layout.js` and `MapView.jsx` (`mapProjects`, spine stations), `ProjectsBoard.jsx`, `ProjectDetail.jsx`, `ProjectsLine.jsx`, `lineModel.js`, `tabModel.js` (`projectLists`, `mapProjects`, `MIGRATED` includes 5c, PENDING empty).
 
 ## Tests
-`scripts/roadmap-projects-order.test.mjs` (14) and the extended guard. See `pr-5c.md`.
+`scripts/roadmap-projects-order.test.mjs` (17) and the extended guard. See `pr-5c.md`.

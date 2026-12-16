@@ -303,3 +303,63 @@ test('PO-WIRING the data really reaches the canvases: the layout reads ranks tha
   const byX = Object.keys(x).sort((a, b) => x[a] - x[b]);
   assert.deepEqual(byX.filter((id) => !live.branches.some((b) => b.id === id)), REAL, 'the line is laid left to right in rank order');
 });
+
+// ---------------------------------------------------------------- continuation hubs (no connector crosses a station)
+const crossings = (out) => {
+  const by = new Map(out.nodes.map((n) => [n.id, n]));
+  const hubs = out.nodes.filter((n) => n.type === 'topic');
+  const bad = [];
+  for (const st of out.nodes.filter((n) => n.type === 'project')) for (const h of hubs) {
+    if (h.position.y >= st.position.y) continue;
+    for (const id of h.data.ids) if (by.get(id).position.y > st.position.y) bad.push(`${st.id}:${h.id}:${id}`);
+  }
+  return bad;
+};
+test('PO-HUBS no hub-to-card connector crosses a station on the five real stations; every card hangs from the hub nearest above it', () => {
+  const out = spineOf(idx);
+  assert.deepEqual(crossings(out), []);
+  const by = new Map(out.nodes.map((n) => [n.id, n]));
+  for (const e of out.edges.filter((x) => x.id.startsWith('br-'))) {
+    const hub = by.get(e.source); const card = by.get(e.target);
+    assert.ok(hub.position.y <= card.position.y, `${card.id} is not above its hub`);
+    for (const st of out.nodes.filter((n) => n.type === 'project')) assert.ok(!(hub.position.y < st.position.y && card.position.y > st.position.y), `${e.id} crosses ${st.id}`);
+  }
+});
+
+test('PO-HUBS unsplit runs keep one hub; an interrupted run has N+1 (here 2) hubs; the continuation says where, keeps the flags and adds no layer, slot or prerequisite', () => {
+  const out = spineOf(idx);
+  const hubs = out.nodes.filter((n) => n.type === 'topic');
+  const cont = hubs.filter((h) => h.id.includes('-after-'));
+  assert.deepEqual(cont.map((h) => h.data.label.split(' · continued after ')[1]).sort(), ['P1', 'P2', 'P4']);
+  for (const c of cont) {
+    const base = hubs.find((h) => c.id.startsWith(`${h.id}-after-`));
+    assert.ok(base, 'the run has an original hub above');
+    assert.ok(c.data.label.startsWith(base.data.label.split(' · continued')[0]));
+    assert.deepEqual([c.data.layer, c.data.parallel, c.data.ordered], [base.data.layer, base.data.parallel, base.data.ordered]);
+    assert.equal(hubs.filter((h) => c.id.startsWith(`${h.id}-after-`)).length, 1, 'exactly one original hub per continuation');
+    assert.ok(c.position.y > by2(out, c.id.match(/after-(.+)$/)[1]).position.y, 'it sits below its station');
+  }
+  const cards = out.nodes.filter((n) => n.type === 'comp').length;
+  assert.equal(hubs.flatMap((h) => h.data.ids).length, cards, 'each card hangs from exactly one hub');
+  assert.equal(new Set(hubs.flatMap((h) => h.data.ids)).size, cards);
+  // hubs per (phase, run): 1 for every run without a station inside, 2 for the three interrupted ones
+  const runs = new Map();
+  for (const h of hubs) { const k = h.id.replace(/-after-.*$/, ''); runs.set(k, (runs.get(k) || 0) + 1); }
+  assert.deepEqual([...runs.values()].filter((n) => n === 2).length, 3);
+  assert.ok([...runs.values()].every((n) => n === 1 || n === 2));
+});
+const by2 = (out, id) => out.nodes.find((n) => n.id === id);
+
+test('PO-HUBS a filter that hides the station draws the run unsplit; a filter that keeps it keeps the split and the order', () => {
+  const all = spineOf(idx);
+  const hubCount = (o) => o.nodes.filter((n) => n.type === 'topic').length;
+  for (const pillar of ['AI', 'PM', 'SF', 'EV', 'GV']) {
+    const o = spineOf(idx, { path: pillar });
+    assert.deepEqual(crossings(o), [], pillar);
+    const shown = new Set(o.nodes.filter((n) => n.type === 'project').map((n) => n.id));
+    const cont = o.nodes.filter((n) => n.type === 'topic' && n.id.includes('-after-')).map((n) => n.id.match(/after-(.+)$/)[1]);
+    assert.ok(cont.every((id) => shown.has(id)), `${pillar}: a continuation only follows a station that is drawn`);
+  }
+  assert.ok(hubCount(all) >= 29);
+  assert.deepEqual(crossings(spineOf(idx, { only: new Set(idx.competencies.slice(0, 40).map((c) => c.id)) })), []);
+});

@@ -18,6 +18,7 @@ const BLOCK = 96;          // between sections
 const PHASE_GAP = 180;
 const MILESTONE_H = 150;
 const HUB_H = 48;
+const HUB_AFTER = 40;     // station bottom to its continuation hub
 const PROJECT_H = 92;
 const TOPIC_GAP = 14;      // between main topics
 const CHIP_LINK = 40;      // main topic to its sub-topic box
@@ -185,9 +186,9 @@ export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narro
     const flushBefore = (slot) => { while (pending.length && pending[0].unlock < slot) { const h = putStation(idx.projById.get(pending.shift().id), ph, y); y += h + BLOCK; } };
     for (const sec of sections) {
       flushBefore(idx.seq.indexOf(sec.list[0].id));
-      const hubId = `hub-${ph.id}-${sec.key}`;
-      const hw = hubWidth(sec.label);
-      place({ id: hubId, type: 'topic', position: { x: -hw / 2, y }, data: { layer: sec.layer, parallel: sec.parallel, ordered: sec.ordered, label: sec.label, ids: sec.list.map((c) => c.id), w: hw }, width: hw, height: HUB_H });
+      let hubId = `hub-${ph.id}-${sec.key}`;
+      let hw = hubWidth(sec.label);
+      let hubNode = place({ id: hubId, type: 'topic', position: { x: -hw / 2, y }, data: { layer: sec.layer, parallel: sec.parallel, ordered: sec.ordered, label: sec.label, ids: sec.list.map((c) => c.id), w: hw }, width: hw, height: HUB_H });
       spine.push(hubId); spinePhase.push(ph.id);
 
       // Cards are placed in sequence order, each on its side. Each side stacks from the hub, but a card is never placed level with
@@ -195,13 +196,27 @@ export function buildLayout(idx, { path = 'all', detail = 1, pillars = [], narro
       let bottom = y + HUB_H;
       const cursor = { left: y, right: y };
       let prevY = null;
-      for (const c of sec.list) {
+      for (const [ci, c] of sec.list.entries()) {
         // A project that unlocks inside this run sits on the spine right after the card at its unlock slot (S1): a full-width band, so
         // both sides continue below it.
+        const here = [];
         while (prevY !== null && pending.length && pending[0].unlock < idx.seq.indexOf(c.id)) {
           const sy = Math.max(cursor.left, cursor.right, prevY + STAGGER);
-          const h = putStation(idx.projById.get(pending.shift().id), ph, sy);
+          const id = pending.shift().id; here.push(id);
+          const h = putStation(idx.projById.get(id), ph, sy);
           cursor.left = sy + h + STACK; cursor.right = cursor.left; prevY = sy; bottom = Math.max(bottom, sy + h);
+        }
+        if (here.length) {
+          // A continuation hub (layout only: no new layer, slot or prerequisite) right below the station(s): the cards after it hang
+          // from it, so no connector from the hub above runs behind a station. The hub above keeps the cards before the station.
+          const upTo = new Set(sec.list.slice(0, ci).map((q) => q.id));
+          hubNode.data.ids = hubNode.data.ids.filter((q) => upTo.has(q));
+          const cy2 = cursor.left - STACK + HUB_AFTER;
+          const label = `${sec.label} · continued after ${here.join(', ')}`;
+          hw = hubWidth(label); hubId = `hub-${ph.id}-${sec.key}-after-${here[here.length - 1]}`;
+          hubNode = place({ id: hubId, type: 'topic', position: { x: -hw / 2, y: cy2 }, data: { layer: sec.layer, parallel: sec.parallel, ordered: sec.ordered, label, ids: sec.list.slice(ci).map((q) => q.id), w: hw }, width: hw, height: HUB_H });
+          spine.push(hubId); spinePhase.push(ph.id);
+          cursor.left = cy2; cursor.right = cy2; bottom = Math.max(bottom, cy2 + HUB_H);
         }
         const dirName = spineSide(idx, c.id);
         {
