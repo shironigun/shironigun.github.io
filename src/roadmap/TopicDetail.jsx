@@ -58,7 +58,7 @@ export default function TopicDetail({ ctx, id, back }) {
       <div className={v.panel}>
         {desc === null ? <div aria-hidden="true"><div className={pk.skeleton} /><div className={pk.skeleton} style={{ width: '70%' }} /></div> : <Lead>{desc}</Lead>}
         <h3 className={v.h3}>Where to learn it</h3>
-        {res.length === 0 ? <p className={v.muted}>The competency's core resources cover this.</p> : (
+        {res.length === 0 ? <p className={v.muted}>No resources currently mapped to this topic.</p> : (
           <>
             <p className={v.muted}>{supporting.done} of {supporting.total} supporting units done. Your status above is yours to set; ticking units never changes it.</p>
             {free.length > 0 && <ResBox title="Free resources" icon="♥" tone="free" note={inherited}>{free.map(row)}</ResBox>}

@@ -113,7 +113,7 @@ function RungNode({ ctx, ladder, rung, onSelect, here, next, reached, picked, no
       aria-pressed={picked}
       style={{ gridArea: rung.id }}
       onClick={() => onSelect(rung.id)}
-      aria-label={`Rung ${rung.n}, ${track}: ${rung.title}. ${here ? 'You are here. ' : ''}${next ? 'Working towards. ' : ''}${target ? 'Your target. ' : ''}Learn ${r.met} of ${r.reqs.length} demonstrated, show ${r.shown} of ${rung.show.length}. Show its details.`}
+      aria-label={`Rung ${rung.n}, ${track}: ${rung.title}. ${here ? 'You are here. ' : ''}${next ? 'Working towards. ' : ''}${target ? 'Your target. ' : ''}Competencies demonstrated: ${r.met} of ${r.reqs.length}, show ${r.shown} of ${rung.show.length}. Show its details.`}
     >
       <span className={l.nodeTop}>
         <span className={l.nodeN}>Rung {rung.n}</span>
@@ -358,7 +358,7 @@ function RungExplain({ ctx, rung, x, compact = false }) {
         <h2 id="rung-title" className={l.detailTitle}>{rung.title}</h2>
         <p className={l.alsoLabel}>Also titled</p>
         <ul className={l.also}>{rung.also.map((t) => <li key={t}>{t}</li>)}</ul>
-        <p className={v.headMeta}>Learn {r.met} of {r.reqs.length} demonstrated · Show {r.shown} of {rung.show.length} ticked · about {r.hours} h in all</p>
+        <p className={v.headMeta}>Competencies demonstrated: {r.met} of {r.reqs.length} · Show {r.shown} of {rung.show.length} ticked · about {r.hours} h in all</p>
       </div>
 
       <dl className={l.facts}>
@@ -480,7 +480,7 @@ function RungMapPage({ ctx, rung, x, states, currentPhase, selected }) {
                 {x.here && <span className={l.hereTag}>You are here</span>}
                 {x.isTarget && <span className={l.targetTag}>Your target</span>}
               </p>
-              <p className={cs.statsSub}>Learn {x.r.met} of {x.r.reqs.length} demonstrated · Show {x.r.shown} of {rung.show.length} ticked · about {x.r.hours} h in all</p>
+              <p className={cs.statsSub}>Competencies demonstrated: {x.r.met} of {x.r.reqs.length} · Show {x.r.shown} of {rung.show.length} ticked · about {x.r.hours} h in all</p>
               <button type="button" className={x.isTarget ? v.btnSecondary : v.btnPrimary} onClick={x.setTarget}>{x.isTarget ? 'Clear my target' : 'Set as my target'}</button>
             </div>
             <Segmented label="View" value="map" onChange={x.setMode} options={viewOptions} />
@@ -523,7 +523,7 @@ function RungListPage({ ctx, rung, x }) {
         <div className={l.detailHead}>
           <p className={v.crumb}>Rung {rung.n} of {x.top} · {x.trackName(rung.track)}{x.here && <span className={`${l.hereTag} ${l.crumbTag}`}>You are here</span>}{x.isTarget && <span className={`${l.targetTag} ${l.crumbTag}`}>Your target</span>}</p>
           <h1 id="rung-title" ref={headRef} tabIndex={-1} className={l.detailTitle}>{rung.title}: what to learn</h1>
-          <p className={v.headMeta}>Learn {r.met} of {r.reqs.length} demonstrated · about {r.hours} h in all. <button type="button" className={v.linkBtn} onClick={x.back}>About this rung</button></p>
+          <p className={v.headMeta}>Competencies demonstrated: {r.met} of {r.reqs.length} · about {r.hours} h in all. <button type="button" className={v.linkBtn} onClick={x.back}>About this rung</button></p>
         </div>
 
         <section className={l.half} aria-labelledby="h-gap">

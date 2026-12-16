@@ -654,19 +654,24 @@ export function backupState(progress, now = new Date()) {
   return { level: changed && days >= 7 ? 'warn' : 'ok', days, changed };
 }
 
-// Overview funnel: how many competencies have reached each step. Counts are cumulative by step (a competency
-// with its exercise done but not its reading still counts at Exercise), so each bar answers "how many got this far".
-export const FUNNEL_STEPS = ['Unlocked', 'Learnt', 'Exercise', 'Criteria', 'Evidence', 'Demonstrated'];
+// Overview funnel (a view only: the progress model is unchanged). Each stage counts the competencies that reached it AND every
+// stage before it, so the counts never rise from one stage to the next. Validated is a subset of Demonstrated: it needs the
+// real 'validated' status (Demonstrated plus a named reviewer) and is never added to Demonstrated.
+export const FUNNEL_STEPS = ['Learn complete', 'Exercise done', 'Criteria met', 'Evidence added', 'Demonstrated', 'Validated'];
 export function stepFunnel(idx, progress) {
   const counts = FUNNEL_STEPS.map(() => 0);
   for (const c of idx.competencies) {
-    if (!isLocked(idx, progress, c.id)) counts[0] += 1;
-    const st = stepsOf(idx, progress, c.id).done;
-    st.slice(0, 4).forEach((d, i) => { if (d) counts[i + 1] += 1; });
-    // The last step counts as the rest of the roadmap does: a held competency is not Demonstrated yet.
-    if (effectivelyDemonstrated(idx, progress, c.id)) counts[5] += 1;
+    // Demonstrated counts as the rest of the roadmap does: a held competency is not Demonstrated yet.
+    const demo = effectivelyDemonstrated(idx, progress, c.id);
+    // A Demonstrated status was only grantable after the exercise, every criterion and evidence (CompetencyDetail canDemonstrate),
+    // so it counts as having reached them, the way stepsOf already counts Learn and Exercise from the status. Otherwise a criterion
+    // reworded after the fact would drop it from this Demonstrated count while the header, matrix and ladder still count it.
+    const done = stepsOf(idx, progress, c.id).done.slice(0, 4).map((d) => d || demo);
+    done.push(demo);
+    done.push(demo && effectiveStatus(idx, progress, c.id) === 'validated');
+    for (let i = 0; i < done.length && done[i]; i += 1) counts[i] += 1;
   }
-  return FUNNEL_STEPS.map((name, i) => ({ name, count: counts[i] }));
+  return FUNNEL_STEPS.map((name, i) => ({ name, count: counts[i], ...(i === 5 ? { subsetOf: 'Demonstrated' } : {}) }));
 }
 
 // Demonstrated competencies at the end of each of the last `weeks` weeks (Monday to Sunday), from the date

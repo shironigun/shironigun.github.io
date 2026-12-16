@@ -41,16 +41,16 @@ PM-06 | 3 | PRACTISE | producttalk-compare-contrast | We Don't Consider Enough I
 PM-06 | 4 | DEEPEN | book-continuous-discovery | Opportunity solution trees and Chapter 10 Testing Assumptions | Optional full-book depth after learning the practical method from Product Talk. | N | keep
 PM-06 | 5 | REFERENCE | anthropic-pm-ai-exponential | Product development, then and now | Consult when deciding when to prototype and when a written specification is insufficient evidence. | N | keep
 
-PM-07 | 1 | START | dlai-generative-ai-for-everyone | Week 2: Software applications and Advanced technologies; Week 3: Generative AI and business, Generative AI and society | Builds the business-level understanding needed to assess where generative AI can create product value. | N | keep
+PM-07 | 1 | START | dlai-generative-ai-for-everyone | Week 2: Software applications and Advanced technologies; Week 3: Generative AI and business, Generative AI and society | Practise assessing where generative AI can create product value, drawing on business-level understanding. | N | keep
 PM-07 | 2 | PRACTISE | google-ml-problem-framing | State the goal; ML use-case fit; predictions versus actions; non-ML and heuristic baselines | Evaluate whether an AI approach is justified against simpler alternatives and the actual product objective. | N | keep
 PM-07 | 3 | PRACTISE | pair-guidebook-patterns | Browse patterns by when to use AI, trust, feedback and errors | Compare an opportunity with established human-AI design patterns before recommending an AI solution. | Y | keep
 PM-07 | 4 | DEEPEN | meadows-leverage-points | Twelve leverage points, especially feedback loops, information flows and goals | Adds systems-thinking depth for assessing second-order effects of AI product interventions. | N | keep
 PM-07 | 5 | REFERENCE | anthropic-building-effective-agents | Five workflow patterns and when not to use an agent | Reuse the agent-versus-workflow decision framework when assessing an opportunity. | N | section-scoped
 
-PM-08 | 1 | START | google-pair-guidebook | Data + Model Evolution: all three sections, including Define your AI and data requirements and Evolve AI with evaluation | Connects AI product requirements to data, model behaviour, evaluation and ongoing change. | N | section-scoped
+PM-08 | 1 | START | google-pair-guidebook | Data + Model Evolution: all three sections, including Define your AI and data requirements and Evolve AI with evaluation | Use as a reference connecting AI product requirements to data, model behaviour, evaluation and ongoing change. | N | section-scoped
 PM-08 | 2 | PRACTISE | hax-playbook | Answer questions about a planned AI feature; inspect generated human-AI failure scenarios | Generate and review likely failure scenarios before translating them into product requirements and tests. | Y | keep
 PM-08 | 3 | DEEPEN | anthropic-claude-constitution | Summary; Overview and core values; helpfulness; principals; operator-user conflicts; instructable behaviours | Optional provider example for understanding how behavioural principles can shape product requirements. | N | keep
-PM-08 | 4 | REFERENCE | anthropic-success-criteria | Turning quality targets into success criteria and evaluations | Consult when translating evaluation thresholds into testable acceptance criteria. | N | keep
+PM-08 | 4 | REFERENCE | anthropic-success-criteria | Turning quality targets into success criteria and evaluations | Learn to translate evaluation thresholds into testable acceptance criteria. | N | keep
 PM-08 | 5 | REFERENCE | openai-model-spec-2026-10-29 | Overview; Definitions; chain of command; scope of autonomy; untrusted data; honesty and uncertainty | Use as a provider example when specifying behavioural constraints and instruction hierarchy. | N | keep
 PM-08 | 6 | REFERENCE | braintrust-evals-are-the-new-prd | What an eval is; translating PRDs into evals; example; common mistakes; PM's new job | Consult when connecting product requirements to measurable evaluation criteria. | N | keep
 PM-08 | 7 | REFERENCE | sre-slo | Service Level Terminology; Choosing Targets | Consult when specifying measurable latency and availability requirements. | N | keep
@@ -69,9 +69,9 @@ PM-09 | 10 | REFERENCE | nng-usability-test-checklist | Nine-step usability test
 PM-09 | 11 | REFERENCE | nng-ten-usability-heuristics | All ten usability heuristic headings; design critique sections | Use as shared vocabulary when reviewing usability problems and design proposals. | N | keep
 PM-09 | 12 | REFERENCE | nng-paced | PACED: Policy, Audience, Context, Expectations and Degree | Consult when deciding how much AI disclosure a particular user experience requires. | N | keep
 
-PM-10 | 1 | START | shape-up | Chapter 1; Part 1 Shaping; Part 2 Betting; Chapter 14 Decide When to Stop | Establishes a practical delivery method for shaping bounded work under uncertainty and fixed time constraints. | N | keep
+PM-10 | 1 | START | shape-up | Chapter 1; Part 1 Shaping; Part 2 Betting; Chapter 14 Decide When to Stop | Use as a reference: a practical delivery method for shaping bounded work under uncertainty and fixed time constraints. | N | keep
 PM-10 | 2 | PRACTISE | prodpad-now-next-later | What belongs in each column; stakeholder communication; pitfalls; outcomes over output; a decade on | Apply outcome-based roadmap communication without turning the roadmap into a dated feature promise. | N | keep
-PM-10 | 3 | REFERENCE | intercom-rice | Reach, Impact, Confidence and Effort; calculation and cautions | Consult when using RICE as one prioritisation input rather than an automatic decision rule. | N | keep
+PM-10 | 3 | REFERENCE | intercom-rice | Reach, Impact, Confidence and Effort; calculation and cautions | Learn to use RICE as one prioritisation input rather than an automatic decision rule. | N | keep
 
 PM-11 | 1 | START | github-copilot-pilot | All six sections: pilot preparation, success criteria, pilot group, budget ceiling and expand-or-rollback decision | Provides a concrete AI pilot structure with explicit success criteria, cost limits and decision gates. | N | keep
 PM-11 | 2 | PRACTISE | pma-launch-tiers | Launch tiers 1–3 and choosing the go-to-market motion per tier | Choose a launch approach proportionate to product maturity, customer impact and market exposure. | N | keep
@@ -105,19 +105,19 @@ PM-14 | 8 | REFERENCE | openai-pricing | Input, cached-input and output prices; 
 PM-14 | 9 | REFERENCE | anthropic-prompt-caching | How prompt caching works and what invalidates the cache | Consult when estimating cache-hit rates and their effect on inference economics. | N | keep
 # (Not placed by ChatGPT here: FinOps Unit Economics, earlier verified for PM-14. Decide at build time.)
 
-PM-16 | 1 | START | enterpriseready | SSO, role-based access control, audit logs, change management and SLA feature pages | Establishes the enterprise-readiness capabilities product teams must account for in enterprise requirements. | N | keep
+PM-16 | 1 | START | enterpriseready | SSO, role-based access control, audit logs, change management and SLA feature pages | Practise accounting for the enterprise-readiness capabilities that product teams must cover in enterprise requirements. | N | keep
 PM-16 | 2 | PRACTISE | csa-ai-caiq | AI-CAIQ v1.1 questionnaire, grouped by AI Controls Matrix domains | Work through a real AI security questionnaire and identify evidence an enterprise buyer may request. | N | keep
 PM-16 | 3 | DEEPEN | vanta-soc2 | Trust Services Criteria; Type 1 versus Type 2; opinions; timeline and cost | Adds a practical secondary explanation of SOC 2 reports and enterprise assurance expectations. | N | keep
 PM-16 | 4 | REFERENCE | azure-mt-tenant-lifecycle | Trials, onboarding, commercial versus tenant states, offboarding and deactivation | Consult when specifying enterprise tenant lifecycle states and their product consequences. | N | keep
 PM-16 | 5 | REFERENCE | vanta-iso27001 | Requirements; management-system clauses versus Annex A; certification | Use as a secondary guide to the structure and purpose of ISO 27001. | N | keep
 PM-16 | 6 | REFERENCE | workos-sso-and-scim-guides | SSO basics, SAML terminology and UX; SCIM directory sync and provisioning | Consult when specifying enterprise identity, provisioning and onboarding requirements. | N | keep
 
-PM-17 | 1 | START | anthropic-model-deprecations | Lifecycle terms; migration; notifications; usage audits; best practices and deprecation history | Establishes model lifecycle management through a concrete provider's deprecation and migration policies. | N | keep
+PM-17 | 1 | START | anthropic-model-deprecations | Lifecycle terms; migration; notifications; usage audits; best practices and deprecation history | Use as a reference for model lifecycle management through a concrete provider's deprecation and migration policies. | N | keep
 PM-17 | 2 | PRACTISE | anthropic-migration-guides | One per-model migration guide, used as a behaviour-change case study | Examine how model changes affect product behaviour and what migration work must verify. | N | keep
 PM-17 | 3 | REFERENCE | openai-deprecations | Notice periods and recent deprecation list | Compare provider policies and consult when setting model migration and replacement expectations. | N | keep
 PM-17 | 4 | REFERENCE | anthropic-academy-intro-evals | Lessons 1 and 3: model selection; iterate prompts before upgrading models | Reuse relevant EV-03 learning when deciding whether a model upgrade is actually necessary. | N | section-scoped
 
-PM-18 | 1 | START | amazon-2017-shareholder-letter | Six-Page Narratives and high standards sections | Establishes narrative writing as a tool for communicating decisions, reasoning and standards. | N | keep
+PM-18 | 1 | START | amazon-2017-shareholder-letter | Six-Page Narratives and high standards sections | Practise narrative writing as a tool for communicating decisions, reasoning and standards. | N | keep
 PM-18 | 2 | PRACTISE | working-backwards-prfaq | PR/FAQ format; internal FAQ for surfacing objections | Practise writing a decision-oriented narrative that makes customer value and objections explicit. | N | keep
 PM-18 | 3 | PRACTISE | clearer-thinking-calibration | Answer confidence questions and inspect calibration chart and score across rounds | Practise communicating uncertainty with confidence levels that reflect actual judgement accuracy. | Y | keep
 PM-18 | 4 | REFERENCE | working-backwards-resources | PR/FAQ template and Correction of Errors template | Consult when preparing product narratives or documenting the cause and response to failures. | N | keep
@@ -127,11 +127,11 @@ PM-19 | 2 | PRACTISE | prosci-change-metrics | Change-management performance, in
 PM-19 | 3 | PRACTISE | ncase-loopy | Build a causal loop diagram and explore positive and negative feedback | Map how adoption interventions can create reinforcing or balancing organisational feedback loops. | Y | keep
 PM-19 | 4 | REFERENCE | github-copilot-measure-success | Adoption, engagement, impact metrics, metrics API and expand decision | Consult as a worked example of measuring adoption and deciding whether to expand a rollout. | N | keep
 
-PM-20 | 1 | START | a16z-enterprise-ai-2026 | Enterprise provider choices, multi-model use, routing, build versus buy, trust and switching costs | Provides current enterprise buying evidence for comparing model providers and commercial dependencies. | N | keep
+PM-20 | 1 | START | a16z-enterprise-ai-2026 | Enterprise provider choices, multi-model use, routing, build versus buy, trust and switching costs | Use as a reference for current enterprise buying evidence when comparing model providers and commercial dependencies. | N | keep
 PM-20 | 2 | PRACTISE | artificial-analysis | Compare quality indexes, cost per task, speed, latency and open-weight options | Build a provider comparison while treating public benchmarks as screening evidence, not final proof. | Y | section-scoped
 PM-20 | 3 | PRACTISE | arena-ai | Compare model answers side by side and inspect the crowd-sourced leaderboard | Experience pairwise preference comparisons and understand their limits as provider-selection evidence. | Y | keep
 PM-20 | 4 | DEEPEN | a16z-llmflation | Price decline at equal capability and implications for contract length | Adds market context for negotiating contract duration and avoiding assumptions about stable model costs. | N | keep
-PM-20 | 5 | REFERENCE | litellm-fallbacks | Fallback concepts: what failover can switch between | Consult for provider-resilience terminology while leaving configuration and implementation to engineering. | N | keep
+PM-20 | 5 | REFERENCE | litellm-fallbacks | Fallback concepts: what failover can switch between | Learn the provider-resilience terminology while leaving configuration and implementation to engineering. | N | keep
 PM-20 | 6 | REFERENCE | anthropic-pricing | Data residency, Batch and tool costs; reread PM-14 notes | Reuse provider pricing evidence when comparing contract and operating-cost implications. | N | section-scoped
 PM-20 | 7 | REFERENCE | openai-pricing | Processing tiers, regional pricing and provider cost comparison | Reuse the same pricing comparison framework for a second provider. | N | section-scoped
 PM-20 | 8 | REFERENCE | osi-open-source-ai-definition | Requirements for data information, code and parameters | Consult when distinguishing open-source AI from open-weight or closed models. | N | keep

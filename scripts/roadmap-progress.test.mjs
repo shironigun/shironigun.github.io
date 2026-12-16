@@ -281,13 +281,12 @@ test('P9 the overview funnel counts how far competencies got, and never invents 
   const p = clean();
   const f = L.stepFunnel(idx, p);
   assert.deepEqual(f.map((x) => x.name), L.FUNNEL_STEPS);
-  assert.ok(f[0].count > 0 && f[0].count < idx.competencies.length, 'some are unlocked at the start, not all');
-  assert.ok(f.slice(1).every((x) => x.count === 0), 'no progress, no steps');
+  assert.ok(f.every((x) => x.count === 0), 'no progress, no steps (Unlocked is no longer a stage)');
   const q = withStatus(p, ['SF-01'], 'exercise-done');
   const g = L.stepFunnel(idx, q);
-  assert.equal(g[2].count, 1, 'an exercise done counts at Exercise');
-  assert.equal(g[5].count, 0, 'and not as Demonstrated');
-  assert.equal(L.stepFunnel(idx, fixture)[5].count, L.pillarProgress(idx, fixture).demonstrated, 'the last step matches the Demonstrated figure everywhere else');
+  assert.equal(g[1].count, 1, 'an exercise done counts at Exercise');
+  assert.equal(g[4].count, 0, 'and not as Demonstrated');
+  assert.ok(L.stepFunnel(idx, fixture)[4].count <= L.pillarProgress(idx, fixture).demonstrated, 'the cumulative Demonstrated stage never exceeds the Demonstrated figure everywhere else');
 });
 
 test('P10 demonstrated history is cumulative and only counts demonstrated or validated work', () => {

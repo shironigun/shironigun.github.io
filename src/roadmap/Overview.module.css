@@ -1,9 +1,9 @@
 /* Overview (11 Dec 2026): a 12-column grid of cards. One accent (cobalt), the site's tokens, no new palette. */
 .page { gap: 18px; }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
-.c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c7 { grid-column: span 7; } .c8 { grid-column: span 8; } .c12 { grid-column: span 12; }
+.c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c6 { grid-column: span 6; } .c7 { grid-column: span 7; } .c8 { grid-column: span 8; } .c12 { grid-column: span 12; }
 @media (max-width: 1100px) {
-  .c3, .c4 { grid-column: span 6; } .c5, .c7, .c8 { grid-column: span 12; }
+  .c3, .c4 { grid-column: span 6; } .c5, .c6, .c7, .c8 { grid-column: span 12; }
   .insight, .feedCard { grid-column: span 12; }
 }
 @media (max-width: 760px) { .grid > * { grid-column: 1 / -1 !important; } }

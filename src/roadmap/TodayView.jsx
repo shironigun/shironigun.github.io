@@ -86,7 +86,8 @@ export default function TodayView({ ctx }) {
   const lastWeek = hist.at(-2)?.minutes || 0;
   const demo4 = demoHist.at(-1).count - (demoHist.at(-5)?.count || 0);
   const funnel = stepFunnel(idx, progress);
-  const drops = funnel.slice(1).map((s, i) => ({ from: funnel[i], to: s, lost: funnel[i].count - s.count })).filter((d) => d.from.count > 0);
+  // Validated is a subset of Demonstrated, not a stall point, so it never counts as a drop.
+  const drops = funnel.slice(1).map((s, i) => ({ from: funnel[i], to: s, lost: funnel[i].count - s.count })).filter((d) => d.from.count > 0 && !d.to.subsetOf);
   const biggest = drops.reduce((a, d) => (!a || d.lost > a.lost ? d : a), null);
   const nd = nextProject ? nextProject.deliverables.filter((x) => progress.projects[nextProject.id]?.deliverables?.[textKey(x)]).length : 0;
   const nm = nextProject ? missingPrereqs(idx, progress, nextProject.id).length : 0;
@@ -108,7 +109,7 @@ export default function TodayView({ ctx }) {
   const paceLine = week.minutes >= target ? 'Weekly target met.' : `${fmtMinutes(target - week.minutes)} to this week's target.`;
 
   const events = [
-    ...(progress.sessions || []).map((s) => ({ t: s.date, kind: 'session', text: `${fmtMinutes(s.minutes)} on ${idx.byId.get(s.ref)?.title || idx.projById.get(s.ref)?.name}`, ref: s.ref })),
+    ...(progress.sessions || []).map((s) => ({ t: s.date, kind: 'session', text: `Session logged: ${fmtMinutes(s.minutes)} on ${idx.byId.get(s.ref)?.title || idx.projById.get(s.ref)?.name}`, ref: s.ref })),
     ...Object.entries(progress.comps).filter(([, e]) => ['demonstrated', 'validated'].includes(e.status) && e.updated).map(([id, e]) => ({ t: e.updated.slice(0, 10), kind: 'done', text: `${e.status === 'validated' ? 'Validated' : 'Demonstrated'} ${idx.byId.get(id).title}`, ref: id })),
   ].sort((a, b) => b.t.localeCompare(a.t)).slice(0, 7); // order-ok: activity chronology, newest first (not a learning order)
 
@@ -131,13 +132,23 @@ export default function TodayView({ ctx }) {
 
       <div className={o.grid}>
         {/* Key figures: trends get a sparkline and a change badge; states get a meter. */}
+        <section className={`${o.tile} ${o.c3}`} aria-label="Learn complete">
+          <p className={o.tileLabel}>Learn complete</p>
+          <div className={o.tileRow}><p className={o.tileValue}>{funnel[0].count}<span>/{all.total}</span></p></div>
+          <p className={o.tileSub}>Learn recorded complete. On its own, this is not Demonstrated.</p>
+        </section>
         <section className={`${o.tile} ${o.c3}`} aria-label="Demonstrated">
           <p className={o.tileLabel}>Demonstrated</p>
           <div className={o.tileRow}>
-            <p className={o.tileValue}>{all.demonstrated}<span>/{all.total}</span></p>
-            <Spark values={demoHist.map((x) => x.count)} label={`Demonstrated over the last 12 weeks, now ${all.demonstrated}`} />
+            <p className={o.tileValue}>{funnel[4].count}<span>/{all.total}</span></p>
+            <Spark values={demoHist.map((x) => x.count)} label={`Demonstrated over the last 12 weeks, now ${funnel[4].count}`} />
           </div>
           <p className={o.tileSub}><Delta value={demo4} /> in 4 weeks{all.held ? ` · ${all.held} waiting on prerequisites` : ''}</p>
+        </section>
+        <section className={`${o.tile} ${o.c3}`} aria-label="Validated">
+          <p className={o.tileLabel}>Validated</p>
+          <div className={o.tileRow}><p className={o.tileValue}>{funnel[5].count}<span> of {funnel[4].count} demonstrated</span></p></div>
+          <p className={o.tileSub}>Demonstrated and reviewed by a named person. Already counted in Demonstrated.</p>
         </section>
         <section className={`${o.tile} ${o.c3}`} aria-label="This week">
           <p className={o.tileLabel}>This week</p>
@@ -161,7 +172,7 @@ export default function TodayView({ ctx }) {
         </button>
 
         {/* The one next move. */}
-        <section className={`${o.insight} ${o.c4}`} aria-label="Next move">
+        <section className={`${o.insight} ${o.c6}`} aria-label="Next move">
           <p className={o.insightTag}>Next move</p>
           <p className={o.insightTitle}>{insight.title}</p>
           {insight.sub && <p className={o.insightSub}>{insight.sub}</p>}
@@ -170,11 +181,12 @@ export default function TodayView({ ctx }) {
         </section>
 
         {/* Weekly pace: bars, this week highlighted, the target as a line. */}
-        <section className={`${o.card} ${o.c8}`} aria-labelledby="ov-pace">
+        <section className={`${o.card} ${o.c12}`} aria-labelledby="ov-pace">
           <div className={o.cardHead}>
             <h2 id="ov-pace" className={o.cardTitle}>Weekly pace</h2>
             <label className={o.target}>Target <input type="number" min="2" max="40" value={progress.meta.weeklyHours} onChange={(e) => update((d) => { d.meta.weeklyHours = Math.min(40, Math.max(2, Number(e.target.value) || 15)); })} /> h</label>
           </div>
+          <p className={o.cardMeta}>Time logged is activity, not progress.</p>
           <div className={o.paceStats}>
             <p><span>{fmtMinutes(logged) || '0 min'}</span>logged in total</p>
             <p><span>{(recent8 / 60).toFixed(1)} h</span>a week, last 8 weeks</p>
@@ -247,10 +259,11 @@ export default function TodayView({ ctx }) {
         {/* Where competencies stall. */}
         <section className={`${o.card} ${o.c4}`} aria-labelledby="ov-funnel">
           <div className={o.cardHead}><h2 id="ov-funnel" className={o.cardTitle}>Learning funnel</h2><span className={o.cardMeta}>{all.total} competencies</span></div>
+          <p className={o.cardMeta}>Not a job-readiness measure.</p>
           <ol className={o.funnel}>
             {funnel.map((s, i) => (
               <li key={s.name}>
-                <span className={o.fName}>{s.name}</span>
+                <span className={o.fName}>{s.name}{s.subsetOf && <small className={o.cardMeta}> (of {s.subsetOf})</small>}</span>
                 <span className={o.fTrack}><span className={o.fBar} style={{ width: `${Math.max(s.count ? 3 : 0, pct(s.count, all.total))}%`, opacity: 1 - i * 0.11 }} /></span>
                 <span className={o.fCount}>{s.count}</span>
               </li>

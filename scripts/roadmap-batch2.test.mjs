@@ -298,8 +298,9 @@ test('T-PROGRESS disclosure: 31 competencies change their START (the core the ap
   for (const [id, x] of Object.entries(startChanges)) { assert.equal(startOf(id), x.newStart, id); assert.notEqual(x.oldCore[0], x.newStart); assert.equal(rawComp(id).learn.filter((l) => l.tier === 'core').length, 1); }
   assert.equal(raw.competencies.filter((c) => !startChanges[c.id]).length, 55);
   assert.deepEqual(['PM-08', 'PM-10', 'PM-20'].filter((id) => startChanges[id]), ['PM-08', 'PM-10', 'PM-20']);
-  for (const id of ['PM-08', 'PM-10', 'PM-20']) assert.match(rawComp(id).learn[0].purpose, /^Consult (when|for)/, `${id}: a "Consult" START purpose, rewritten in Batch 7`);
-  assert.equal(raw.competencies.filter((c) => /^Consult (when|for)/.test(c.learn[0].purpose)).length, 3);
+  // Rewritten in Batch 7a (roadmap-text.test.mjs): no START purpose reads "Consult" any more.
+  for (const id of ['PM-08', 'PM-10', 'PM-20']) assert.doesNotMatch(rawComp(id).learn[0].purpose, /^Consult/, `${id}: a START purpose`);
+  assert.equal(raw.competencies.filter((c) => /^Consult/.test(c.learn[0].purpose)).length, 0);
 });
 test('T-PROGRESS A: a learner who ticked only the old core resource of a changed competency keeps the tick, and the automatic Learn step is no longer done (the disclosed change)', () => {
   const id = changedId; const old = startChanges[id].oldCore[0];
