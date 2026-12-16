@@ -1,6 +1,6 @@
 # Batch 6a: the evidence surfaces (PR draft)
 
-Status: committed on `feat/roadmap-batch-6-evidence` (08ae9df, review fixes 9cc1472 and a second-review fix commit), code review in progress, no PR yet. Plan: `design.md` (confirmed at 8785e8a).
+Status: committed on `feat/roadmap-batch-6-evidence` (08ae9df; first review fixes 9cc1472 and e5c9782; second review fixes e51d284), code review in progress, no PR yet. Plan: `design.md` (confirmed at 8785e8a).
 
 ## What it does
 - **Why required?** (competency Connections tab, project "Related work"): the recorded type (knowledge, capability, artifact), what breaks without it, confidence. Native `details` widgets, so they work from the keyboard and at phone width, with existing tokens.
@@ -51,7 +51,7 @@ The main site chunk (index) is unchanged (568,068 raw, 178,819 to 178,818 gzip).
 - Ladder competencies (no spec records) show the empty labels; the method page counts spec records only.
 - Project prerequisites: 37 in total (29 on P1 to P5, 8 on M1 and M3); the page's 37 is right.
 
-Tests now: 15 in `roadmap-evidence.test.mjs` (3 added: EV-EXIT x2, EV-PHASE). Mutation proofs added, each caught: exit capabilities removed (panel, method page); doesNotClaim removed; the Map control pointing at the wrong anchor; the page anchoring the wrong phase.
+Tests now: 17 in `roadmap-evidence.test.mjs` (3 added in the first review: EV-EXIT x2, EV-PHASE; 2 in the second: EV-ANCHOR, EV-HISTORY). Mutation proofs added, each caught: exit capabilities removed (panel, method page); doesNotClaim removed; the Map control pointing at the wrong anchor; the page anchoring the wrong phase.
 
 ## Second review fixes
 - **History:** `writeUrl` moved to `src/roadmap/routeUrl.js` and now compares the current address hash included, so the same `?view=method#phase-N` is not pushed twice. EV-HISTORY drives it with a stand-in window.
