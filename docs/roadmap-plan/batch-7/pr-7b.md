@@ -1,6 +1,6 @@
 # Batch 7b: calmer panels (PR draft)
 
-Status: committed on `feat/roadmap-batch-7b-panels` (off 7a's head ab52044; 7a merged into dev as 1364448), code review pending, no PR yet. Plan: `design.md` sections 3 (7b), 5 and 6, approved with amendments at db06a71.
+Status: committed on `feat/roadmap-batch-7b-panels` (off 7a's head ab52044; 7a merged into dev as 1364448). Code review approved for PR creation at 573d5eb; PR into dev opened; merge review pending. Plan: `design.md` sections 3 (7b), 5 and 6, approved with amendments at db06a71.
 
 ## What changed
 - **Exercise.** The Prove tab shows the leading whole sentences (up to 60 words) and a native expander, "Show the full exercise", to the complete original text. `excerptOf` (`src/roadmap/panelText.js`) is a pure function: the excerpt is always a prefix of the source, ends on a sentence or at a space (an ellipsis marks a cut inside a very long first sentence), and returns `cut: false` when the text is short enough to show whole. The complete text is always in the page (inside the closed `details` when collapsed). Open, the excerpt gives way to the full text and the control reads "Show less".
