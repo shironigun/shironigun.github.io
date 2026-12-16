@@ -4,7 +4,7 @@
 import { MAX_ATTEMPTS, canonical, entryKey, mutOf, reviewPart } from './challengeMerge';
 import { isSafeKey } from './safeKey';
 import { learnUnitsOf, setUnitTick, unitDoneFor, unitId } from './model';
-import { byBandOrder, competencyOrder, prereqsInOrder, projectOrder, resourceOrder } from './sequence';
+import { byBandOrder, competencyOrder, practicalOrder, prereqsInOrder, projectOrder, projectPrereqsInOrder, resourceOrder } from './sequence';
 
 export const STATUS_ORDER = ['not-started', 'in-progress', 'resources-done', 'exercise-done', 'demonstrated', 'validated'];
 export const rank = (status) => Math.max(0, STATUS_ORDER.indexOf(status));
@@ -44,13 +44,16 @@ export function indexCurriculum(cur, layers = []) {
     const learn = c.learn.map((l, i) => ({ l, position: l.position ?? null, order: l.order ?? i + 1 })).sort(byBandOrder);
     for (const { l } of learn) if (l.free) altFor.get(l.free)?.push({ comp: c.id, res: l.res });
   }
+  const projSeq = projectOrder(cur, seq);
   const projectsOf = new Map(cur.competencies.map((c) => [c.id, []]));
   for (const p of cur.projects) for (const id of p.competencies) projectsOf.get(id)?.push(p.id);
   for (const c of cur.competencies) for (const p of c.projects || []) {
     const list = projectsOf.get(c.id);
     if (!list.includes(p)) list.push(p);
   }
-  for (const list of projectsOf.values()) list.sort();
+  // A competency's "Applied in projects" follow the project order (projSeq slot), not the ids.
+  const projRank = new Map(projSeq.slots.flatMap((sl, i) => sl.ids.map((id) => [id, i])));
+  for (const list of projectsOf.values()) list.sort((a, b) => (projRank.get(a) ?? Infinity) - (projRank.get(b) ?? Infinity));
   // Topic trees: every node gets its competency, parent, depth and the resources that teach it
   // (its own, or inherited from the nearest ancestor). resTopics is the reverse index.
   const topicById = new Map();
@@ -72,11 +75,12 @@ export function indexCurriculum(cur, layers = []) {
   const challenges = cur.challenges || [];
   const chById = new Map(challenges.map((c) => [c.id, c]));
   const majors = cur.projects.filter((p) => p.kind !== 'mini');
-  // projSeq and resSeq are built on first use: nothing reads them until Batches 5b and 5c.
-  let projSeq; let resSeq;
+  // resSeq and practSeq are built on first use.
+  let resSeq; let practSeq;
   return {
     ...cur, challenges, byId, resById, projById, chById, majors, dependents, altFor, projectsOf, topicById, resTopics, seq, layers,
-    get projSeq() { return (projSeq ||= projectOrder(cur, seq)); },
+    projSeq,
+    get practSeq() { return (practSeq ||= practicalOrder({ ...cur, challenges }, seq, projSeq)); },
     get resSeq() { return (resSeq ||= resourceOrder(cur, seq)); },
   };
 }
@@ -107,12 +111,12 @@ export function satisfied(idx, progress, id) {
 }
 
 // Direct prerequisites that are not yet satisfied (each judged on its own whole chain).
-// In the order the Map reads them (prereqsInOrder) for a competency; a project's prerequisites stay in array order until Batch 5c.
+// In the order the Map reads them (prereqsInOrder) for a competency; for a project, the order a learner meets them (projectPrereqsInOrder).
 // This is the ONE "Needs X first" list: isLocked, lockReason, the panels and Next up all read it.
 export function missingPrereqs(idx, progress, id) {
   const node = idx.byId.get(id) || idx.projById.get(id);
   const own = node?.prereqs || [];
-  const known = idx.byId.has(id) && idx.seq ? prereqsInOrder(idx.seq, id) : [];
+  const known = idx.byId.has(id) && idx.seq ? prereqsInOrder(idx.seq, id) : idx.projById.has(id) ? projectPrereqsInOrder(idx.seq, idx.projSeq, node) : [];
   const ordered = [...known, ...own.filter((p) => !known.includes(p))]; // an unknown id (a data error) stays, as before: it is never satisfied
   return ordered.filter((p) => !satisfied(idx, progress, p));
 }
@@ -189,7 +193,8 @@ export function guardProjectWrite(idx, progress, id, before, next) {
 // (a held project stays next until its prerequisites are done). Null once every project counts.
 export function nextProject(idx, progress) {
   // Majors only (D4): a mini-project is never "the next project".
-  const open = idx.projects.filter((p) => p.kind !== 'mini' && !satisfied(idx, progress, p.id));
+  // In the project order (projSeq), never the array order.
+  const open = idx.projSeq.slots.flatMap((s) => s.ids).map((id) => idx.projById.get(id)).filter((p) => p.kind !== 'mini' && !satisfied(idx, progress, p.id));
   if (!open.length) return null;
   const ready = open.find((p) => !isLocked(idx, progress, p.id));
   return ready ? { id: ready.id, ready: true } : { id: open[0].id, ready: false };
@@ -227,11 +232,12 @@ export function projectViews(idx, progress) {
     const missing = missingPrereqs(idx, progress, p.id);
     const entry = progress.projects[p.id] || {};
     const done = (d) => Boolean(entry.deliverables?.[textKey(d)]);
-    const required = p.prereqs.map((id) => ({ id, met: satisfied(idx, progress, id), project: idx.projById.has(id) }));
+    const required = projectPrereqsInOrder(idx.seq, idx.projSeq, p).map((id) => ({ id, met: satisfied(idx, progress, id), project: idx.projById.has(id) }));
     return {
       id: p.id,
       kind: p.kind,
       seq: i + 1,
+      rank: idx.practSeq.rankOf(p.id),
       project: p,
       phase: p.phase,
       state,
@@ -241,6 +247,8 @@ export function projectViews(idx, progress) {
       nextReady: next?.id === p.id ? next.ready : null,
       required,
       requiredMet: required.filter((r) => r.met).length,
+      // What still blocks it, in the needsFirst order (the one "Needs X first" list); the kind split below is for counts only.
+      missing,
       missingProjects: missing.filter((x) => idx.projById.has(x)),
       missingCompetencies: missing.filter((x) => idx.byId.has(x)),
       preparation: p.recommended.map((id) => ({ id, done: satisfied(idx, progress, id) })),
@@ -296,11 +304,10 @@ export function challengeShort(c) {
 // challenges from challengeState, attemptsOf and attemptScore (theirs). The two lifecycles are never merged, and a
 // challenge never gates or counts. Each item: { id, kind: 'major'|'mini'|'challenge', title, short, phase, order,
 // state, destination: { kind: 'p'|'h', id } } plus the project view (v) or the challenge's own facts. A challenge's
-// phase is the explicit phase in practice.json, never inferred. `order` is the learner's progression order: by phase,
-// then mini-projects, then the major projects, then that phase's challenges; the line, the keys and the tests share it.
+// phase is the explicit phase in practice.json, never inferred. `order` is the learner's progression order, from practicalOrder (phase, then the anchor slot: a project's unlock point,
+// a challenge's best-after); items that tie carry the same `group` and mean no order among themselves. The line, the board and the keys share it.
 // A challenge's state: 'new' (not started), 'later' (not started, and its "best after" items are not done: a
 // suggestion, never a lock), 'draft' (a draft is open, even after earlier submissions) or 'submitted'.
-export const KIND_RANK = { mini: 0, major: 1, challenge: 2 };
 export const challengeItem = (idx, progress, c) => {
   const list = attemptsOf(progress, c.id);
   const submitted = list.filter((a) => a.submittedAt);
@@ -311,7 +318,8 @@ export const challengeItem = (idx, progress, c) => {
   const base = challengeState(progress, c.id);
   const met = bestAfter.every((b) => b.met);
   return {
-    id: c.id, kind: 'challenge', title: c.title, short: challengeShort(c), phase: c.phase,
+    id: c.id,
+    rank: idx.practSeq.rankOf(c.id), kind: 'challenge', title: c.title, short: challengeShort(c), phase: c.phase,
     state: base === 'draft' ? 'draft' : base === 'submitted' ? 'submitted' : met ? 'new' : 'later',
     destination: { kind: 'h', id: c.id },
     type: c.type, minutes: c.minutes, attempts: list.length, submitted: submitted.length, draft,
@@ -326,9 +334,11 @@ export function practicalItems(idx, progress, views = projectViews(idx, progress
       state: v.state, destination: { kind: 'p', id: v.id }, v,
     })),
     ...(idx.challenges || []).map((c) => challengeItem(idx, progress, c)),
-  ].map((it, i) => ({ ...it, seq: i }));
-  items.sort((a, b) => (a.phase - b.phase) || (KIND_RANK[a.kind] - KIND_RANK[b.kind]) || (a.seq - b.seq));
-  return items.map(({ seq, ...it }, order) => ({ ...it, order }));
+  ];
+  // Placed by rank in the one project-and-challenge order (idx.practSeq): a bucket, not a sort. Tied items share a group.
+  const slot = []; for (const it of items) slot[idx.practSeq.rankOf(it.id)] = it;
+  const groupOf = new Map(idx.practSeq.list.map((x) => [x.id, x.group]));
+  return slot.filter(Boolean).map((it, order) => ({ ...it, order, group: groupOf.get(it.id) }));
 }
 // What hovering a challenge shows, as plain lines: title, type, minutes, state, attempts, best after. Built field by
 // field from the item, so no brief, rubric, material or reference can reach it.

@@ -11,9 +11,9 @@ const COLUMN = {
   delivered: { title: 'Delivered', empty: 'Deliver a project, with every deliverable and a link to your work, and it lands here.' },
 };
 
-// What still blocks a project, shortest first: prerequisite projects, then competencies, then "+N more".
+// What still blocks a project, in the needsFirst order (the same list as every other "Needs" line), then "+N more".
 function Blockers({ v, max = 3 }) {
-  const all = [...v.missingProjects, ...v.missingCompetencies];
+  const all = v.missing;
   if (!all.length) return null;
   return (
     <p className={s.blockers}>
@@ -73,20 +73,24 @@ function ChallengeCard({ it, openItem }) {
   );
 }
 
-// The board: the same model as the line, grouped by computed state. Nothing is dragged; order stays P1 to P5.
+// The board: the same model as the line, grouped by computed state. Nothing is dragged; inside a column the order is the
+// practical order (practicalItems), the same one the line and the keys use. Items that tie are shown under a "no order" note.
 // Practice challenges follow the four columns in their own section: optional, and never part of what counts.
-export default function ProjectsBoard({ ctx, views, items = [] }) {
+const NoOrder = () => <li className={s.groupNote}>No order among these</li>;
+// Cards with a note before the first of each tied group.
+const withNotes = (list, card) => list.flatMap((it, i) => (it.group && it.group !== list[i - 1]?.group ? [<NoOrder key={`g-${it.id}`} />, card(it)] : [card(it)]));
+
+export default function ProjectsBoard({ ctx, items = [] }) {
   const chs = items.filter((it) => it.kind === 'challenge');
   return (
     <>
     <div className={s.board}>
       {PROJECT_COLUMNS.map((col) => {
-        // Majors keep their P1 to P5 order; mini-projects follow them in each column.
-        const list = [...views.filter((v) => v.column === col && v.kind !== 'mini'), ...views.filter((v) => v.column === col && v.kind === 'mini')];
+        const list = items.filter((it) => it.kind !== 'challenge' && it.v.column === col);
         return (
           <section key={col} className={s.column} aria-labelledby={`col-${col}`}>
             <h2 id={`col-${col}`} className={s.colHead}>{COLUMN[col].title}<span className={s.colCount}>{list.length}</span></h2>
-            {list.length ? <ol className={s.cards}>{list.map((v) => <Card key={v.id} v={v} openItem={ctx.openItem} />)}</ol>
+            {list.length ? <ol className={s.cards}>{withNotes(list, (it) => <Card key={it.id} v={it.v} openItem={ctx.openItem} />)}</ol>
               : <p className={s.colEmpty}>{COLUMN[col].empty}</p>}
           </section>
         );
@@ -95,7 +99,7 @@ export default function ProjectsBoard({ ctx, views, items = [] }) {
     {chs.length > 0 && (
       <section className={s.chSection} aria-labelledby="col-challenges">
         <h2 id="col-challenges" className={s.colHead}>Practice challenges<span className={s.colCount}>{chs.length}</span></h2>
-        <ol className={`${s.cards} ${s.chCards}`}>{chs.map((it) => <ChallengeCard key={it.id} it={it} openItem={ctx.openItem} />)}</ol>
+        <ol className={`${s.cards} ${s.chCards}`}>{withNotes(chs, (it) => <ChallengeCard key={it.id} it={it} openItem={ctx.openItem} />)}</ol>
       </section>
     )}
     </>

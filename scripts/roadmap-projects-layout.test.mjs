@@ -34,11 +34,12 @@ const on = run({ ...real, live: true });
 const stationIds = ['P1', 'P2', 'P3', 'P4', 'P5'];
 const pick = (o, ids) => Object.fromEntries(ids.map((id) => [id, o[id]]));
 
-test('L-1 M1 is a halt on the main line, after its phase stop and before P1', () => {
+test('L-1 M1 is a halt on the main line, after P1 and CH1 (its unlock point), before the next phase stop', () => {
   assert.equal(on.out.at.M1, undefined);
   assert.equal(on.out.halts.M1.y, Y);
   const stop2 = on.out.stops.find((s) => s.phase.id === on.views.find((v) => v.id === 'P1').phase);
-  assert.ok(on.out.halts.M1.x > stop2.x && on.out.halts.M1.x < on.out.at.P1.x);
+  const stop3 = on.out.stops.find((s) => s.phase.id === stop2.phase.id + 1);
+  assert.ok(on.out.halts.M1.x > stop2.x && on.out.halts.M1.x > on.out.at.P1.x && on.out.halts.M1.x > on.out.challenges.CH1.x && on.out.halts.M1.x < stop3.x);
   assert.equal(on.out.at.P1.y, off.out.at.P1.y);
 });
 

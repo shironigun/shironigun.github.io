@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { effectivelyDemonstrated, isHeld, minutesOn, missingPrereqs, nextProject, projectAfterEdit, projectLockReason, projectState, projectStatusOf, projectViews, reportBoxOffered, satisfied, stateOf, textKey } from './logic';
+import { projectLists } from './tabModel';
 import { parseReportHeader, reportStatement } from './simulatorReport';
 import { showToast, update } from './store';
 import { pillarName, STATE_NAME } from './ui';
@@ -63,7 +64,8 @@ export default function ProjectDetail({ ctx, id, back, expanded = false }) {
   const prepDone = p.recommended.filter((x) => satisfied(idx, progress, x)).length;
   const shown = p.competencies.filter((x) => idx.byId.has(x) && effectivelyDemonstrated(idx, progress, x)).length;
   const phase = idx.phases.find((ph) => ph.id === p.phase);
-  const unlocks = idx.projects.filter((x) => x.prereqs.includes(id));
+  const lists = projectLists(idx, p);
+  const unlocks = lists.unlocks.map((x) => idx.projById.get(x));
   const hasBrief = Boolean(p.outcomes?.length || p.scope); // a mini-project has no outcomes or scope: its summary sits in Details
   const stepNames = ['Prerequisites', 'Started', 'Deliverables', 'Link', 'Delivered'];
   const current = steps.findIndex((x) => !x); // the first step not done yet
@@ -230,7 +232,7 @@ export default function ProjectDetail({ ctx, id, back, expanded = false }) {
     <section className={d.section} aria-labelledby="pd-rel">
       <h3 id="pd-rel" className={d.h}>Related work</h3>
       <p className={d.subH}>Needs <span className={d.count}>{reqMet} / {p.prereqs.length} met</span></p>
-      {reqList(p.prereqs)}
+      {reqList(lists.required)}
       {unlocks.length > 0 && (<>
         <p className={d.subH}>Unlocks</p>
         {reqList(unlocks.map((x) => x.id), (x) => satisfied(idx, progress, x), 'Counts')}
@@ -288,11 +290,11 @@ export default function ProjectDetail({ ctx, id, back, expanded = false }) {
 
   // Prerequisites (and, on Judging, what it demonstrates) as grouped tables, like a work item's links.
   const groups = [
-    { key: 'req', title: 'Required first', ids: p.prereqs, done: (x) => satisfied(idx, progress, x), doneText: 'Met', count: `${reqMet} / ${p.prereqs.length} met` },
-    { key: 'prep', title: 'Helpful preparation', ids: p.recommended, done: (x) => satisfied(idx, progress, x), doneText: 'Done', count: `${prepDone} / ${p.recommended.length} done` },
+    { key: 'req', title: 'Required first', ids: lists.required, done: (x) => satisfied(idx, progress, x), doneText: 'Met', count: `${reqMet} / ${p.prereqs.length} met` },
+    { key: 'prep', title: 'Helpful preparation', ids: lists.preparation, done: (x) => satisfied(idx, progress, x), doneText: 'Done', count: `${prepDone} / ${p.recommended.length} done` },
   ].filter((g) => g.ids.length);
   const demoGroups = [
-    { key: 'demo', title: 'Demonstrates', ids: p.competencies, done: demonstrated, doneText: 'Demonstrated', count: `${shown} / ${p.competencies.length} demonstrated` },
+    { key: 'demo', title: 'Demonstrates', ids: lists.demonstrates, done: demonstrated, doneText: 'Demonstrated', count: `${shown} / ${p.competencies.length} demonstrated` },
   ].filter((g) => g.ids.length);
   const table = (gs, label, extra = '') => (
     <section className={`${d.section} ${d.tableCard} ${extra}`} aria-label={label}>

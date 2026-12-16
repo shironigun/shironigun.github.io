@@ -55,19 +55,23 @@ const riseAbove = (z) => {
 const GAP = { stopToStation: 110, stationToStop: 150, emptyPhase: 170, stopToMark: 50, stopToMarkNoProject: 92, markPad: 8, markToStop: 28 };
 const BRANCH_CLEAR = 40;        // where the branch curve leaves or joins the main line: nothing hangs below within this
 
-function sequence(views, challenges, phase) {
-  const minis = views.filter((v) => v.kind === 'mini' && v.phase === phase.id);
-  const majors = views.filter((v) => v.kind !== 'mini' && v.phase === phase.id);
-  const chs = challenges.filter((c) => c.phase === phase.id);
-  return { minis, majors, chs };
+// A phase's items (projects, mini-projects, challenges) in the ONE practical order (rank = position in `order`, the ids of
+// practicalItems). A bucket by rank, never a sort: nothing here decides an order.
+function sequence(views, challenges, phase, rank) {
+  const slot = [];
+  for (const v of views) if (v.phase === phase.id) slot[rank.get(v.id)] = { id: v.id, kind: v.kind === 'mini' ? 'mini' : 'major' };
+  for (const c of challenges) if (c.phase === phase.id) slot[rank.get(c.id)] = { id: c.id, kind: 'challenge' };
+  return slot.filter(Boolean);
 }
 
+// Every view and challenge item carries its `rank` in the one practical order (logic.js, from practicalOrder); nothing here orders.
 export function layout(views, phases, deps, challenges = [], z = 1) {
+  const rank = new Map([...views, ...challenges].map((x) => [x.id, x.rank]));
   const mk = { halt: capMetrics('halt', z), challenge: capMetrics('challenge', z) };
   const majorsAll = views.filter((v) => v.kind !== 'mini');
   // Which majors are on a branch, where each leaves the main line and which main-line project it rejoins.
   const branchIds = new Set();
-  for (const ph of phases) majorsAll.filter((v) => v.phase === ph.id).slice(1).forEach((v) => branchIds.add(v.id));
+  for (const ph of phases) sequence(views, [], ph, rank).filter((i) => i.kind === 'major').slice(1).forEach((i) => branchIds.add(i.id));
   const fromOf = (id) => deps.filter((d) => d.to === id && !branchIds.has(d.from)).map((d) => d.from).pop();
   const toOf = (id) => deps.filter((d) => d.from === id).map((d) => d.to)[0];
   const leaves = new Set([...branchIds].map(fromOf));
@@ -90,13 +94,14 @@ export function layout(views, phases, deps, challenges = [], z = 1) {
   };
   for (const ph of phases) {
     stops.push({ phase: ph, x });
-    const { minis, majors, chs } = sequence(views, challenges, ph);
-    if (!minis.length && !majors.length && !chs.length) { x += GAP.emptyPhase; continue; }
+    const items = sequence(views, challenges, ph, rank);
+    if (!items.length) { x += GAP.emptyPhase; continue; }
+    const hasProject = items.some((i) => i.kind !== 'challenge');
     let prev = { x, kind: 'stop', half: 0 };
     const place = (kind, id) => {
       const m = mk[kind];
       let dx;
-      if (prev.kind === 'stop') dx = kind === 'major' ? GAP.stopToStation : (!minis.length && !majors.length ? GAP.stopToMarkNoProject : GAP.stopToMark);
+      if (prev.kind === 'stop') dx = kind === 'major' ? GAP.stopToStation : (!hasProject ? GAP.stopToMarkNoProject : GAP.stopToMark);
       else if (kind === 'major') dx = prev.half + ST.w / 2 + GAP.markPad;
       else if (prev.kind === 'major') dx = ST.w / 2 + m.capW / 2 + GAP.markPad;
       else dx = prev.half + m.capW / 2 + GAP.markPad;
@@ -109,23 +114,24 @@ export function layout(views, phases, deps, challenges = [], z = 1) {
       }
       return cx;
     };
-    for (const v of minis) {
-      const cx = place('halt', v.id);
-      halts[v.id] = { x: cx, y: Y, capW: mk.halt.capW, capDx: 0 };
-      prev = { x: cx, kind: 'halt', half: mk.halt.capW / 2, low: mk.halt.capW / 2 };
-    }
-    const [main, ...rest] = majors;
-    if (main) {
-      const cx = place('major', main.id);
-      at[main.id] = { x: cx, y: Y, branch: false };
-      for (const b of rest) at[b.id] = { x: cx, y: BY, branch: true };
-      if (leaves.has(main.id)) zones.push([cx + ST.w / 2 - 2, cx + ST.w / 2 + BRANCH_CLEAR]);
-      prev = { x: cx, kind: 'major', half: ST.w / 2, low: ST.w / 2 };
-    }
-    for (const c of chs) {
-      const cx = place('challenge', c.id);
-      chAt[c.id] = { x: cx, y: Y, capW: mk.challenge.capW, capDx: 0 };
-      prev = { x: cx, kind: 'challenge', half: mk.challenge.capW / 2, low: mk.challenge.capW / 2 };
+    let main = null;
+    for (const it of items) {
+      if (it.kind === 'mini') {
+        const cx = place('halt', it.id);
+        halts[it.id] = { x: cx, y: Y, capW: mk.halt.capW, capDx: 0 };
+        prev = { x: cx, kind: 'halt', half: mk.halt.capW / 2, low: mk.halt.capW / 2 };
+      } else if (it.kind === 'major') {
+        if (main) { at[it.id] = { x: at[main].x, y: BY, branch: true }; continue; }
+        main = it.id;
+        const cx = place('major', it.id);
+        at[it.id] = { x: cx, y: Y, branch: false };
+        if (leaves.has(it.id)) zones.push([cx + ST.w / 2 - 2, cx + ST.w / 2 + BRANCH_CLEAR]);
+        prev = { x: cx, kind: 'major', half: ST.w / 2, low: ST.w / 2 };
+      } else {
+        const cx = place('challenge', it.id);
+        chAt[it.id] = { x: cx, y: Y, capW: mk.challenge.capW, capDx: 0 };
+        prev = { x: cx, kind: 'challenge', half: mk.challenge.capW / 2, low: mk.challenge.capW / 2 };
+      }
     }
     x = prev.x + (prev.kind === 'major' ? GAP.stationToStop : prev.half + GAP.markToStop);
     right = Math.max(right, prev.x + (prev.kind === 'major' ? Math.ceil(LABEL.w / 2 * counterScale('stNote', z)) : prev.half));

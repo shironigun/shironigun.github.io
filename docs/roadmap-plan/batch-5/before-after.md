@@ -58,3 +58,20 @@ A prerequisite is met when `satisfied()` says so (exercise done or more, the who
 
 ## Tests
 `scripts/roadmap-resources.test.mjs` (15) and the extended guard. See `pr-5b.md`.
+
+# Batch 5c: Projects, challenges and the Map spine
+
+## What changes for a learner
+- **Projects line, board and keyboard:** one order for projects, mini-projects and challenges: by phase, then by the point where each unlocks (a challenge: after its latest "best after" item). A project comes before a challenge at the same point. Before: mini-projects, then majors, then challenges, in each phase. Today: CH2, P1, CH1, M1, P2, CH3, P3, CH4, P4, CH6, CH5, M3, P5 (was M1, P1, CH1, CH2, P2, CH3, P3, CH4, M3, P4, CH5, CH6, P5).
+- **Ties:** challenges that unlock at the same point sit side by side and say "No order among these" (board note, line label and accessible name). The keyboard steps through them one by one but the label says there is no order.
+- **Board:** the four state columns stay; inside each column the cards follow the practical order. Challenges follow, in the same order.
+- **"Needs first" and "Required first":** one list in the order you meet the prerequisites (competencies by Map position, projects at the point they unlock). The lock message, the board card, the project panel and Next up all read it.
+- **Project panel:** Required first, Helpful preparation, Demonstrates and Unlocks are all in sequence order.
+- **Map spine:** each project station sits right after the competency card that unlocks it, as a full-width band; cards on both sides continue below it. Filters hide stations, never move them. Rung maps still show no projects.
+- **Layout width:** the live Projects line is 1888 px wide at 100% (was 1816) because different marker kinds now sit next to each other. No overlap check changed.
+
+## Code that changed
+`sequence.js` (`challengeOrder`, `practicalOrder`, `projectPrereqsInOrder`), `logic.js` (`practSeq`, rank on views and challenge items, `missingPrereqs`, `nextProject`, no sort), `projectsLayout.js` (one rank loop), `canvas/layout.js` and `MapView.jsx` (`mapProjects`, spine stations), `ProjectsBoard.jsx`, `ProjectDetail.jsx`, `ProjectsLine.jsx`, `lineModel.js`, `tabModel.js` (`projectLists`, `mapProjects`, `MIGRATED` includes 5c, PENDING empty).
+
+## Tests
+`scripts/roadmap-projects-order.test.mjs` (14) and the extended guard. See `pr-5c.md`.
