@@ -48,7 +48,7 @@ const MilestoneNode = memo(({ data }) => {
       <div className={s.msTop}>
         <span className={s.msBadge}>Phase {ph.id} of {idx.phases.length}</span>
         {here && <span className={s.msYou}>You are here</span>}
-        {go && <button type="button" className={`${s.msWhy} nodrag nopan`} onClick={() => go({ view: 'method', open: null, anchor: phaseAnchor(ph.id) }, true)}>Why this phase?</button>}
+        {go && <button type="button" className={`${s.msWhy} nodrag nopan`} onClick={() => go({ view: 'method', open: null, anchor: phaseAnchor(ph.id) }, true)} aria-label={`Why this phase? Phase ${ph.id}, ${ph.name}`}>Why this phase?</button>}
         <span className={s.msMeta}>About {ph.months} months · {ph.hours} h</span>
       </div>
       <h3 className={s.msName}>{ph.name}</h3>

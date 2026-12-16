@@ -1,6 +1,6 @@
 # Batch 6a: the evidence surfaces (PR draft)
 
-Status: committed on `feat/roadmap-batch-6-evidence` (08ae9df, review fixes 9cc1472), code review in progress, no PR yet. Plan: `design.md` (confirmed at 8785e8a).
+Status: committed on `feat/roadmap-batch-6-evidence` (08ae9df, review fixes 9cc1472 and a second-review fix commit), code review in progress, no PR yet. Plan: `design.md` (confirmed at 8785e8a).
 
 ## What it does
 - **Why required?** (competency Connections tab, project "Related work"): the recorded type (knowledge, capability, artifact), what breaks without it, confidence. Native `details` widgets, so they work from the keyboard and at phone width, with existing tokens.
@@ -52,5 +52,12 @@ The main site chunk (index) is unchanged (568,068 raw, 178,819 to 178,818 gzip).
 - Project prerequisites: 37 in total (29 on P1 to P5, 8 on M1 and M3); the page's 37 is right.
 
 Tests now: 15 in `roadmap-evidence.test.mjs` (3 added: EV-EXIT x2, EV-PHASE). Mutation proofs added, each caught: exit capabilities removed (panel, method page); doesNotClaim removed; the Map control pointing at the wrong anchor; the page anchoring the wrong phase.
+
+## Second review fixes
+- **History:** `writeUrl` moved to `src/roadmap/routeUrl.js` and now compares the current address hash included, so the same `?view=method#phase-N` is not pushed twice. EV-HISTORY drives it with a stand-in window.
+- **Anchors:** `anchorFor(hash, idx.phases)` keeps only an anchor that names a real phase (six today); `#phase-9`, `#phase-0` and others are dropped. EV-ANCHOR covers the six valid anchors and the rejects.
+- **Accessible names:** each Map control is named "Why this phase? Phase N, <name>". The visible text is unchanged and starts the name (WCAG 2.5.3).
+- **Mutation proofs (all caught, one failing test each):** the hash dropped from the comparison, a phase-1-to-9 pattern back in `anchorFor`, and the accessible name removed.
+- **Claude, browser:** the six names read correctly; the phase 1 control opens `#phase-1` and Back returns to `?view=map`; a fresh load of `#phase-9` gets no focus and no scroll. Build 532 of 532.
 
 Decided by the external reviewer under the owner's delegation, 15 Dec 2026; not owner-approved; subject to the owner's consolidated veto.

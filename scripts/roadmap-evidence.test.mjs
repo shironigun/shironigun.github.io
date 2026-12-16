@@ -256,12 +256,39 @@ test('EV-PHASE the Map phase control, the route and the page agree on the phase 
     assert.ok(m[1].includes(esc(p.whyHere)), `the anchor phase-${p.id} holds phase ${p.id}'s record`);
   }
   const nodes = read('../src/roadmap/canvas/nodes.jsx');
-  assert.match(nodes, /go\(\{ view: 'method', open: null, anchor: phaseAnchor\(ph\.id\) \}, true\)\}>Why this phase\?/);
+  assert.match(nodes, /go\(\{ view: 'method', open: null, anchor: phaseAnchor\(ph\.id\) \}, true\)\} aria-label=\{`Why this phase\? Phase \$\{ph\.id\}, \$\{ph\.name\}`\}>Why this phase\?/);
   const route = read('../src/roadmap/RoadmapRoute.jsx');
   assert.match(route, /<MethodView ctx=\{ctx\} anchor=\{loc\.anchor\} \/>/);
-  assert.match(route, /\/\^phase-\[1-9\]\$\/\.test\(window\.location\.hash\.slice\(1\)\)/);
-  assert.match(route, /view === 'method' && anchor \? `#\$\{anchor\}`/);
+  assert.match(route, /const anchor = view === 'method' \? anchorFor\(window\.location\.hash\.slice\(1\), idx\.phases\) : null;/);
+  assert.match(route, /import \{ writeUrl \} from '\.\/routeUrl';/);
+  assert.match(read('../src/roadmap/routeUrl.js'), /view === 'method' && anchor \? `#\$\{anchor\}`/);
   assert.match(read('../src/roadmap/canvas/CanvasView.jsx'), /onFocusNode, go \}\)/);
   assert.match(read('../src/roadmap/Onboarding.jsx'), /finish\(false\); ctx\.go\(\{ view: 'method', open: null \}, true\); \}\}>How this roadmap is ordered/);
   assert.match(read('../src/roadmap/EvidencePanel.jsx'), /anchor=\{phase \? phaseAnchor\(phase\.id\) : null\}/);
+});
+
+test('EV-ANCHOR only a phase that exists is a valid anchor; each Map control has its own accessible name', () => {
+  assert.equal(idx.phases.length, evidence.phases.length);
+  for (const p of idx.phases) assert.equal(E.anchorFor(`phase-${p.id}`, idx.phases), `phase-${p.id}`);
+  for (const bad of [`phase-${idx.phases.length + 1}`, 'phase-9', 'phase-0', 'phase-1x', 'phase-', '', 'm-src']) assert.equal(E.anchorFor(bad, idx.phases), null, bad);
+  // The label template is asserted in EV-PHASE; it is distinct per phase because ids are.
+  const names = idx.phases.map((ph) => `Why this phase? Phase ${ph.id}, ${ph.name}`);
+  assert.equal(new Set(names).size, names.length);
+  for (const n of names) assert.ok(n.startsWith('Why this phase?'), 'the accessible name contains the visible label (WCAG 2.5.3)');
+});
+
+test('EV-HISTORY writing the same address twice adds one history entry, hash included', async () => {
+  const { writeUrl } = await import('../src/roadmap/routeUrl.js');
+  const w = { location: { pathname: '/roadmap', search: '', hash: '' }, entries: 0 };
+  const go = (_s, _t, url) => { const u = new URL(url, 'https://x.test'); Object.assign(w.location, { pathname: u.pathname, search: u.search, hash: u.hash }); };
+  w.history = { pushState: (...a) => { w.entries += 1; go(...a); }, replaceState: go };
+  writeUrl({ view: 'method', open: null, anchor: 'phase-4' }, true, w);
+  assert.equal(w.location.search + w.location.hash, '?view=method#phase-4');
+  writeUrl({ view: 'method', open: null, anchor: 'phase-4' }, true, w);
+  assert.equal(w.entries, 1, 'the same method address with an anchor is not pushed again');
+  writeUrl({ view: 'method', open: null, anchor: 'phase-2' }, true, w);
+  assert.equal(w.entries, 2, 'a different anchor is a new entry');
+  writeUrl({ view: 'method', open: null, anchor: null }, true, w);
+  writeUrl({ view: 'method', open: null, anchor: null }, true, w);
+  assert.equal(w.entries, 3, 'the same address without an anchor is not pushed again');
 });

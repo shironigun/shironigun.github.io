@@ -12,6 +12,8 @@ import ProjectsView from './ProjectsView';
 import ResourcesView from './ResourcesView';
 import LadderView from './LadderView';
 import MethodView from './MethodView';
+import { anchorFor } from './evidenceModel';
+import { writeUrl } from './routeUrl';
 import Drawer, { ToastHost } from './Drawer';
 import SearchPalette from './SearchPalette';
 import Onboarding from './Onboarding';
@@ -43,20 +45,9 @@ function readUrl() {
   const open = q.get('c') ? { kind: 'c', id: curriculum.merged?.[q.get('c')] || q.get('c') } : q.get('p') ? { kind: 'p', id: q.get('p') } : q.get('r') ? { kind: 'r', id: q.get('r') } : q.get('t') ? { kind: 't', id: q.get('t') } : q.get('h') ? { kind: 'h', id: q.get('h') } : null;
   const valid = open && ((open.kind === 'c' && idx.byId.has(open.id)) || (open.kind === 'p' && idx.projById.has(open.id)) || (open.kind === 'r' && idx.resById.has(open.id)) || (open.kind === 't' && idx.topicById.has(open.id)) || (open.kind === 'h' && idx.chById.has(open.id)));
   const rung = ladder.rungs.some((r) => r.id === q.get('rung')) ? q.get('rung') : null;
-  const anchor = view === 'method' && /^phase-[1-9]$/.test(window.location.hash.slice(1)) ? window.location.hash.slice(1) : null;
+  const anchor = view === 'method' ? anchorFor(window.location.hash.slice(1), idx.phases) : null;
   const at = !rung && ladder.rungs.some((r) => r.id === q.get('at')) ? q.get('at') : null;
   return { view, open: valid ? open : null, rung, at, anchor };
-}
-
-function writeUrl({ view, open, rung, at, anchor }, push) {
-  const q = new URLSearchParams();
-  if (view !== 'today') q.set('view', view);
-  if (view === 'ladder' && rung) q.set('rung', rung);
-  else if (view === 'ladder' && at) q.set('at', at);
-  if (open) q.set(open.kind, open.id);
-  const url = `/roadmap${q.toString() ? `?${q}` : ''}${view === 'method' && anchor ? `#${anchor}` : ''}`;
-  if (url === window.location.pathname + window.location.search) return;
-  window.history[push ? 'pushState' : 'replaceState']({}, '', url);
 }
 
 const EMPTY_FILTERS = { q: '', pillars: [], priority: '', target: '', state: '', phase: '' };

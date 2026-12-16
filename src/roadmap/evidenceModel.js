@@ -30,6 +30,8 @@ const DECISION_LABEL = { 'evidence-supported': LABELS.evidenceSupported, judgeme
 
 // The id of a phase's section on the method page; the Map phase control and the page both read it.
 export const phaseAnchor = (id) => `phase-${id}`;
+// A #phase-N address is kept only when it names a phase that exists; anything else is dropped.
+export const anchorFor = (hash, phases) => (phases.some((p) => phaseAnchor(p.id) === hash) ? hash : null);
 export const EXIT_TITLE = 'By the end of this phase';
 
 const idOf = (x) => (typeof x === 'string' ? x : x?.id);
