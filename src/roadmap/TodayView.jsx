@@ -135,7 +135,7 @@ export default function TodayView({ ctx }) {
         <section className={`${o.tile} ${o.c3}`} aria-label="Learn complete">
           <p className={o.tileLabel}>Learn complete</p>
           <div className={o.tileRow}><p className={o.tileValue}>{funnel[0].count}<span>/{all.total}</span></p></div>
-          <p className={o.tileSub}>Reading and units done. Not yet shown.</p>
+          <p className={o.tileSub}>Learn recorded complete. On its own, this is not Demonstrated.</p>
         </section>
         <section className={`${o.tile} ${o.c3}`} aria-label="Demonstrated">
           <p className={o.tileLabel}>Demonstrated</p>

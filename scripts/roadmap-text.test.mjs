@@ -136,7 +136,7 @@ test('TX-NO-DRIFT order, scope, sections, the proof model, the topic trees, prer
 // ---------------------------------------------------------------- dashes in changed and new copy only
 const DASH = /[—–]/;
 const COPY = {
-  'TodayView.jsx': ['Not a job-readiness measure.', 'Time logged is activity, not progress.', 'Session logged:', 'Reading and units done. Not yet shown.', 'Demonstrated and reviewed by a named person. Already counted in Demonstrated.'],
+  'TodayView.jsx': ['Not a job-readiness measure.', 'Time logged is activity, not progress.', 'Session logged:', 'Learn recorded complete. On its own, this is not Demonstrated.', 'Demonstrated and reviewed by a named person. Already counted in Demonstrated.'],
   'LadderView.jsx': ['Competencies demonstrated:'],
   'TopicDetail.jsx': ['No resources currently mapped to this topic.'],
   'logic.js': ['Validated is a subset of Demonstrated', 'FUNNEL_STEPS'],
@@ -261,6 +261,22 @@ test('TX-TODAY the three tiles read the funnel; the funnel shows the six stages 
   assert.match(html, /Not a job-readiness measure\./);
   assert.match(html, /Time logged is activity, not progress\./);
   assert.ok(!/Biggest drop: Demonstrated/.test(html), 'Validated is not a stall point');
+});
+
+test('TX-TODAY-LEARN-TILE a Learn recorded complete with units still unticked: the tile counts it and never claims the units are done', () => {
+  const p = structuredClone(clean());
+  const c = idx.competencies.find((x) => !L.isLocked(idx, p, x.id) && L.stepsOf(idx, p, x.id).learnTotal > 1);
+  p.comps[c.id] = { ...(p.comps[c.id] || {}), learned: true };
+  const st = L.stepsOf(idx, p, c.id);
+  assert.equal(st.done[0], true, 'Learn is recorded complete');
+  assert.ok(st.learnDone < st.learnTotal, 'while some learning units are still unticked');
+  const html = B.renderToday(ctxFor(p));
+  const m = html.match(/<section[^>]*aria-label="Learn complete"[^>]*>(.*?)<\/section>/); assert.ok(m);
+  const t = plain(m[1]);
+  assert.match(t, new RegExp(`\\|1\\|/${idx.competencies.length}`), 'it is counted');
+  assert.match(t, /Learn recorded complete\. On its own, this is not Demonstrated\./);
+  assert.ok(!/units done|Reading and units|all units/i.test(t), 'no claim that every unit is ticked');
+  assert.ok(!/Not yet demonstrated/i.test(t), 'no claim that the counted competencies are undemonstrated: the count includes Demonstrated ones');
 });
 
 test('TX-TODAY-ACTIVITY a logged session reads "Session logged: ..." and a demonstrated competency keeps its real event name', () => {
