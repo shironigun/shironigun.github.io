@@ -15,7 +15,7 @@ const T = await import('../src/roadmap/tabModel.js');
 const L = await import('../src/roadmap/logic.js');
 
 const src = (f) => fs.readFileSync(new URL(`../src/roadmap/${f}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
-const GUARDED = ['MapView.jsx', 'TodayView.jsx', 'CompetencyDetail.jsx', 'LadderView.jsx', 'Onboarding.jsx', 'canvas/CanvasView.jsx', 'canvas/RungMap.jsx', 'canvas/layout.js', 'canvas/nodes.jsx', 'canvas/Sidebar.jsx', 'canvas/MiniMapNav.jsx', 'tabModel.js', 'ResourcesView.jsx', 'ResourceDetail.jsx', 'TopicDetail.jsx', 'canvas/ResourceMap.jsx', 'ProjectsBoard.jsx', 'ProjectDetail.jsx', 'ProjectsView.jsx', 'ProjectsLine.jsx', 'projectsLayout.js', 'lineModel.js', 'evidenceModel.js', 'EvidencePanel.jsx', 'MethodView.jsx'];
+const GUARDED = ['MapView.jsx', 'TodayView.jsx', 'CompetencyDetail.jsx', 'LadderView.jsx', 'Onboarding.jsx', 'canvas/CanvasView.jsx', 'canvas/RungMap.jsx', 'canvas/layout.js', 'canvas/nodes.jsx', 'canvas/Sidebar.jsx', 'canvas/MiniMapNav.jsx', 'tabModel.js', 'ResourcesView.jsx', 'ResourceDetail.jsx', 'TopicDetail.jsx', 'canvas/ResourceMap.jsx', 'ProjectsBoard.jsx', 'ProjectDetail.jsx', 'ProjectsView.jsx', 'ProjectsLine.jsx', 'projectsLayout.js', 'lineModel.js', 'evidenceModel.js', 'EvidencePanel.jsx', 'MethodView.jsx', 'panelText.js', 'Excerpt.jsx'];
 // Pinned: the only order-ok markers allowed, and what each is for (none of them orders competencies).
 const ORDER_OK = { 'TodayView.jsx': 1 /* activity chronology */, 'LadderView.jsx': 2 /* rungs by number */, 'ResourcesView.jsx': 1 /* platform chips: a filter control */ };
 const BANNED = [[/\.sort\(/, '.sort('], [/\.toSorted\(/, '.toSorted('], [/localeCompare/, 'localeCompare'], [/\.reverse\(/, '.reverse('], [/\brecommendations\(/, 'recommendations('],

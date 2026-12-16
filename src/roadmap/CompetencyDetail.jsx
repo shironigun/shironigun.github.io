@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react';
 import { ExternalIcon } from '../components/Icons';
 import { blockReason, challengesAfter, isHeld, learnNote, lockReason, missingPrereqs, nextAction, stateOf, statusAfterEdit, stepsOf, STEP_NAMES, textKey, minutesOn, rank, tickUnit } from './logic';
-import { learnGroups, unitDoneFor, unitId } from './model';
+import { displayPosition, learnGroups, unitDoneFor, unitId } from './model';
 import { showToast, update } from './store';
 import { ChallengeChip, Chip, LEVEL_NAME, PRIORITY_NAME, pillarName } from './ui';
 import { FullCourse, ResBox, ResRow } from './PanelKit';
+import { Excerpt } from './Excerpt';
 import pk from './Panel.module.css';
 import { Checkbox } from './controls';
 import { Glyph } from './canvas/nodes';
 import SessionLog from './SessionLog';
 import { rungsFor } from './ladder';
-import { inOrder, layerLabel } from './tabModel';
+import { describePlacement, inOrder, layerLabel } from './tabModel';
 import { prereqsInOrder } from './sequence';
 import { evidenceData } from './data';
 import { competencyWhy, layerWhy, phaseWhy } from './evidenceModel';
@@ -28,6 +29,7 @@ const TABS = [
   { id: 'links', name: 'Connections' },
 ];
 const lastTab = {};
+const POSITION_TAG = { START: 'Start here', PRACTISE: 'Practise', DEEPEN: 'Deepen', REFERENCE: 'Reference' };
 
 export function StepTracker({ steps, compact }) {
   return (
@@ -60,7 +62,8 @@ function TreeList({ list, progress, openItem, depth = 1 }) {
   );
 }
 
-export default function CompetencyDetail({ ctx, id, back }) {
+// `expanded` and `initialTab` exist for the tests: they render every long text open, on a chosen tab.
+export default function CompetencyDetail({ ctx, id, back, expanded = false, initialTab }) {
   const { idx, progress, openItem, ladder, go } = ctx;
   const rungs = ladder ? rungsFor(ladder, idx.byId.get(id)) : [];
   const c = idx.byId.get(id);
@@ -74,7 +77,7 @@ export default function CompetencyDetail({ ctx, id, back }) {
   const focused = progress.focus.includes(id);
   const logged = minutesOn(progress, id);
   const defaultTab = missing.length && !steps.count ? 'overview' : steps.done[0] ? 'prove' : 'learn';
-  const [tab, setTab] = useState(lastTab[id] || defaultTab);
+  const [tab, setTab] = useState(initialTab || lastTab[id] || defaultTab);
   useEffect(() => { setTab(lastTab[id] || defaultTab); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
   const pick = (t) => { lastTab[id] = t; setTab(t); };
   // Completion steps (exercise, criteria, Demonstrated, review) are closed while locked; reading ahead,
@@ -151,6 +154,8 @@ export default function CompetencyDetail({ ctx, id, back }) {
         </div>
       )}
 
+      <div className={v.tabBar}>
+      <p className={v.tabBarTitle} aria-hidden="true">{c.title}</p>
       <div className={v.tabs} role="tablist" aria-label="Competency sections">
         {TABS.map((t) => (
           <button key={t.id} type="button" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={tab === t.id} tabIndex={tab === t.id ? 0 : -1}
@@ -167,6 +172,7 @@ export default function CompetencyDetail({ ctx, id, back }) {
             {t.name}{t.id === 'learn' ? ` ${steps.learnDone}/${steps.learnTotal}` : t.id === 'prove' ? ` ${steps.crit.done}/${steps.crit.total}` : ''}
           </button>
         ))}
+      </div>
       </div>
 
       <div className={v.panel} role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
@@ -244,12 +250,14 @@ export default function CompetencyDetail({ ctx, id, back }) {
                   const unit = unitId(l);
                   const done = unitDoneFor(progress, unit, r);
                   const sec = l.section && r.sections?.find((x) => x.key === l.section);
+                  const said = describePlacement(idx, l.res, { comp: id, section: l.section }); // the section and its note, each said once (as in Resource detail)
                   return (
-                    <ResRow key={`${l.res}-${i}`} r={r} part={[sec?.title, l.visual ? '◈ visual' : null].filter(Boolean).join(' · ') || undefined} done={done} onDetails={() => openItem('r', r.id)}
+                    <ResRow key={`${l.res}-${i}`} r={r} part={<>{POSITION_TAG[displayPosition(l)]}{said.section ? ` · ${said.section}` : ''}{l.visual && <span className={pk.visualBadge} data-visual-placement="">◈ Visual</span>}</>} done={done} onDetails={() => openItem('r', r.id)}
                       control={<Checkbox checked={done} label={`Mark ${r.title}${sec ? `, ${sec.title},` : ''} completed`} onChange={() => update((d) => { tickUnit(idx, d, unit, !done); })} />}
                       more={(
                         <>
-                          {l.use && <p className={pk.use}>{l.use}</p>}
+                          {l.purpose && <p className={pk.purpose}>{l.purpose}</p>}
+                          {said.note && <p className={pk.use}>{said.note}</p>}
                           <FullCourse full={r.full} />
                           {alt && <p className={pk.rowSub}>Free alternative: <button type="button" className={pk.rowMore} onClick={() => openItem('r', alt.id)}>{alt.title}</button></p>}
                         </>
@@ -266,16 +274,19 @@ export default function CompetencyDetail({ ctx, id, back }) {
         {tab === 'prove' && (
           <>
             <h3 className={v.h3}>Practical exercise</h3>
-            <p>{c.exercise}</p>
+            <Excerpt text={c.exercise} label="exercise" defaultOpen={expanded} />
             <div className={v.checkCard}>
               <Checkbox checked={steps.done[1]} disabled={locked && !steps.done[1]} title={locked && !steps.done[1] ? lockMsg : undefined} onChange={(val) => guard(val, () => edit((e) => { e.exercise = val; if (!val && rank(e.status) >= rank('exercise-done')) e.status = 'resources-done'; }))}>I have completed the exercise</Checkbox>
             </div>
             <h3 className={v.h3}>Completion criteria <span className={v.count}>{steps.crit.done} / {steps.crit.total}</span></h3>
+            <details className={v.expander} open={expanded}>
+            <summary>{c.criteria.length} criteria: tick each one when you meet it</summary>
             <ul className={v.checklist}>
               {c.criteria.map((t) => (
                 <li key={t}><Checkbox checked={Boolean(entry.criteria?.[textKey(t)])} disabled={locked && !entry.criteria?.[textKey(t)]} title={locked && !entry.criteria?.[textKey(t)] ? lockMsg : undefined} onChange={(val) => guard(val, () => edit((e) => { const k = textKey(t); if (e.criteria[k]) delete e.criteria[k]; else e.criteria[k] = true; }))}>{t}</Checkbox></li>
               ))}
             </ul>
+            </details>
             <h3 className={v.h3}>Evidence</h3>
             <p className={v.muted}>{c.evidence}</p>
             <label className={v.field}>
