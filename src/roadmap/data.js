@@ -3,6 +3,7 @@ import ladderFile from '../content/roadmap/ladder.json';
 import overrides from '../content/roadmap/overrides.json';
 import practice from '../content/roadmap/practice.json';
 import evidence from '../content/roadmap/evidence.json';
+import prerequisites from '../content/roadmap/prerequisites.json';
 import { mergeLadder, learnerCurriculum } from './ladder';
 
 // curriculum.json is the source of truth, edited in this repo (the private fragments were retired on 10 Dec 2026); ladder.json is edited by hand.
@@ -15,4 +16,6 @@ export const curriculum = learnerCurriculum(full.curriculum, practice);
 export const ladder = full.ladder;
 // The four layers (names and which run in parallel), for the sequence engine; the rest of evidence.json is Batch 6's.
 export const layers = evidence.layers;
+// Batch 6a: what the "Why?" panels and the method page read (evidenceModel.js). The decision log (evidence.decisions) is not used.
+export const evidenceData = { evidence, records: prerequisites.records };
 export const extraDescriptions = { ...ladderFile.descriptions, ...overrides.descriptions };

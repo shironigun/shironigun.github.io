@@ -1,3 +1,4 @@
+import { phaseAnchor } from '../evidenceModel';
 import { createContext, memo, useContext } from 'react';
 import { Handle, Position } from '@xyflow/react';
 import { costLabel, LEVEL_NAME, pillarName, PRIORITY_NAME, STATE_NAME } from '../ui';
@@ -36,7 +37,7 @@ export function Glyph({ state, size = 16, filled = false }) {
 }
 
 const MilestoneNode = memo(({ data }) => {
-  const { idx, states, currentPhase } = useContext(CanvasContext);
+  const { idx, states, currentPhase, go } = useContext(CanvasContext);
   const ph = data.phase;
   const list = idx.competencies.filter((c) => c.phase === ph.id);
   const done = list.filter((c) => states[c.id] === 'done').length;
@@ -47,6 +48,7 @@ const MilestoneNode = memo(({ data }) => {
       <div className={s.msTop}>
         <span className={s.msBadge}>Phase {ph.id} of {idx.phases.length}</span>
         {here && <span className={s.msYou}>You are here</span>}
+        {go && <button type="button" className={`${s.msWhy} nodrag nopan`} onClick={() => go({ view: 'method', open: null, anchor: phaseAnchor(ph.id) }, true)} aria-label={`Why this phase? Phase ${ph.id}, ${ph.name}`}>Why this phase?</button>}
         <span className={s.msMeta}>About {ph.months} months · {ph.hours} h</span>
       </div>
       <h3 className={s.msName}>{ph.name}</h3>

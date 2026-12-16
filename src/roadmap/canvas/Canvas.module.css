@@ -433,3 +433,6 @@
 .sChipComp { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, var(--surface)); }
 .keyCheck { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ok); color: #fff; font-size: 11px; font-weight: 700; }
 .hSample .compOpt { white-space: nowrap; }
+
+/* Batch 6a: "Why this phase?" sits in the badge row, so the milestone card keeps its height. */
+.msWhy { border: 0; background: none; padding: 0; font: inherit; font-size: 12px; line-height: inherit; color: var(--cobalt-on-night); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

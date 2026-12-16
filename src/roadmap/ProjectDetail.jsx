@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { effectivelyDemonstrated, isHeld, minutesOn, missingPrereqs, nextProject, projectAfterEdit, projectLockReason, projectState, projectStatusOf, projectViews, reportBoxOffered, satisfied, stateOf, textKey } from './logic';
 import { projectLists } from './tabModel';
+import { evidenceData } from './data';
+import { projectWhy } from './evidenceModel';
+import { PrereqWhy } from './EvidencePanel';
 import { parseReportHeader, reportStatement } from './simulatorReport';
 import { showToast, update } from './store';
 import { pillarName, STATE_NAME } from './ui';
@@ -233,6 +236,7 @@ export default function ProjectDetail({ ctx, id, back, expanded = false }) {
       <h3 id="pd-rel" className={d.h}>Related work</h3>
       <p className={d.subH}>Needs <span className={d.count}>{reqMet} / {p.prereqs.length} met</span></p>
       {reqList(lists.required)}
+      <PrereqWhy rows={projectWhy(evidenceData, idx, p).required} title="Why required?" kind="required" titleOf={(x) => idx.byId.get(x)?.title || idx.projById.get(x)?.name || x} />
       {unlocks.length > 0 && (<>
         <p className={d.subH}>Unlocks</p>
         {reqList(unlocks.map((x) => x.id), (x) => satisfied(idx, progress, x), 'Counts')}

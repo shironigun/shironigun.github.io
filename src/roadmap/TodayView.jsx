@@ -118,6 +118,7 @@ export default function TodayView({ ctx }) {
         <div>
           <h1 className={v.pageTitle}>Overview</h1>
           <p className={v.pageSub}>{new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })} · Phase {phase}: {ph.name}</p>
+          <p className={v.pageSub}><button type="button" className={v.linkBtn} onClick={() => go({ view: 'method' }, true)}>How this roadmap is ordered</button></p>
         </div>
       </header>
 

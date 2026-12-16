@@ -1,3 +1,5 @@
+import { resourceWhy } from './evidenceModel';
+import { ResourceWhy } from './EvidencePanel';
 import { ExternalIcon } from '../components/Icons';
 import { update } from './store';
 import { tickUnit } from './logic';
@@ -61,7 +63,7 @@ export default function ResourceDetail({ ctx, id, back }) {
           </>
         )}
         <h3 className={v.h3}>Why it is here</h3>
-        <p>{r.why}</p>
+        <ResourceWhy why={resourceWhy(r)} />
         {r.extras && (<><h3 className={v.h3}>Free, with paid extras</h3><p>{r.extras}</p></>)}
         {r.gaps && (<><h3 className={v.h3}>What it does not cover</h3><p>{r.gaps}</p></>)}
         {r.full && (<><h3 className={v.h3}>If you take the whole course</h3><FullCourse full={r.full} open /></>)}

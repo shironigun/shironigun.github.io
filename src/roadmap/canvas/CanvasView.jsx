@@ -37,7 +37,7 @@ function MapHelp() {
 }
 
 function Canvas({ ctx, selected, selectedTopic, states, visible, currentPhase, inspectorWidth }) {
-  const { idx, progress, openItem, filters, setFilters } = ctx;
+  const { idx, progress, openItem, filters, setFilters, go } = ctx;
   const rf = useReactFlow();
   const [hover, setHover] = useState(null);
   const [dockSlot, setDockSlot] = useState(null); // the side panel's footer, where the zoom bar can dock
@@ -105,8 +105,8 @@ function Canvas({ ctx, selected, selectedTopic, states, visible, currentPhase, i
     if (area && box && (box.top < area.top + 48 || box.bottom > area.bottom || box.left < area.left || box.right > area.right)) centreOn(id);
   }, [centreOn]);
 
-  const value = useMemo(() => ({ idx, progress, states, rel, visible, filtering, openItem, selected, selectedTopic, setHover, nextIds, currentPhase, onFocusNode }),
-    [idx, progress, states, rel, visible, filtering, openItem, selected, selectedTopic, nextIds, currentPhase, onFocusNode]);
+  const value = useMemo(() => ({ idx, progress, states, rel, visible, filtering, openItem, selected, selectedTopic, setHover, nextIds, currentPhase, onFocusNode, go }),
+    [idx, progress, states, rel, visible, filtering, openItem, selected, selectedTopic, nextIds, currentPhase, onFocusNode, go]);
 
   const fitPhase = useCallback((id, duration = 500) => {
     const b = layout.phaseBounds[id];
