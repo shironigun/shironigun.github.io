@@ -25,11 +25,11 @@ function ResourceHelp() {
 
 // Resources as a map: each resource on the spine, fanning out into the topics, skills and tools
 // it teaches (grouped by competency). Clicking a topic opens it, with every resource that covers it.
-function Map({ ctx, ids, scope, searching, states, dockSlot }) {
+function Map({ ctx, ids, groups, scope, searching, states, dockSlot }) {
   const { idx, progress, openItem } = ctx;
   const fontsV = useFontsReady();
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const layout = useMemo(() => buildResourceLayout(idx, { ids }), [idx, ids, fontsV]);
+  const layout = useMemo(() => buildResourceLayout(idx, { ids, groups }), [idx, ids, groups, fontsV]);
   const [hover, setHover] = useState(null);
   const value = useMemo(() => ({ idx, progress, states, rel: null, visible: new Set(), filtering: false, openItem, selected: null, selectedTopic: null, setHover, onFocusNode: () => {} }),
     [idx, progress, states, openItem]);

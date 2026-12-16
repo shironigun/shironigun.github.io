@@ -181,6 +181,13 @@
   height: 44px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 12px 0 16px; border-radius: 10px;
   background: var(--pc-fill); color: #fff; font-family: var(--font-display); font-weight: 600; font-size: 15px; white-space: nowrap;
 }
+/* Layer-run hubs: one fill per layer; a parallel layer (2, 4) has a dashed outline; the unlayered slot is outlined, not filled. */
+.lay_1 { --pc-fill: #5B6577; }
+.lay_2 { --pc-fill: #2446DB; }
+.lay_3 { --pc-fill: #0F766E; }
+.lay_4 { --pc-fill: #B45309; }
+.lay_none { --pc-fill: #4A5263; }
+.topicParallel { outline: 2px dashed rgba(255, 255, 255, 0.7); outline-offset: -5px; }
 .topicName { overflow: hidden; text-overflow: ellipsis; }
 .topicCount { font-family: var(--font-body); font-size: 12px; font-weight: 700; min-width: 32px; height: 22px; display: grid; place-items: center; padding: 0 6px; border-radius: 6px; background: rgba(0, 0, 0, 0.22); color: #fff; font-variant-numeric: tabular-nums; }
 
@@ -426,3 +433,6 @@
 .sChipComp { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, var(--surface)); }
 .keyCheck { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ok); color: #fff; font-size: 11px; font-weight: 700; }
 .hSample .compOpt { white-space: nowrap; }
+
+/* Batch 6a: "Why this phase?" sits in the badge row, so the milestone card keeps its height. */
+.msWhy { border: 0; background: none; padding: 0; font: inherit; font-size: 12px; line-height: inherit; color: var(--cobalt-on-night); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

@@ -204,8 +204,10 @@ test('Import: unknown IDs and invalid statuses are handled safely and reported',
   assert.equal(next.projects.P9, undefined);
   assert.equal(next.archived.projects.P9.status, 'delivered', 'a project-shaped id this curriculum lacks is kept aside (Task 14), not dropped');
   assert.equal(next.archived.projects['no-such-project'], undefined);
+  assert.equal(next.archived.resources['no-such'], true, 'a tick of a resource this catalogue lacks is kept aside (schema 4), not dropped');
   const text = summary.notes.join(' | ');
-  for (const re of [/1 competency no longer in the roadmap was kept aside/, /1 damaged competency entry/, /2 unknown statuses were reset/, /1 project that this version of the roadmap does not list was kept aside/, /1 project that is not in the roadmap was ignored/, /1 resource or topic tick/, /1 session/]) assert.match(text, re);
+  assert.doesNotMatch(text, /resource or topic tick/, 'a kept-aside tick is not reported as ignored');
+  for (const re of [/1 competency no longer in the roadmap was kept aside/, /1 damaged competency entry/, /2 unknown statuses were reset/, /1 project that this version of the roadmap does not list was kept aside/, /1 project that is not in the roadmap was ignored/, /1 resource tick that this version of the roadmap does not list was kept aside/, /1 session/]) assert.match(text, re);
 });
 
 test('Import: export and re-import round trip is identical', () => {

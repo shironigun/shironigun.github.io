@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { mergeLadder } from '../src/roadmap/ladder.js';
 import * as L from '../src/roadmap/logic.js';
+import * as T from '../src/roadmap/tabModel.js';
 import { sanitize } from '../src/roadmap/store.js';
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL(`../src/content/roadmap/${f}`, import.meta.url), 'utf8'));
@@ -14,6 +15,7 @@ const idx = L.indexCurriculum(cur);
 const fixture = JSON.parse(fs.readFileSync(new URL('./fixtures/inconsistent-progress.json', import.meta.url), 'utf8'));
 
 const clean = () => sanitize(null, cur);
+const readyIds = (p) => T.nextUp(idx, p).ready.flatMap((s) => s.ids); // every ready competency: what Next up chooses from
 const node = (id) => idx.byId.get(id) || idx.projById.get(id);
 const chain = (id) => { const out = []; const walk = (x) => { for (const p of node(x)?.prereqs || []) if (!out.includes(p)) { walk(p); out.push(p); } }; walk(id); return out; };
 const withStatus = (p, ids, status = 'exercise-done') => { const d = structuredClone(p); for (const id of ids) d.comps[id] = { ...(d.comps[id] || {}), status }; return d; };
@@ -90,7 +92,7 @@ test('T8 the legitimate chain unlocks P1, each step available only when reached'
     p = write(p, id, (e) => { e.exercise = true; });
   }
   assert.deepEqual(L.missingPrereqs(idx, p, 'P1'), []);
-  assert.equal(L.recommendations(idx, withStatus(clean(), ['AI-01', 'AI-02', 'AI-03', 'AI-06']), 89).some((c) => c.id === 'AI-31'), false, 'Next up never offers a locked AI-31');
+  assert.equal(readyIds(withStatus(clean(), ['AI-01', 'AI-02', 'AI-03', 'AI-06'])).includes('AI-31'), false, 'Next up never offers a locked AI-31');
 });
 
 test('T9 a locked project cannot gain deliverables or be delivered; what is stored is kept', () => {
@@ -140,7 +142,7 @@ test('T12 progress survives: sanitize is stable, every field is kept, readers ne
   const frozen = JSON.stringify(once);
   for (const c of idx.competencies) { L.stateOf(idx, once, c.id); L.effectiveStatus(idx, once, c.id); L.nextAction(idx, once, c.id); }
   for (const x of idx.projects) L.missingPrereqs(idx, once, x.id);
-  L.pillarProgress(idx, once); L.currentPhase(idx, once); L.recommendations(idx, once, 89);
+  L.pillarProgress(idx, once); L.currentPhase(idx, once); T.nextUp(idx, once);
   assert.equal(JSON.stringify(once), frozen, 'reading never changes stored progress');
   // A held competency that was validly Demonstrated (exercise, every criterion, evidence) keeps that status
   // through any edit: the lock never downgrades it. (A Demonstrated status with criteria missing is moved back
@@ -164,8 +166,8 @@ test('T13 every competency and project unlocks exactly when its whole chain is d
   }
 });
 
-test('T14 a new learner is offered the same starting points', () => {
-  assert.deepEqual(L.recommendations(idx, clean(), 89).map((c) => c.id).sort(), ['AI-01', 'AI-08', 'EV-01', 'GV-01', 'PM-01', 'SF-02', 'SF-04', 'SF-05', 'SF-08']);
+test('T14 a new learner is offered the Batch 1 starting points plus the two the 40 downgrades open (GV-03, PM-05)', () => {
+  assert.deepEqual(readyIds(clean()).sort(), ['AI-01', 'AI-08', 'EV-01', 'GV-01', 'GV-03', 'PM-01', 'PM-05', 'SF-02', 'SF-04', 'SF-05', 'SF-08']);
 });
 
 test('T15 held items count for nothing in progress figures, and are tallied separately', () => {
@@ -206,7 +208,7 @@ test('P2 project states: ready, active, locked, held and counts', () => {
 // The projects map layout (canvas/layout.js) imports JSX, so its checks run in the browser audit, not here.
 
 // ---------------- Projects views share one model (11 Dec 2026) ----------------
-test('P4 both Projects views read one model: same states, one next project, sequence and phases unchanged', () => {
+test('P4 both Projects views read one model: same states, one next project, sequence unchanged and P4 in phase 5', () => {
   for (const p of [clean(), sanitize(fixture, cur), withStatus(clean(), chain('P2').filter((x) => idx.byId.has(x)))]) {
     // The five major projects keep their sequence; mini-projects (practice.json) follow them, and the Projects views
     // draw only the majors as stations (Plan A, D6), so this test looks at the majors.
@@ -214,7 +216,7 @@ test('P4 both Projects views read one model: same states, one next project, sequ
     const views = all.filter((v) => v.kind === 'major');
     assert.deepEqual(all.map((v) => v.id), ['P1', 'P2', 'P3', 'P4', 'P5', ...all.filter((v) => v.kind === 'mini').map((v) => v.id)], 'mini-projects come after the majors');
     assert.deepEqual(views.map((v) => v.id), ['P1', 'P2', 'P3', 'P4', 'P5'], 'sequence');
-    assert.deepEqual(views.map((v) => v.phase), [2, 3, 4, 4, 6], 'phases');
+    assert.deepEqual(views.map((v) => v.phase), [2, 3, 4, 5, 6], 'phases (P4 moved from 4 to 5 in Batch 2)');
     for (const v of views) assert.equal(v.state, L.projectState(idx, p, v.id), `${v.id} state comes from the shared logic`);
     const next = L.nextProject(idx, p);
     assert.deepEqual(views.filter((v) => v.isNext).map((v) => v.id), next ? [next.id] : [], 'exactly one next project');
@@ -279,13 +281,12 @@ test('P9 the overview funnel counts how far competencies got, and never invents 
   const p = clean();
   const f = L.stepFunnel(idx, p);
   assert.deepEqual(f.map((x) => x.name), L.FUNNEL_STEPS);
-  assert.ok(f[0].count > 0 && f[0].count < idx.competencies.length, 'some are unlocked at the start, not all');
-  assert.ok(f.slice(1).every((x) => x.count === 0), 'no progress, no steps');
+  assert.ok(f.every((x) => x.count === 0), 'no progress, no steps (Unlocked is no longer a stage)');
   const q = withStatus(p, ['SF-01'], 'exercise-done');
   const g = L.stepFunnel(idx, q);
-  assert.equal(g[2].count, 1, 'an exercise done counts at Exercise');
-  assert.equal(g[5].count, 0, 'and not as Demonstrated');
-  assert.equal(L.stepFunnel(idx, fixture)[5].count, L.pillarProgress(idx, fixture).demonstrated, 'the last step matches the Demonstrated figure everywhere else');
+  assert.equal(g[1].count, 1, 'an exercise done counts at Exercise');
+  assert.equal(g[4].count, 0, 'and not as Demonstrated');
+  assert.ok(L.stepFunnel(idx, fixture)[4].count <= L.pillarProgress(idx, fixture).demonstrated, 'the cumulative Demonstrated stage never exceeds the Demonstrated figure everywhere else');
 });
 
 test('P10 demonstrated history is cumulative and only counts demonstrated or validated work', () => {

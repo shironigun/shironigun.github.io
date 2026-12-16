@@ -7,7 +7,7 @@ import { nodeTypes, CanvasContext } from './nodes';
 import MiniMapNav from './MiniMapNav';
 import ZoomBar from './ZoomBar';
 import { HelpControls, HelpRow, HelpSection, SampleCard, StateGrid } from './HelpKit';
-import { recommendations } from '../logic';
+import { nextMarker } from '../tabModel';
 import s from './Canvas.module.css';
 
 // One rung as a map: the main map's drawing (phases on the spine, pillars branching into competencies
@@ -37,7 +37,7 @@ function RungCanvas({ ctx, ids, need, end, states, currentPhase, selected, dockS
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const layout = useMemo(() => buildLayout(idx, { path: 'all', detail, narrow, currentPhase, only, end }), [idx, detail, narrow, currentPhase, only, end, fontsV]);
   const byId = useMemo(() => new Map(layout.nodes.map((n) => [n.id, n])), [layout]);
-  const nextUp = useMemo(() => recommendations(idx, progress, 10).find((r) => only.has(r.id))?.id, [idx, progress, only]);
+  const nextIds = useMemo(() => nextMarker(idx, progress, only), [idx, progress, only]);
   const focus = hover || selected;
 
   const rel = useMemo(() => {
@@ -69,8 +69,8 @@ function RungCanvas({ ctx, ids, need, end, states, currentPhase, selected, dockS
     if (area && box && (box.top < area.top + 48 || box.bottom > area.bottom || box.left < area.left || box.right > area.right)) centreOn(id);
   }, [centreOn]);
 
-  const value = useMemo(() => ({ idx, progress, states, rel, visible: only, filtering: false, openItem, selected, selectedTopic: null, setHover, nextUp, currentPhase, onFocusNode, need }),
-    [idx, progress, states, rel, only, openItem, selected, nextUp, currentPhase, onFocusNode, need]);
+  const value = useMemo(() => ({ idx, progress, states, rel, visible: only, filtering: false, openItem, selected, selectedTopic: null, setHover, nextIds, currentPhase, onFocusNode, need }),
+    [idx, progress, states, rel, only, openItem, selected, nextIds, currentPhase, onFocusNode, need]);
 
   // Open readable at the top: the first phase milestone and the branches under it; on a phone, the whole width.
   const toTop = useCallback((duration = 0) => {

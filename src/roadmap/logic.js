@@ -3,6 +3,8 @@
 
 import { MAX_ATTEMPTS, canonical, entryKey, mutOf, reviewPart } from './challengeMerge';
 import { isSafeKey } from './safeKey';
+import { learnUnitsOf, setUnitTick, unitDoneFor, unitId } from './model';
+import { byBandOrder, competencyOrder, practicalOrder, prereqsInOrder, projectOrder, projectPrereqsInOrder, resourceOrder } from './sequence';
 
 export const STATUS_ORDER = ['not-started', 'in-progress', 'resources-done', 'exercise-done', 'demonstrated', 'validated'];
 export const rank = (status) => Math.max(0, STATUS_ORDER.indexOf(status));
@@ -25,24 +27,33 @@ export function textKey(text) {
   return (h >>> 0).toString(36);
 }
 
-export function indexCurriculum(cur) {
+// layers: evidence.layers (their parallel markers); the app passes them from data.js, a curriculum built in a test may omit them.
+export function indexCurriculum(cur, layers = []) {
   const byId = new Map(cur.competencies.map((c) => [c.id, c]));
   const resById = new Map(cur.resources.map((r) => [r.id, r]));
   const projById = new Map(cur.projects.map((p) => [p.id, p]));
+  // The one competency order (sequence.js). "Unlocks" lists follow it, so no screen orders competencies itself.
+  const seq = competencyOrder(cur, layers);
   const dependents = new Map(cur.competencies.map((c) => [c.id, []]));
-  for (const c of cur.competencies) for (const p of c.prereqs) dependents.get(p)?.push(c.id);
-  const usedBy = new Map(cur.resources.map((r) => [r.id, []]));
-  for (const c of cur.competencies) for (const l of c.learn) {
-    usedBy.get(l.res)?.push({ id: c.id, tier: l.tier, use: l.use });
-    if (l.free) usedBy.get(l.free)?.push({ id: c.id, tier: 'alternative', use: `Free alternative for ${l.res}` });
+  const inSeq = [...seq.list.map((i) => byId.get(i.id)), ...seq.unplaced.map((id) => byId.get(id))]; // unplaced: only a cycle, which the build forbids
+  for (const c of inSeq) for (const p of c.prereqs) dependents.get(p)?.push(c.id);
+  // altFor: a free alternative -> the resources it stands in for, with the competency, built from the sequence (competencies in
+  // the Map order, each one's Learn list by position then order). Placements themselves come from resSeq.
+  const altFor = new Map(cur.resources.map((r) => [r.id, []]));
+  for (const c of inSeq) {
+    const learn = c.learn.map((l, i) => ({ l, position: l.position ?? null, order: l.order ?? i + 1 })).sort(byBandOrder);
+    for (const { l } of learn) if (l.free) altFor.get(l.free)?.push({ comp: c.id, res: l.res });
   }
+  const projSeq = projectOrder(cur, seq);
   const projectsOf = new Map(cur.competencies.map((c) => [c.id, []]));
   for (const p of cur.projects) for (const id of p.competencies) projectsOf.get(id)?.push(p.id);
   for (const c of cur.competencies) for (const p of c.projects || []) {
     const list = projectsOf.get(c.id);
     if (!list.includes(p)) list.push(p);
   }
-  for (const list of projectsOf.values()) list.sort();
+  // A competency's "Applied in projects" follow the project order (projSeq slot), not the ids.
+  const projRank = new Map(projSeq.slots.flatMap((sl, i) => sl.ids.map((id) => [id, i])));
+  for (const list of projectsOf.values()) list.sort((a, b) => (projRank.get(a) ?? Infinity) - (projRank.get(b) ?? Infinity));
   // Topic trees: every node gets its competency, parent, depth and the resources that teach it
   // (its own, or inherited from the nearest ancestor). resTopics is the reverse index.
   const topicById = new Map();
@@ -64,7 +75,14 @@ export function indexCurriculum(cur) {
   const challenges = cur.challenges || [];
   const chById = new Map(challenges.map((c) => [c.id, c]));
   const majors = cur.projects.filter((p) => p.kind !== 'mini');
-  return { ...cur, challenges, byId, resById, projById, chById, majors, dependents, usedBy, projectsOf, topicById, resTopics };
+  // resSeq and practSeq are built on first use.
+  let resSeq; let practSeq;
+  return {
+    ...cur, challenges, byId, resById, projById, chById, majors, dependents, altFor, projectsOf, topicById, resTopics, seq, layers,
+    projSeq,
+    get practSeq() { return (practSeq ||= practicalOrder({ ...cur, challenges }, seq, projSeq)); },
+    get resSeq() { return (resSeq ||= resourceOrder(cur, seq)); },
+  };
 }
 
 export const statusOf = (progress, id) => progress.comps[id]?.status || 'not-started';
@@ -93,10 +111,16 @@ export function satisfied(idx, progress, id) {
 }
 
 // Direct prerequisites that are not yet satisfied (each judged on its own whole chain).
+// In the order the Map reads them (prereqsInOrder) for a competency; for a project, the order a learner meets them (projectPrereqsInOrder).
+// This is the ONE "Needs X first" list: isLocked, lockReason, the panels and Next up all read it.
 export function missingPrereqs(idx, progress, id) {
   const node = idx.byId.get(id) || idx.projById.get(id);
-  return (node?.prereqs || []).filter((p) => !satisfied(idx, progress, p));
+  const own = node?.prereqs || [];
+  const known = idx.byId.has(id) && idx.seq ? prereqsInOrder(idx.seq, id) : idx.projById.has(id) ? projectPrereqsInOrder(idx.seq, idx.projSeq, node) : [];
+  const ordered = [...known, ...own.filter((p) => !known.includes(p))]; // an unknown id (a data error) stays, as before: it is never satisfied
+  return ordered.filter((p) => !satisfied(idx, progress, p));
 }
+export const needsFirst = missingPrereqs;
 export const isLocked = (idx, progress, id) => missingPrereqs(idx, progress, id).length > 0;
 
 // Held: completion was recorded (exercise done or more, or a project delivered) but the item is locked now,
@@ -169,7 +193,8 @@ export function guardProjectWrite(idx, progress, id, before, next) {
 // (a held project stays next until its prerequisites are done). Null once every project counts.
 export function nextProject(idx, progress) {
   // Majors only (D4): a mini-project is never "the next project".
-  const open = idx.projects.filter((p) => p.kind !== 'mini' && !satisfied(idx, progress, p.id));
+  // In the project order (projSeq), never the array order.
+  const open = idx.projSeq.slots.flatMap((s) => s.ids).map((id) => idx.projById.get(id)).filter((p) => p.kind !== 'mini' && !satisfied(idx, progress, p.id));
   if (!open.length) return null;
   const ready = open.find((p) => !isLocked(idx, progress, p.id));
   return ready ? { id: ready.id, ready: true } : { id: open[0].id, ready: false };
@@ -207,11 +232,12 @@ export function projectViews(idx, progress) {
     const missing = missingPrereqs(idx, progress, p.id);
     const entry = progress.projects[p.id] || {};
     const done = (d) => Boolean(entry.deliverables?.[textKey(d)]);
-    const required = p.prereqs.map((id) => ({ id, met: satisfied(idx, progress, id), project: idx.projById.has(id) }));
+    const required = projectPrereqsInOrder(idx.seq, idx.projSeq, p).map((id) => ({ id, met: satisfied(idx, progress, id), project: idx.projById.has(id) }));
     return {
       id: p.id,
       kind: p.kind,
       seq: i + 1,
+      rank: idx.practSeq.rankOf(p.id),
       project: p,
       phase: p.phase,
       state,
@@ -221,6 +247,8 @@ export function projectViews(idx, progress) {
       nextReady: next?.id === p.id ? next.ready : null,
       required,
       requiredMet: required.filter((r) => r.met).length,
+      // What still blocks it, in the needsFirst order (the one "Needs X first" list); the kind split below is for counts only.
+      missing,
       missingProjects: missing.filter((x) => idx.projById.has(x)),
       missingCompetencies: missing.filter((x) => idx.byId.has(x)),
       preparation: p.recommended.map((id) => ({ id, done: satisfied(idx, progress, id) })),
@@ -276,11 +304,10 @@ export function challengeShort(c) {
 // challenges from challengeState, attemptsOf and attemptScore (theirs). The two lifecycles are never merged, and a
 // challenge never gates or counts. Each item: { id, kind: 'major'|'mini'|'challenge', title, short, phase, order,
 // state, destination: { kind: 'p'|'h', id } } plus the project view (v) or the challenge's own facts. A challenge's
-// phase is the explicit phase in practice.json, never inferred. `order` is the learner's progression order: by phase,
-// then mini-projects, then the major projects, then that phase's challenges; the line, the keys and the tests share it.
+// phase is the explicit phase in practice.json, never inferred. `order` is the learner's progression order, from practicalOrder (phase, then the anchor slot: a project's unlock point,
+// a challenge's best-after); items that tie carry the same `group` and mean no order among themselves. The line, the board and the keys share it.
 // A challenge's state: 'new' (not started), 'later' (not started, and its "best after" items are not done: a
 // suggestion, never a lock), 'draft' (a draft is open, even after earlier submissions) or 'submitted'.
-export const KIND_RANK = { mini: 0, major: 1, challenge: 2 };
 export const challengeItem = (idx, progress, c) => {
   const list = attemptsOf(progress, c.id);
   const submitted = list.filter((a) => a.submittedAt);
@@ -291,7 +318,8 @@ export const challengeItem = (idx, progress, c) => {
   const base = challengeState(progress, c.id);
   const met = bestAfter.every((b) => b.met);
   return {
-    id: c.id, kind: 'challenge', title: c.title, short: challengeShort(c), phase: c.phase,
+    id: c.id,
+    rank: idx.practSeq.rankOf(c.id), kind: 'challenge', title: c.title, short: challengeShort(c), phase: c.phase,
     state: base === 'draft' ? 'draft' : base === 'submitted' ? 'submitted' : met ? 'new' : 'later',
     destination: { kind: 'h', id: c.id },
     type: c.type, minutes: c.minutes, attempts: list.length, submitted: submitted.length, draft,
@@ -306,9 +334,11 @@ export function practicalItems(idx, progress, views = projectViews(idx, progress
       state: v.state, destination: { kind: 'p', id: v.id }, v,
     })),
     ...(idx.challenges || []).map((c) => challengeItem(idx, progress, c)),
-  ].map((it, i) => ({ ...it, seq: i }));
-  items.sort((a, b) => (a.phase - b.phase) || (KIND_RANK[a.kind] - KIND_RANK[b.kind]) || (a.seq - b.seq));
-  return items.map(({ seq, ...it }, order) => ({ ...it, order }));
+  ];
+  // Placed by rank in the one project-and-challenge order (idx.practSeq): a bucket, not a sort. Tied items share a group.
+  const slot = []; for (const it of items) slot[idx.practSeq.rankOf(it.id)] = it;
+  const groupOf = new Map(idx.practSeq.list.map((x) => [x.id, x.group]));
+  return slot.filter(Boolean).map((it, order) => ({ ...it, order, group: groupOf.get(it.id) }));
 }
 // What hovering a challenge shows, as plain lines: title, type, minutes, state, attempts, best after. Built field by
 // field from the item, so no brief, rubric, material or reference can reach it.
@@ -356,7 +386,7 @@ function stripNestedUnsafeKeys(next) {
 export function enforceWrite(idx, before, next) {
   const refused = new Set();
   // Dangerous keys never stay in a map keyed by data, including entries this function would otherwise pass through untouched.
-  for (const map of ['comps', 'projects', 'resources', 'topics', 'archived', 'challenges']) stripUnsafeKeys(next[map]);
+  for (const map of ['comps', 'projects', 'resources', 'units', 'topics', 'archived', 'challenges']) stripUnsafeKeys(next[map]);
   stripUnsafeKeys(next.prefs?.detail);
   stripUnsafeKeys(next.ladder?.show);
   stripNestedUnsafeKeys(next);
@@ -403,6 +433,28 @@ export function projectAfterEdit(idx, progress, id, before, next) {
   if (['delivered', 'validated'].includes(next.status) && removed) { next.status = 'in-progress'; downgraded = true; }
   if (next.status === 'not-started' && Object.keys(next.deliverables || {}).length) next.status = 'in-progress';
   return { downgraded };
+}
+
+// Tick or untick one learning unit (everywhere: the competency Learn tab and the resource page). The unit has one state; every
+// competency that places it as START or PRACTISE re-derives its status (it can only reach resources-done from here: a unit tick sets no
+// exercise, criterion, evidence, topic, project, challenge or Demonstrated, and enforceWrite still runs on top of this).
+export function tickUnit(idx, draft, unit, on) {
+  const was = structuredClone(draft);
+  const res = unit.split('#')[0];
+  setUnitTick(draft, unit, idx.resById.get(res), on);
+  const stamp = new Date().toISOString();
+  for (const c of idx.competencies) {
+    if (!learnUnitsOf(c).some((u) => u.unit === unit)) continue;
+    const next = statusAfterEdit(idx, was, draft, c.id);
+    if (next === (draft.comps[c.id]?.status || 'not-started')) continue;
+    draft.comps[c.id] = { status: 'not-started', criteria: {}, evidence: '', notes: '', validatedBy: '', exercise: false, learned: false, ...draft.comps[c.id], status: next, updated: stamp };
+  }
+}
+
+// The line shown when the Learn step is complete but its units are not: the count stays honest, the step keeps what was recorded.
+export function learnNote(steps) {
+  if (!steps.done[0] || steps.learnTotal === 0 || steps.unitsComplete) return null;
+  return `Previously recorded as complete; ${steps.learnTotal - steps.learnDone} of ${steps.learnTotal} learning units remain unticked.`;
 }
 
 // Competencies. `before` and `after` are the whole progress before and after the edit.
@@ -457,25 +509,6 @@ export function pillarProgress(idx, progress, pillar) {
   return { total: list.length, counts, demonstrated, held, pct: list.length ? score / list.length : 0 };
 }
 
-// What to work on next: unlocked, not yet demonstrated; in progress first, then earliest phase,
-// then essentials, then whatever unlocks the most.
-export function recommendations(idx, progress, limit = 5) {
-  const score = (c) => {
-    const s = statusOf(progress, c.id);
-    return [
-      rank(s) >= rank('in-progress') ? 0 : 1,
-      c.phase,
-      { E: 0, I: 1, S: 2 }[c.priority],
-      -(idx.dependents.get(c.id)?.length || 0),
-    ];
-  };
-  return idx.competencies
-    .filter((c) => !effectivelyDemonstrated(idx, progress, c.id) && !isLocked(idx, progress, c.id))
-    .map((c) => ({ c, k: score(c) }))
-    .sort((a, b) => a.k.reduce((acc, v, i) => acc || v - b.k[i], 0))
-    .slice(0, limit)
-    .map((x) => x.c);
-}
 
 export function currentPhase(idx, progress) {
   for (const ph of idx.phases) {
@@ -498,15 +531,20 @@ export const STEP_NAMES = ['Learn', 'Exercise', 'Criteria', 'Evidence', 'Demonst
 export function stepsOf(idx, progress, id) {
   const c = idx.byId.get(id);
   const e = progress.comps[id] || {};
-  const core = c.learn.filter((l) => l.tier === 'core');
-  const coreDone = core.filter((l) => progress.resources[l.res]).length;
-  const learn = Boolean(e.learned) || (core.length > 0 && coreDone === core.length) || rank(e.status) >= rank('resources-done');
+  // Learn = every START and PRACTISE unit of THIS competency (a unit counts by its position here). learnDone/learnTotal count units
+  // only: they are never raised because the step is complete by `learned` or by a stored status (see learnNote).
+  const need = learnUnitsOf(c);
+  const isDone = (u) => unitDoneFor(progress, u.unit, idx.resById.get(u.res));
+  const learnDone = need.filter(isDone).length;
+  const coreDone = need.filter((u) => u.position === 'START' && isDone(u)).length; const coreTotal = need.filter((u) => u.position === 'START').length;
+  const unitsComplete = need.length > 0 && learnDone === need.length;
+  const learn = Boolean(e.learned) || unitsComplete || rank(e.status) >= rank('resources-done');
   const exercise = Boolean(e.exercise) || rank(e.status) >= rank('exercise-done');
   const crit = criteriaState(progress, c);
   const evidence = Boolean(e.evidence?.trim());
   const demonstrated = rank(e.status) >= rank('demonstrated');
   const done = [learn, exercise, crit.all, evidence, demonstrated];
-  return { done, coreDone, coreTotal: core.length, crit, validated: e.status === 'validated', count: done.filter(Boolean).length };
+  return { done, coreDone, coreTotal, learnDone, learnTotal: need.length, unitsComplete, crit, validated: e.status === 'validated', count: done.filter(Boolean).length };
 }
 
 // The status a competency should hold given what has been ticked.
@@ -523,7 +561,7 @@ export function derivedStatus(idx, progress, id) {
   else if (st.done[1]) next = 'exercise-done';
   else if (st.done[0]) next = 'resources-done';
   else {
-    const touched = st.coreDone > 0 || st.crit.done > 0 || Boolean(e.evidence) || (progress.sessions || []).some((x) => x.ref === id);
+    const touched = st.learnDone > 0 || st.crit.done > 0 || Boolean(e.evidence) || (progress.sessions || []).some((x) => x.ref === id);
     next = touched || e.status === 'in-progress' ? 'in-progress' : 'not-started';
   }
   if (rank(next) > rank(e.status) && rank(next) > rank('resources-done') && isLocked(idx, progress, id)) {
@@ -539,9 +577,11 @@ export function nextAction(idx, progress, id) {
   if (isHeld(idx, progress, id)) return { step: -1, text: 'Done, waiting on prerequisites. It counts again once they are done.' };
   if (isLocked(idx, progress, id)) return { step: -1, text: 'Finish the prerequisites first. You can still read ahead.' };
   if (!st.done[0]) {
-    const next = c.learn.find((l) => l.tier === 'core' && !progress.resources[l.res]);
+    const need = learnUnitsOf(c).find((u) => !unitDoneFor(progress, u.unit, idx.resById.get(u.res))); // START first, then PRACTISE, in Learn order
+    const next = need && c.learn.find((l) => unitId(l) === need.unit);
     const r = next && idx.resById.get(next.res);
-    return { step: 0, text: r ? `Study ${r.title}` : 'Work through the core resources.', detail: next?.use, res: next?.res };
+    const sec = next?.section && r?.sections?.find((s) => s.key === next.section);
+    return { step: 0, text: r ? `Study ${r.title}${sec ? ` (${sec.title})` : ''}` : 'Work through the Start here and Practise units.', detail: next?.use, res: next?.res };
   }
   if (!st.done[1]) return { step: 1, text: 'Do the practical exercise.' };
   if (!st.done[2]) return { step: 2, text: `Meet the remaining criteria (${st.crit.done} of ${st.crit.total} ticked).` };
@@ -614,19 +654,24 @@ export function backupState(progress, now = new Date()) {
   return { level: changed && days >= 7 ? 'warn' : 'ok', days, changed };
 }
 
-// Overview funnel: how many competencies have reached each step. Counts are cumulative by step (a competency
-// with its exercise done but not its reading still counts at Exercise), so each bar answers "how many got this far".
-export const FUNNEL_STEPS = ['Unlocked', 'Learnt', 'Exercise', 'Criteria', 'Evidence', 'Demonstrated'];
+// Overview funnel (a view only: the progress model is unchanged). Each stage counts the competencies that reached it AND every
+// stage before it, so the counts never rise from one stage to the next. Validated is a subset of Demonstrated: it needs the
+// real 'validated' status (Demonstrated plus a named reviewer) and is never added to Demonstrated.
+export const FUNNEL_STEPS = ['Learn complete', 'Exercise done', 'Criteria met', 'Evidence added', 'Demonstrated', 'Validated'];
 export function stepFunnel(idx, progress) {
   const counts = FUNNEL_STEPS.map(() => 0);
   for (const c of idx.competencies) {
-    if (!isLocked(idx, progress, c.id)) counts[0] += 1;
-    const st = stepsOf(idx, progress, c.id).done;
-    st.slice(0, 4).forEach((d, i) => { if (d) counts[i + 1] += 1; });
-    // The last step counts as the rest of the roadmap does: a held competency is not Demonstrated yet.
-    if (effectivelyDemonstrated(idx, progress, c.id)) counts[5] += 1;
+    // Demonstrated counts as the rest of the roadmap does: a held competency is not Demonstrated yet.
+    const demo = effectivelyDemonstrated(idx, progress, c.id);
+    // A Demonstrated status was only grantable after the exercise, every criterion and evidence (CompetencyDetail canDemonstrate),
+    // so it counts as having reached them, the way stepsOf already counts Learn and Exercise from the status. Otherwise a criterion
+    // reworded after the fact would drop it from this Demonstrated count while the header, matrix and ladder still count it.
+    const done = stepsOf(idx, progress, c.id).done.slice(0, 4).map((d) => d || demo);
+    done.push(demo);
+    done.push(demo && effectiveStatus(idx, progress, c.id) === 'validated');
+    for (let i = 0; i < done.length && done[i]; i += 1) counts[i] += 1;
   }
-  return FUNNEL_STEPS.map((name, i) => ({ name, count: counts[i] }));
+  return FUNNEL_STEPS.map((name, i) => ({ name, count: counts[i], ...(i === 5 ? { subsetOf: 'Demonstrated' } : {}) }));
 }
 
 // Demonstrated competencies at the end of each of the last `weeks` weeks (Monday to Sunday), from the date

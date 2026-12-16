@@ -174,13 +174,13 @@ test('RT-4 undo of a reset restores the attempts and archives, and a later sync 
   give([...S.getProgress().challenges.CH1.attempts, sub({ id: 'z', startedAt: before(2) })]);
   const held = JSON.stringify([S.getProgress().challenges, S.getProgress().archived]);
   await Y.connect('tok');
-  S.resetProgress();
+  tick(); S.resetProgress(); // a reset in the same millisecond as the connect would share its stamp
   await Y.syncNow({ quiet: false }); // the reset reaches GitHub first
   assert.deepEqual(ids(gist()), []);
-  S.undo();
+  tick(); S.undo(); // an undo in the same millisecond as the reset would share its stamp, and the sync would see no change
   assert.equal(JSON.stringify([S.getProgress().challenges, S.getProgress().archived]), held, 'everything is back');
   assert.deepEqual(S.getProgress().challengeReset.undone, S.getProgress().challengeReset.resets, 'the reset is recorded as undone, not forgotten');
-  // A cleared browser has no updated stamp, so the first sync after the undo asks (an existing rule): keep this browser's.
+  // The reset carries an updated stamp, so the undo is a plain local change and pushes; the resolver only guards a conflict.
   Y.setConflictResolver(async () => 'local');
   await Y.syncNow({ quiet: false });
   Y.setConflictResolver(null);
@@ -381,13 +381,14 @@ test('RT-6 a schema-3 store written before the tombstone loads unchanged', () =>
   upd((d) => { d.challenges = a.challenges; d.archived = { ...d.archived, ...a.archived }; });
   const old = JSON.parse(JSON.stringify(S.getProgress()));
   delete old.challengeReset; // what a build before Task 10 saved
+  old.schema = 3; delete old.units; // and before schema 4
   assert.equal(old.schema, 3);
   storage.set(KEY, JSON.stringify(old));
   handlers.storage.forEach((fn) => fn({ key: KEY }));
   const p = S.getProgress();
   assert.deepEqual(p.challengeReset, tomb(), 'an empty tombstone');
   assert.equal(M.canonical([p.challenges, p.archived]), M.canonical([old.challenges, old.archived]), 'attempts and archives untouched');
-  assert.equal(p.schema, 3);
+  assert.equal(p.schema, 4);
   for (const k of ['comps', 'projects', 'sessions', 'prefs', 'ladder', 'meta']) assert.equal(M.canonical(p[k]), M.canonical(old[k]), k);
   // And it round-trips through sanitize and import without a change.
   assert.equal(M.canonical(S.sanitize(old, cur)), M.canonical(S.sanitize(JSON.parse(JSON.stringify(S.sanitize(old, cur))), cur)));
@@ -401,4 +402,17 @@ test('RT-7 a state with no tombstone at all (not even the empty one) merges as b
   const m = M.mergeChallengeState(a, b);
   assert.deepEqual(ids(m), ['x', 'y']);
   assert.deepEqual(m.challengeReset, tomb());
+});
+
+test('RT-updated a reset is a change: it has an updated stamp, so the next local change pushes instead of conflicting', async () => {
+  const { syncDecision } = await import('../src/roadmap/sync.js');
+  fresh();
+  S.resetProgress();
+  const u = S.getProgress().updated;
+  assert.ok(u && !Number.isNaN(Date.parse(u)), 'updated is an ISO string');
+  assert.equal(syncDecision({ local: u, remote: u, synced: u }), 'none');
+  upd((s) => ({ ...s, meta: { ...s.meta, onboarded: true } }));
+  const later = S.getProgress().updated;
+  assert.notEqual(later, u);
+  assert.equal(syncDecision({ local: later, remote: u, synced: u }), 'push');
 });

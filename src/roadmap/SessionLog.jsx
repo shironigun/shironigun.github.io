@@ -22,6 +22,7 @@ export default function SessionLog({ progress, refId, compact }) {
     const m = Math.round(Number(minutes));
     if (!Number.isFinite(m) || m <= 0 || m > 1440) return;
     update((d) => {
+      if (refId === '__proto__' || refId === 'constructor' || refId === 'prototype') return;
       d.sessions = [...(d.sessions || []), { id: newId(), date, minutes: m, note: note.trim().slice(0, 500), ref: refId }];
       if (d.comps[refId] && d.comps[refId].status === 'not-started') d.comps[refId].status = 'in-progress';
       if (!d.comps[refId] && !/^P\d+$/.test(refId)) d.comps[refId] = { status: 'in-progress', criteria: {}, evidence: '', notes: '', validatedBy: '', exercise: false, learned: false };

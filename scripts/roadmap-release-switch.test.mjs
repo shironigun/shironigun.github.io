@@ -51,7 +51,7 @@ test('RS-1 live false: P1-P5 only, no challenges, 2,195 h, phases add up to the 
   assert.equal(c.meta.hours, 2195);
   assert.equal(sum(c.phases, (p) => p.hours), c.meta.hours);
   assert.equal(c.phases.find((p) => p.id === 2).hours, 505);
-  assert.equal(c.phases.find((p) => p.id === 5).hours, 203);
+  assert.equal(c.phases.find((p) => p.id === 5).hours, 269); // includes P4 since Batch 2 (it was 203)
   for (const ph of c.phases) assert.equal(ph.hours, sum(c.competencies.filter((x) => x.phase === ph.id), (x) => x.hours) + sum(c.projects.filter((x) => x.phase === ph.id), (x) => x.hours || 0));
   assert.equal(off.full.meta.hours, 2222, 'the full merge keeps the 27 practice hours for validation');
 });

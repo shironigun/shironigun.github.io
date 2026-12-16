@@ -1,7 +1,10 @@
+import { phaseAnchor } from '../evidenceModel';
 import { createContext, memo, useContext } from 'react';
 import { Handle, Position } from '@xyflow/react';
 import { costLabel, LEVEL_NAME, pillarName, PRIORITY_NAME, STATE_NAME } from '../ui';
 import { missingPrereqs, projectState, projectStatusOf, stepsOf, STEP_NAMES } from '../logic';
+import { resourceDone } from '../model';
+import { resourceUnits } from '../tabModel';
 import s from './Canvas.module.css';
 
 export const CanvasContext = createContext(null);
@@ -34,7 +37,7 @@ export function Glyph({ state, size = 16, filled = false }) {
 }
 
 const MilestoneNode = memo(({ data }) => {
-  const { idx, states, currentPhase } = useContext(CanvasContext);
+  const { idx, states, currentPhase, go } = useContext(CanvasContext);
   const ph = data.phase;
   const list = idx.competencies.filter((c) => c.phase === ph.id);
   const done = list.filter((c) => states[c.id] === 'done').length;
@@ -45,6 +48,7 @@ const MilestoneNode = memo(({ data }) => {
       <div className={s.msTop}>
         <span className={s.msBadge}>Phase {ph.id} of {idx.phases.length}</span>
         {here && <span className={s.msYou}>You are here</span>}
+        {go && <button type="button" className={`${s.msWhy} nodrag nopan`} onClick={() => go({ view: 'method', open: null, anchor: phaseAnchor(ph.id) }, true)} aria-label={`Why this phase? Phase ${ph.id}, ${ph.name}`}>Why this phase?</button>}
         <span className={s.msMeta}>About {ph.months} months · {ph.hours} h</span>
       </div>
       <h3 className={s.msName}>{ph.name}</h3>
@@ -58,7 +62,7 @@ const TopicNode = memo(({ data }) => {
   const { idx, states, rel, filtering } = useContext(CanvasContext);
   const done = data.ids.filter((id) => states[id] === 'done').length;
   return (
-    <div className={`${s.topic} ${s[`p_${data.pillar}`]} ${(rel || filtering) ? s.dimSoft : ''}`} style={{ width: data.w }}>
+    <div className={`${s.topic} ${data.layer !== undefined ? s[`lay_${data.layer ?? 'none'}`] : s[`p_${data.pillar}`]} ${data.parallel ? s.topicParallel : ''} ${(rel || filtering) ? s.dimSoft : ''}`} style={{ width: data.w }}>
       <Handles />
       <span className={s.topicName}>{data.label || pillarName(idx, data.pillar)}</span>
       <span className={s.topicCount}>{done}/{data.ids.length}</span>
@@ -67,7 +71,7 @@ const TopicNode = memo(({ data }) => {
 });
 
 const CompNode = memo(({ data }) => {
-  const { idx, progress, states, rel, visible, filtering, openItem, selected, setHover, nextUp, onFocusNode, need } = useContext(CanvasContext);
+  const { idx, progress, states, rel, visible, filtering, openItem, selected, setHover, nextIds, onFocusNode, need } = useContext(CanvasContext);
   const c = idx.byId.get(data.id);
   const asks = need?.[c.id]; // on a rung's map: the level this rung asks, and the level the rung below asked
   const st = states[c.id];
@@ -79,7 +83,7 @@ const CompNode = memo(({ data }) => {
   return (
     <div className={`${s.compWrap} ${s[`p_${c.pillar}`]} ${dim ? s.dim : ''}`} style={{ width: 320 }}>
       <Handles />
-      {(focus || nextUp === c.id) && <span className={`${s.flag} ${focus ? s.flagFocus : s.flagNext}`}>{focus ? 'In focus' : 'Next up'}</span>}
+      {(focus || nextIds.has(c.id)) && <span className={`${s.flag} ${focus ? s.flagFocus : s.flagNext}`}>{focus ? 'In focus' : nextIds.size > 1 ? 'Ready, any order' : 'Next up'}</span>}
       <button
         type="button"
         className={[s.comp, s[`st_${st}`], r ? s[`rel_${r}`] : '', selected === c.id ? s.selected : '', focus ? s.isFocus : ''].join(' ')}
@@ -170,7 +174,8 @@ const TCluster = memo(({ data }) => {
 const ResourceNode = memo(({ data }) => {
   const { idx, progress, openItem } = useContext(CanvasContext);
   const r = idx.resById.get(data.res);
-  const done = Boolean(progress.resources[r.id]);
+  const done = resourceDone(progress, r);
+  const units = resourceUnits(idx, progress, r); // read-only here; ticking is in the table and the detail
   const cost = costLabel(r);
   return (
     <div className={s.resWrap} style={{ width: data.w }}>
@@ -178,7 +183,8 @@ const ResourceNode = memo(({ data }) => {
       <button type="button" className={[s.resNode, done ? s.resNodeDone : ''].join(' ')} onClick={() => openItem('r', r.id)}>
         <span className={s.resKind}>{r.type} · {cost}{done ? ' · completed' : ''}</span>
         <span className={s.resTitle}>{r.title}</span>
-        <span className={s.resMeta}>{r.provider} · teaches {data.count} topic{data.count === 1 ? '' : 's'}</span>
+        <span className={s.resMeta}>{r.provider} · teaches {data.count} topic{data.count === 1 ? '' : 's'} · {units.done} of {units.total} done</span>
+        {data.group && <span className={s.resMeta}>No order among these</span>}
       </button>
     </div>
   );

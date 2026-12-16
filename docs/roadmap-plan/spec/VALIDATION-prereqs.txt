@@ -1,0 +1,6 @@
+Prerequisite spec validation
+Current data: 215 hard, 113 recommended
+Final: 174 HARD, 43 downgraded to recommended, 1 removed
+Issues (0):
+Map-final order: covers all 86
+Final HARD links that the Map-final order breaks (prerequisite shown at or after its dependent) (0):

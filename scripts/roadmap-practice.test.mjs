@@ -140,7 +140,7 @@ test('H-2b an existing major project (P4) gets -2 h', () => {
   const { cur, t } = assertReconciles(ov, {}, 'H-2b');
   assert.equal(t.overrideDeltaHours, -2);
   assert.equal(appHours(cur), appHours(base) - 2);
-  assert.equal(phaseOf(cur, 4), phaseOf(base, 4) - 2);
+  assert.equal(phaseOf(cur, 5), phaseOf(base, 5) - 2); // P4 sits in phase 5 since Batch 2
 });
 
 test('H-2c a competency added through newCompetencies, and one merged away', () => {
@@ -172,7 +172,7 @@ test('H-2e a competency +3 h and a project -4 h together', () => {
   assert.equal(t.overrideDeltaHours, -1);
   assert.equal(appHours(cur), appHours(base) - 1);
   assert.equal(phaseOf(cur, 2), phaseOf(base, 2) + 3);
-  assert.equal(phaseOf(cur, 4), phaseOf(base, 4) - 4);
+  assert.equal(phaseOf(cur, 5), phaseOf(base, 5) - 4); // P4 sits in phase 5 since Batch 2
 });
 
 test('H-2g a competency moved from phase 2 to phase 3 changes no total', () => {
@@ -484,7 +484,8 @@ test('H-2i valid dynamic keys are accepted: a real topic title, EV-10, a real re
   const punctuated = topicTitlesOf('EV-10').find((t) => /[ ,:()'/-]/.test(t) && t.includes(' ')) || realTopic;
   const resId = ev10.learn[0].res;
   const target = topicTitlesOf('AI-10')[0];
-  const synthetic = (id, topic) => ({ ...structuredClone(raw.competencies.find((c) => c.id === 'AI-12')), id, hours: 5, phase: 2, tree: [{ t: topic, type: 'concept', id: `${id}/topic` }], topics: [topic] });
+  // The overrides schema takes the Batch 1 competency shape: the Batch 2 fields (layer, rank, visualDecision, learn position, order, scope, purpose, visual) are not allowed in an override.
+  const synthetic = (id, topic) => { const { layer: _l, rank: _r, visualDecision: _v, ...c } = structuredClone(raw.competencies.find((x) => x.id === 'AI-12')); return { ...c, learn: c.learn.map(({ res, tier, use, free }) => ({ res, tier, use, ...(free ? { free } : {}) })), id, hours: 5, phase: 2, tree: [{ t: topic, type: 'concept', id: `${id}/topic` }], topics: [topic] }; };
   const ov = {
     newCompetencies: [synthetic('ZZ-98', 'Synthetic topic A'), synthetic('ZZ-99', 'Synthetic topic B')],
     mergeInto: { 'ZZ-98': 'AI-10', 'ZZ-99': { to: 'AI-10', fold: { 'Synthetic topic B': target } } },
@@ -636,4 +637,16 @@ test('Content rules: no personal detail, no product name, no em or en dashes, no
   assert.doesNotMatch(text, /—|–/, 'no em or en dashes');
   assert.doesNotMatch(text, /dealer|dealership|rooftop|\bVINs?\b|\bBDC\b|\bDMS\b|service advisor|TargetCRM|Notify360|SaaS|Perseus|Constellation|Mahmood|Shironigun/i);
   assert.doesNotMatch(text, /\bI\b|\bmy\b/i, 'product voice, not first person');
+});
+
+test('PV-null a null entry in challenges or projects is an error, not a crash', () => {
+  const cur = mergeLadder(raw, lad, {}, basePractice()).curriculum;
+  for (const [key, label] of [['challenges', 'challenge'], ['projects', 'project']]) {
+    const bad = { ...cur, [key]: [null, ...cur[key]] };
+    const e = Ladder.practiceErrors(bad, baseMerge);
+    assert.ok(e.includes(`practice: ${label} entry 0 is not an object`), e.join(' | '));
+  }
+  assert.ok(Ladder.practiceFileErrors({ ...basePractice(), miniProjects: [null] }).includes('practice.json: miniProjects entry 0 is not an object'));
+  assert.ok(Ladder.practiceFileErrors({ ...basePractice(), challenges: [null, 5] }).includes('practice.json: challenges entry 1 is not an object'));
+  assert.equal(runPractice(mut((p) => { p.miniProjects.push(null); p.challenges.push(null); })).length > 0, true, 'merge with null entries does not throw');
 });

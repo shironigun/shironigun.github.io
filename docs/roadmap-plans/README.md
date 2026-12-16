@@ -14,7 +14,9 @@ These are the working plans for the roadmap's practice layer: mini-projects, pra
 | [readiness-review.md](readiness-review.md) | The implementation-readiness review against the repository (closed) |
 | [history/](history/) | Revision logs 2–13 and the external reviewer's summaries for revisions 8–13. The plans cite logs by bare file name; they are all in this folder |
 
-## Status (11 Dec 2026)
+## Status (15 Dec 2026)
+
+**Plan A is finished and released** (roadmap v1.4.0, PR #26, 12 Dec 2026). The next roadmap work is the audit and build spec in [../roadmap-plan/](../roadmap-plan/AUDIT-INDEX.md).
 
 | Plan A task | State |
 |---|---|
@@ -25,8 +27,8 @@ These are the working plans for the roadmap's practice layer: mini-projects, pra
 | 11: challenge detail (drawer) | **Done:** merged into `dev` (PR #22). The `h` route and drawer, search (moved to `src/roadmap/searchIndex.js`), the Overview card button, "Practise" chips, the lazy `ChallengeReference.jsx`, the conflict archive section with the four restores, and the visibility tests CH-V1 to CH-V4 (`scripts/roadmap-challenge-visibility.test.mjs`, `scripts/check-reference-chunks.mjs` in `npm run build`). CH-V5 is a browser check for the reviewer. Still behind the release switch |
 | 12: challenge materials and references | **Done:** merged into `dev` (PR #23). The materials contract (`ChallengeMaterials.jsx`, shown once an attempt starts), the CH1 to CH6 materials and references written by a separate session the learner does not read, and tests PV-7, PV-8, PV-11 and M12-1 to M12-5 (`scripts/roadmap-challenge-content.test.mjs`). Still behind the release switch |
 | 13: version and docs | **Done:** merged into `dev` (PR #24). `overrides.json` sets the version to 1.4.0 (test PC-2), the decisions log has a consolidated v1.4.0 row, and the site guide and memory describe the practice layer. U1 (credit shared with an existing project, in general) is undecided |
-| 14: release verification | **In progress** on branch `roadmap-practice-task-14`. **Done:** (1) `sanitize` keeps project entries and their sessions aside when the curriculum lacks them and restores them when it lists them (`archived.projects`, `archived.sessions`; RL-1 in `scripts/roadmap-switch-off.test.mjs`); (2) the migration and sync rehearsals as automated tests, RL-2 and RL-3 (`scripts/roadmap-release-rehearsal.test.mjs`); (3) `"live": true`, with RS-0 asserting the gates; the build and `roadmap-check` pass (2,222 h). **Left:** the browser sweep at both widths and both themes (the reviewer), and the `dev` to `main` release, only on "Push to main" |
-| Projects tab: every practical item (12 Dec 2026) | **Built, not merged:** on branch `roadmap-projects-all-items`, awaiting review. His decision amends D5 and D6: the transit line, the board and the header show every major project, mini-project and practice challenge from one view model (`practicalItems`), the line gains challenge diamonds, zoom (50 to 200 %, Fit by default) and content-driven phase widths, and P1–P5 keep their order and branch but not their absolute x. Tests in `scripts/roadmap-projects-all-items.test.mjs`. Still behind the release switch's `live` flag: with it off, the tab is as before |
+| 14: release verification | **Done:** merged into `dev` (PR #25) and released to `main` (PR #26, v1.4.0, 12 Dec 2026) with `"live": true`. `sanitize` keeps project entries aside when the curriculum lacks them (RL-1), the migration and sync rehearsals are tests (RL-2, RL-3), and RS-0 asserts the gates. The reset follow-up (a spurious sync conflict after a reset) was fixed on 15 Dec 2026 |
+| Projects tab: every practical item (12 Dec 2026) | **Done:** merged (PR #30) and released with v1.4.0. One view model (`practicalItems`) for the transit line, the board and the header; challenge diamonds, zoom, content-driven phase widths. Tests in `scripts/roadmap-projects-all-items.test.mjs` |
 
 **Plan B prerequisites still open:**
 - U4: a public kit repository;
@@ -36,8 +38,8 @@ These are the working plans for the roadmap's practice layer: mini-projects, pra
 - the P2 inspection.
 
 **Known follow-ups, not urgent:**
-- In `practiceFileErrors` and `practiceErrors`, a `null` entry gives a code error rather than a clean message. The build still fails.
-- Check whether `.claude/settings.local.json` should be tracked in this public repository.
+- Resolved 15 Dec 2026: a `null` entry in `practiceErrors` now gives a clean message instead of a code error.
+- Resolved 15 Dec 2026: `.claude/settings.local.json` is personal, so it is no longer tracked (`.gitignore`).
 
 ## How the work is done
 

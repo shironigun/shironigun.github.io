@@ -1,17 +1,27 @@
 import { useEffect, useState } from 'react';
 import { ExternalIcon } from '../components/Icons';
-import { blockReason, challengesAfter, isHeld, lockReason, missingPrereqs, nextAction, stateOf, statusAfterEdit, stepsOf, STEP_NAMES, textKey, minutesOn, rank } from './logic';
+import { blockReason, challengesAfter, isHeld, learnNote, lockReason, missingPrereqs, nextAction, stateOf, statusAfterEdit, stepsOf, STEP_NAMES, textKey, minutesOn, rank, tickUnit } from './logic';
+import { displayPosition, learnGroups, unitDoneFor, unitId } from './model';
 import { showToast, update } from './store';
-import { ChallengeChip, Chip, LEVEL_NAME, PRIORITY_NAME, TIER_NAME, pillarName } from './ui';
+import { ChallengeChip, Chip, LEVEL_NAME, PRIORITY_NAME, pillarName } from './ui';
 import { FullCourse, ResBox, ResRow } from './PanelKit';
+import { Excerpt } from './Excerpt';
 import pk from './Panel.module.css';
 import { Checkbox } from './controls';
 import { Glyph } from './canvas/nodes';
 import SessionLog from './SessionLog';
 import { rungsFor } from './ladder';
+import { describePlacement, inOrder, layerLabel } from './tabModel';
+import { prereqsInOrder } from './sequence';
+import { evidenceData } from './data';
+import { competencyWhy, layerWhy, phaseWhy } from './evidenceModel';
+import { PhaseWhy, PrereqWhy } from './EvidencePanel';
 import v from './Views.module.css';
 
 const now = () => new Date().toISOString();
+// Only Start here and Practise count for the Learn step; Deepen and Reference are shown and tickable but never block.
+const POSITION_TITLE = { START: 'Start here · counts for the Learn step', PRACTISE: 'Practise · counts for the Learn step', DEEPEN: 'Deepen · optional', REFERENCE: 'Reference · docs to look things up in' };
+const POSITION_LOOK = { START: ['free', '●'], PRACTISE: ['topics', '◐'], DEEPEN: ['paid', '○'], REFERENCE: ['ref', '▤'] };
 const TABS = [
   { id: 'overview', name: 'Overview' },
   { id: 'learn', name: 'Learn' },
@@ -19,6 +29,7 @@ const TABS = [
   { id: 'links', name: 'Connections' },
 ];
 const lastTab = {};
+const POSITION_TAG = { START: 'Start here', PRACTISE: 'Practise', DEEPEN: 'Deepen', REFERENCE: 'Reference' };
 
 export function StepTracker({ steps, compact }) {
   return (
@@ -51,20 +62,22 @@ function TreeList({ list, progress, openItem, depth = 1 }) {
   );
 }
 
-export default function CompetencyDetail({ ctx, id, back }) {
+// `expanded` and `initialTab` exist for the tests: they render every long text open, on a chosen tab.
+export default function CompetencyDetail({ ctx, id, back, expanded = false, initialTab }) {
   const { idx, progress, openItem, ladder, go } = ctx;
   const rungs = ladder ? rungsFor(ladder, idx.byId.get(id)) : [];
   const c = idx.byId.get(id);
   const entry = progress.comps[id] || {};
   const steps = stepsOf(idx, progress, id);
   const next = nextAction(idx, progress, id);
-  const missing = missingPrereqs(idx, progress, id);
+  const missing = missingPrereqs(idx, progress, id); // in the Map order: the one "Needs X first" list
+  const stage = idx.seq.byId.get(id).stage;
   const st = (x) => stateOf(idx, progress, x);
   const path = idx.paths.find((p) => p.competencies.includes(id));
   const focused = progress.focus.includes(id);
   const logged = minutesOn(progress, id);
   const defaultTab = missing.length && !steps.count ? 'overview' : steps.done[0] ? 'prove' : 'learn';
-  const [tab, setTab] = useState(lastTab[id] || defaultTab);
+  const [tab, setTab] = useState(initialTab || lastTab[id] || defaultTab);
   useEffect(() => { setTab(lastTab[id] || defaultTab); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
   const pick = (t) => { lastTab[id] = t; setTab(t); };
   // Completion steps (exercise, criteria, Demonstrated, review) are closed while locked; reading ahead,
@@ -82,6 +95,7 @@ export default function CompetencyDetail({ ctx, id, back }) {
     const before = progress.comps[id]?.status || 'not-started';
     const o = { ...opts };
     update((d) => {
+      if (id === '__proto__' || id === 'constructor' || id === 'prototype') return;
       const was = structuredClone(d);
       d.comps[id] = { status: 'not-started', criteria: {}, evidence: '', notes: '', validatedBy: '', exercise: false, learned: false, ...d.comps[id] };
       fn(d.comps[id], d);
@@ -97,11 +111,11 @@ export default function CompetencyDetail({ ctx, id, back }) {
     const why = blockReason(idx, { ...progress, comps: { ...progress.comps, [id]: { ...entry, exercise: steps.done[1] } } }, id, 'demonstrated');
     if (why) { showToast(why); return; }
     const unlocks = (idx.dependents.get(id) || []).map((x) => idx.byId.get(x).title).slice(0, 3);
-    update((d) => { d.comps[id] = { ...d.comps[id], status: 'demonstrated', updated: now() }; d.focus = d.focus.filter((x) => x !== id); },
+    update((d) => { if (id === '__proto__' || id === 'constructor' || id === 'prototype') return; d.comps[id] = { ...d.comps[id], status: 'demonstrated', updated: now() }; d.focus = d.focus.filter((x) => x !== id); },
       { toast: `Demonstrated: ${c.title}.${unlocks.length ? ` Unlocks ${unlocks.join(', ')}.` : ''}`, undo: true });
   };
 
-  const byTier = ['core', 'visual', 'recommended', 'optional', 'reference'].map((t) => ({ t, items: c.learn.filter((l) => l.tier === t) })).filter((g) => g.items.length);
+  const groups = learnGroups(c);
   const dependents = idx.dependents.get(id) || [];
   const projects = idx.projectsOf.get(id) || [];
   const practise = challengesAfter(idx, id); // empty while the practice content is switched off
@@ -111,7 +125,7 @@ export default function CompetencyDetail({ ctx, id, back }) {
     <article className={`${v.detail} ${v[`p_${c.pillar}`]}`}>
       <header className={v.detailHead}>
         {back && <button type="button" className={v.backLink} onClick={back.go}>← {back.label}</button>}
-        <p className={v.crumb}><span className={v.pillarDot} aria-hidden="true" />{pillarName(idx, c.pillar)} · {c.group} · <span className={v.idChip}>{c.id}</span></p>
+        <p className={v.crumb}><span className={v.pillarDot} aria-hidden="true" />{pillarName(idx, c.pillar)} · {c.group} · <span className={v.idChip}>{c.id}</span> · {stage.layer ? `Layer ${stage.layer}, ${layerLabel(idx, stage.layer)}` : layerLabel(idx, null)}{stage.parallelGroup ? ', runs alongside its layer-mates' : ''}</p>
         <h2 id="detail-title" className={v.detailTitle}><Glyph state={st(id)} size={20} /> {c.title}</h2>
         <StepTracker steps={steps} />
         <div className={v.headActions}>
@@ -135,11 +149,13 @@ export default function CompetencyDetail({ ctx, id, back }) {
         <div className={`${v.lockNote} ${held ? v.heldNote : ''}`} role="note">
           {held
             ? <p><strong>Done — waiting on prerequisites.</strong> You completed this before {missing.length === 1 ? 'its prerequisite was' : 'its prerequisites were'} done. Your work is kept as it is; it counts again, by itself, once {missing.length === 1 ? 'this is' : 'these are'} done with {missing.length === 1 ? 'its' : 'their'} own prerequisites:</p>
-            : <p><strong>Locked for now.</strong> Finish {missing.length === 1 ? 'this competency' : `these ${missing.length} competencies`}, with {missing.length === 1 ? 'its' : 'their'} own prerequisites, first. You can still read ahead, tick resources and draft your evidence; the exercise, criteria and Demonstrated open once it unlocks.</p>}
+            : <p><strong>Needs {missing.join(', ')} first.</strong> {missing.length === 1 ? 'Its' : 'Their'} own prerequisites come first too. You can still read ahead, tick resources and draft your evidence; the exercise, criteria and Demonstrated open once it unlocks.</p>}
           <div className={v.chips}>{missing.map((m) => <Chip key={m} idx={idx} progress={progress} id={m} onOpen={openItem} stateOf={st} />)}</div>
         </div>
       )}
 
+      <div className={v.tabBar}>
+      <p className={v.tabBarTitle} aria-hidden="true">{c.title}</p>
       <div className={v.tabs} role="tablist" aria-label="Competency sections">
         {TABS.map((t) => (
           <button key={t.id} type="button" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={tab === t.id} tabIndex={tab === t.id ? 0 : -1}
@@ -153,9 +169,10 @@ export default function CompetencyDetail({ ctx, id, back }) {
                 document.getElementById(`tab-${n}`)?.focus();
               }
             }}>
-            {t.name}{t.id === 'learn' ? ` ${steps.coreDone}/${steps.coreTotal}` : t.id === 'prove' ? ` ${steps.crit.done}/${steps.crit.total}` : ''}
+            {t.name}{t.id === 'learn' ? ` ${steps.learnDone}/${steps.learnTotal}` : t.id === 'prove' ? ` ${steps.crit.done}/${steps.crit.total}` : ''}
           </button>
         ))}
+      </div>
       </div>
 
       <div className={v.panel} role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
@@ -163,6 +180,7 @@ export default function CompetencyDetail({ ctx, id, back }) {
           <>
             {c.forYou && <div className={v.calloutYou}><p className={v.calloutLabel}>For you</p><p>{c.forYou}</p></div>}
             {c.industry && <div className={v.calloutIndustry}><p className={v.calloutLabel}>Industry bar</p><p>{c.industry}</p></div>}
+            <PhaseWhy phase={phaseWhy(evidenceData, c.phase)} layer={layerWhy(evidenceData, c.layer)} go={go} />
             <dl className={v.facts}>
               <div><dt>Target</dt><dd>L{c.target} {LEVEL_NAME[c.target]}</dd></div>
               <div><dt>Priority</dt><dd>{PRIORITY_NAME[c.priority]}</dd></div>
@@ -223,19 +241,23 @@ export default function CompetencyDetail({ ctx, id, back }) {
                 })()}
               </details>
             )}
-            {byTier.map(({ t, items }) => (
-              <ResBox key={t} tone={t === 'core' ? 'free' : t === 'visual' ? 'visual' : t === 'recommended' ? 'topics' : t === 'optional' ? 'paid' : 'ref'} icon={t === 'core' ? '●' : t === 'visual' ? '◈' : t === 'recommended' ? '◐' : t === 'optional' ? '○' : '▤'}
-                title={`${TIER_NAME[t]}${t === 'core' ? ' · needed for the Learn step' : t === 'visual' ? ' · see it work and play with it' : t === 'reference' ? ' · docs to look things up in' : ''}`}>
-                {items.map((l) => {
+            {groups.map(({ position, items }) => (
+              <ResBox key={position} tone={POSITION_LOOK[position][0]} icon={POSITION_LOOK[position][1]}
+                title={POSITION_TITLE[position]}>
+                {items.map((l, i) => {
                   const r = idx.resById.get(l.res);
                   const alt = l.free && idx.resById.get(l.free);
-                  const done = Boolean(progress.resources[r.id]);
+                  const unit = unitId(l);
+                  const done = unitDoneFor(progress, unit, r);
+                  const sec = l.section && r.sections?.find((x) => x.key === l.section);
+                  const said = describePlacement(idx, l.res, { comp: id, section: l.section }); // the section and its note, each said once (as in Resource detail)
                   return (
-                    <ResRow key={l.res} r={r} done={done} onDetails={() => openItem('r', r.id)}
-                      control={<Checkbox checked={done} label={`Mark ${r.title} completed`} onChange={() => edit((e, d) => { if (done) delete d.resources[r.id]; else d.resources[r.id] = true; })} />}
+                    <ResRow key={`${l.res}-${i}`} r={r} part={<>{POSITION_TAG[displayPosition(l)]}{said.section ? ` · ${said.section}` : ''}{l.visual && <span className={pk.visualBadge} data-visual-placement="">◈ Visual</span>}</>} done={done} onDetails={() => openItem('r', r.id)}
+                      control={<Checkbox checked={done} label={`Mark ${r.title}${sec ? `, ${sec.title},` : ''} completed`} onChange={() => update((d) => { tickUnit(idx, d, unit, !done); })} />}
                       more={(
                         <>
-                          {l.use && <p className={pk.use}>{l.use}</p>}
+                          {l.purpose && <p className={pk.purpose}>{l.purpose}</p>}
+                          {said.note && <p className={pk.use}>{said.note}</p>}
                           <FullCourse full={r.full} />
                           {alt && <p className={pk.rowSub}>Free alternative: <button type="button" className={pk.rowMore} onClick={() => openItem('r', alt.id)}>{alt.title}</button></p>}
                         </>
@@ -244,6 +266,7 @@ export default function CompetencyDetail({ ctx, id, back }) {
                 })}
               </ResBox>
             ))}
+            {learnNote(steps) && <p className={v.muted} role="note">{learnNote(steps)}</p>}
             <Checkbox checked={Boolean(entry.learned)} onChange={(val) => edit((e) => { e.learned = val; })}>I learned this another way (counts as the Learn step)</Checkbox>
           </>
         )}
@@ -251,16 +274,19 @@ export default function CompetencyDetail({ ctx, id, back }) {
         {tab === 'prove' && (
           <>
             <h3 className={v.h3}>Practical exercise</h3>
-            <p>{c.exercise}</p>
+            <Excerpt text={c.exercise} label="exercise" defaultOpen={expanded} />
             <div className={v.checkCard}>
               <Checkbox checked={steps.done[1]} disabled={locked && !steps.done[1]} title={locked && !steps.done[1] ? lockMsg : undefined} onChange={(val) => guard(val, () => edit((e) => { e.exercise = val; if (!val && rank(e.status) >= rank('exercise-done')) e.status = 'resources-done'; }))}>I have completed the exercise</Checkbox>
             </div>
             <h3 className={v.h3}>Completion criteria <span className={v.count}>{steps.crit.done} / {steps.crit.total}</span></h3>
+            <details className={v.expander} open={expanded}>
+            <summary>{c.criteria.length} criteria: tick each one when you meet it</summary>
             <ul className={v.checklist}>
               {c.criteria.map((t) => (
                 <li key={t}><Checkbox checked={Boolean(entry.criteria?.[textKey(t)])} disabled={locked && !entry.criteria?.[textKey(t)]} title={locked && !entry.criteria?.[textKey(t)] ? lockMsg : undefined} onChange={(val) => guard(val, () => edit((e) => { const k = textKey(t); if (e.criteria[k]) delete e.criteria[k]; else e.criteria[k] = true; }))}>{t}</Checkbox></li>
               ))}
             </ul>
+            </details>
             <h3 className={v.h3}>Evidence</h3>
             <p className={v.muted}>{c.evidence}</p>
             <label className={v.field}>
@@ -274,24 +300,24 @@ export default function CompetencyDetail({ ctx, id, back }) {
             {steps.done[4] && (
               <label className={v.field}>
                 <span>Reviewed by (for Independently validated)</span>
-                <input type="text" value={entry.validatedBy || ''} disabled={locked} title={locked ? lockMsg : undefined} onChange={(e) => !locked && update((d) => { d.comps[id].validatedBy = e.target.value; if (e.target.value.trim()) d.comps[id].status = 'validated'; else if (d.comps[id].status === 'validated') d.comps[id].status = 'demonstrated'; })} placeholder="Who reviewed it, and when" />
+                <input type="text" value={entry.validatedBy || ''} disabled={locked} title={locked ? lockMsg : undefined} onChange={(e) => !locked && update((d) => { if (id === '__proto__' || id === 'constructor' || id === 'prototype') return; d.comps[id].validatedBy = e.target.value; if (e.target.value.trim()) d.comps[id].status = 'validated'; else if (d.comps[id].status === 'validated') d.comps[id].status = 'demonstrated'; })} placeholder="Who reviewed it, and when" />
               </label>
             )}
             <h3 className={v.h3}>Sessions</h3>
             <SessionLog progress={progress} refId={id} />
             <label className={v.field}>
               <span>Notes</span>
-              <textarea rows={3} value={entry.notes || ''} onChange={(e) => update((d) => { d.comps[id] = { ...(d.comps[id] || { status: 'not-started', criteria: {} }), notes: e.target.value }; })} />
+              <textarea rows={3} value={entry.notes || ''} onChange={(e) => update((d) => { if (id === '__proto__' || id === 'constructor' || id === 'prototype') return; d.comps[id] = { ...(d.comps[id] || { status: 'not-started', criteria: {} }), notes: e.target.value }; })} />
             </label>
           </>
         )}
 
         {tab === 'links' && (
           <>
-            {c.prereqs.length > 0 && (<><h3 className={v.h3}>Required first</h3><div className={v.chips}>{c.prereqs.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}
-            {c.recommended.length > 0 && (<><h3 className={v.h3}>Helps to know first</h3><div className={v.chips}>{c.recommended.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}
+            {c.prereqs.length > 0 && (<><h3 className={v.h3}>Required first</h3><div className={v.chips}>{prereqsInOrder(idx.seq, id).map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div><PrereqWhy rows={competencyWhy(evidenceData, idx, c).required} title="Why required?" kind="required" titleOf={(x) => idx.byId.get(x)?.title || x} /></>)}
+            {c.recommended.length > 0 && (<><h3 className={v.h3}>Helps to know first</h3><div className={v.chips}>{inOrder(idx, c.recommended).map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div><PrereqWhy rows={competencyWhy(evidenceData, idx, c).recommended} title="Why recommended?" kind="recommended" titleOf={(x) => idx.byId.get(x)?.title || x} /></>)}
             {dependents.length > 0 && (<><h3 className={v.h3}>Unlocks</h3><div className={v.chips}>{dependents.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}
-            {c.related?.length > 0 && (<><h3 className={v.h3}>Related</h3><div className={v.chips}>{c.related.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}
+            {c.related?.length > 0 && (<><h3 className={v.h3}>Related</h3><div className={v.chips}>{inOrder(idx, c.related).map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} stateOf={st} />)}</div></>)}
             {projects.length > 0 && (<><h3 className={v.h3}>Applied in projects</h3><div className={v.chips}>{projects.map((x) => <Chip key={x} idx={idx} progress={progress} id={x} onOpen={openItem} />)}</div></>)}
             {practise.length > 0 && (<><h3 className={v.h3}>Practise</h3><div className={v.chips}>{practise.map((x) => <ChallengeChip key={x.id} challenge={x} onOpen={openItem} />)}</div></>)}
           </>

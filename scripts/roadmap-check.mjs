@@ -3,7 +3,9 @@
 import fs from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js'; // build time only: never imported from src/, so never in the browser bundle
 import { mergeLadder, learnerCurriculum, ladderErrors, practiceErrors, practiceFileErrors, hourTerms } from '../src/roadmap/ladder.js';
-import { sequenceErrors } from './roadmap-sequence.mjs';
+import { sequenceErrors, projectPhaseErrors } from './roadmap-sequence.mjs';
+import { runModelChecks } from './roadmap-model-check.mjs';
+import { conflictCheck } from '../src/roadmap/sequence.js';
 
 // The generated curriculum plus the hand-edited ladder (its leadership competencies and resources), the overrides
 // and the practice content (mini-projects and challenges).
@@ -72,13 +74,10 @@ const arr = (x) => (Array.isArray(x) ? x : []); // a malformed practice item is 
 for (const p of cur.projects) for (const id of [...arr(p.prereqs), ...arr(p.recommended), ...arr(p.competencies)]) if (!node(id)) errors.push(`${p.id}: ${id} does not exist`);
 // Project links (his rule, 11 Dec 2026): required first (prereqs), helps to prepare (recommended) and
 // demonstrated by the project (competencies) are kept apart, and "demonstrated" reads the same from both sides.
+errors.push(...projectPhaseErrors(cur.projects, node));
 for (const p of cur.projects) {
-  for (const id of arr(p.recommended)) {
-    if (arr(p.prereqs).includes(id)) errors.push(`${p.id}: ${id} is both required and recommended`);
-    if ((node(id)?.phase ?? 0) > p.phase) errors.push(`${p.id}: recommends ${id}, which comes later`);
-  }
+  for (const id of arr(p.recommended)) if (arr(p.prereqs).includes(id)) errors.push(`${p.id}: ${id} is both required and recommended`);
   for (const id of arr(p.competencies)) {
-    if ((comp.get(id)?.phase ?? 0) > p.phase) errors.push(`${p.id}: claims to demonstrate ${id}, which comes later`);
     if (comp.has(id) && !(comp.get(id).projects || []).includes(p.id)) errors.push(`${id}: does not list ${p.id}, which demonstrates it`);
   }
 }
@@ -115,8 +114,9 @@ for (const c of cur.competencies) {
   for (const id of c.recommended || []) if (c.prereqs.includes(id)) errors.push(`${c.id}: ${id} is both a prerequisite and recommended`);
   const tierCount = c.learn.reduce((a, l) => ({ ...a, [l.tier]: (a[l.tier] || 0) + 1 }), {});
   if (tierCount.core !== 1) errors.push(`${c.id}: Learn needs exactly one core resource, has ${tierCount.core || 0}`);
-  for (const [t, max] of Object.entries({ recommended: 2, optional: 3, visual: 3, reference: 6 })) if ((tierCount[t] || 0) > max) errors.push(`${c.id}: ${tierCount[t]} ${t} resources in Learn (max ${max})`);
-  if (new Set(c.learn.map((l) => l.res)).size < c.learn.length) errors.push(`${c.id}: a resource is listed twice in Learn`);
+  for (const [t, max] of Object.entries({ recommended: 5, optional: 4, visual: 3, reference: 5 })) if ((tierCount[t] || 0) > max) errors.push(`${c.id}: ${tierCount[t]} ${t} resources in Learn (max ${max})`);
+  // Batch 2: one resource may appear twice in a competency when the two entries are different sections of it; the same unit twice is the error.
+  if (new Set(c.learn.map((l) => `${l.res}#${l.section || ''}`)).size < c.learn.length) errors.push(`${c.id}: a resource is listed twice in Learn`);
   const text = JSON.stringify({ ...c, id: undefined, prereqs: undefined, recommended: undefined, related: undefined, tree: undefined });
   for (const id of new Set(text.match(ID) || [])) if (!comp.has(id)) errors.push(`${c.id}: text mentions ${id}, which does not exist (merged or renamed?)`);
   if (!HOLDOUTS.has(c.id) && /without (AI|an agent)/i.test(text)) errors.push(`${c.id}: says "without AI"; only ${[...HOLDOUTS].join(', ')} are hand-written holdouts`);
@@ -162,6 +162,14 @@ const visit = (id, trail) => {
 // before a competency that teaches it is in its chain. See scripts/roadmap-sequence.mjs.
 errors.push(...sequenceErrors(cur.competencies));
 
+// Batch 1 data model: typed prerequisite records, evidence, unit keys, inventory and spec baseline (scripts/roadmap-model-check.mjs).
+const model = runModelChecks({ cur, raw: rawCur });
+errors.push(...model.errors);
+
+// Batch 3 sequence engine: a cycle, a later-phase or against-rank HARD link, a duplicate rank and an unexplained cross-layer link fail the build; a missing rank or layer warns.
+const sequence = conflictCheck(cur, { prereq: read('src/content/roadmap/prerequisites.json'), layers: read('src/content/roadmap/evidence.json').layers });
+errors.push(...sequence.filter((x) => x.severity === 'error').map((x) => `sequence[${x.code}] ${x.subject}: ${x.problem}`));
+
 const learner = learnerCurriculum(cur, practice);
 if (learner.phases.reduce((a, p) => a + p.hours, 0) !== learner.meta.hours) errors.push(`hours: the learner-facing phases add up to ${n(learner.phases.reduce((a, p) => a + p.hours, 0))}, not ${n(learner.meta.hours)}`);
 if (practice.live !== true && (learner.projects.some((p) => p.kind === 'mini') || learner.challenges.length)) errors.push('practice is not live but the learner-facing curriculum still holds practice content');
@@ -172,3 +180,7 @@ if (errors.length) {
 console.log(`✓ roadmap curriculum v${cur.meta.version}: ${comp.size} competencies, ${res.size} resources, ${proj.size} projects (${cur.projects.filter((p) => p.kind === 'mini').length} mini), ${cur.challenges.length} challenges, ${ladder.rungs.length} ladder rungs, no broken references or cycles`);
 console.log(`✓ ${hoursLine}`);
 if (practice.live !== true) console.log(`✓ practice is not live (practice.json "live": false): learners see ${n(learner.meta.hours)} h with no mini-projects or challenges; the full content above is still validated`);
+
+model.info.forEach((l) => console.log(l));
+sequence.filter((x) => x.severity === 'warning').forEach((x) => console.warn(`! sequence[${x.code}] ${x.subject}: ${x.problem}`));
+console.log('✓ sequence engine: no conflicts in the shared competency order');

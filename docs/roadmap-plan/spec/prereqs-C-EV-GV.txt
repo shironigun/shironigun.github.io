@@ -1,0 +1,148 @@
+# Prerequisite reason records, batch C (downstream EV and GV). ChatGPT chat (17), 14 Dec 2026, dev SHA a82a7dd.
+# ChatGPT confirmed: all 9 batch-B conflicts are DOWNGRADE (none stay hard).
+# ⚠️ OVERRIDE: ChatGPT listed EV-13>GV-08 as HARD. That contradicts the earlier decision from the full-definition re-check
+#    (GV-08's control test says "for example"; any lifecycle control may be tested). It stays DOWNGRADE. The line below is moved to DOWNGRADE.
+
+## HARD
+SF-01>EV-02 | HARD | capability | Confidence intervals, paired comparisons and power analysis require statistical foundations. | high
+EV-01>EV-02 | HARD | knowledge | The analysis must distinguish measured quality from the instrument and construct being measured. | high
+EV-04>EV-02 | HARD | artifact | The repeated-run comparison explicitly uses the P2 golden set and its stored cases. | high
+EV-01>EV-03 | HARD | knowledge | Evaluation dimensions, operational definitions and validity must be grounded in measurement concepts. | high
+EV-03>EV-04 | HARD | artifact | The golden set must implement the scenario coverage, dimensions and risks defined in the evaluation plan. | high
+AI-22>EV-04 | HARD | artifact | The dataset exercise samples traces from the P2 prototype and uses its documents and retrieval behaviour. | high
+SF-01>EV-05 | HARD | knowledge | Agreement statistics and class-imbalance effects require statistical foundations. | high
+AI-20>EV-05 | HARD | artifact | The annotation exercise grades outputs from an extraction prompt applied to the commitment task. | med
+AI-20>EV-07 | HARD | artifact | The grader exercise explicitly tests the refund-extraction application and its tool calls. | high
+AI-19>EV-07 | HARD | artifact | The grader dataset must use the same versioned format as the AI-19 evaluation set. | high
+EV-05>EV-08 | HARD | artifact | Judge calibration uses the human-labelled threads and adjudicated labels from EV-05. | high
+EV-07>EV-08 | HARD | capability | The judge must be evaluated against known grader criteria and measurable pass/fail cases. | med
+AI-20>EV-08 | HARD | artifact | The judge evaluates commitment extraction produced by the application task. | med
+EV-02>EV-08 | HARD | capability | Corrected pass rates and judge agreement require intervals and statistical analysis. | high
+AI-22>EV-09 | HARD | artifact | RAG evaluation requires the P2 retriever, corpus, permissions and generated answers. | high
+EV-07>EV-09 | HARD | capability | Retrieval and citation evaluation explicitly uses reference and code graders. | high
+EV-04>EV-09 | HARD | artifact | Expected sources, dataset versioning and access-control cases come from the golden set. | high
+EV-02>EV-09 | HARD | capability | The evaluation reports intervals and paired before-and-after differences. | high
+AI-24>EV-10 | HARD | artifact | The exercise evaluates the P3 agent's actions, state changes and multi-turn behaviour. | high
+EV-07>EV-10 | HARD | capability | Tool arguments and deterministic process rules require code-based grading. | high
+EV-02>EV-10 | HARD | capability | Repeated runs, pass rates and trajectory metrics require statistical analysis. | high
+EV-08>EV-10 | HARD | capability | The evaluation includes calibrated judge-based grading of multi-turn behaviour. | high
+SF-03>EV-11 | HARD | knowledge | Attack paths must follow the application's trust boundaries and security threat model. | high
+AI-20>EV-11 | HARD | artifact | The adversarial tests target the deployed refund-extraction application and its tool behaviour. | high
+GV-09>EV-11 | HARD | artifact | The exercise explicitly reuses the GV-09 threat model rather than repeating threat modelling. | high
+AI-22>EV-11 | HARD | artifact | The red-team exercise tests indirect injection through the P2 retriever and retrieved documents. | high
+AI-24>EV-11 | HARD | artifact | The red-team exercise tests attacks through P3 agent tools and tool outputs. | high
+EV-08>EV-12 | HARD | knowledge | Multimodal judge limitations and pairwise reliability build on judge calibration. | med
+EV-07>EV-13 | HARD | capability | The harness must run deterministic graders against versioned evaluation cases. | high
+EV-08>EV-13 | HARD | artifact | The harness must execute the calibrated judge and retain its agreement evidence. | high
+EV-05>EV-13 | HARD | artifact | The harness must use stored human labels and their guideline versions. | high
+EV-04>EV-13 | HARD | artifact | Reproducible evaluation requires the versioned dataset, holdout and provenance records. | high
+AI-20>EV-14 | HARD | artifact | The failure-analysis exercise runs the extraction application on 100 inputs. | high
+SF-07>EV-14 | HARD | capability | Failure analysis requires request traces or equivalent structured event records. | high
+EV-08>EV-15 | HARD | capability | Production monitoring samples must run calibrated judge-based evaluation. | high
+SF-04>EV-15 | HARD | knowledge | Canary rollout and rollback require lifecycle and release-management foundations. | high
+SF-07>EV-15 | HARD | capability | Production monitoring requires traces, signals and operational observability. | high
+EV-13>EV-15 | HARD | artifact | Online monitoring reuses the versioned evaluation harness and its graders. | high
+AI-28>EV-15 | HARD | capability | The canary and rollback exercise requires deployment and release controls. | high
+EV-02>EV-16 | HARD | capability | The release recommendation must report uncertainty and interpret statistical evidence. | high
+EV-03>EV-16 | HARD | artifact | Release gates and thresholds must trace back to the evaluation plan. | high
+EV-15>EV-16 | HARD | artifact | The release recommendation must include the production monitoring plan and rollback signals. | high
+EV-11>EV-16 | HARD | artifact | The release decision must account for adversarial findings and residual security risks. | high
+GV-05>EV-16 | HARD | knowledge | The release decision must assign residual-risk acceptance and ownership. | high
+SF-05>EV-17 | HARD | knowledge | The study must assess human oversight, reliance and handoff behaviour. | high
+PM-13>EV-17 | HARD | capability | The with-and-without study requires experimental design and randomisation. | high
+EV-02>EV-17 | HARD | capability | The study requires sample-size reasoning and statistical comparison of outcomes. | high
+AI-24>EV-17 | HARD | artifact | The study evaluates drafted follow-ups produced by the P3 agent. | high
+GV-01>GV-02 | HARD | knowledge | Regulatory analysis must distinguish legal duties from voluntary principles and internal policy. | med
+GV-01>GV-05 | HARD | knowledge | Risk appetite and treatment decisions need a foundation in responsible-AI principles. | med
+GV-03>GV-05 | HARD | artifact | The risk register explicitly starts from the GV-03 system description and RMF mapping. | high
+GV-05>GV-06 | HARD | knowledge | The impact assessment must identify and assess risks and residual impacts. | high
+GV-02>GV-06 | HARD | knowledge | The assessment must identify applicable legal and regulatory triggers for legal review. | high
+GV-10>GV-06 | HARD | knowledge | The impact assessment requires privacy risks and data-protection implications. | high
+GV-05>GV-07 | HARD | knowledge | The operating model must apply risk tiers and assign governance responsibilities. | high
+GV-02>GV-07 | HARD | knowledge | The acceptable-use policy and decision rights must reflect applicable regulatory obligations. | med
+GV-07>GV-08 | HARD | artifact | Lifecycle controls and evidence must be assigned within the governance operating model. | high
+SF-04>GV-08 | HARD | knowledge | Lifecycle gates must cover development, release, change and retirement. | high
+SF-03>GV-09 | HARD | artifact | The threat model explicitly extends the SF-03 data-flow diagram and trust boundaries. | high
+AI-17>GV-09 | HARD | knowledge | The threat model must account for LLM behaviour and prompt-injection limitations. | high
+AI-22>GV-09 | HARD | artifact | The threat model covers the P2 retriever, vector store and document-source flows. | high
+SF-02>GV-10 | HARD | knowledge | Privacy mapping requires understanding data sources, classification and provenance. | high
+GV-01>GV-11 | HARD | knowledge | Fairness decisions must be evaluated against responsible-AI principles and trade-offs. | high
+SF-01>GV-11 | HARD | capability | Group comparisons require statistical interpretation of rates and uncertainty. | high
+AI-13>GV-11 | HARD | capability | The fairness exercise trains and evaluates a classifier across protected groups. | high
+AI-19>GV-11 | HARD | capability | Counterfactual prompt tests require control of prompt and context inputs. | med
+GV-01>GV-12 | HARD | knowledge | System documentation and disclosures must express responsible-AI principles as user-facing commitments. | high
+EV-09>GV-12 | HARD | artifact | The system card must cite actual P2 evaluation results, limitations and retrieval evidence. | high
+GV-05>GV-13 | HARD | knowledge | Vendor assessment must compare provider risk and controls against the organisation's risk requirements. | high
+GV-10>GV-13 | HARD | artifact | Provider data terms must be checked against the data rules established in GV-10. | high
+EV-09>GV-13 | HARD | artifact | The provider-switch exercise must rerun the P2 evaluation set and report quality differences. | high
+GV-05>GV-14 | HARD | knowledge | Incident severity and escalation must reflect the organisation's risk categories and appetite. | high
+SF-04>GV-14 | HARD | knowledge | Model, prompt and index rollback require lifecycle and change-management knowledge. | high
+PM-18>GV-14 | HARD | artifact | The incident review explicitly uses the PM-18 Correction of Errors template. | high
+AI-28>GV-14 | HARD | capability | Incident containment requires deployment, rollback and release-control capability. | high
+SF-07>GV-14 | HARD | capability | Incident detection and triage require observability and operational signals. | high
+AI-22>GV-14 | HARD | artifact | The incident runbook and tabletop are built around the P2 system and its retrieval index. | high
+GV-09>GV-15 | HARD | knowledge | Agent authority rules must address the threats and controls identified in AI security management. | high
+SF-05>GV-15 | HARD | knowledge | Autonomous, approval-required and forbidden actions require human-oversight principles. | high
+AI-24>GV-15 | HARD | artifact | The authority policy is implemented and tested on the P3 follow-up agent. | high
+AI-26>GV-15 | HARD | capability | Agent permissions and delegated credentials require MCP and enterprise-integration knowledge. | high
+AI-31>GV-15 | HARD | capability | The authority policy must be translated into agent instructions, implementation and reviewable tests. | high
+SF-07>GV-15 | HARD | capability | The policy requires audit trails and operational monitoring of agent actions. | high
+
+## DOWNGRADE (hard → recommended)
+EV-13>GV-08 | DOWNGRADE | (OVERRIDE, decided earlier from the full-definition re-check) GV-08's control test may use any lifecycle control; EV-13 helps only if you pick the automated evaluation gate.
+EV-07>EV-03 | DOWNGRADE | An evaluation plan can select a grader category without first mastering deterministic graders.
+EV-03>EV-05 | DOWNGRADE | Annotation guidelines and rater calibration can be designed independently of a full evaluation plan.
+EV-14>EV-07 | DOWNGRADE | Known-case grader specifications can be created without prior production error analysis.
+EV-07>EV-11 | DOWNGRADE | Red-team attack success can be recorded without the separate deterministic-grader competency.
+EV-16>EV-12 | DOWNGRADE | High-stakes evaluation can be learned from risk and validation principles without release-governance decisions.
+AI-04>EV-13 | DOWNGRADE | The harness can be reviewed through tests and targeted diff inspection without the full debugging competency.
+AI-17>EV-14 | DOWNGRADE | Failure categories can be identified from traces and outputs without the LLM architecture deep dive.
+EV-03>EV-17 | DOWNGRADE | The study can define its own task and outcomes using PM-13 and EV-02 methods.
+PM-09>EV-17 | DOWNGRADE | The study measures task performance and reliance; the separate AI UX competency isn't necessary.
+GV-01>GV-03 | DOWNGRADE | The NIST RMF mapping can be learned directly without the broader responsible-AI principles exercise.
+GV-03>GV-07 | DOWNGRADE | An operating model can define inventory, tiering and decision rights without a full NIST risk mapping.
+AI-31>GV-07 | DOWNGRADE | An acceptable-use policy can govern coding-agent use without proficiency in directing coding agents.
+EV-03>GV-12 | DOWNGRADE | A system card can cite completed evaluation results without the separate evaluation-strategy competency.
+
+## REC (existing recommended links)
+EV-13>GV-08 | REC | EV-13 helps only if you pick the automated evaluation gate.
+SF-08>EV-01 | REC | Adds LLM context when defining and measuring AI quality.
+EV-14>EV-03 | REC | Grounds evaluation dimensions in observed production failure patterns.
+AI-22>EV-03 | REC | Adds practical RAG scenarios to evaluation-plan design.
+AI-10>EV-04 | REC | Helps generate, clean and inspect tabular evaluation datasets.
+EV-05>EV-04 | REC | Adds annotation workflow context to golden-set curation.
+EV-04>EV-08 | REC | Adds dataset provenance and holdout discipline to judge calibration.
+EV-04>EV-10 | REC | Adds dataset versioning and holdout discipline to agent evaluation.
+AI-19>EV-11 | REC | Adds prompt and context failure scenarios to adversarial testing.
+GV-15>EV-11 | REC | Adds agent-authority scenarios to red-team test planning.
+AI-30>EV-12 | REC | Adds emerging multimodal capability examples to evaluation planning.
+AI-19>EV-14 | REC | Adds context-failure categories to error analysis.
+AI-13>EV-14 | REC | Adds model error and classification examples to the failure taxonomy.
+AI-29>EV-15 | REC | Adds production reliability and cost signals to monitoring design.
+PM-18>EV-16 | REC | Improves executive communication of evidence and residual risk.
+EV-08>EV-16 | REC | Adds judge-calibration evidence to release recommendations.
+SF-08>GV-01 | REC | Adds LLM examples to responsible-AI principles.
+SF-04>GV-03 | REC | Adds lifecycle context to the NIST RMF system mapping.
+SF-08>GV-03 | REC | Adds LLM and agent context to the Generative AI Profile.
+SF-01>GV-05 | REC | Adds quantitative reasoning to likelihood and impact scoring.
+PM-18>GV-05 | REC | Improves communication of risk appetite and residual-risk acceptance.
+AI-22>GV-07 | REC | Adds a concrete AI system for inventory and tiering practice.
+AI-28>GV-08 | REC | Adds deployment and CI context to lifecycle control design.
+SF-07>GV-09 | REC | Adds monitoring signals to security threat-management requirements.
+GV-02>GV-10 | REC | Adds regulatory context to privacy and data-rule decisions.
+AI-31>GV-10 | REC | Helps operationalise data-handling rules in coding-agent workflows.
+AI-22>GV-10 | REC | Adds retrieval-index and deletion scenarios to privacy mapping.
+AI-20>GV-11 | REC | Adds an application context for testing fairness in generated outputs.
+AI-31>GV-11 | REC | Adds agent-assisted analysis and review practices.
+EV-05>GV-11 | REC | Adds annotation and rater-calibration discipline to fairness reviews.
+SF-02>GV-12 | REC | Adds data provenance context to system documentation.
+PM-09>GV-12 | REC | Adds user-facing disclosure and interaction-design context.
+GV-02>GV-12 | REC | Adds regulatory disclosure context for legal review.
+AI-13>GV-12 | REC | Adds model evaluation context for explaining scoring-system limitations.
+AI-18>GV-13 | REC | Adds practical model adaptation and provider comparison context.
+GV-02>GV-13 | REC | Adds regulatory context to provider contract and usage-term review.
+EV-15>GV-14 | REC | Adds production monitoring signals to incident detection.
+GV-09>GV-14 | REC | Adds security threat categories to incident classification.
+GV-15>GV-14 | REC | Adds agent-specific containment and authority considerations.
+GV-10>GV-14 | REC | Adds privacy and deletion concerns to incident response.
+GV-08>GV-14 | REC | Adds lifecycle control evidence to incident reviews.

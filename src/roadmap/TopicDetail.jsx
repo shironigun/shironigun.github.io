@@ -1,4 +1,6 @@
 import { update } from './store';
+import { resourceDone } from './model';
+import { elsewhereTopics, resourceUnits, topicResources, topicShowsVisual } from './tabModel';
 import { pillarName } from './ui';
 import { Chips, Lead, ResBox, ResRow, StatusSwitch, TopicChip, splitByCost, useDescription } from './PanelKit';
 import v from './Views.module.css';
@@ -25,17 +27,19 @@ export default function TopicDetail({ ctx, id, back }) {
   for (let p = t.parent; p; p = idx.topicById.get(p)?.parent) trail.unshift(idx.topicById.get(p));
   const kids = (t.kids || []).map((k) => idx.topicById.get(k.id)).filter(Boolean);
   const status = toValue(progress.topics?.[id]);
-  const elsewhere = [...idx.topicById.values()].filter((x) => x.id !== id && x.t.toLowerCase() === t.t.toLowerCase());
-  const res = (t.resolvedRes || []).map((r) => ({ ...r, r: idx.resById.get(r.id) })).filter((x) => x.r);
-  const visual = res.filter((x) => x.r.visual);
-  const { free, paid } = splitByCost(res.filter((x) => !x.r.visual), (x) => x.r);
+  const elsewhere = elsewhereTopics(idx, id); // the Map order of the competencies; the cap never cuts inside an unordered slot
+  const res = topicResources(idx, t); // the resource sequence order; free, paid and visual stay grouped below
+  const supporting = [...new Set(res.map((x) => x.id))].map((rid) => resourceUnits(idx, progress, idx.resById.get(rid))).reduce((n, u) => ({ done: n.done + u.done, total: n.total + u.total }), { done: 0, total: 0 }); // display only: never sets the topic status
+  const isVisual = (x) => topicShowsVisual(idx, t, x.id); // the competency's own placement flag, not the resource-level flag (G-7B-VISUAL)
+  const visual = res.filter(isVisual);
+  const { free, paid } = splitByCost(res.filter((x) => !isVisual(x)), (x) => x.r);
   const inherited = !t.own ? `Taught as part of ${trail.length ? `“${trail[trail.length - 1].t}”` : 'the competency'}: the same sections cover it.` : null;
   const setStatus = (val) => update((d) => {
     d.topics = { ...(d.topics || {}) };
     if (val === 'todo') delete d.topics[id];
     else d.topics[id] = val === 'done' ? true : val;
   }, { toast: MSG[val] });
-  const row = ({ r, s }) => <ResRow key={r.id + s} r={r} part={s} done={Boolean(progress.resources[r.id])} onDetails={() => openItem('r', r.id)} />;
+  const row = ({ r, s }) => <ResRow key={r.id + s} r={r} part={s} done={resourceDone(progress, r)} onDetails={() => openItem('r', r.id)} />;
 
   return (
     <article className={`${v.detail} ${v[`p_${c.pillar}`]}`}>
@@ -55,11 +59,12 @@ export default function TopicDetail({ ctx, id, back }) {
       <div className={v.panel}>
         {desc === null ? <div aria-hidden="true"><div className={pk.skeleton} /><div className={pk.skeleton} style={{ width: '70%' }} /></div> : <Lead>{desc}</Lead>}
         <h3 className={v.h3}>Where to learn it</h3>
-        {res.length === 0 ? <p className={v.muted}>The competency's core resources cover this.</p> : (
+        {res.length === 0 ? <p className={v.muted}>No resources currently mapped to this topic.</p> : (
           <>
+            <p className={v.muted}>{supporting.done} of {supporting.total} supporting units done. Your status above is yours to set; ticking units never changes it.</p>
             {free.length > 0 && <ResBox title="Free resources" icon="♥" tone="free" note={inherited}>{free.map(row)}</ResBox>}
             {paid.length > 0 && <ResBox title="Paid and Pro resources" icon="★" tone="paid" note={free.length ? null : inherited}>{paid.map(row)}</ResBox>}
-            {visual.length > 0 && <ResBox title="Visual · see it work and play with it" icon="◈" tone="visual">{visual.map(row)}</ResBox>}
+            {visual.length > 0 && <ResBox title="Visual · see it work and play with it" icon="◈" tone="visual" note={free.length || paid.length ? null : inherited}>{visual.map(row)}</ResBox>}
           </>
         )}
         {kids.length > 0 && (
@@ -70,13 +75,14 @@ export default function TopicDetail({ ctx, id, back }) {
         )}
         <h3 className={v.h3}>Part of</h3>
         <p><button type="button" className={v.linkBtn} onClick={() => openItem('c', c.id)}>{c.id} · {c.title}</button> <span className={v.muted}>· Phase {c.phase}</span></p>
-        {elsewhere.length > 0 && (
+        {elsewhere.shown.length > 0 && (
           <>
             <h3 className={v.h3}>Also appears in</h3>
             <div className={v.chips}>
-              {elsewhere.slice(0, 8).map((x) => (
+              {elsewhere.shown.map((x) => (
                 <button key={x.id} type="button" className={v.topicChip} onClick={() => openItem('t', x.id)}>{idx.byId.get(x.comp).title}</button>
               ))}
+              {elsewhere.more > 0 && <span className={v.muted}>+{elsewhere.more} more</span>}
             </div>
           </>
         )}

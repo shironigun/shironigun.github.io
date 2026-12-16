@@ -1,0 +1,122 @@
+# Final resource sequence, Evaluation (EV-01–17), plus the AI-24 AI Atlas line. ChatGPT chat (17), 14 Dec 2026, dev SHA a82a7dd.
+# Line format: COMP | ORDER | POSITION | RES-ID | SECTION | PURPOSE | VISUAL | CHANGE
+# Corrected rows from ChatGPT's own self-correction are applied here (EV-03, EV-04, EV-08, EV-17).
+# ⚠️ Deviation: EV-11 keeps the older OWASP GenAI Red Teaming Guide as PRACTISE after the new Manual (the earlier verdict REPLACED it). ChatGPT's reason: the Guide's four testing areas complement the Manual. Your call.
+# Visual not applicable: EV-12 (framework and evidence reading), EV-13 (operational workflow).
+# Placement removals aren't deletions from resources[].
+
+EV-01 | 1 | START | paper-wallach-measurement | Phase 1: four-level measurement framework | Establishes the construct-to-instrument-to-measurement model underpinning trustworthy AI evaluation. | N | KEEP
+EV-01 | 2 | PRACTISE | hamel-evals-faq | Questions: binary pass/fail versus 1–5 ratings; why error analysis matters | Applies measurement concepts to concrete evaluation criteria and exposes why binary grading supports actionable error analysis. | N | NEW PLACEMENT
+EV-01 | 3 | PRACTISE | mlu-precision-recall | Interactive: move the threshold; inspect confusion matrix, precision and recall | Shows how grader thresholds create false passes and false fails through an interactive confusion matrix. | Y | KEEP
+EV-01 | 4 | PRACTISE | google-mlcc-thresholding | Interactive: separated, unseparated and imbalanced datasets; threshold slider | Demonstrates how class imbalance and score separation change classification outcomes as thresholds move. | Y | KEEP
+EV-01 | 5 | DEEPEN | paper-bean-construct-validity | Findings and eight recommendations | Extends measurement theory into a current LLM benchmark-validity audit checklist. | N | KEEP
+EV-01 | 6 | REFERENCE | rmkb-measurement | Construct validity; validity types and threats; reliability | Provides a plain-language reference for checking validity and reliability terminology when needed. | N | KEEP
+
+EV-02 | 1 | START | paper-error-bars-evals | Whole paper: paired comparisons, clustered errors, confidence intervals and power | Gives the statistical foundations needed to judge uncertainty and meaningful differences in evaluation scores. | N | START per earlier verdict
+EV-02 | 2 | PRACTISE | anthropic-stat-evals | Whole post: five recommendations for statistical model evaluations | Converts the statistical foundations into a practical evaluation-analysis workflow. | N | MOVED FROM FORMER START SLOT
+EV-02 | 3 | PRACTISE | evanmiller-wilson | Whole article: Wilson intervals for pass rates near zero or one | Applies an appropriate interval when evaluation pass rates approach either boundary. | N | KEEP
+EV-02 | 4 | DEEPEN | anthropic-demystifying-agent-evals | Sections: trials; pass@k versus pass^k | Connects repeated-trial statistics to agent capability and reliability measurement. | N | KEEP
+EV-02 | 5 | DEEPEN | seeing-theory | Chapters: law of large numbers; sampling distributions and CLT; confidence intervals | Builds intuition for sampling variation and interval coverage through interactive statistical models. | Y | DEMOTED
+EV-02 | 6 | DEEPEN | rpsychologist-power-significance | Interactive: effect size, sample size, alpha, power and error rates | Makes statistical power and Type I/II errors tangible through adjustable distributions. | Y | DEMOTED
+EV-02 | 7 | DEEPEN | rpsychologist-confidence-intervals | Interactive: repeated samples, interval coverage and sample size | Reinforces what confidence intervals mean through repeated sampling rather than formula memorisation. | Y | DEMOTED
+
+EV-03 | 1 | START | openai-evaluation-best-practices | Design your eval process; identify eval scope; handle edge cases | Provides a transferable end-to-end evaluation design method before selecting tools or metrics. | N | START per earlier verdict
+EV-03 | 2 | PRACTISE | hamel-evals-faq | Groups: Getting Started and Fundamentals; Evaluation Design and Methodology; ready-made metrics; uncertainty | Applies evaluation design questions to realistic product scenarios and metric-selection decisions. | N | MOVED FROM FORMER START SLOT
+EV-03 | 3 | PRACTISE | anthropic-academy-intro-evals | Whole course: model choice, minimum viable eval, prompt iteration and production evals | Gives a short applied walkthrough for turning product requirements into an iterative evaluation process. | N | KEEP
+EV-03 | 4 | DEEPEN | maven-ai-evals-course | Optional paid cohort: evaluation design and error analysis | Offers structured expert feedback for learners who choose to pay for deeper practice. | N | DEMOTED; PAID OPTIONAL
+EV-03 | 5 | DEEPEN | pair-calibration | Interactive: confidence scores, calibration curve and drift | Demonstrates why model confidence must be checked against observed outcomes. | Y | KEEP
+EV-03 | 6 | REFERENCE | anthropic-success-criteria | Common success criteria; evaluation design principles | Provides a concise reference for selecting quality dimensions and defining success criteria. | N | KEEP
+
+EV-04 | 1 | START | hamel-evals-faq | Group: Error Analysis and Data Collection; examples, synthetic data, trace sampling, stale gold sets, sensitive traces | Teaches the practical decisions required to build and maintain a trustworthy evaluation dataset. | N | KEEP
+EV-04 | 2 | PRACTISE | paper-betterbench | Checklist: dataset design, implementation, documentation and maintenance | Turns benchmark-quality principles into a repeatable audit of the learner's golden set. | N | KEEP
+EV-04 | 3 | PRACTISE | pair-dataset-worldviews | Interactive: classify and sort shapes; inspect how labels encode assumptions | Makes dataset labelling choices and their embedded assumptions visible through direct interaction. | Y | KEEP
+EV-04 | 4 | PRACTISE | mlu-train-test-validation | Interactive: training, validation and untouched holdout sets | Shows why an untouched holdout is necessary to detect overfitting during evaluation. | Y | KEEP
+EV-04 | 5 | REFERENCE | paper-leaderboard-illusion | Abstract and findings: public leaderboard limitations | Supplies a benchmark-integrity case study for interpreting public model rankings cautiously. | N | KEEP
+EV-04 | 6 | REFERENCE | paper-contamination-cheng | Detection methods: white-box, grey-box and black-box | Provides contamination-detection methods when evaluating public benchmarks. | N | KEEP
+EV-04 | 7 | REFERENCE | openai-swebench-verified | Audit and contamination findings | Adds a second benchmark-integrity case for comparing reported scores with underlying evidence. | N | KEEP
+
+EV-05 | 1 | START | ey-labeling | Whole guide: task importance, terminology, annotation decisions, objective criteria and agreement | Establishes practical human-labelling guidelines before learners measure annotator consistency. | N | KEEP
+EV-05 | 2 | PRACTISE | pair-dataset-worldviews | Interactive: classify and sort shapes; inspect how labels encode assumptions | Lets learners experience how annotation categories and subjective boundaries affect labelled datasets. | Y | KEEP
+EV-05 | 3 | DEEPEN | paper-artstein-poesio | Sections 2.2–2.6, 3.2 and 4.1.3: agreement, kappa, alpha and prevalence | Adds the statistical detail needed to choose and interpret inter-annotator agreement measures. | N | DEMOTED
+EV-05 | 4 | DEEPEN | arena-ai | Compare model answers, vote and inspect the crowd-sourced leaderboard | Provides an optional live comparison exercise while highlighting the limits of preference-based judgements. | Y | DEMOTED
+EV-05 | 5 | REFERENCE | hamel-evals-faq | Group: Human Annotation and Process; annotator count and single-domain-expert model | Offers practical guidance for planning annotation staffing and expert review. | N | KEEP
+
+EV-07 | 1 | START | promptfoo-docs | Install; Getting Started; Configuration; Assertions and deterministic metrics | Establishes the roadmap's shared evaluation harness and its core deterministic grading capabilities. | N | KEEP
+EV-07 | 2 | REFERENCE | anthropic-success-criteria | Example evals: exact match and ROUGE-L; when each is appropriate | Provides examples for selecting deterministic text metrics without treating them as universal quality measures. | N | KEEP
+
+EV-08 | 1 | START | hamel-llm-judge | Steps 1–7: pass/fail critiques, iterative judge building and held-out validation | Teaches the complete practical method for building and validating an LLM judge. | N | KEEP
+EV-08 | 2 | PRACTISE | eugeneyan-llm-evaluators | Sections: key considerations, alignment, critique/support, position and verbosity bias, scoring and agreement | Applies known evaluator biases to rubric design and judge-validation decisions. | N | KEEP
+EV-08 | 3 | REFERENCE | paper-ares | Prediction-powered inference section | Provides a method for correcting judge estimates using a smaller human-labelled set. | N | KEEP
+EV-08 | 4 | REFERENCE | paper-mt-bench | Findings on position, verbosity and self-enhancement bias | Supplies primary research behind common pairwise LLM-judge bias concerns. | N | KEEP
+EV-08 | 5 | REFERENCE | paper-evalgen | Criteria drift and judge re-validation findings | Supports a defensible policy for periodically checking whether an evaluator remains reliable. | N | KEEP
+
+EV-09 | 1 | START | ragas-docs | RAG metrics: Context Precision, Context Recall, Noise Sensitivity, Response Relevancy and Faithfulness | Establishes the current RAG evaluation metric vocabulary and distinguishes LLM-based from embedding-based measures. | N | KEEP
+EV-09 | 2 | REFERENCE | paper-ragas | Original definitions of faithfulness, answer relevance and context relevance | Provides the research source behind the core RAG metric definitions. | N | KEEP
+EV-09 | 3 | REFERENCE | hamel-evals-faq | Questions: evaluating RAG systems; chunk size; ready-to-use evaluation metrics | Adds practical guidance for evaluating retrieval quality and interpreting common RAG design choices. | N | KEEP
+# EV-09 has no visual and no PRACTISE. The earlier proposal suggested RAG From Scratch (nb-rag) as a PRACTISE visual here. Decide at build time.
+
+EV-10 | 1 | START | anthropic-demystifying-agent-evals | Whole article: tasks, trials, transcripts, outcome grading, harnesses, pass@k/pass^k and saturation | Establishes the core framework for evaluating agents beyond their final answers. | N | KEEP
+EV-10 | 2 | PRACTISE | NEW:mlflow-agent-tracing | Whole guide: nested agent traces, tool calls, retrievals, handoffs, debugging and trace scorers | Teaches learners to inspect agent execution paths and locate failures inside multi-step runs. | Y | NEW
+EV-10 | 3 | PRACTISE | dlai-eval-agentic-apps | Module 4: work behind responses, actions, trajectories, turns, outcomes and Lab 1 | Provides structured hands-on practice evaluating agent actions and end-to-end task completion. | N | KEEP
+EV-10 | 4 | PRACTISE | paper-tau-bench | Sections 1–4 and pass^k results; simulated users, tools, policies and end-state grading | Applies agent evaluation concepts to realistic tool-use tasks with policy-constrained outcomes. | N | KEEP
+EV-10 | 5 | DEEPEN | huyen-agents | Section: Agent Failure Modes and Evaluation | Expands the learner's failure taxonomy across planning, tool use and efficiency. | N | KEEP
+EV-10 | 6 | DEEPEN | langchain-academy-improving-agents-evals | Module 1: Eval Fundamentals; Module 2.3: Sandboxed Evals; LangSmith provider example | Offers an optional framework-specific walkthrough of agent evaluation and sandboxed testing. | N | DEMOTED; PROVIDER EXAMPLE
+EV-10 | 7 | REFERENCE | hamel-evals-faq | Questions: multi-turn traces, human handoffs and agentic workflows | Provides practical troubleshooting patterns for multi-turn and handoff evaluation. | N | KEEP
+
+EV-11 | 1 | START | NEW:owasp-genai-red-teaming-manual-v1 | Whole manual: eight-phase methodology for models, applications, multimodal interfaces and agents | Establishes a current, reproducible red-team methodology covering planning through remediation. | N | REPLACES GUIDE AS START (per earlier verdict)
+EV-11 | 2 | PRACTISE | owasp-genai-red-teaming-guide | Four areas: model evaluation, implementation testing, infrastructure assessment and runtime behaviour analysis | Retains the established OWASP guide as a practical companion to the newer manual. | N | ⚠️ KEPT (the earlier verdict removed it)
+EV-11 | 3 | PRACTISE | promptfoo-docs | Red-team quickstart, plugins and strategies; RAG and agent red-team guides | Applies the shared evaluation harness to adversarial testing of retrieval and agent workflows. | N | KEEP
+EV-11 | 4 | PRACTISE | paper-agentdojo | Threat model, attack and defence design, utility versus security results | Grounds adversarial evaluation in a reproducible benchmark of attacks against tool-using agents. | N | KEEP
+EV-11 | 5 | DEEPEN | google-adversarial-testing-genai | Four-step workflow: identify inputs, build datasets, generate and annotate, report and mitigate | Adds an alternative practical workflow for planning and reporting adversarial tests. | N | DEMOTED
+EV-11 | 6 | DEEPEN | lakera-agent-breaker | Interactive levels: direct and indirect prompt injection against simulated agents | Offers optional experiential practice identifying prompt-injection weaknesses and defence failures. | Y | DEMOTED
+EV-11 | 7 | DEEPEN | wiz-prompt-airlines | Interactive airline-support scenario: attempt policy-breaking instructions | Gives learners a simple adversarial exercise against a realistic customer-support interaction. | Y | DEMOTED
+EV-11 | 8 | REFERENCE | owasp-llm-top10-2026 | Attack catalogue: prompt injection, disclosure, excessive agency, context exposure and vector weaknesses | Provides named GenAI attack categories for mapping red-team findings to recognised risks. | N | KEEP; OWNED BY GV-09
+EV-11 | 9 | REFERENCE | owasp-agentic-top10-2026 | ASI01 Agent Goal Hijack; tool and identity misuse entries | Supplies agent-specific attack categories for evaluating the P3 agent. | N | KEEP; OWNED BY GV-15
+
+EV-12 | 1 | START | paper-vhelm | Abstract and framework: nine evaluation aspects | Establishes a broad evaluation framework for multimodal systems and high-stakes settings. | N | KEEP
+EV-12 | 2 | PRACTISE | paper-mllm-as-a-judge | Abstract and findings: pair comparison, scoring and batch-ranking agreement with humans | Helps learners compare multimodal judge strategies against human preferences and labels. | N | KEEP
+EV-12 | 3 | DEEPEN | comet-multimodal-eval | Sections: Why Traditional Evaluation Breaks; production use cases | Adds practitioner examples of multimodal evaluation limits and high-stakes workflows. | N | DEMOTED; PROVIDER EXAMPLE
+
+EV-13 | 1 | START | inspect-docs | Tasks, solvers, scorers, eval sets, sandboxing and log viewer | Establishes a research-grade evaluation workflow with explicit task, solver and scorer abstractions. | N | START per earlier verdict
+EV-13 | 2 | PRACTISE | promptfoo-docs | Getting Started, configuration, assertions and GitHub Action CI integration | Retains the roadmap's primary harness for implementing repeatable CI evaluation gates. | N | MOVED FROM FORMER START SLOT
+EV-13 | 3 | DEEPEN | istqb-ct-ai | Syllabus v2.0: adversarial, metamorphic, drift, A/B and back-to-back testing; risk-based and statistical testing | Adds optional enterprise QA vocabulary and a broader testing-method reference. | N | DEMOTED
+EV-13 | 4 | DEEPEN | langchain-academy-intro-langsmith | Module 2: datasets, evaluators, experiments and pairwise comparisons; LangSmith provider example | Offers an optional hosted-platform comparison for build-versus-buy decisions. | N | DEMOTED; PROVIDER EXAMPLE
+EV-13 | 5 | REFERENCE | hamel-evals-faq | Group: Tools and Infrastructure; internal eval platforms, prompt versioning and CI versus production | Provides practitioner guidance for evaluation infrastructure and operational boundaries. | N | KEEP
+
+EV-14 | 1 | START | hamel-evals-faq | Group: Error Analysis and Data Collection; open/axial coding, trace sampling and review cadence | Establishes a practical method for turning observed failures into a useful error taxonomy. | N | KEEP
+EV-14 | 2 | PRACTISE | hamel-field-guide | Sections: error analysis; data viewer; experiments rather than features | Applies an experiment-led improvement loop to real evaluation failures. | N | KEEP
+EV-14 | 3 | PRACTISE | hax-playbook | Whole interactive: generate likely human-AI failure scenarios for a planned feature | Helps learners generate and share failure scenarios before testing a feature. | Y | KEEP
+EV-14 | 4 | REFERENCE | langfuse-docs | Tracing and Evaluation: annotation queues and scores | Provides a tool reference for reviewing, tagging and scoring production traces. | N | KEEP
+
+EV-15 | 1 | START | langfuse-eval-overview | Evaluation: online/offline evaluation, production judges, human calibration and score analytics | Establishes the practical workflow for evaluating quality continuously from production traces. | N | KEEP
+EV-15 | 2 | PRACTISE | langchain-academy-improving-agents-evals | Module 3: online evaluators, judge alignment, dashboards, alerts and online-to-offline loops | Adds a guided operational walkthrough that learners can transfer to Langfuse. | N | KEEP; PROVIDER EXAMPLE
+EV-15 | 3 | DEEPEN | langchain-academy-production-monitoring | Modules 3 and 4: quality and security monitoring, including alerts | Offers an optional second platform walkthrough for quality and security monitoring. | N | DEMOTED; PROVIDER EXAMPLE
+EV-15 | 4 | DEEPEN | mlu-roc-auc | Interactive: move thresholds across score distributions and inspect ROC/AUC | Provides optional visual reinforcement for interpreting threshold-dependent classifier performance. | Y | KEEP
+EV-15 | 5 | REFERENCE | mlflow-prompt-drift | Drift types; Steps 3–7: baselines, signals, judge scores, alerts and investigation | Supplies an LLM-specific drift-detection method for designing production monitoring. | N | DEMOTED
+EV-15 | 6 | REFERENCE | sre-slo | Whole chapter: Service Level Objectives; SLIs, SLOs, SLAs and percentiles | Connects AI quality monitoring to established service reliability measurement practices. | N | KEEP; OWNED BY AI-29
+
+EV-16 | 1 | START | nist-ai-rmf-playbook | MEASURE 1.3, 2.1, 2.3, 2.5; MANAGE 1.1 and 1.4 | Establishes a practical evidence-based process for deciding whether an AI system is ready to release. | N | KEEP
+EV-16 | 2 | PRACTISE | nist-ai-600-1 | Appendix A.1.4: pre-deployment testing limits; A.1.5: structured public feedback | Helps learners state what pre-deployment evidence cannot establish and where field feedback is needed. | N | KEEP
+EV-16 | 3 | PRACTISE | hamel-field-guide | Section: Maintaining Trust in Evals Is Critical | Applies evaluator-drift and trust-maintenance principles to release evidence. | N | KEEP
+EV-16 | 4 | DEEPEN | anthropic-system-cards | One current model system card: evaluation and release evidence | Offers an optional real-world example of how a model provider documents release evidence. | N | DEMOTED; PROVIDER EXAMPLE
+EV-16 | 5 | DEEPEN | arize-evals-for-pms | Whole video: combining human feedback, code checks and LLM judges into release decisions | Adds a short practitioner perspective on combining evaluation evidence for product decisions. | N | DEMOTED; PROVIDER EXAMPLE
+EV-16 | 6 | DEEPEN | clearer-thinking-calibration | Interactive: confidence estimates and calibration chart over repeated rounds | Reinforces the importance of calibrated judgement when interpreting uncertain evidence. | Y | DEMOTED
+
+EV-17 | 1 | START | paper-brynjolfsson-genai-at-work | Study: productivity effects, experience gradient and quality outcomes | Provides the most directly relevant field evidence on AI assistance in customer-support work. | N | KEEP; EARLIER APPROVED START
+EV-17 | 2 | PRACTISE | paper-metr-dev-productivity | Study design, outcome measures and perceived versus measured speed-up | Teaches learners to distinguish perceived productivity gains from measured causal effects. | N | MOVED FROM FORMER START SLOT
+EV-17 | 3 | PRACTISE | paper-passi-overreliance | Measuring overreliance, mitigations and appropriate reliance | Adds a human-AI interaction dimension beyond speed and task quality. | N | KEEP
+EV-17 | 4 | REFERENCE | metr-uplift-update-2026 | Selection effects and redesign of the follow-up productivity experiment | Provides a cautionary reference for interpreting observational and experimental productivity claims. | N | KEEP
+
+# AI-24 addendum (place before AI-24's REFERENCE, as the last DEEPEN):
+AI-24 | 8 | DEEPEN | aiatlas-llm-basics | Modules: The Agent Loop; Multi-Agent Systems; MCP Architecture; Autonomous Coding Agents | Offers optional animated reinforcement for agent orchestration, delegation and tool-interaction concepts. | Y | KEEP; SINGLE REMAINING PLACEMENT (ant-tools-for-agents REFERENCE becomes order 9)
+
+## REMOVED
+EV-03, EV-04, EV-08, EV-13, EV-15 | dlai-eval-agentic-apps | Duplicate; retained only in EV-10.
+EV-07, EV-08 | mlu-precision-recall | Duplicate; retained only in EV-01.
+EV-07, EV-16 | google-mlcc-thresholding | Duplicate; retained only in EV-01.
+EV-08 | arena-ai | Kept only in EV-05.
+EV-17 | ab-test-simulator-cuth | Removed (personal portfolio).
+
+## NEW (both already verified live)
+NEW:owasp-genai-red-teaming-manual-v1 | GenAI Red Teaming Manual Version 1.0 | OWASP Gen AI Security Project | https://genai.owasp.org/resource/genai-red-teaming-manual-version-1-0/ | doc | free | dated 20 Oct 2026
+NEW:mlflow-agent-tracing | Agent Tracing: Trace Every Step of Your AI Agent | MLflow | https://www.mlflow.org/agent-tracing/ | doc | free | updated 26 Nov 2026

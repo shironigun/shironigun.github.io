@@ -28,11 +28,13 @@ A record of how each CodeQL alert on this repository was assessed, and why it wa
 
 **Note on the prototype-pollution alerts.** `enforceWrite`'s stripping after the callback does not by itself prevent a write inside the callback. The safety rests on the URL gate (curriculum Maps) and on sanitised state.
 
-## Optional hardening (not required)
+## Optional hardening (implemented 12 Dec 2026)
 
-- At the top of the update callbacks in `ProjectDetail`, `CompetencyDetail` and `SessionLog`, add `if (id === '__proto__' || id === 'constructor' || id === 'prototype') return;`.
-- In `resume/build.mjs`, add quote escaping to `esc()`.
-- In `resume/build.mjs`, make `tex()` escape in a single pass.
+Done in the follow-up branch `hardening-ids-resume-escaping`; the dispositions above are unchanged. Tests are in `scripts/hardening.test.mjs`: HD-1 (`esc`), HD-2 (`tex`) and HD-3 (the guards). Behaviour is unchanged for normal ids, and the résumé `.tex` is byte-identical before and after.
+
+- At the top of the update callbacks in `ProjectDetail`, `CompetencyDetail` and `SessionLog`, add `if (id === '__proto__' || id === 'constructor' || id === 'prototype') return;`, inline because that is the form CodeQL follows (HD-3).
+- In `resume/escape.mjs` (imported by `resume/build.mjs`), `esc()` also escapes the double quote (HD-1).
+- In `resume/escape.mjs`, `tex()` escapes every special character in a single pass (HD-2).
 
 ## Process
 

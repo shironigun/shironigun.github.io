@@ -9,6 +9,7 @@ globalThis.window = { addEventListener() {} };
 
 const { mergeLadder, learnerCurriculum } = await import('../src/roadmap/ladder.js');
 const L = await import('../src/roadmap/logic.js');
+const T = await import('../src/roadmap/tabModel.js');
 const { sanitize } = await import('../src/roadmap/store.js');
 const M = await import('../src/roadmap/challengeMerge.js');
 
@@ -167,7 +168,7 @@ test('LC-10 challenge states never change any isLocked or satisfied result', () 
     assert.equal(L.satisfied(idx, busy, id), L.satisfied(idx, base, id), id);
     assert.equal(L.projectState(idx, busy, id) === undefined, false);
   }
-  assert.deepEqual(L.recommendations(idx, busy, 20).map((c) => c.id), L.recommendations(idx, base, 20).map((c) => c.id));
+  assert.deepEqual(T.nextUp(idx, busy), T.nextUp(idx, base), 'challenges never change what Next up offers');
 });
 
 test('LC-11 in qa10, answerNext locks answer i and question i+1 is not returned until i is answered', () => {
@@ -341,9 +342,10 @@ test('T8-2 with a live curriculum, nextChallenge gives a challenge and the card 
 
 test('T8-3 the map and the Next project tile show majors only', () => {
   const read2 = (f) => fs.readFileSync(new URL(`../src/roadmap/${f}`, import.meta.url), 'utf8');
-  assert.match(read2('MapView.jsx'), /idx\.majors\.filter/);
-  assert.match(read2('canvas/layout.js'), /idx\.majors\.filter/);
+  assert.match(read2('MapView.jsx'), /mapProjects\(/);
+  assert.match(read2('canvas/layout.js'), /mapProjects\(/);
   assert.doesNotMatch(read2('canvas/layout.js'), /idx\.projects\.filter/);
+  assert.match(read2('tabModel.js'), /p\.kind !== 'mini' && p\.phase === phaseId/); // mapProjects: majors only
   assert.deepEqual(idx.majors.map((p) => p.id), ['P1', 'P2', 'P3', 'P4', 'P5']);
   assert.ok(L.nextProject(idx, empty()).id.startsWith('P'));
 });

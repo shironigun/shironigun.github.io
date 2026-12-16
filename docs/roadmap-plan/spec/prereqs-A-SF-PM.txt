@@ -1,0 +1,102 @@
+# Prerequisite reason records, batch A (downstream SF and PM). ChatGPT chat (17), 14 Dec 2026, dev SHA a82a7dd.
+# Formats: FROM>TO | HARD | TYPE | WHAT_BREAKS | CONFIDENCE   ·   FROM>TO | DOWNGRADE | reason   ·   FROM>TO | REC | BENEFIT
+# ⚠️ For your sign-off: AI-10>SF-01 DOWNGRADE reverses one of the three Map "Needs X first" exceptions. SF-01 still needs AI-01 (Python) as HARD, which stays consistent with "compute in Python".
+#    That exception moves from "needs AI-10" to "needs AI-01" (both in phase 1/2, so no phase conflict).
+# These downgrades are new in this pass (beyond the earlier decisions): AI-10>SF-01, PM-18>PM-02, PM-02>PM-04, PM-01>PM-05, PM-12>PM-11, PM-01>PM-18, PM-10>PM-21, PM-05>PM-22, EV-03>PM-17.
+# The 3 previously undecided SF-08 links (PM-18, PM-21, PM-22) are KEPT HARD at medium confidence.
+
+## HARD
+AI-01>SF-01 | HARD | CAPABILITY | The Python notebook must calculate confidence intervals, conditional probabilities and expected values reproducibly. | high
+AI-06>SF-03 | HARD | KNOWLEDGE | The threat model and API vulnerability review require understanding HTTP requests, APIs and their trust boundaries. | high
+AI-20>SF-07 | HARD | CAPABILITY | The learner must instrument an LLM application, inspect its spans and explain request-level latency and cost. | high
+PM-01>PM-02 | HARD | KNOWLEDGE | The strategy assessment requires product lifecycle, product risks and product-market-fit reasoning. | high
+PM-14>PM-04 | HARD | KNOWLEDGE | The build-buy-partner recommendation must select a business model and charge metric using PM-14's models. | high
+PM-05>PM-06 | HARD | ARTIFACT | PM-06 explicitly starts from the PM-05 problem statement and uses its evidence to build the opportunity tree. | high
+SF-08>PM-06 | HARD | KNOWLEDGE | The coding-agent prototype requires understanding what an LLM and agent can do and where their outputs need checking. | med
+PM-06>PM-07 | HARD | ARTIFACT | The AI opportunity portfolio builds on opportunity ranking, testable assumptions and solution alternatives from PM-06. | high
+SF-02>PM-07 | HARD | KNOWLEDGE | The portfolio must assess data readiness, quality and provenance before recommending AI approaches. | high
+SF-05>PM-07 | HARD | KNOWLEDGE | The agent-versus-workflow decision requires reasoning about human oversight and the cost of autonomous errors. | high
+SF-08>PM-07 | HARD | KNOWLEDGE | Choosing between rules, ML, LLMs, workflows and agents requires understanding their basic operating differences. | high
+PM-07>PM-08 | HARD | ARTIFACT | The PRD must specify the chosen AI approach, feasibility, risks and baseline established during opportunity assessment. | high
+SF-05>PM-08 | HARD | KNOWLEDGE | Abstention, escalation, override and human hand-off requirements depend on human-control and oversight concepts. | high
+EV-03>PM-08 | HARD | CAPABILITY | The PRD must define evaluation methods, acceptance thresholds and behaviour rules that become test cases. | high
+SF-05>PM-09 | HARD | KNOWLEDGE | The UX audit and redesign must apply appropriate reliance, correction, oversight and disclosure principles. | high
+SF-08>PM-09 | HARD | KNOWLEDGE | The learner must design and critique interactions involving LLM outputs and agent autonomy controls. | high
+PM-01>PM-10 | HARD | KNOWLEDGE | Prioritisation and quarterly bets require product-value and product-risk reasoning, not just scoring mechanics. | med
+PM-10>PM-11 | HARD | CAPABILITY | The pilot and rollout plan require shaping work, defining boundaries and making prioritisation decisions. | high
+PM-02>PM-11 | HARD | ARTIFACT | The launch message and demo script must trace directly to the product positioning established in PM-02. | high
+PM-01>PM-12 | HARD | KNOWLEDGE | The metric tree must connect product outcomes to customer value rather than treating usage as success. | high
+SF-01>PM-12 | HARD | KNOWLEDGE | Metric interpretation requires statistical literacy to distinguish meaningful changes from misleading variation. | high
+AI-08>PM-12 | HARD | CAPABILITY | The exercise requires writing SQL and checking metric results against raw tenant-level rows. | high
+PM-12>PM-13 | HARD | ARTIFACT | Experiment design requires defined outcome metrics, guardrails and operational definitions from PM-12. | high
+SF-01>PM-13 | HARD | CAPABILITY | Sample-size calculation, intervals and experiment interpretation require statistical reasoning. | high
+PM-12>PM-14 | HARD | ARTIFACT | Cost per successful task and ROI require defined outcomes and metrics, not raw usage counts. | high
+SF-08>PM-14 | HARD | KNOWLEDGE | Token costs, caching, model choice and inference latency require basic understanding of LLM operation. | high
+PM-14>PM-16 | HARD | ARTIFACT | The enterprise proof-of-value plan explicitly links to the PM-14 buyer business case. | high
+SF-03>PM-16 | HARD | KNOWLEDGE | The architecture note and enterprise questionnaire require security, access-control and tenant-isolation reasoning. | high
+SF-04>PM-17 | HARD | KNOWLEDGE | Model upgrades and version registers must fit the AI lifecycle, its stages and ownership. | high
+SF-08>PM-18 | HARD | KNOWLEDGE | The decision memo must explain an AI agent's limits and residual risks accurately and without false precision. | med
+PM-18>PM-19 | HARD | CAPABILITY | The adoption plan requires stakeholder decisions, resistance handling and investment communication. | high
+PM-12>PM-19 | HARD | KNOWLEDGE | The transformation measurement plan requires outcome metrics, adoption measures and defensible baselines. | high
+PM-21>PM-19 | HARD | CAPABILITY | The adoption plan explicitly uses ADKAR actions and requires organisational change leadership. | high
+PM-04>PM-20 | HARD | KNOWLEDGE | Provider strategy compares build, buy and partner options, including business models, lock-in and exit. | high
+SF-08>PM-21 | HARD | KNOWLEDGE | Delegating work to agents with limits and review points requires understanding tools, agent loops and permissions. | med
+SF-08>PM-22 | HARD | KNOWLEDGE | The AI product critique and agent-assisted case require understanding LLM behaviour, failure and agent operation. | med
+
+## DOWNGRADE (hard → recommended)
+AI-10>SF-01 | DOWNGRADE | Pandas helps analyse the ticket dataset, but Python or agent-written standard-library code can produce every required statistic.
+PM-18>PM-02 | DOWNGRADE | The strategy exercise requires a peer review and decision record, not the full executive communication and correction-of-errors capability.
+PM-02>PM-04 | DOWNGRADE | Product strategy improves build-buy-partner alignment, but the three-option cost, control and exit comparison can be completed without PM-02.
+PM-01>PM-05 | DOWNGRADE | Interviewing, workflow observation and evidence synthesis are independently teachable research capabilities.
+PM-12>PM-11 | DOWNGRADE | A pilot needs measurable success and exit criteria, but a complete product metric tree is not necessary to define them.
+EV-03>PM-13 | DOWNGRADE | (decided earlier) Offline evaluation context helps, but the experiment can be designed and analysed independently.
+AI-10>PM-13 | DOWNGRADE | (decided earlier) The exercise permits agent-written code and does not require pandas specifically.
+PM-01>PM-18 | DOWNGRADE | Decision memos, stakeholder maps and budget requests can be practised without completing general product foundations.
+PM-10>PM-21 | DOWNGRADE | Team design, coaching, delegation and ADKAR can be practised without first completing quarterly product planning.
+PM-05>PM-22 | DOWNGRADE | Teardowns, failure-mode mapping and timed product-sense cases do not depend on interview research.
+EV-03>PM-17 | DOWNGRADE | PM-17 can specify the model-change gate using its own stated evaluation evidence and thresholds.
+EV-13>PM-17 | DOWNGRADE | (decided earlier) Tooling knowledge helps operationalise lifecycle gates but isn't needed to define them.
+AI-18>PM-20 | DOWNGRADE | (decided earlier) The provider comparison, cost, data terms and exit analysis do not require it.
+# Removed entirely (decided earlier): AI-18>PM-17.
+
+## REC (existing recommended links: benefit shown to the learner)
+AI-10>SF-01 | REC | Pandas helps analyse the ticket dataset.
+EV-03>PM-13 | REC | Offline evaluation context helps.
+EV-13>PM-17 | REC | Tooling knowledge helps operationalise lifecycle gates.
+PM-02>PM-04 | REC | Product strategy improves build-buy-partner alignment.
+AI-08>SF-02 | REC | Helps identify data structures and storage choices when classifying sources.
+SF-08>SF-04 | REC | Gives useful LLM and agent context for mapping the AI lifecycle.
+SF-08>SF-05 | REC | Improves examples and decisions about agent autonomy and human oversight.
+PM-06>PM-02 | REC | Adds evidence-based opportunity framing to product strategy.
+PM-07>PM-02 | REC | Adds AI-fit and portfolio reasoning to strategic choices.
+SF-05>PM-05 | REC | Adds human-control and oversight considerations to workflow discovery.
+AI-31>PM-06 | REC | Helps turn a one-page prototype specification into a structured agent-assisted build.
+AI-13>PM-07 | REC | Adds practical ML feasibility and baseline knowledge to AI opportunity assessment.
+AI-17>PM-07 | REC | Deepens understanding of LLM capability and limitations when choosing an AI approach.
+PM-12>PM-08 | REC | Helps align PRD quality targets with product outcome and guardrail metrics.
+SF-03>PM-08 | REC | Strengthens testable security and access-control requirements in the PRD.
+PM-05>PM-09 | REC | Improves the UX redesign with observed user needs and workflow evidence.
+PM-08>PM-09 | REC | Gives the UX design a clearer requirements and acceptance-criteria baseline.
+SF-08>PM-10 | REC | Improves technical trade-off discussions about uncertain AI work.
+PM-13>PM-11 | REC | Adds experimental-design discipline to pilot success measurement.
+PM-14>PM-11 | REC | Helps connect pilot decisions to commercial viability and pricing.
+PM-08>PM-11 | REC | Helps ensure pilot entry and exit criteria reflect product requirements.
+SF-07>PM-12 | REC | Adds observability context for selecting measurable product signals.
+AI-20>PM-14 | REC | Adds practical inference and application-cost context to the economics model.
+AI-17>PM-14 | REC | Helps explain model choice and capability trade-offs affecting cost and quality.
+SF-07>PM-14 | REC | Adds trace-level cost and latency evidence to the cost model.
+AI-27>PM-16 | REC | Deepens enterprise identity and integration knowledge for SSO and SCIM discussions.
+GV-09>PM-16 | REC | Adds threat and control context for enterprise security questionnaires.
+SF-02>PM-16 | REC | Strengthens data fitness, provenance and tenant-isolation decisions.
+PM-11>PM-16 | REC | Adds practical pilot and rollout knowledge to enterprise proof-of-value planning.
+PM-11>PM-17 | REC | Helps connect model changes to customer rollout, launch gates and communication.
+PM-10>PM-18 | REC | Improves the options and trade-off structure of executive decision memos.
+GV-03>PM-18 | REC | Adds a structured risk-management vocabulary for explaining residual AI risk.
+PM-07>PM-19 | REC | Adds AI opportunity assessment to the transformation investment portfolio.
+PM-13>PM-19 | REC | Adds experimentation and causal reasoning to transformation measurement.
+PM-14>PM-20 | REC | Adds pricing and cost-model context to provider negotiations.
+PM-17>PM-20 | REC | Adds lifecycle and deprecation experience to provider strategy and model watch.
+PM-18>PM-21 | REC | Strengthens stakeholder communication and feedback conversations for team leadership.
+AI-31>PM-21 | REC | Adds structured delegation and review practices for AI-assisted team workflows.
+AI-31>PM-22 | REC | Adds practical agent-assisted prototyping to product-sense case practice.
+# Note: each DOWNGRADE line also needs a REC benefit line when built (use the downgrade reason's first clause).

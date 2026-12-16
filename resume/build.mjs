@@ -23,6 +23,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createServer } from 'vite';
+import { esc, tex } from './escape.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(root);
@@ -255,8 +256,6 @@ for (const t of talks) if (!/^[A-Z][a-z]{2} \d{4}$/.test(t.when)) throw new Erro
 }
 
 // ── The PDFs ──
-// Straight apostrophes in the PDFs: some applicant-tracking systems misread the curly one.
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/[‘’]/g, "'");
 const THEMES = {
   light: { bg: '#FFFFFF', ink: '#15171C', body: '#3F4552', quiet: '#6B7281', accent: '#2446DB', soft: '#EEF1FD', line: '#E2E5EB' },
   dark: { bg: '#0E1015', ink: '#EEF0F4', body: '#B9BFCB', quiet: '#8B92A0', accent: '#9FB0FF', soft: '#1A1F33', line: '#272B36' },
@@ -406,17 +405,6 @@ for (const theme of ['dark']) {
 //   - bullets lead with an action and an outcome backed by a real number;
 //   - the summary uses the public title only; the official title is the role name in Experience.
 // Check the text layer after a change:  pdftotext -layout public/resumes/Mahmood_Ahmad.pdf -
-const tex = (s) => String(s)
-  .replace(/\\/g, '\\textbackslash{}')
-  .replace(/([&%$#_{}])/g, '\\$1')
-  .replace(/~/g, '\\textasciitilde{}')
-  .replace(/\^/g, '\\textasciicircum{}')
-  .replace(/®/g, '\\textsuperscript{\\textregistered}')
-  .replace(/[‘’]/g, "'")
-  .replace(/“/g, '``')
-  .replace(/”/g, "''")
-  .replace(/ – /g, ' -- ')
-  .replace(/–/g, '--');
 const range = (period) => tex(dates(period));
 
 // The full lists from src/content: every skill group, every tool group, every certification and award.

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Typed prerequisite records (prerequisites.json)",
+  "description": "Validated by scripts/roadmap-model-check.mjs (V-SCHEMA) with Ajv, draft 2020-12, strict. Cross-field rules (required-when, equality with the competency arrays) are checked by V-PREREQ and V-EQ in src/roadmap/model.js.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "records"],
+  "properties": {
+    "version": { "const": 1 },
+    "records": { "type": "array", "items": { "$ref": "#/$defs/record" } }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "nullableText": { "type": ["string", "null"], "minLength": 1 },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "from", "to", "population", "kind", "target", "provenance"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Z]{2}-[0-9]{2}>[A-Z]{2}-[0-9]{2}$" },
+        "from": { "type": "string", "pattern": "^[A-Z]{2}-[0-9]{2}$" },
+        "to": { "type": "string", "pattern": "^[A-Z]{2}-[0-9]{2}$" },
+        "population": { "enum": ["spec", "ladder-legacy", "project"] },
+        "kind": { "enum": ["hard", "recommended", "absent"] },
+        "target": { "enum": ["hard", "recommended", "removed", null] },
+        "anomaly": { "enum": ["no-such-link", "already-recommended"] },
+        "type": { "enum": ["knowledge", "capability", "artifact", null] },
+        "whatBreaks": { "$ref": "#/$defs/nullableText" },
+        "confidence": { "enum": ["high", "med", "low", null] },
+        "downgradeReason": { "$ref": "#/$defs/nullableText" },
+        "benefit": { "$ref": "#/$defs/nullableText" },
+        "benefitStatus": { "enum": ["documented", "unresolved"] },
+        "legacyReason": { "$ref": "#/$defs/text" },
+        "exception": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["rationale", "acceptedBy"],
+          "properties": { "rationale": { "$ref": "#/$defs/text" }, "acceptedBy": { "type": ["string", "null"], "pattern": "^DEC-[0-9]{3}$" } }
+        },
+        "decision": { "type": ["string", "null"], "pattern": "^DEC-[0-9]{3}$" },
+        "notes": { "$ref": "#/$defs/nullableText" },
+        "provenance": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["file", "record"],
+            "properties": {
+              "file": { "$ref": "#/$defs/text" },
+              "line": { "type": "integer", "minimum": 1 },
+              "record": { "enum": ["HARD", "DOWNGRADE", "REC", "REMOVED-NOTE", "GAPFILL", "LADDER-ARRAY"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -106,6 +106,8 @@ export function collectFiles(root) {
     }
   };
   walk('src', (n) => /\.(jsx?|mjs|tsx?)$/.test(n));
-  walk('scripts', (n) => /\.(mjs|js)$/.test(n) && !/\.test\.mjs$/.test(n) && n !== 'progress-write-scan.mjs');
+  // qa-roadmap-gates.browser.js is pasted into a browser console by hand (Batch 8b): it saves, seeds and restores the learner's keys on purpose,
+  // and is never bundled or loaded by the app, so it is not a write path of the app. Named, not a pattern, so no other script gets this.
+  walk('scripts', (n) => /\.(mjs|js)$/.test(n) && !/\.test\.mjs$/.test(n) && n !== 'progress-write-scan.mjs' && n !== 'qa-roadmap-gates.browser.js');
   return out;
 }

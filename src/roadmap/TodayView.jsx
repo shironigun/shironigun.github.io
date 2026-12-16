@@ -1,11 +1,13 @@
-import { textKey, backupState, challengeCard, currentPhase, demonstratedHistory, missingPrereqs, nextAction, nextProject as findNextProject, pillarProgress, recommendations, stateOf, stepFunnel, stepsOf, totalMinutes, weekSummary, weeklyHistory } from './logic';
+import { useState } from 'react';
+import { textKey, backupState, challengeCard, currentPhase, demonstratedHistory, missingPrereqs, nextAction, nextProject as findNextProject, pillarProgress, stateOf, stepFunnel, stepsOf, totalMinutes, weekSummary, weeklyHistory } from './logic';
 import { exportProgress, update } from './store';
 import { useSync } from './sync';
-import { PILLAR_ORDER, pillarName, PRIORITY_NAME } from './ui';
+import { PILLAR_ORDER, pillarName } from './ui';
+import { Segmented } from './controls';
+import { focusInOrder, layerMatrix, nextUp, targetRungProgress } from './tabModel';
 import { Glyph } from './canvas/nodes';
 import { StepTracker } from './CompetencyDetail';
 import { fmtMinutes } from './SessionLog';
-import { readiness } from './LadderView';
 import v from './Views.module.css';
 import o from './Overview.module.css';
 
@@ -36,29 +38,35 @@ function Delta({ value, unit = '', good = true }) {
   return <span className={`${o.delta} ${up === good ? o.deltaUp : o.deltaDown}`}>{up ? '▲' : '▼'} {Math.abs(value)}{unit}</span>;
 }
 
-function Gauge({ value }) {
-  // A half circle from 180° to 0°; value 0–1.
-  const r = 70; const cx = 90; const cy = 86;
-  const a = Math.PI * (1 - Math.min(1, Math.max(0, value)));
-  const x = cx + r * Math.cos(a); const y = cy - r * Math.sin(a);
+// One recommended competency: its title, one reason, and the one next action. In your focus is a label, never a reason to reorder.
+function NextItem({ idx, progress, pick, lead, openItem }) {
+  const c = idx.byId.get(pick.id);
   return (
-    <svg className={o.gauge} viewBox="0 0 180 100" aria-hidden="true">
-      <path d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`} className={o.gaugeTrack} />
-      {value > 0 && <path d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${x.toFixed(2)} ${y.toFixed(2)}`} className={o.gaugeValue} />}
-    </svg>
+    <div className={`${v.row} ${v[`p_${c.pillar}`]}`}>
+      <span className={v.rowBar} aria-hidden="true" />
+      <button type="button" className={v.rowMain} onClick={() => openItem('c', c.id)}>
+        <span className={v.rowTitle}>{c.title}</span>
+        <span className={v.rowMeta}>{c.id}{pick.inFocus ? ' · In your focus' : ''}{pick.inProgress ? ' · Started' : ''}</span>
+        {lead && <span className={v.rowMeta}>{pick.reason} Next: {pick.action.text}</span>}
+      </button>
+      {!pick.inFocus && <button type="button" className={v.btnSoft} disabled={progress.focus.length >= 3} onClick={() => update((d) => { d.focus = [...d.focus, c.id]; }, { toast: `Added ${c.title} to your focus.` })}>Add to focus</button>}
+    </div>
   );
 }
 
 export default function TodayView({ ctx }) {
   const { idx, progress, openItem, go, ladder } = ctx;
   const targetRung = ladder?.rungs.find((r) => r.id === progress.ladder?.target);
-  const rr = targetRung && readiness(idx, progress, ladder, targetRung);
+  const rung = targetRung && targetRungProgress(idx, progress, targetRung); // counts and what remains: no score, no readiness claim
+  const [matrixPillar, setMatrixPillar] = useState('');
   const phase = currentPhase(idx, progress);
+  const matrix = layerMatrix(idx, progress, matrixPillar || null);
   const ph = idx.phases.find((p) => p.id === phase);
   const all = pillarProgress(idx, progress);
   const week = weekSummary(progress);
   const target = progress.meta.weeklyHours * 60;
-  const recs = recommendations(idx, progress, 6).filter((c) => !progress.focus.includes(c.id)).slice(0, 5);
+  const nu = nextUp(idx, progress); // the ONE recommendation: Next up and Next move both read it
+  const title = (id) => idx.byId.get(id).title;
   const next = findNextProject(idx, progress);
   const nextProject = next ? idx.projById.get(next.id) : null;
   const practice = challengeCard(idx, progress); // null (nothing is drawn) while the practice content is switched off
@@ -78,29 +86,32 @@ export default function TodayView({ ctx }) {
   const lastWeek = hist.at(-2)?.minutes || 0;
   const demo4 = demoHist.at(-1).count - (demoHist.at(-5)?.count || 0);
   const funnel = stepFunnel(idx, progress);
-  const drops = funnel.slice(1).map((s, i) => ({ from: funnel[i], to: s, lost: funnel[i].count - s.count })).filter((d) => d.from.count > 0);
+  // Validated is a subset of Demonstrated, not a stall point, so it never counts as a drop.
+  const drops = funnel.slice(1).map((s, i) => ({ from: funnel[i], to: s, lost: funnel[i].count - s.count })).filter((d) => d.from.count > 0 && !d.to.subsetOf);
   const biggest = drops.reduce((a, d) => (!a || d.lost > a.lost ? d : a), null);
   const nd = nextProject ? nextProject.deliverables.filter((x) => progress.projects[nextProject.id]?.deliverables?.[textKey(x)]).length : 0;
   const nm = nextProject ? missingPrereqs(idx, progress, nextProject.id).length : 0;
 
-  // The one next move: an empty focus first, then the focus item closest to Demonstrated, then the next project.
-  const focusClosest = progress.focus
-    .map((id) => ({ id, st: stepsOf(idx, progress, id), na: nextAction(idx, progress, id) }))
-    .filter((x) => x.na.step >= 0 && stateOf(idx, progress, x.id) !== 'done')
-    .sort((a, b) => b.st.count - a.st.count)[0];
-  const insight = progress.focus.length === 0 && recs.length
-    ? { title: <>Pick your focus: start with <strong>{recs[0].title}</strong>.</>, action: 'Focus on the top 3', run: () => update((d) => { d.focus = recs.slice(0, 3).map((c) => c.id); }, { toast: 'Added three competencies to your focus.' }) }
-    : focusClosest
-      ? { title: <><strong>{idx.byId.get(focusClosest.id).title}</strong> is <span className={o.pill}>{5 - focusClosest.st.count} step{5 - focusClosest.st.count === 1 ? '' : 's'}</span> from Demonstrated.</>, sub: focusClosest.na.text, action: 'Continue', run: () => openItem('c', focusClosest.id) }
+  // The one next move is the same item as Next up. With nothing ready, the next project; with every project delivered, the ladder.
+  const picks = nu.primary ? [nu.primary, ...nu.then] : [];
+  const insight = nu.primary
+    ? {
+      title: <>{nu.primary.inProgress ? 'Continue' : 'Start'} <strong>{title(nu.primary.id)}</strong>.</>, sub: nu.primary.action.text,
+      ...(progress.focus.length === 0
+        ? { action: `Focus on ${picks.length === 1 ? 'it' : `these ${picks.length}`}`, run: () => update((d) => { d.focus = picks.map((p) => p.id); }, { toast: 'Added to your focus.' }) }
+        : { action: 'Open it', run: () => openItem('c', nu.primary.id) }),
+    }
+    : nu.anyOrder
+      ? { title: <>Ready now, in no particular order: <strong>{nu.group.map((g) => title(g.id)).join(', ')}</strong>.</>, action: 'Open the map', run: () => go({ view: 'map' }) }
       : nextProject
         ? { title: <><strong>{nextProject.id} · {nextProject.name}</strong> {nm ? <>needs <span className={o.pill}>{nm}</span> more prerequisite{nm === 1 ? '' : 's'}.</> : 'is ready to start.'}</>, action: 'Open project', run: () => openItem('p', nextProject.id) }
         : { title: 'Every project is delivered.', action: 'Open the ladder', run: () => go({ view: 'ladder' }) };
   const paceLine = week.minutes >= target ? 'Weekly target met.' : `${fmtMinutes(target - week.minutes)} to this week's target.`;
 
   const events = [
-    ...(progress.sessions || []).map((s) => ({ t: s.date, kind: 'session', text: `${fmtMinutes(s.minutes)} on ${idx.byId.get(s.ref)?.title || idx.projById.get(s.ref)?.name}`, ref: s.ref })),
+    ...(progress.sessions || []).map((s) => ({ t: s.date, kind: 'session', text: `Session logged: ${fmtMinutes(s.minutes)} on ${idx.byId.get(s.ref)?.title || idx.projById.get(s.ref)?.name}`, ref: s.ref })),
     ...Object.entries(progress.comps).filter(([, e]) => ['demonstrated', 'validated'].includes(e.status) && e.updated).map(([id, e]) => ({ t: e.updated.slice(0, 10), kind: 'done', text: `${e.status === 'validated' ? 'Validated' : 'Demonstrated'} ${idx.byId.get(id).title}`, ref: id })),
-  ].sort((a, b) => b.t.localeCompare(a.t)).slice(0, 7);
+  ].sort((a, b) => b.t.localeCompare(a.t)).slice(0, 7); // order-ok: activity chronology, newest first (not a learning order)
 
   return (
     <div className={`${v.page} ${v.pageWide} ${o.page}`}>
@@ -108,6 +119,7 @@ export default function TodayView({ ctx }) {
         <div>
           <h1 className={v.pageTitle}>Overview</h1>
           <p className={v.pageSub}>{new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })} · Phase {phase}: {ph.name}</p>
+          <p className={v.pageSub}><button type="button" className={v.linkBtn} onClick={() => go({ view: 'method' }, true)}>How this roadmap is ordered</button></p>
         </div>
       </header>
 
@@ -120,13 +132,23 @@ export default function TodayView({ ctx }) {
 
       <div className={o.grid}>
         {/* Key figures: trends get a sparkline and a change badge; states get a meter. */}
+        <section className={`${o.tile} ${o.c3}`} aria-label="Learn complete">
+          <p className={o.tileLabel}>Learn complete</p>
+          <div className={o.tileRow}><p className={o.tileValue}>{funnel[0].count}<span>/{all.total}</span></p></div>
+          <p className={o.tileSub}>Learn recorded complete. On its own, this is not Demonstrated.</p>
+        </section>
         <section className={`${o.tile} ${o.c3}`} aria-label="Demonstrated">
           <p className={o.tileLabel}>Demonstrated</p>
           <div className={o.tileRow}>
-            <p className={o.tileValue}>{all.demonstrated}<span>/{all.total}</span></p>
-            <Spark values={demoHist.map((x) => x.count)} label={`Demonstrated over the last 12 weeks, now ${all.demonstrated}`} />
+            <p className={o.tileValue}>{funnel[4].count}<span>/{all.total}</span></p>
+            <Spark values={demoHist.map((x) => x.count)} label={`Demonstrated over the last 12 weeks, now ${funnel[4].count}`} />
           </div>
           <p className={o.tileSub}><Delta value={demo4} /> in 4 weeks{all.held ? ` · ${all.held} waiting on prerequisites` : ''}</p>
+        </section>
+        <section className={`${o.tile} ${o.c3}`} aria-label="Validated">
+          <p className={o.tileLabel}>Validated</p>
+          <div className={o.tileRow}><p className={o.tileValue}>{funnel[5].count}<span> of {funnel[4].count} demonstrated</span></p></div>
+          <p className={o.tileSub}>Demonstrated and reviewed by a named person. Already counted in Demonstrated.</p>
         </section>
         <section className={`${o.tile} ${o.c3}`} aria-label="This week">
           <p className={o.tileLabel}>This week</p>
@@ -150,7 +172,7 @@ export default function TodayView({ ctx }) {
         </button>
 
         {/* The one next move. */}
-        <section className={`${o.insight} ${o.c4}`} aria-label="Next move">
+        <section className={`${o.insight} ${o.c6}`} aria-label="Next move">
           <p className={o.insightTag}>Next move</p>
           <p className={o.insightTitle}>{insight.title}</p>
           {insight.sub && <p className={o.insightSub}>{insight.sub}</p>}
@@ -159,11 +181,12 @@ export default function TodayView({ ctx }) {
         </section>
 
         {/* Weekly pace: bars, this week highlighted, the target as a line. */}
-        <section className={`${o.card} ${o.c8}`} aria-labelledby="ov-pace">
+        <section className={`${o.card} ${o.c12}`} aria-labelledby="ov-pace">
           <div className={o.cardHead}>
             <h2 id="ov-pace" className={o.cardTitle}>Weekly pace</h2>
             <label className={o.target}>Target <input type="number" min="2" max="40" value={progress.meta.weeklyHours} onChange={(e) => update((d) => { d.meta.weeklyHours = Math.min(40, Math.max(2, Number(e.target.value) || 15)); })} /> h</label>
           </div>
+          <p className={o.cardMeta}>Time logged is activity, not progress.</p>
           <div className={o.paceStats}>
             <p><span>{fmtMinutes(logged) || '0 min'}</span>logged in total</p>
             <p><span>{(recent8 / 60).toFixed(1)} h</span>a week, last 8 weeks</p>
@@ -185,7 +208,7 @@ export default function TodayView({ ctx }) {
           <div className={o.cardHead}><h2 id="t-focus" className={o.cardTitle}>Your focus <span className={v.count}>{progress.focus.length}/3</span></h2></div>
           {progress.focus.length === 0 && <p className={o.empty}>Nothing in focus yet.</p>}
           <ul className={v.focusCards}>
-            {progress.focus.map((id) => {
+            {focusInOrder(idx, progress).map((id) => {
               const c = idx.byId.get(id);
               const na = nextAction(idx, progress, id);
               return (
@@ -211,30 +234,36 @@ export default function TodayView({ ctx }) {
 
         <section className={`${o.card} ${o.c5}`} aria-labelledby="t-next">
           <div className={o.cardHead}><h2 id="t-next" className={o.cardTitle}>Next up</h2></div>
-          <ol className={v.table}>
-            {recs.map((c) => {
-              const unlocks = idx.dependents.get(c.id)?.length || 0;
-              return (
-                <li key={c.id} className={`${v.row} ${v[`p_${c.pillar}`]}`}>
-                  <span className={v.rowBar} aria-hidden="true" />
-                  <button type="button" className={v.rowMain} onClick={() => openItem('c', c.id)}>
-                    <span className={v.rowTitle}>{c.title}</span>
-                    <span className={v.rowMeta}>{c.id} · {PRIORITY_NAME[c.priority]}{unlocks ? ` · unlocks ${unlocks}` : ''} · {c.hours} h</span>
-                  </button>
-                  <button type="button" className={v.btnSoft} disabled={progress.focus.length >= 3} onClick={() => update((d) => { d.focus = [...d.focus, c.id]; }, { toast: `Added ${c.title} to your focus.` })}>Add to focus</button>
-                </li>
-              );
-            })}
-          </ol>
+          {!nu.primary && !nu.anyOrder && <p className={o.empty}>Nothing is ready: what is left is waiting on a prerequisite.</p>}
+          {nu.primary && <NextItem idx={idx} progress={progress} pick={nu.primary} lead openItem={openItem} />}
+          {nu.anyOrder && (
+            <>
+              <p className={o.cardFoot}>Any order: these are all ready and none comes before another.</p>
+              <ul className={v.table}>{nu.group.map((g) => <li key={g.id}><NextItem idx={idx} progress={progress} pick={g} openItem={openItem} /></li>)}</ul>
+            </>
+          )}
+          {nu.then.length > 0 && (
+            <>
+              <p className={o.cardFoot}>Then</p>
+              <ol className={v.table}>{nu.then.map((p) => <li key={p.id}><NextItem idx={idx} progress={progress} pick={p} openItem={openItem} /></li>)}</ol>
+            </>
+          )}
+          {nu.waiting.length > 0 && (
+            <>
+              <p className={o.cardFoot}>Started, but waiting</p>
+              <ul className={v.table}>{nu.waiting.map((w) => <li key={w.id} className={v.rowMeta}>{title(w.id)} needs {w.needs.map(title).join(', ')} first</li>)}</ul>
+            </>
+          )}
         </section>
 
         {/* Where competencies stall. */}
         <section className={`${o.card} ${o.c4}`} aria-labelledby="ov-funnel">
           <div className={o.cardHead}><h2 id="ov-funnel" className={o.cardTitle}>Learning funnel</h2><span className={o.cardMeta}>{all.total} competencies</span></div>
+          <p className={o.cardMeta}>Not a job-readiness measure.</p>
           <ol className={o.funnel}>
             {funnel.map((s, i) => (
               <li key={s.name}>
-                <span className={o.fName}>{s.name}</span>
+                <span className={o.fName}>{s.name}{s.subsetOf && <small className={o.cardMeta}> (of {s.subsetOf})</small>}</span>
                 <span className={o.fTrack}><span className={o.fBar} style={{ width: `${Math.max(s.count ? 3 : 0, pct(s.count, all.total))}%`, opacity: 1 - i * 0.11 }} /></span>
                 <span className={o.fCount}>{s.count}</span>
               </li>
@@ -243,24 +272,31 @@ export default function TodayView({ ctx }) {
           {biggest && biggest.lost > 0 && <p className={o.cardFoot}>Biggest drop: {biggest.from.name} → {biggest.to.name} ({biggest.lost})</p>}
         </section>
 
-        {/* Readiness for the career target: one score. */}
-        <button type="button" className={`${o.card} ${o.c4} ${o.gaugeCard}`} onClick={() => go({ view: 'ladder', ...(targetRung ? { at: targetRung.id } : {}) })}>
-          <div className={o.cardHead}><h2 className={o.cardTitle}>Career readiness</h2><span className={o.arrow} aria-hidden="true">↗</span></div>
+        {/* Target rung progress: what is met and what remains. It is a count, not a readiness score. */}
+        <section className={`${o.card} ${o.c4}`} aria-labelledby="t-rung">
+          <div className={o.cardHead}><h2 id="t-rung" className={o.cardTitle}>Target rung progress</h2><button type="button" className={v.btnGhost} onClick={() => go({ view: 'ladder', ...(targetRung ? { at: targetRung.id } : {}) })}>Open the ladder</button></div>
           {targetRung ? (
             <>
-              <div className={o.gaugeWrap}>
-                <Gauge value={rr.pct} />
-                <p className={o.gaugeNum}>{Math.round(rr.pct * 100)}<span>%</span></p>
-              </div>
               <p className={o.gaugeName}>{targetRung.title}</p>
               <div className={o.gaugeStats}>
-                <p><span>{rr.met}/{rr.reqs.length}</span>learnt</p>
-                <p><span>{rr.shown}/{targetRung.show.length}</span>shown</p>
-                <p><span>{Math.round(rr.hours)} h</span>in the rung</p>
+                <p><span>{rung.demonstrated}/{rung.total}</span>competencies demonstrated</p>
+                <p><span>{rung.show.met}/{rung.show.total}</span>Show-at-work items met</p>
               </div>
+              {rung.remaining.length > 0 && (
+                <>
+                  <p className={o.cardFoot}>What remains, in the Map order</p>
+                  <ul className={v.table}>
+                    {rung.remaining.slice(0, 4).map((x) => (
+                      <li key={x.id}><button type="button" className={v.rowMain} onClick={() => openItem('c', x.id)}><span className={v.rowTitle}>{title(x.id)}</span><span className={v.rowMeta}>{x.id}{x.needs.length ? ` · needs ${x.needs.join(', ')} first` : ''}</span></button></li>
+                    ))}
+                  </ul>
+                  {rung.remaining.length > 4 && <p className={o.cardFoot}>and {rung.remaining.length - 4} more</p>}
+                </>
+              )}
+              <p className={o.cardFoot}>This counts what you have shown. It does not say you are ready for the role.</p>
             </>
-          ) : <p className={o.empty}>No career target yet. Pick a rung on the ladder.</p>}
-        </button>
+          ) : <p className={o.empty}>No target rung yet. Pick one on the ladder.</p>}
+        </section>
 
         {/* Recent activity as a feed. */}
         <section className={`${o.card} ${o.c4} ${o.feedCard}`} aria-labelledby="t-hist">
@@ -289,42 +325,40 @@ export default function TodayView({ ctx }) {
           </section>
         )}
 
-        {/* Coverage: pillar by phase as a heatmap. */}
+        {/* Coverage: layer by phase. Learned and demonstrated are shown apart; the leadership row has no layer. */}
         <section className={`${o.card} ${o.c12}`} aria-labelledby="t-matrix">
           <div className={o.cardHead}>
-            <h2 id="t-matrix" className={o.cardTitle}>Coverage by pillar and phase</h2>
-            <span className={o.scale} aria-hidden="true">0%{[0, 0.25, 0.5, 0.75, 1].map((h) => <i key={h} style={{ '--h': h }} />)}100%</span>
+            <h2 id="t-matrix" className={o.cardTitle}>Coverage by layer and phase</h2>
           </div>
+          <div className={o.matrixFilter}><Segmented label="Pillar" value={matrixPillar} onChange={setMatrixPillar} options={[{ value: '', label: 'All' }, ...PILLAR_ORDER.map((p) => ({ value: p, label: SHORT_PILLAR[p] }))]} /></div>
           <div className={v.matrixWrap}>
             <table className={`${v.matrix} ${o.heat}`}>
               <colgroup><col className={v.matrixLabel} />{idx.phases.map((p) => <col key={p.id} />)}<col /></colgroup>
-              <thead><tr><th scope="col"><span className="visually-hidden">Pillar</span></th>{idx.phases.map((p) => <th key={p.id} scope="col"><span className={v.longLabel}>Phase {p.id}</span><span className={v.shortLabel}><span aria-hidden="true">P{p.id}</span><span className="visually-hidden">Phase {p.id}</span></span></th>)}<th scope="col"><span className={v.longLabel}>Total</span><span className={v.shortLabel}><span aria-hidden="true">All</span><span className="visually-hidden">Total</span></span></th></tr></thead>
+              <thead><tr><th scope="col"><span className="visually-hidden">Layer</span></th>{idx.phases.map((p) => <th key={p.id} scope="col"><span className={v.longLabel}>Phase {p.id}</span><span className={v.shortLabel}><span aria-hidden="true">P{p.id}</span><span className="visually-hidden">Phase {p.id}</span></span></th>)}<th scope="col">All</th></tr></thead>
               <tbody>
-                {PILLAR_ORDER.map((p) => {
-                  const pp = pillarProgress(idx, progress, p);
-                  return (
-                    <tr key={p} className={v[`p_${p}`]}>
-                      <th scope="row"><span className={v.rowBar} aria-hidden="true" /><span className={v.longLabel}>{pillarName(idx, p)}</span><span className={v.shortLabel}>{SHORT_PILLAR[p]}</span></th>
-                      {idx.phases.map((phx) => {
-                        const list = idx.competencies.filter((c) => c.pillar === p && c.phase === phx.id);
-                        const done = list.filter((c) => stateOf(idx, progress, c.id) === 'done').length;
-                        return (
-                          <td key={phx.id}>
-                            {list.length ? (
-                              <button type="button" className={o.heatCell} style={{ '--h': done / list.length, color: done / list.length > 0.55 ? '#fff' : undefined }} onClick={() => go({ view: 'map' })} aria-label={`${pillarName(idx, p)}, phase ${phx.id}: ${done} of ${list.length} demonstrated`}>
-                                {done}/{list.length}
-                              </button>
-                            ) : <span className={v.cellEmpty} aria-label="None">·</span>}
-                          </td>
-                        );
-                      })}
-                      <td className={v.cellTotal}>{pp.demonstrated}/{pp.total}</td>
-                    </tr>
-                  );
-                })}
+                {matrix.rows.map((r) => (
+                  <tr key={r.key}>
+                    <th scope="row">{r.label}</th>
+                    {matrix.cols.map((ph) => {
+                      const cell = matrix.cells[r.key][ph];
+                      return (
+                        <td key={ph}>
+                          {cell.total ? (
+                            <button type="button" className={o.heatCell} style={{ '--h': cell.demonstrated / cell.total, color: cell.demonstrated / cell.total > 0.55 ? '#fff' : undefined }} onClick={() => go({ view: 'map' })}
+                              aria-label={`${r.label}, phase ${ph}: ${cell.demonstrated} of ${cell.total} demonstrated, ${cell.learned} of ${cell.total} learned`}>
+                              <span>{cell.demonstrated}/{cell.total}</span><small>{cell.learned}<span className={o.wide}> learned</span></small>
+                            </button>
+                          ) : <span className={v.cellEmpty} aria-label="None">·</span>}
+                        </td>
+                      );
+                    })}
+                    <td className={v.cellTotal}>{matrix.rowTotals[r.key].demonstrated}/{matrix.rowTotals[r.key].total}<small> · {matrix.rowTotals[r.key].learned}<span className={o.wide}> learned</span></small></td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
+          <p className={o.cardFoot}>Each cell shows demonstrated out of the total, then how many have the Learn step done. Learning a competency is not the same as demonstrating it.</p>
         </section>
       </div>
     </div>

@@ -23,9 +23,29 @@ const PIDS = ['P1', 'P2', 'P3', 'P4', 'P5'];
 
 // Approved differences (Plan A, Task 0). Everything else must equal the baseline.
 const ALLOWED_APPENDS = { 'AI-20': ['M1'], 'EV-07': ['M1'], 'EV-14': ['M1'], 'EV-15': ['M3'], 'GV-14': ['M3'], 'AI-28': ['M3'] };
-const NEW_PROGRESS_KEYS = ['challenges'];
+// Approved Batch 2 differences (decision-register.md, 15 Dec 2026). P4 follows EV-13 from phase 4 to phase 5; the competency arrays follow the spec's
+// typed records (downgrades, the one added link AI-01>AI-10, the removed pair). Nothing else about P1-P5 or the competencies may differ.
+const BATCH2_PROJECT = { P4: { phase: 5 } };
+const records = new Map(content('prerequisites.json').records.filter((r) => r.population === 'spec').map((r) => [r.id, r]));
+const batch2Arrays = (id, was) => {
+  const hard = was.prereqs.filter((p) => { const r = records.get(`${p}>${id}`); return !r || r.target === 'hard'; });
+  for (const r of records.values()) if (r.to === id && r.target === 'hard' && !hard.includes(r.from)) hard.push(r.from);
+  const rec = [...was.recommended];
+  for (const p of was.prereqs) if (records.get(`${p}>${id}`)?.target === 'recommended' && !rec.includes(p)) rec.push(p);
+  return { prereqs: hard, recommended: rec };
+};
+const sorted = (a) => bytes([...a].sort());
+const NEW_PROGRESS_KEYS = ['challenges', 'units'];
 const NEW_ARCHIVE_KEYS = ['challengeConflicts', 'challengeOverflow'];
 const bytes = (x) => JSON.stringify(x);
+// Batch 5c: each major project's prerequisites in the order a learner meets them (hand-written; not derived from the code).
+const PREREQ_ORDER = {
+  P1: ['AI-03', 'AI-06', 'AI-02', 'AI-31'],
+  P2: ['SF-03', 'EV-07', 'AI-22'],
+  P3: ['SF-07', 'AI-24', 'AI-26'],
+  P4: ['P2', 'EV-02', 'EV-08', 'EV-13'],
+  P5: ['PM-07', 'PM-14', 'P2', 'PM-08', 'P3', 'GV-06', 'PM-16', 'PM-17', 'AI-27', 'GV-08', 'P4', 'EV-16', 'PM-04', 'PM-20', 'PM-19'],
+};
 
 test('G-0 the baseline is the one made from commit 66e3cce', () => {
   assert.equal(baseline.commit, '66e3cce');
@@ -39,7 +59,8 @@ test('G-1 each whole P1-P5 object equals its baseline, apart from the added kind
     assert.ok(now, `${id} exists`);
     const { kind, ...rest } = now;
     assert.ok(kind === undefined || kind === 'major', `${id}.kind is ${kind}`);
-    assert.equal(bytes(rest), bytes(baseline.projects[id]), `${id} changed`);
+    assert.equal(bytes(rest), bytes({ ...baseline.projects[id], ...(BATCH2_PROJECT[id] || {}) }), `${id} changed`);
+    for (const [k, v] of Object.entries(BATCH2_PROJECT[id] || {})) assert.notEqual(bytes(baseline.projects[id][k]), bytes(v), `${id}.${k} is no longer a Batch 2 change`);
   }
 });
 
@@ -50,7 +71,9 @@ test('G-2 prereqs, recommended, related and projects of all 89 competencies equa
     const now = cur.competencies.find((c) => c.id === id);
     assert.ok(now, `${id} exists`);
     const was = baseline.competencies[id];
-    for (const k of ['prereqs', 'recommended', 'related']) assert.equal(bytes(now[k]), bytes(was[k]), `${id}.${k} changed`);
+    const want = batch2Arrays(id, was);
+    for (const k of ['prereqs', 'recommended']) assert.equal(sorted(now[k]), sorted(want[k]), `${id}.${k} differs from the baseline plus the approved Batch 2 records`);
+    assert.equal(bytes(now.related), bytes(was.related), `${id}.related changed`);
     assert.equal(bytes(now.projects.slice(0, was.projects.length)), bytes(was.projects), `${id}.projects: existing entries changed or moved`);
     const extra = now.projects.slice(was.projects.length);
     for (const e of extra) assert.ok((ALLOWED_APPENDS[id] || []).includes(e), `${id}.projects gained ${e}, which is not approved`);
@@ -58,10 +81,10 @@ test('G-2 prereqs, recommended, related and projects of all 89 competencies equa
   }
 });
 
-// The current progress structures with the approved schema-3 additions taken out.
+// The current progress structures with the approved schema-3 and schema-4 additions taken out.
 const withoutApproved = (p) => {
   const q = structuredClone(p);
-  assert.ok(q.schema === 2 || q.schema === 3, `schema is ${q.schema}`);
+  assert.ok(q.schema === 2 || q.schema === 3 || q.schema === 4, `schema is ${q.schema}`);
   q.schema = 2;
   for (const k of NEW_PROGRESS_KEYS) { if (k in q) assert.deepEqual(q[k], {}, `${k} must be empty for a fixture without challenges`); delete q[k]; }
   if ('challengeReset' in q) { assert.deepEqual(q.challengeReset, { resets: [], undone: [] }, 'challengeReset (Task 10) must be empty for a fixture without a reset'); delete q.challengeReset; }
@@ -99,12 +122,24 @@ for (const name of ['p1p5-progress', 'schema2-full']) {
     }
     const views = L.projectViews(idx, progress).filter((v) => PIDS.includes(v.id));
     assert.equal(views.length, PIDS.length);
-    for (const { project, kind, ...v } of views) {
+    for (const { project, kind, rank, ...v } of views) {
       assert.ok(kind === undefined || kind === 'major', `${v.id} view kind is ${kind}`);
-      assert.deepEqual(v, was.views[v.id], `${name} view ${v.id}`);
+      assert.equal(typeof rank, 'number', `${v.id} carries its rank in the practical order`);
+      // Batch 5c approved difference: the prerequisite lists come in the order a learner meets them (PREREQ_ORDER below), the same members.
+      const was5c = { ...was.views[v.id], ...(BATCH2_PROJECT[v.id] || {}) };
+      const lists = { required: v.required.map((r) => r.id), missingCompetencies: v.missingCompetencies, missingProjects: v.missingProjects };
+      assert.deepEqual(sorted(lists.required), sorted(was5c.required.map((r) => r.id)), `${name} ${v.id} required members`);
+      assert.deepEqual(sorted(lists.missingCompetencies), sorted(was5c.missingCompetencies));
+      assert.deepEqual(sorted(lists.missingProjects), sorted(was5c.missingProjects));
+      assert.deepEqual(lists.required, PREREQ_ORDER[v.id], `${name} ${v.id} required order`);
+      // 5c review fix: one ordered blocker list for every Needs line, equal to needsFirst, with the same members as the kind split.
+      assert.deepEqual(v.missing, L.needsFirst(idx, progress, v.id), `${name} ${v.id} missing is the needsFirst list`);
+      assert.deepEqual(sorted(v.missing), sorted([...v.missingProjects, ...v.missingCompetencies]), `${name} ${v.id} missing members`);
+      const strip = ({ required, missingCompetencies, missingProjects, missing, ...rest }) => rest;
+      assert.deepEqual(strip(v), strip(was5c), `${name} view ${v.id}`);
       const { kind: pk, ...proj } = project;
       assert.ok(pk === undefined || pk === 'major');
-      assert.equal(bytes(proj), bytes(baseline.projects[v.id]));
+      assert.equal(bytes(proj), bytes({ ...baseline.projects[v.id], ...(BATCH2_PROJECT[v.id] || {}) }));
     }
   });
 }

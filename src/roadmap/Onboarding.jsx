@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { recommendations } from './logic';
+import { nextUp } from './tabModel';
 import { update, exportProgress } from './store';
 import { PILLAR_ORDER, pillarName } from './ui';
 import { Checkbox, Segmented } from './controls';
@@ -13,7 +13,9 @@ export default function Onboarding({ ctx, onDone }) {
   const [step, setStep] = useState(0);
   const [hours, setHours] = useState(progress.meta.weeklyHours || 15);
   const [base, setBase] = useState(() => Object.fromEntries(PILLAR_ORDER.map((p) => [p, String(progress.pillarBaseline[p] ?? 0)])));
-  const recs = recommendations(idx, progress, 3);
+  // The same recommendation as Overview: the next ready item, then the next two. Nothing is offered when only an unordered group is ready.
+  const nu = nextUp(idx, progress);
+  const recs = (nu.primary ? [nu.primary, ...nu.then] : []).map((p) => idx.byId.get(p.id));
   const [pick, setPick] = useState(() => recs.map((c) => c.id));
   const box = useRef(null);
   const heading = useRef(null);
@@ -55,6 +57,7 @@ export default function Onboarding({ ctx, onDone }) {
       body: (
         <>
           <p>Six phases and {idx.competencies.length} competencies across four pillars, product, applied AI, evaluation and governance, plus shared foundations.</p>
+          <p><button type="button" className={v.linkBtn} onClick={() => { finish(false); ctx.go({ view: 'method', open: null }, true); }}>How this roadmap is ordered</button></p>
           <ul className={v.list}>
             <li>You progress by <strong>demonstrating</strong>: learn, do the exercise, meet every criterion, record evidence.</li>
             <li>Finishing a course never counts on its own.</li>

@@ -36,7 +36,7 @@ export default function ProjectsView({ ctx, selectedProject, selectedChallenge }
           </button>
         )}
       </div>
-      {mode === 'line' ? <ProjectsLine ctx={ctx} views={views} items={items} stateOf={st} selectedProject={selectedProject} selectedChallenge={selectedChallenge} /> : <ProjectsBoard ctx={ctx} views={views} items={items} />}
+      {mode === 'line' ? <ProjectsLine ctx={ctx} views={views} items={items} stateOf={st} selectedProject={selectedProject} selectedChallenge={selectedChallenge} /> : <ProjectsBoard ctx={ctx} items={items} />}
     </div>
   );
 }

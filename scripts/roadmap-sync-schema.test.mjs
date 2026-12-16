@@ -89,10 +89,10 @@ test('SHA-256 in pure JS equals the platform digest (ASCII, empty, multi-block a
 });
 
 // ───────────── Schema 3 ─────────────
-test('S3-1 a schema-2 import yields schema 3, no challenges and empty archives', () => {
+test('S3-1 a schema-2 import yields schema 4, no challenges and empty archives', () => {
   fresh();
   const { next } = S.inspectBackup(fixture('schema2-full.json'), cur);
-  assert.equal(next.schema, 3);
+  assert.equal(next.schema, 4);
   assert.deepEqual(next.challenges, {});
   assert.deepEqual(next.archived.challengeConflicts, []);
   assert.deepEqual(next.archived.challengeOverflow, []);
@@ -116,17 +116,17 @@ test('S3-2 a schema-2 fixture after migration: comps, projects, sessions, ladder
   assert.equal(Object.keys(now.comps).length > 0 && Object.keys(now.projects).length > 0, true, 'the fixture has real content');
 });
 
-test('S3-4 a schema-2 file found in this browser loads as schema 3 and survives the next save with every competency, project, session and preference intact', () => {
+test('S3-4 a schema-2 file found in this browser loads as schema 4 and survives the next save with every competency, project, session and preference intact', () => {
   fresh();
   const raw = fixture('schema2-full.json');
   assert.equal(raw.schema, 2);
   storage.set(KEY, JSON.stringify(raw)); // what a browser that last ran v1.3 holds
   fireStorage();
   const was = fixture('p1p5-baseline.json').progress['schema2-full'].sanitized;
-  assert.equal(S.getProgress().schema, 3);
+  assert.equal(S.getProgress().schema, 4);
   upd((d) => { d.meta.weeklyHours = 15; }); // the first save after the upgrade
   const saved = JSON.parse(storage.get(KEY));
-  assert.equal(saved.schema, 3);
+  assert.equal(saved.schema, 4);
   for (const k of ['comps', 'projects', 'sessions', 'ladder', 'prefs', 'resources', 'topics', 'focus']) assert.equal(JSON.stringify(saved[k]), JSON.stringify(was[k]), k);
   assert.deepEqual(saved.challenges, {});
 });
@@ -417,14 +417,14 @@ test('SY-4 two current devices: A records and syncs, B pulls, and B\'s challenge
   assert.equal(b.archived.challengeConflicts.length, 1);
 });
 
-test('SY-5 an old app meets a schema-3 remote: inspectSynced throws, syncNow ends in error with no PATCH and the sync stamp unchanged', async () => {
+test('SY-5 an old app meets a schema-4 remote: inspectSynced throws, syncNow ends in error with no PATCH and the sync stamp unchanged', async () => {
   fresh();
   give('CH1', [sub({ id: 'x' })]);
   await Y.connect('tok');
   const stamp = () => JSON.parse(storage.get('roadmap-sync')).synced;
   const before = stamp();
   const patchesBefore = gh.patches.length;
-  assert.equal(JSON.parse(gh.content).schema, 3);
+  assert.equal(JSON.parse(gh.content).schema, 4);
   S.__setSchemaForTest(2);
   try {
     assert.throws(() => S.inspectSynced(JSON.parse(gh.content)), /newer version/);
@@ -437,15 +437,35 @@ test('SY-5 an old app meets a schema-3 remote: inspectSynced throws, syncNow end
     assert.deepEqual(S.getProgress().focus, ['SF-02'], 'local data intact');
     assert.equal(S.getDurability().remote, 'failed');
     void state; void off;
-  } finally { S.__setSchemaForTest(3); }
+  } finally { S.__setSchemaForTest(4); }
 });
 
-test('SY-6 an old device with local changes meets a remote that moved to schema 3: conflict, the throw, no PATCH, local data intact; a push is allowed only against its own schema-2 write', async () => {
+test('SY-7 an app that only knows schema 3 meets a schema-4 remote: inspectSynced throws, syncNow ends in error with no PATCH, the sync stamp and the local data unchanged', async () => {
+  fresh();
+  give('CH1', [sub({ id: 'x' })]);
+  await Y.connect('tok');
+  const stamp = () => JSON.parse(storage.get('roadmap-sync')).synced;
+  const before = stamp();
+  const patchesBefore = gh.patches.length;
+  assert.equal(JSON.parse(gh.content).schema, 4);
+  S.__setSchemaForTest(3);
+  try {
+    assert.throws(() => S.inspectSynced(JSON.parse(gh.content)), /newer version/);
+    upd((d) => { d.focus = ['SF-02']; }); // a local change: this is the push case
+    await Y.syncNow({ quiet: false });
+    assert.equal(gh.patches.length, patchesBefore, 'no PATCH');
+    assert.equal(stamp(), before, 'synced stamp unchanged');
+    assert.deepEqual(S.getProgress().focus, ['SF-02'], 'local data intact');
+    assert.equal(S.getDurability().remote, 'failed');
+  } finally { S.__setSchemaForTest(4); }
+});
+
+test('SY-6 an old device with local changes meets a remote that moved to schema 4: conflict, the throw, no PATCH, local data intact; a push is allowed only against its own schema-2 write', async () => {
   fresh();
   give('CH1', [sub({ id: 'x' })]);
   await Y.connect('tok');
   const synced = JSON.parse(storage.get('roadmap-sync')).synced;
-  // (a) another device moved the remote on, in schema 3; this old device also changed
+  // (a) another device moved the remote on, in schema 4; this old device also changed
   gh.content = JSON.stringify(remoteDoc({ updated: '2032-01-01T00:00:00.000Z' }));
   S.__setSchemaForTest(2);
   let asked = 0;
@@ -462,7 +482,7 @@ test('SY-6 an old device with local changes meets a remote that moved to schema 
     gh.content = JSON.stringify({ ...JSON.parse(JSON.stringify(S.getProgress())), updated: synced, schema: 2 });
     await Y.syncNow({ quiet: false });
     assert.equal(gh.patches.length, patches + 1, 'pushed over its own schema-2 write');
-  } finally { S.__setSchemaForTest(3); Y.setConflictResolver(null); }
+  } finally { S.__setSchemaForTest(4); Y.setConflictResolver(null); }
 });
 
 // ───────────── A browser that cannot save ─────────────

@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'react';
 import { effectivelyDemonstrated, isHeld, minutesOn, missingPrereqs, nextProject, projectAfterEdit, projectLockReason, projectState, projectStatusOf, projectViews, reportBoxOffered, satisfied, stateOf, textKey } from './logic';
+import { projectLists } from './tabModel';
+import { evidenceData } from './data';
+import { projectWhy } from './evidenceModel';
+import { PrereqWhy } from './EvidencePanel';
 import { parseReportHeader, reportStatement } from './simulatorReport';
 import { showToast, update } from './store';
 import { pillarName, STATE_NAME } from './ui';
@@ -63,7 +67,8 @@ export default function ProjectDetail({ ctx, id, back, expanded = false }) {
   const prepDone = p.recommended.filter((x) => satisfied(idx, progress, x)).length;
   const shown = p.competencies.filter((x) => idx.byId.has(x) && effectivelyDemonstrated(idx, progress, x)).length;
   const phase = idx.phases.find((ph) => ph.id === p.phase);
-  const unlocks = idx.projects.filter((x) => x.prereqs.includes(id));
+  const lists = projectLists(idx, p);
+  const unlocks = lists.unlocks.map((x) => idx.projById.get(x));
   const hasBrief = Boolean(p.outcomes?.length || p.scope); // a mini-project has no outcomes or scope: its summary sits in Details
   const stepNames = ['Prerequisites', 'Started', 'Deliverables', 'Link', 'Delivered'];
   const current = steps.findIndex((x) => !x); // the first step not done yet
@@ -75,6 +80,7 @@ export default function ProjectDetail({ ctx, id, back, expanded = false }) {
   const edit = (fn, opts = {}) => {
     const o = { ...opts };
     update((dd) => {
+      if (id === '__proto__' || id === 'constructor' || id === 'prototype') return;
       dd.projects[id] = { status: 'not-started', deliverables: {}, link: '', validatedBy: '', ...dd.projects[id] };
       const x = dd.projects[id];
       const before = { status: x.status, deliverables: { ...x.deliverables } };
@@ -161,7 +167,7 @@ export default function ProjectDetail({ ctx, id, back, expanded = false }) {
         {['delivered', 'validated'].includes(status) && (
           <label className={d.field}>
             <span>Reviewed by (for independently validated)</span>
-            <input type="text" value={entry.validatedBy || ''} disabled={locked} title={locked ? lockMsg : undefined} onChange={(e) => !locked && update((dd) => { dd.projects[id].validatedBy = e.target.value; dd.projects[id].status = e.target.value.trim() ? 'validated' : 'delivered'; })} />
+            <input type="text" value={entry.validatedBy || ''} disabled={locked} title={locked ? lockMsg : undefined} onChange={(e) => !locked && update((dd) => { if (id === '__proto__' || id === 'constructor' || id === 'prototype') return; dd.projects[id].validatedBy = e.target.value; dd.projects[id].status = e.target.value.trim() ? 'validated' : 'delivered'; })} />
           </label>
         )}
       </section>
@@ -229,7 +235,8 @@ export default function ProjectDetail({ ctx, id, back, expanded = false }) {
     <section className={d.section} aria-labelledby="pd-rel">
       <h3 id="pd-rel" className={d.h}>Related work</h3>
       <p className={d.subH}>Needs <span className={d.count}>{reqMet} / {p.prereqs.length} met</span></p>
-      {reqList(p.prereqs)}
+      {reqList(lists.required)}
+      <PrereqWhy rows={projectWhy(evidenceData, idx, p).required} title="Why required?" kind="required" titleOf={(x) => idx.byId.get(x)?.title || idx.projById.get(x)?.name || x} />
       {unlocks.length > 0 && (<>
         <p className={d.subH}>Unlocks</p>
         {reqList(unlocks.map((x) => x.id), (x) => satisfied(idx, progress, x), 'Counts')}
@@ -287,11 +294,11 @@ export default function ProjectDetail({ ctx, id, back, expanded = false }) {
 
   // Prerequisites (and, on Judging, what it demonstrates) as grouped tables, like a work item's links.
   const groups = [
-    { key: 'req', title: 'Required first', ids: p.prereqs, done: (x) => satisfied(idx, progress, x), doneText: 'Met', count: `${reqMet} / ${p.prereqs.length} met` },
-    { key: 'prep', title: 'Helpful preparation', ids: p.recommended, done: (x) => satisfied(idx, progress, x), doneText: 'Done', count: `${prepDone} / ${p.recommended.length} done` },
+    { key: 'req', title: 'Required first', ids: lists.required, done: (x) => satisfied(idx, progress, x), doneText: 'Met', count: `${reqMet} / ${p.prereqs.length} met` },
+    { key: 'prep', title: 'Helpful preparation', ids: lists.preparation, done: (x) => satisfied(idx, progress, x), doneText: 'Done', count: `${prepDone} / ${p.recommended.length} done` },
   ].filter((g) => g.ids.length);
   const demoGroups = [
-    { key: 'demo', title: 'Demonstrates', ids: p.competencies, done: demonstrated, doneText: 'Demonstrated', count: `${shown} / ${p.competencies.length} demonstrated` },
+    { key: 'demo', title: 'Demonstrates', ids: lists.demonstrates, done: demonstrated, doneText: 'Demonstrated', count: `${shown} / ${p.competencies.length} demonstrated` },
   ].filter((g) => g.ids.length);
   const table = (gs, label, extra = '') => (
     <section className={`${d.section} ${d.tableCard} ${extra}`} aria-label={label}>
