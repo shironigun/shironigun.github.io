@@ -80,6 +80,7 @@ Every project and its status is on the [projects board](https://shironigun.githu
 ## Recognition
 
 - **VP Award** (Jan 2025): tied to multimillion-dollar business goals
+- **Employee of the Month** (Dec 2026): for mentoring and turning AI concepts into practical features
 - **1st of 11 teams, division-wide AI hackathon** (May 2025): as Product Owner, Scrum Master and QA lead
 - **AI Innovator of the Month** (Jun 2026): for a UI revamp delivered with AI agents
 - **Division All-Hands Recognition** (Jan 2025): for quality and process improvement work
