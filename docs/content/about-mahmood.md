@@ -203,7 +203,7 @@ Typed nodes, oldest first. Types: role (Role), promotion (Promotion), project (P
 - **Jan 2025** · Achievement · Division All-Hands Recognition. Recognised at the division all-hands for quality and process improvements.
 - **Jun 2025** · Achievement · Annual Special Thanks. Recognised for the second year running (his post of 27 Jun 2025); no post names the 2024 recognition, so it is not listed.
 - **Jun 2026** · Achievement · AI Innovator of the Month. For the UI and UX revamp and new features, delivered through agentic development and product thinking. Links to the design phase case study.
-- **Dec 2026** · Achievement · Employee of the Month, Perseus Group. For mentoring and sharing knowledge across the team, and for turning AI concepts such as Promise Tracker into practical features.
+- **Dec 2026** · Achievement · Employee of the Month, Perseus Group. For mentoring and sharing knowledge across the team, and for turning AI concepts such as Promise Tracker into practical features. Shows the announcement slide (a company name and a meeting name tag removed) and is on the Home timeline.
 - **2026** · Achievement · Onboarded new analysts. Ran the QA hiring evaluation and brought the new analysts up to speed.
 - **Apr 2026** · Project · Full UI and UX revamp. Seven product areas redesigned and rebuilt through agentic coding, each reviewed against the component library.
 - **Jul 2026** · Project · AI product prototyping. Working prototypes that let the team evaluate AI ideas before committing to build.
