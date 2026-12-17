@@ -203,6 +203,7 @@ Typed nodes, oldest first. Types: role (Role), promotion (Promotion), project (P
 - **Jan 2025** · Achievement · Division All-Hands Recognition. Recognised at the division all-hands for quality and process improvements.
 - **Jun 2025** · Achievement · Annual Special Thanks. Recognised for the second year running (his post of 27 Jun 2025); no post names the 2024 recognition, so it is not listed.
 - **Jun 2026** · Achievement · AI Innovator of the Month. For the UI and UX revamp and new features, delivered through agentic development and product thinking. Links to the design phase case study.
+- **Dec 2026** · Achievement · Employee of the Month, Perseus Group. For mentoring and sharing knowledge across the team, and for turning AI concepts such as Promise Tracker into practical features. Shows the announcement slide (a company name and a meeting name tag removed) and is on the Home timeline.
 - **2026** · Achievement · Onboarded new analysts. Ran the QA hiring evaluation and brought the new analysts up to speed.
 - **Apr 2026** · Project · Full UI and UX revamp. Seven product areas redesigned and rebuilt through agentic coding, each reviewed against the component library.
 - **Jul 2026** · Project · AI product prototyping. Working prototypes that let the team evaluate AI ideas before committing to build.
@@ -256,6 +257,7 @@ Ownership words are exact: led, built, introduced, assisted. Status words are ex
 - **Promoted to Product Quality Analyst** (2026): From Junior SQA Analyst in under two years, into a product-analyst role.
 - **Trained and onboarded QA analysts**: Trained two QA hires to independent sprint work, and onboarded new analysts in 2026.
 - **AI Innovator of the Month** (Jun 2026): For the UI and UX revamp and new features, delivered through agentic development and product thinking.
+- **Employee of the Month** (Dec 2026): For mentoring and sharing knowledge across the team, and for turning AI concepts such as Promise Tracker into practical features.
 - **Published a Claude Code marketplace** (2026): 11 plugins and 41 skills, each built for one real job.
 - **Organised the AI Foundations hackathon** (2026): Briefed, taught and mentored the QA and design team to working demonstrations, and was recognised with a certificate of appreciation.
 - **Completed the DIS AI Foundations program** (2026): Built Redline in the cohort of a five-day, cross-division AI hackathon.
@@ -263,9 +265,10 @@ Ownership words are exact: led, built, introduced, assisted. Status words are ex
 
 ## Recognition
 
-Dates from his LinkedIn Honors section (20 Nov 2026). His LinkedIn credits the All-Hands recognition with helping cut team attrition to 13%; that internal figure stays off the site.
+Dates from his LinkedIn Honors section (20 Nov 2026). His LinkedIn credits the All-Hands recognition with helping cut team attrition to 13%; that internal figure stays off the site. Employee of the Month is from the announcement slide he shared on 17 Dec 2026; the public wording leaves out the division and company names on the slide, because one of them points to where he is based.
 
 - **VP Award** (Jan 2025): Contributions tied to multimillion-dollar business goals
+- **Employee of the Month** (Dec 2026): Mentoring and AI product work
 - **AI Innovator of the Month** (Jun 2026)
 - **1st of 11 teams, AI hackathon** (May 2025): As Product Owner, Scrum Master and QA lead
 - **Division All-Hands Recognition** (Jan 2025): Quality and process improvements

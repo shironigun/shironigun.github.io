@@ -125,8 +125,8 @@ const resumeCerts = certifications
   .map((c) => ({ ...c, issuer: CERT_ISSUERS[c.title] || c.issuer, when: CERT_DATES[c.title], href: c.file ? `https://shironigun.github.io${c.file}` : '' }))
   .sort(newestFirst);
 // Awards with their dates, newest first. The 2025 hackathon win is listed here, not in Experience (his call, 2 Dec 2026).
-const AWARD_DATES = { 'VP Award': 'Jan 2025', 'AI Innovator of the Month': 'Jun 2026', 'Division All-Hands Recognition': 'Jan 2025', 'Annual Special Thanks': 'Jun 2025' };
-const AWARD_DETAILS = { 'VP Award': 'Contributions to multimillion-dollar targets', 'AI Innovator of the Month': 'For remaking the product with AI', 'Division All-Hands Recognition': 'Continuous improvement', 'Annual Special Thanks': 'In consecutive years' };
+const AWARD_DATES = { 'VP Award': 'Jan 2025', 'AI Innovator of the Month': 'Jun 2026', 'Employee of the Month': 'Dec 2026', 'Division All-Hands Recognition': 'Jan 2025', 'Annual Special Thanks': 'Jun 2025' };
+const AWARD_DETAILS = { 'VP Award': 'Contributions to multimillion-dollar targets', 'AI Innovator of the Month': 'For remaking the product with AI', 'Employee of the Month': 'For sharing expertise and AI innovation', 'Division All-Hands Recognition': 'Continuous improvement', 'Annual Special Thanks': 'In consecutive years' };
 const awards = [
   ...recognition.filter((r) => AWARD_DATES[r.title]).map((r) => ({ title: r.title, detail: AWARD_DETAILS[r.title] || r.detail, when: AWARD_DATES[r.title] })),
   { title: 'Certificate of Appreciation', detail: 'For hosting the AI cohort', when: 'Aug 2026' },

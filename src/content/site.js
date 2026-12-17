@@ -62,6 +62,7 @@ export const journey = [
 
 export const recognition = [
   { title: 'VP Award', detail: 'Tied to multimillion-dollar business goals', icon: 'award' },
+  { title: 'Employee of the Month', detail: 'For mentoring and turning AI concepts into practical features', icon: 'award' },
   { title: 'AI Innovator of the Month', detail: 'For a UI revamp delivered with AI agents', icon: 'spark' },
   { title: '1st of 11 teams, AI hackathon', detail: 'Product Owner, Scrum Master and QA lead', icon: 'trophy' },
   { title: 'Division All-Hands Recognition', detail: 'For quality and process improvement work', icon: 'megaphone' },
